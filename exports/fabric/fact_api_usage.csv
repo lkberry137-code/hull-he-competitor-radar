@@ -158,3 +158,4 @@ usage_id,called_at,provider,model_or_endpoint,course_key,status,input_tokens,out
 157,2026-11-27T15:26:34Z,gemini,gemini-3.6-flash (intl-l2),york-pakistan,ok,3444,176,3620,0.000622,17406
 158,2026-11-27T15:27:25Z,gemini,gemini-3.5-flash-lite (intl-l2),york-ghana,ok,3447,199,3646,0.000636,1136
 159,2026-11-27T15:28:16Z,gemini,gemini-3.5-flash-lite (intl-l2),york-bangladesh,ok,3417,191,3608,0.000627,1178
+160,2026-11-29T09:45:00Z,gemini,gemini-3.6-flash,hull-bm-ug,ok,6087,1060,8929,0.001549,13213

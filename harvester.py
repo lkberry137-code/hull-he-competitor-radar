@@ -402,15 +402,85 @@ def harvest_page_playwright(
                 """
             )
 
-            # Multi-state tab & accordion capture: click Year 1/2/3 / Modules controls
-            # ONE BY ONE and capture each revealed panel so mutually exclusive tabs are never lost.
+            # 1) Run combobox Year-filter cycler FIRST (before tab clicks can alter route/state)
             extra_tab_texts: list[str] = []
             seen_tab_snippets: set[str] = set()
+            year_opt_re = re.compile(
+                r"^(year\s*[1-4]|first\s*year|second\s*year|third\s*year|fourth\s*year|final\s*year|stage\s*[1-4]|level\s*[4-6]|foundation\s*year)$",
+                re.IGNORECASE,
+            )
+            combos = page.locator("button[role='combobox']")
+            combo_count = min(combos.count(), 12)
+            for c_idx in range(combo_count):
+                cb = combos.nth(c_idx)
+                try:
+                    if not cb.is_visible(timeout=200):
+                        continue
+                    cb.scroll_into_view_if_needed(timeout=800)
+                    cb.click(timeout=1000)
+                    page.wait_for_timeout(350)
+                    opt_texts = page.evaluate(
+                        """
+                        () => Array.from(document.querySelectorAll('[role="option"]'))
+                            .filter(o => o.offsetParent !== null)
+                            .map(o => (o.innerText || '').trim())
+                            .filter(Boolean)
+                        """
+                    )
+                    year_opts = [t for t in opt_texts if year_opt_re.search(t)]
+                    if not year_opts:
+                        page.keyboard.press("Escape")
+                        page.wait_for_timeout(150)
+                        continue
+
+                    # Found a Year filter combobox! Cycle through every year option
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(150)
+                    for y_opt in year_opts:
+                        try:
+                            cb.click(timeout=1000)
+                            page.wait_for_timeout(300)
+                            opt_el = page.locator("[role='option']").filter(has_text=re.compile(rf"^{re.escape(y_opt)}$", re.I)).first
+                            opt_el.click(timeout=1000)
+                            page.wait_for_timeout(500)
+                            mod_text = page.evaluate(
+                                """
+                                (btn) => {
+                                    let el = btn;
+                                    let best = '';
+                                    for (let i = 0; i < 8 && el && el.parentElement; i++) {
+                                        el = el.parentElement;
+                                        const txt = (el.innerText || '').trim();
+                                        if (/credits|compulsory|optional/i.test(txt) && txt.length > 200) {
+                                            best = txt;
+                                            if (txt.length > 500) break;
+                                        }
+                                    }
+                                    return best.slice(0, 8000);
+                                }
+                                """,
+                                cb.element_handle(),
+                            )
+                            if mod_text:
+                                extra_tab_texts.append(f"=== MODULE FILTER: {y_opt} ===\n{mod_text}")
+                        except Exception:
+                            try:
+                                page.keyboard.press("Escape")
+                            except Exception:
+                                pass
+                    break
+                except Exception:
+                    try:
+                        page.keyboard.press("Escape")
+                    except Exception:
+                        pass
+
+            # 2) Multi-state tab & accordion capture (skipping comboboxes already handled above)
             tab_pattern = re.compile(
                 r"(year\s*[1-4]|final\s*year|stage\s*[1-4]|level\s*[4-6]|module|what\s+you('ll|’ll|\s+will)\s+study|course\s+(content|structure)|core\s+modules|optional\s+modules|fees|tuition|funding|international|english\s+language|ielts|entry\s+requirements?|foundation|undergraduate)",
                 re.IGNORECASE,
             )
-            controls = page.locator("button, [role='tab'], a[href^='#'], summary")
+            controls = page.locator("button:not([role='combobox']), [role='tab'], a[href^='#'], summary")
             ctrl_count = min(controls.count(), 180)
             clicked = 0
             for idx in range(ctrl_count):
@@ -455,78 +525,6 @@ def harvest_page_playwright(
                             extra_tab_texts.append(f"=== TAB/SECTION: {label} ===\n{panel_text[:6000]}")
                 except Exception:
                     continue
-
-            # Generic combobox / <select> Year-filter cycler (e.g. Hull's Contensis/React Module options)
-            year_opt_re = re.compile(
-                r"^(year\s*[1-4]|first\s*year|second\s*year|third\s*year|fourth\s*year|final\s*year|stage\s*[1-4]|level\s*[4-6]|foundation\s*year)$",
-                re.IGNORECASE,
-            )
-            combos = page.locator("button[role='combobox']")
-            combo_count = min(combos.count(), 12)
-            for c_idx in range(combo_count):
-                cb = combos.nth(c_idx)
-                try:
-                    if not cb.is_visible(timeout=200):
-                        continue
-                    cb.scroll_into_view_if_needed(timeout=800)
-                    cb.click(timeout=1000)
-                    page.wait_for_timeout(350)
-                    opt_texts = page.evaluate(
-                        """
-                        () => Array.from(document.querySelectorAll('[role="option"]'))
-                            .filter(o => o.offsetParent !== null)
-                            .map(o => (o.innerText || '').trim())
-                            .filter(Boolean)
-                        """
-                    )
-                    year_opts = [t for t in opt_texts if year_opt_re.search(t)]
-                    if not year_opts:
-                        page.keyboard.press("Escape")
-                        page.wait_for_timeout(150)
-                        continue
-
-                    # Found a Year filter combobox! Cycle through every year option
-                    page.keyboard.press("Escape")
-                    page.wait_for_timeout(150)
-                    for y_opt in year_opts:
-                        try:
-                            cb.click(timeout=1000)
-                            page.wait_for_timeout(300)
-                            opt_el = page.locator("[role='option']").filter(has_text=re.compile(rf"^{re.escape(y_opt)}$", re.I)).first
-                            opt_el.click(timeout=1000)
-                            page.wait_for_timeout(500)
-                            # Capture all visible module cards/headings after filtering to this year
-                            mod_text = page.evaluate(
-                                """
-                                (btn) => {
-                                    let el = btn;
-                                    let best = '';
-                                    for (let i = 0; i < 8 && el && el.parentElement; i++) {
-                                        el = el.parentElement;
-                                        const txt = (el.innerText || '').trim();
-                                        if (/credits|compulsory|optional/i.test(txt) && txt.length > 200) {
-                                            best = txt;
-                                            if (txt.length > 500) break;
-                                        }
-                                    }
-                                    return best.slice(0, 8000);
-                                }
-                                """,
-                                cb.element_handle(),
-                            )
-                            if mod_text:
-                                extra_tab_texts.append(f"=== MODULE FILTER: {y_opt} ===\n{mod_text}")
-                        except Exception:
-                            try:
-                                page.keyboard.press("Escape")
-                            except Exception:
-                                pass
-                    break
-                except Exception:
-                    try:
-                        page.keyboard.press("Escape")
-                    except Exception:
-                        pass
 
             page.wait_for_timeout(800)
             html = page.content()

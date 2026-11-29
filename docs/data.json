@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T15:28:16Z",
+  "generated_at": "2026-11-29T09:45:02Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -13,7 +13,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": "Contensis",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Baseline"
       ]
@@ -30,7 +30,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -49,7 +49,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -68,7 +68,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -87,7 +87,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -106,7 +106,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "WordPress",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -124,7 +124,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-11-27T15:15:43Z",
+      "updated_at": "2026-11-29T09:44:19Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -143,7 +143,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:41Z"
     },
     {
       "course_key": "leeds-beckett-bm-ug",
@@ -156,7 +156,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:19Z"
     },
     {
       "course_key": "york-st-john-bm-ug",
@@ -169,7 +169,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:19Z"
     },
     {
       "course_key": "lincoln-bm-ug",
@@ -182,7 +182,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:19Z"
     },
     {
       "course_key": "sheffield-hallam-bm-ug",
@@ -195,7 +195,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:19Z"
     },
     {
       "course_key": "york-bm-ug",
@@ -208,7 +208,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:19Z"
     },
     {
       "course_key": "leeds-bm-ug",
@@ -221,58 +221,58 @@
       "resolved_url": "https://courses.leeds.ac.uk/i475/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-27T15:15:43Z"
+      "updated_at": "2026-11-29T09:44:19Z"
     }
   ],
   "latest_snapshots": {
     "hull-bm-ug": {
-      "snapshot_id": 59,
-      "snapshot_date": "2026-11-25T14:52:58Z",
+      "snapshot_id": 66,
+      "snapshot_date": "2026-11-29T09:45:00Z",
       "course_key": "hull-bm-ug",
       "source_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
       "is_wayback_baseline": 0,
       "wayback_timestamp": null,
-      "content_hash": "1ca1be000189faf811fdd79e058856e38eddd090cb82ef014b75fcabce2a1ec7",
-      "word_count": 3715,
-      "entry_requirements": "48 UCAS tariff points",
-      "ucas_tariff_min": 48,
-      "ucas_tariff_max": 48,
-      "international_opportunities": "Study abroad (year or semester at partner institutions worldwide); international year abroad fee is £2,896",
-      "modules_yr1": "Not stated on page",
-      "modules_yr2": "Not stated on page",
-      "modules_yr3": "Not stated on page",
+      "content_hash": "23c2ee064875688b73f0359865b327c6ee499664105610c18aea40cfa736599d",
+      "word_count": 3348,
+      "entry_requirements": "96 - 112 UCAS tariff points",
+      "ucas_tariff_min": 96,
+      "ucas_tariff_max": 112,
+      "international_opportunities": "Study abroad for a year or a semester at partner institutions worldwide (£2,896 fee for international year abroad)",
+      "modules_yr1": "Accounting and Finance, Developing Self and Others, Business Ecosystems and Environmental Analysis, Marketing, Operations, Supply Chains and Business Practices, World Economy",
+      "modules_yr2": "Procurement and Supply Management, Responsible Business in Society, Organisational Management, Managing and Innovating in Industry 5.0, The Organisational and Environmental Context of HRM, Understanding Entrepreneurship, Consumer Behaviour and Insights, Disruptive and Emerging Technologies, Sustainable Business and Innovation",
+      "modules_yr3": "Business Strategies, Research and Consultancy Skills, International Business, Individual Research Project, Consultancy Project, Systems Thinking for Future Leaders, Employee Relations and Engagement, Assessing Entrepreneurial Opportunities, Supply Chain Analytics",
       "assessments": "Not stated on page",
-      "usps": "AMBA and AACSB double-accredited business school (top 2% worldwide); Unique Authentic Business Learning (ABL) approach with real-world business projects; 2nd in the North of England for subject-specific resource access (NSS 2026)",
+      "usps": "Dual AMBA and AACSB accreditation held by fewer than 2% of global business schools; Unique Authentic Business Learning (ABL) approach with business projects every year; Ranked 2nd in the North of England for access to subject-specific resources (NSS 2026); Ranked 4th in the North of England for developing knowledge and skills for the future (NSS 2026)",
       "equipment_facilities": "Business Lounge, Executive Education Suite, Allam Lecture Theatre, Brynmor Jones Library",
-      "authentic_learning": "Authentic Business Learning (ABL) projects; live client briefs with real businesses; optional placement year with partners including Centrica, Siemens Gamesa, Enterprise Rent-A-Car, and H&M",
-      "employability_outcomes": "Graduate destinations include IBM, Red Bull, Morrisons, Next, Rolls-Royce, and HSBC; Entrepreneurship pathway available to launch new businesses; 4th in the North of England for developing knowledge and skills for the future (NSS 2026)",
-      "accreditations": "AACSB, AMBA",
-      "subject_ranking_claimed": "2nd in the North of England for resource access (Management Studies, NSS 2026); 4th in the North of England for developing skills for the future (Management Studies, NSS 2026)",
+      "authentic_learning": "Authentic Business Learning (ABL) projects each year with real businesses; Placements with Centrica, Siemens Gamesa, Enterprise Rent-A-Car, and H&M; Working with local entrepreneurial firms",
+      "employability_outcomes": "Graduates employed at IBM, Red Bull, Morrisons, Next, Rolls-Royce, and HSBC; Entrepreneurship pathway to plan and set up own business; Access to global alumni network",
+      "accreditations": "AACSB, AMBA, CMI (academics recognized by CMI), PRME (Principles of Responsible Management Education member)",
+      "subject_ranking_claimed": "2nd in the North of England for 'How easy is it to access subject specific resources when you need them' (Management Studies, NSS 2026, HEIs only); 4th in the North of England for 'How well has your course developed your knowledge and skills that you think you will need for your future' (Management Studies, NSS 2026, HEIs only)",
       "talking_heads_count": 2,
       "talking_heads_summary": "HTML5 Video: HTML5 Video; Video Link: See more upload",
-      "other_programmes": "Foundation year, Placement year, Year abroad, BA (Hons) Business Management with Marketing, BA (Hons) Business Management with Logistics and Supply Chain, BA (Hons) Business Management with Financial Management, BA (Hons) Business Management with Accounting, BA (Hons) Business Management with Human Resource Management, BA (Hons) Business Management with Entrepreneurship",
-      "evidence_json": "{\"entry_requirements\": \"UCAS tariff 48 points\", \"intl_entry\": \"This course requires academic IELTS 6.0 overall, with no less than 5.5 in each skill.\", \"fees\": \"For International students, our standard course fee is £19,305 per year.\", \"usps\": \"Our independent accreditations (including AMBA and AACSB) are held by fewer than 2% of the world’s 12,000 Business Schools.\", \"authentic_learning\": \"You could find yourself working with a local business to solve a problem; on a placement with the likes of Centrica, Siemens Gamesa...\", \"accreditations\": \"AMBA & AACSB accredited Business School\", \"employability_outcomes\": \"Our graduates go on to successful careers at a variety of businesses such as IBM, Red Bull, Morrisons, Next, Rolls-Royce and HSBC.\"}",
+      "other_programmes": "Foundation year, Year in industry / placement year, Year abroad, BA (Hons) Business Management specialist pathways in Marketing, Logistics and Supply Chain, Financial Management, Accounting, Human Resource Management, and Entrepreneurship",
+      "evidence_json": "{\"entry_requirements\": \"UCAS tariff 96 - 112 points\", \"intl_entry\": \"This course requires academic IELTS 6.0 overall, with no less than 5.5 in each skill.\", \"fees\": \"For International students, our standard course fee is £19,305 per year.\", \"usps\": \"Our independent accreditations (including AMBA and AACSB) are held by fewer than 2% of the world’s 12,000 Business Schools.\", \"authentic_learning\": \"Each year you’ll take part in projects and collaborations with businesses. It’s our unique way of putting you – and your career – at the forefront\", \"accreditations\": \"Our independent accreditations (including AMBA and AACSB) are held by fewer than 2% of the world’s 12,000 Business Schools.\", \"employability_outcomes\": \"Our graduates go on to successful careers at a variety of businesses such as IBM, Red Bull, Morrisons, Next, Rolls-Royce and HSBC.\"}",
       "llm_model": "gemini-3.6-flash",
       "scrape_status": "ok",
       "scrape_notes": "",
-      "module_source": "not_found",
+      "module_source": "course_page",
       "fees_home": "Not stated on page",
       "fee_home_gbp": null,
-      "fees_international": "£19,305 per year (Standard full-time, 2027/28 guide); £19,305 (Foundation Year); £3,861 (Year in industry); £2,896 (Year abroad)",
+      "fees_international": "£19,305 per year (International full-time standard course fee)",
       "fee_intl_gbp": 19305,
       "ielts_overall": 6.0,
       "ielts_min_component": 5.5,
       "ib_points": null,
       "english_alt_tests": "Not stated on page",
       "intl_foundation_pathway": "Not stated on page",
-      "intl_entry_summary": "Requires academic IELTS 6.0 overall with no less than 5.5 in each skill, or entry via University English language courses.",
+      "intl_entry_summary": "Requires Academic IELTS 6.0 overall with a minimum of 5.5 in each skill.",
       "evidence": {
-        "entry_requirements": "UCAS tariff 48 points",
+        "entry_requirements": "UCAS tariff 96 - 112 points",
         "intl_entry": "This course requires academic IELTS 6.0 overall, with no less than 5.5 in each skill.",
         "fees": "For International students, our standard course fee is £19,305 per year.",
         "usps": "Our independent accreditations (including AMBA and AACSB) are held by fewer than 2% of the world’s 12,000 Business Schools.",
-        "authentic_learning": "You could find yourself working with a local business to solve a problem; on a placement with the likes of Centrica, Siemens Gamesa...",
-        "accreditations": "AMBA & AACSB accredited Business School",
+        "authentic_learning": "Each year you’ll take part in projects and collaborations with businesses. It’s our unique way of putting you – and your career – at the forefront",
+        "accreditations": "Our independent accreditations (including AMBA and AACSB) are held by fewer than 2% of the world’s 12,000 Business Schools.",
         "employability_outcomes": "Our graduates go on to successful careers at a variety of businesses such as IBM, Red Bull, Morrisons, Next, Rolls-Royce and HSBC."
       }
     },
@@ -585,6 +585,186 @@
     }
   },
   "changes": [
+    {
+      "change_id": 253,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "other_programmes",
+      "old_value": "Foundation year, Placement year, Year abroad, BA (Hons) Business Management with Marketing, BA (Hons) Business Management with Logistics and Supply Chain, BA (Hons) Business Management with Financial Management, BA (Hons) Business Management with Accounting, BA (Hons) Business Management with Human Resource Management, BA (Hons) Business Management with Entrepreneurship",
+      "new_value": "Foundation year, Year in industry / placement year, Year abroad, BA (Hons) Business Management specialist pathways in Marketing, Logistics and Supply Chain, Financial Management, Accounting, Human Resource Management, and Entrepreneurship",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 252,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "subject_ranking_claimed",
+      "old_value": "2nd in the North of England for resource access (Management Studies, NSS 2026); 4th in the North of England for developing skills for the future (Management Studies, NSS 2026)",
+      "new_value": "2nd in the North of England for 'How easy is it to access subject specific resources when you need them' (Management Studies, NSS 2026, HEIs only); 4th in the North of England for 'How well has your course developed your knowledge and skills that you think you will need for your future' (Management Studies, NSS 2026, HEIs only)",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 251,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "accreditations",
+      "old_value": "AACSB, AMBA",
+      "new_value": "AACSB, AMBA, CMI (academics recognized by CMI), PRME (Principles of Responsible Management Education member)",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 250,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "employability_outcomes",
+      "old_value": "Graduate destinations include IBM, Red Bull, Morrisons, Next, Rolls-Royce, and HSBC; Entrepreneurship pathway available to launch new businesses; 4th in the North of England for developing knowledge and skills for the future (NSS 2026)",
+      "new_value": "Graduates employed at IBM, Red Bull, Morrisons, Next, Rolls-Royce, and HSBC; Entrepreneurship pathway to plan and set up own business; Access to global alumni network",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 249,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "authentic_learning",
+      "old_value": "Authentic Business Learning (ABL) projects; live client briefs with real businesses; optional placement year with partners including Centrica, Siemens Gamesa, Enterprise Rent-A-Car, and H&M",
+      "new_value": "Authentic Business Learning (ABL) projects each year with real businesses; Placements with Centrica, Siemens Gamesa, Enterprise Rent-A-Car, and H&M; Working with local entrepreneurial firms",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 248,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "usps",
+      "old_value": "AMBA and AACSB double-accredited business school (top 2% worldwide); Unique Authentic Business Learning (ABL) approach with real-world business projects; 2nd in the North of England for subject-specific resource access (NSS 2026)",
+      "new_value": "Dual AMBA and AACSB accreditation held by fewer than 2% of global business schools; Unique Authentic Business Learning (ABL) approach with business projects every year; Ranked 2nd in the North of England for access to subject-specific resources (NSS 2026); Ranked 4th in the North of England for developing knowledge and skills for the future (NSS 2026)",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 247,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "modules_yr3",
+      "old_value": "Not stated on page",
+      "new_value": "Business Strategies, Research and Consultancy Skills, International Business, Individual Research Project, Consultancy Project, Systems Thinking for Future Leaders, Employee Relations and Engagement, Assessing Entrepreneurial Opportunities, Supply Chain Analytics",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 246,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "modules_yr2",
+      "old_value": "Not stated on page",
+      "new_value": "Procurement and Supply Management, Responsible Business in Society, Organisational Management, Managing and Innovating in Industry 5.0, The Organisational and Environmental Context of HRM, Understanding Entrepreneurship, Consumer Behaviour and Insights, Disruptive and Emerging Technologies, Sustainable Business and Innovation",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 245,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "modules_yr1",
+      "old_value": "Not stated on page",
+      "new_value": "Accounting and Finance, Developing Self and Others, Business Ecosystems and Environmental Analysis, Marketing, Operations, Supply Chains and Business Practices, World Economy",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 244,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "international_opportunities",
+      "old_value": "Study abroad (year or semester at partner institutions worldwide); international year abroad fee is £2,896",
+      "new_value": "Study abroad for a year or a semester at partner institutions worldwide (£2,896 fee for international year abroad)",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 243,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "fees_international",
+      "old_value": "£19,305 per year (Standard full-time, 2027/28 guide); £19,305 (Foundation Year); £3,861 (Year in industry); £2,896 (Year abroad)",
+      "new_value": "£19,305 per year (International full-time standard course fee)",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 242,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "intl_entry_summary",
+      "old_value": "Requires academic IELTS 6.0 overall with no less than 5.5 in each skill, or entry via University English language courses.",
+      "new_value": "Requires Academic IELTS 6.0 overall with a minimum of 5.5 in each skill.",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 241,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "ucas_tariff_max",
+      "old_value": "48",
+      "new_value": "112",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 240,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "ucas_tariff_min",
+      "old_value": "48",
+      "new_value": "96",
+      "change_type": "modified"
+    },
+    {
+      "change_id": 239,
+      "detected_date": "2026-11-29T09:45:00Z",
+      "course_key": "hull-bm-ug",
+      "from_snapshot_id": 59,
+      "to_snapshot_id": 66,
+      "comparison_type": "live_diff",
+      "field_name": "entry_requirements",
+      "old_value": "48 UCAS tariff points",
+      "new_value": "96 - 112 UCAS tariff points",
+      "change_type": "modified"
+    },
     {
       "change_id": 238,
       "detected_date": "2026-11-25T14:57:03Z",
@@ -3404,49 +3584,13 @@
       "old_value": "Option of spending a year or a semester studying abroad at partner institutions around the world",
       "new_value": "Year or semester study abroad at partner institutions worldwide",
       "change_type": "modified"
-    },
-    {
-      "change_id": 3,
-      "detected_date": "2026-11-23T09:32:34Z",
-      "course_key": "hull-bm-ug",
-      "from_snapshot_id": 17,
-      "to_snapshot_id": 16,
-      "comparison_type": "wayback_12m",
-      "field_name": "ucas_tariff_max",
-      "old_value": "",
-      "new_value": "112",
-      "change_type": "added"
-    },
-    {
-      "change_id": 2,
-      "detected_date": "2026-11-23T09:32:34Z",
-      "course_key": "hull-bm-ug",
-      "from_snapshot_id": 17,
-      "to_snapshot_id": 16,
-      "comparison_type": "wayback_12m",
-      "field_name": "ucas_tariff_min",
-      "old_value": "",
-      "new_value": "96",
-      "change_type": "added"
-    },
-    {
-      "change_id": 1,
-      "detected_date": "2026-11-23T09:32:34Z",
-      "course_key": "hull-bm-ug",
-      "from_snapshot_id": 17,
-      "to_snapshot_id": 16,
-      "comparison_type": "wayback_12m",
-      "field_name": "entry_requirements",
-      "old_value": "Available through Clearing; qualifications and experience evaluated individually (exact grades or UCAS tariff points not stated on page)",
-      "new_value": "96-112 UCAS points (BBC at A-level / DMM at BTEC; Contextual offer 96 points; IB 28 points)",
-      "change_type": "modified"
     }
   ],
   "latest_seo": {
     "hull-bm-ug": {
       "mobile": {
-        "audit_id": 109,
-        "audit_date": "2026-11-25T14:52:58Z",
+        "audit_id": 123,
+        "audit_date": "2026-11-29T09:45:00Z",
         "course_key": "hull-bm-ug",
         "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
         "device": "mobile",
@@ -3462,8 +3606,8 @@
         "meta_description": "Ready to stand out? Unlock powerful business management skills and dive into a specialism that excites you on our BA Business Management course. Apply now.",
         "meta_desc_len": 155,
         "h1_count": 1,
-        "h2_count": 19,
-        "word_count": 2192,
+        "h2_count": 18,
+        "word_count": 1947,
         "canonical_url": "",
         "missing_alt_count": 26,
         "total_images": 75,
@@ -3478,8 +3622,8 @@
         "psi_status": "skipped"
       },
       "desktop": {
-        "audit_id": 110,
-        "audit_date": "2026-11-25T14:52:58Z",
+        "audit_id": 124,
+        "audit_date": "2026-11-29T09:45:00Z",
         "course_key": "hull-bm-ug",
         "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
         "device": "desktop",
@@ -3495,8 +3639,8 @@
         "meta_description": "Ready to stand out? Unlock powerful business management skills and dive into a specialism that excites you on our BA Business Management course. Apply now.",
         "meta_desc_len": 155,
         "h1_count": 1,
-        "h2_count": 19,
-        "word_count": 2192,
+        "h2_count": 18,
+        "word_count": 1947,
         "canonical_url": "",
         "missing_alt_count": 26,
         "total_images": 75,
@@ -4603,7 +4747,7 @@
     }
   ],
   "fabric_export": {
-    "exported_at": "2026-11-27T15:28:16Z",
+    "exported_at": "2026-11-29T09:45:02Z",
     "export_dir": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric",
     "format": "csv",
     "tables": [
@@ -4627,21 +4771,21 @@
       },
       {
         "table": "fact_course_snapshots",
-        "rows": 65,
+        "rows": 66,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_snapshots.csv",
-        "size_bytes": 193103
+        "size_bytes": 196923
       },
       {
         "table": "fact_course_changes",
-        "rows": 238,
+        "rows": 253,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_changes.csv",
-        "size_bytes": 97676
+        "size_bytes": 103008
       },
       {
         "table": "fact_web_seo_metrics",
-        "rows": 122,
+        "rows": 124,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_web_seo_metrics.csv",
-        "size_bytes": 72199
+        "size_bytes": 73354
       },
       {
         "table": "fact_intl_country_reqs",
@@ -4651,25 +4795,38 @@
       },
       {
         "table": "fact_api_usage",
-        "rows": 159,
+        "rows": 160,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_api_usage.csv",
-        "size_bytes": 15929
+        "size_bytes": 16023
       }
     ]
   },
   "api_usage": {
-    "gemini_total_calls": 89,
-    "gemini_calls_today": 19,
+    "gemini_total_calls": 90,
+    "gemini_calls_today": 1,
     "gemini_cache_hits": 28,
-    "gemini_input_tokens": 358484,
-    "gemini_output_tokens": 38042,
-    "gemini_total_tokens": 396526,
-    "estimated_cost_usd": 0.0766,
-    "estimated_cost_gbp": 0.06051,
+    "gemini_input_tokens": 364571,
+    "gemini_output_tokens": 39102,
+    "gemini_total_tokens": 403673,
+    "estimated_cost_usd": 0.07815,
+    "estimated_cost_gbp": 0.06174,
     "pagespeed_total_calls": 42,
     "pagespeed_calls_today": 0,
     "pagespeed_daily_quota": 25000,
     "recent_calls": [
+      {
+        "usage_id": 160,
+        "called_at": "2026-11-29T09:45:00Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.6-flash",
+        "course_key": "hull-bm-ug",
+        "status": "ok",
+        "input_tokens": 6087,
+        "output_tokens": 1060,
+        "total_tokens": 8929,
+        "estimated_cost_usd": 0.001549,
+        "latency_ms": 13213
+      },
       {
         "usage_id": 159,
         "called_at": "2026-11-27T15:28:16Z",
@@ -5436,19 +5593,6 @@
         "total_tokens": 1443,
         "estimated_cost_usd": 0.000265,
         "latency_ms": 7440
-      },
-      {
-        "usage_id": 100,
-        "called_at": "2026-11-25T16:39:01Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.6-flash (intl-l2)",
-        "course_key": "leeds-beckett-nigeria",
-        "status": "ok",
-        "input_tokens": 1295,
-        "output_tokens": 107,
-        "total_tokens": 1402,
-        "estimated_cost_usd": 0.000258,
-        "latency_ms": 2607
       }
     ]
   }
