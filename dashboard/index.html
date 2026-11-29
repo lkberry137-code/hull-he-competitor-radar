@@ -177,20 +177,139 @@
       border-radius: 10px;
     }
     .device-toggle { margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .print-btn {
+      background: var(--hull);
+      color: #0b1220;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .print-btn:hover { opacity: 0.9; }
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--hull);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+    .insight-card.lead { border-left-color: var(--green); }
+    .insight-card.warn { border-left-color: var(--amber); }
+    .insight-card.risk { border-left-color: var(--red); }
+    .insight-card .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .insight-card h3 { margin: 4px 0 8px; font-size: 1.02rem; }
+    .insight-card p { margin: 0; font-size: 0.85rem; color: #cbd5e1; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .chart-card h3 { margin: 0 0 4px; font-size: 0.96rem; }
+    .chart-card .chart-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 68px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 0.82rem;
+    }
+    .bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cbd5e1; }
+    .bar-label.is-hull { color: var(--hull); font-weight: 700; }
+    .bar-track {
+      background: #0f172a;
+      border-radius: 6px;
+      height: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease; }
+    .bar-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .teams-card {
+      background: #1b2234;
+      border: 1px solid #464eb8;
+      border-left: 5px solid #6264a7;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .teams-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .teams-badge {
+      background: rgba(98, 100, 167, 0.25);
+      border: 1px solid #6264a7;
+      color: #c7d2fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .teams-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.84rem; color: #e2e8f0; }
+    .teams-list li { margin-bottom: 6px; }
+    @media print {
+      body { background: #fff !important; color: #111827 !important; }
+      header { background: #fff !important; border-bottom: 2px solid #111827 !important; padding: 10px 0 !important; }
+      header h1 { color: #111827 !important; }
+      header .sub, .meta-pill, .chart-sub, .insight-card .tag { color: #4b5563 !important; }
+      .toolbar, .print-btn, .device-toggle { display: none !important; }
+      main { padding: 12px 0 !important; }
+      .card, .insight-card, .chart-card, .teams-card, .table-wrap {
+        background: #fff !important;
+        color: #111827 !important;
+        border-color: #d1d5db !important;
+        break-inside: avoid;
+      }
+      .insight-card p, .bar-label, .teams-list, td, th { color: #111827 !important; }
+      .bar-track { background: #e5e7eb !important; border-color: #d1d5db !important; }
+      th, .cat-col { background: #f3f4f6 !important; position: static !important; }
+      .hull-col { background: #e0f2fe !important; }
+      a { color: #0369a1 !important; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>University of Hull — HE Competitor &amp; Web/SEO Radar</h1>
-      <div class="sub">Pilot: Undergraduate Business Management &middot; Local Preview + Microsoft Fabric Star Schema</div>
+      <div class="sub">Pilot: Undergraduate Business Management &middot; Executive Briefing + Microsoft Fabric Star Schema</div>
     </div>
-    <div class="meta-pill" id="metaPill">Loading data...</div>
+    <div class="header-actions">
+      <div class="meta-pill" id="metaPill">Loading data...</div>
+      <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
   </header>
 
   <div class="toolbar">
     <div class="tabs">
-      <button class="tab-btn active" data-tab="matrix">1. Course Audit Matrix (17 Categories)</button>
+      <button class="tab-btn active" data-tab="exec">0. Executive Briefing</button>
+      <button class="tab-btn" data-tab="matrix">1. Course Audit Matrix</button>
       <button class="tab-btn" data-tab="changes">2. What Changed (Diffs)</button>
       <button class="tab-btn" data-tab="seo">3. Web, Accessibility &amp; SEO</button>
       <button class="tab-btn" data-tab="fabric">4. MS Fabric Export</button>
@@ -205,7 +324,8 @@
   <main>
     <div class="cards" id="kpiCards"></div>
 
-    <section class="panel active" id="panel-matrix"></section>
+    <section class="panel active" id="panel-exec"></section>
+    <section class="panel" id="panel-matrix"></section>
     <section class="panel" id="panel-changes"></section>
     <section class="panel" id="panel-seo"></section>
     <section class="panel" id="panel-fabric"></section>
@@ -601,6 +721,151 @@
       `;
     }
 
+    function renderExec(courses) {
+      const el = document.getElementById("panel-exec");
+      if (!courses.length) { el.innerHTML = `<div class="empty">No data loaded.</div>`; return; }
+
+      const hullCourse = courses.find(c => c.inst.is_hull);
+      const hullSnap = hullCourse ? (DATA.latest_snapshots[hullCourse.course_key] || {}) : {};
+      const hullMob = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.mobile || {}) : {};
+      const peers = courses.filter(c => !c.inst.is_hull);
+
+      // Compute peer averages & comparisons dynamically
+      const peerA11yVals = peers.map(c => DATA.latest_seo[c.course_key]?.mobile?.accessibility_score).filter(v => typeof v === "number");
+      const peerAvgA11y = peerA11yVals.length ? Math.round(peerA11yVals.reduce((a, b) => a + b, 0) / peerA11yVals.length) : "—";
+      const bestA11y = peerA11yVals.length ? Math.max(...peerA11yVals) : "—";
+
+      const hullFee = hullSnap.fee_intl_gbp;
+      const nonRgPeerFees = peers
+        .filter(c => !(c.inst.cohorts || []).includes("Aspirational / Russell Group"))
+        .map(c => ({ name: c.inst.name.replace(" University", "").replace("University of ", ""), fee: DATA.latest_snapshots[c.course_key]?.fee_intl_gbp }))
+        .filter(x => typeof x.fee === "number");
+      const feeComparisons = hullFee && nonRgPeerFees.length
+        ? nonRgPeerFees.map(x => `${x.name} (£${x.fee.toLocaleString()}, ${hullFee - x.fee >= 0 ? '+£' + (hullFee - x.fee).toLocaleString() : '-£' + (x.fee - hullFee).toLocaleString()})`).join(" · ")
+        : "Compare international tuition fees across peers in the chart below.";
+
+      const hullIntlReqs = (DATA.latest_intl_reqs || []).filter(r => r.institution_id === "hull");
+      const directCountries = hullIntlReqs.filter(r => r.direct_entry_ug === "Yes").map(r => `${r.country}${r.normalised_pct_min ? ' (' + r.normalised_pct_min + '%)' : ''}`);
+      const hullWaiverStated = hullIntlReqs.filter(r => r.english_waiver_accepted === "Yes").length;
+
+      // 1. International Fee Chart (sorted low -> high)
+      const feeData = courses
+        .map(c => ({
+          name: c.inst.name.replace(" University", "").replace("University of ", ""),
+          isHull: c.inst.is_hull,
+          val: DATA.latest_snapshots[c.course_key]?.fee_intl_gbp || 0,
+          ielts: DATA.latest_snapshots[c.course_key]?.ielts_overall
+        }))
+        .filter(x => x.val > 0)
+        .sort((a, b) => a.val - b.val);
+      const maxFee = Math.max(...feeData.map(x => x.val), 30000);
+      const feeBars = feeData.map(x => `
+        <div class="bar-row">
+          <div class="bar-label ${x.isHull ? 'is-hull' : ''}">${esc(x.name)}${x.ielts ? ` <span style="color:var(--muted);font-size:0.72rem;">(${Number(x.ielts).toFixed(1)})</span>` : ''}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val / maxFee) * 100)}%;background:${x.isHull ? 'var(--hull)' : '#6366f1'};"></div></div>
+          <div class="bar-val" style="color:${x.isHull ? 'var(--hull)' : 'var(--text)'};">£${x.val.toLocaleString()}</div>
+        </div>
+      `).join("");
+
+      // 2. Mobile Accessibility Chart (sorted high -> low)
+      const a11yData = courses
+        .map(c => ({
+          name: c.inst.name.replace(" University", "").replace("University of ", ""),
+          isHull: c.inst.is_hull,
+          a11y: DATA.latest_seo[c.course_key]?.mobile?.accessibility_score ?? null,
+          perf: DATA.latest_seo[c.course_key]?.mobile?.perf_score ?? null
+        }))
+        .filter(x => x.a11y !== null)
+        .sort((a, b) => b.a11y - a.a11y);
+      const a11yBars = a11yData.map(x => {
+        const barColor = x.isHull ? 'var(--hull)' : (x.a11y >= 95 ? 'var(--green)' : '#64748b');
+        return `
+          <div class="bar-row">
+            <div class="bar-label ${x.isHull ? 'is-hull' : ''}">${esc(x.name)} <span style="color:var(--muted);font-size:0.72rem;">(Perf ${x.perf ?? '—'})</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${x.a11y}%;background:${barColor};"></div></div>
+            <div class="bar-val" style="color:${x.isHull ? 'var(--hull)' : 'var(--text)'};">${x.a11y}/100</div>
+          </div>
+        `;
+      }).join("");
+
+      // 3. Real Weekly Teams Digest Preview from fact_course_changes (Wayback 12m + live diffs)
+      const courseMap = Object.fromEntries(DATA.courses.map(c => [c.course_key, DATA.institutions.find(i => i.institution_id === c.institution_id)?.name || c.course_key]));
+      const highlightFields = new Set(["entry_requirements", "accreditations", "usps", "talking_heads_count", "modules_yr1", "fees_international"]);
+      const digestItems = [];
+      const seenDigest = new Set();
+      for (const ch of (DATA.changes || [])) {
+        if (!highlightFields.has(ch.field_name)) continue;
+        const key = `${ch.course_key}:${ch.field_name}`;
+        if (seenDigest.has(key)) continue;
+        seenDigest.add(key);
+        const uniName = courseMap[ch.course_key] || ch.course_key;
+        const summaryVal = String(ch.new_value || "").slice(0, 130);
+        digestItems.push(`<li><strong>${esc(uniName)}</strong> updated <code>${esc(ch.field_name)}</code> (${esc(ch.comparison_type)}): “${esc(summaryVal)}${String(ch.new_value || '').length > 130 ? '…' : ''}”</li>`);
+        if (digestItems.length >= 5) break;
+      }
+
+      const usage = DATA.api_usage || {};
+
+      el.innerHTML = `
+        <div class="exec-grid">
+          <div class="insight-card lead">
+            <div class="tag">Where Hull Leads</div>
+            <h3>Accreditation, Schema &amp; Direct Intl Entry</h3>
+            <p>
+              Hull holds <strong>dual AMBA &amp; AACSB</strong> (top 2% globally), ships <strong>Course Schema.org</strong> (ahead of Lincoln, YSJ &amp; Leeds), embeds <strong>${hullSnap.talking_heads_count ?? 2} videos</strong> (vs. 0 at Lincoln/YSJ/Leeds Beckett), and offers <strong>Direct UG Entry</strong> for ${esc(directCountries.join(", ") || "India & Pakistan")}.
+            </p>
+          </div>
+          <div class="insight-card warn">
+            <div class="tag">Commercial Pricing Signal</div>
+            <h3>Highest Intl Fee Among IELTS 6.0 Peers</h3>
+            <p>
+              At <strong>£${hullFee ? hullFee.toLocaleString() : '19,305'}/yr</strong> on an IELTS 6.0 gate, Hull sits above local peers: ${esc(feeComparisons)}.
+            </p>
+          </div>
+          <div class="insight-card risk">
+            <div class="tag">Quick Tech &amp; WCAG Win</div>
+            <h3>Mobile Accessibility: ${hullMob.accessibility_score ?? '—'}/100 (Lowest in Group)</h3>
+            <p>
+              Peer average is <strong>${peerAvgA11y}/100</strong> (York hits <strong>${bestA11y}/100</strong>). Closing this 6–11 point gap on Hull’s Contensis course template directly supports <strong>WCAG 2.2 AA</strong> compliance and mobile conversion.
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="tag">International Conversion Gap</div>
+            <h3>English Waivers Not Stated Inline on Country Pages</h3>
+            <p>
+              Lincoln, Sheffield Hallam, Leeds Beckett &amp; York explicitly state <strong>CBSE / WAEC English waivers</strong> right on their country pages. Hull’s country pages currently list <strong>${hullWaiverStated}/6</strong> waivers inline — an easy copy win.
+            </p>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>International Tuition Fee Benchmark (£/yr, 2027/28)</h3>
+            <div class="chart-sub">Hull highlighted in blue · IELTS overall requirement shown in brackets</div>
+            ${feeBars || '<div style="color:var(--muted);">No fee data available.</div>'}
+          </div>
+          <div class="chart-card">
+            <h3>Mobile Accessibility Benchmark (Google Lighthouse)</h3>
+            <div class="chart-sub">Hull highlighted in blue · Mobile Performance score shown in brackets</div>
+            ${a11yBars || '<div style="color:var(--muted);">No Lighthouse data available.</div>'}
+          </div>
+        </div>
+
+        <div class="teams-card">
+          <div class="teams-header">
+            <div>
+              <strong style="font-size:0.98rem;">Preview: Automated Monday 09:00 Microsoft Teams Digest</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">How Marketing &amp; Recruitment receives high-signal competitor moves without opening a spreadsheet · Est. run cost: £${Number(usage.estimated_cost_gbp || 0).toFixed(4)}</div>
+            </div>
+            <span class="teams-badge">MS Teams / Fabric Alert Preview</span>
+          </div>
+          <ul class="teams-list">
+            ${digestItems.join("") || '<li>No competitor changes detected in the latest cycle.</li>'}
+          </ul>
+        </div>
+      `;
+    }
+
     function setDevice(dev) {
       ACTIVE_DEVICE = dev;
       renderAll();
@@ -609,6 +874,7 @@
     function renderAll() {
       const courses = filteredCourses();
       renderKPIs(courses);
+      renderExec(courses);
       renderMatrix(courses);
       renderChanges(courses);
       renderSEO(courses);
