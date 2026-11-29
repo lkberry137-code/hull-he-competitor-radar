@@ -273,6 +273,31 @@
     }
     .teams-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.84rem; color: #e2e8f0; }
     .teams-list li { margin-bottom: 6px; }
+    .h2h-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .h2h-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .h2h-select {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--hull);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
     @media print {
       body { background: #fff !important; color: #111827 !important; }
       header { background: #fff !important; border-bottom: 2px solid #111827 !important; padding: 10px 0 !important; }
@@ -338,6 +363,7 @@
     let ACTIVE_COHORT = "All";
     let ACTIVE_DEVICE = "mobile";
     let ACTIVE_COUNTRY = "India";
+    let H2H_PEER_ID = "sheffield-hallam";
 
     const MATRIX_ROWS = [
       { label: "Entry Requirements (Home / UK)", key: "entry_requirements", quoteKey: "entry_requirements" },
@@ -806,6 +832,95 @@
 
       const usage = DATA.api_usage || {};
 
+      // 4. Head-to-Head Scorecard (Hull vs Selected Peer)
+      const allPeers = DATA.courses
+        .map(c => ({ ...c, inst: DATA.institutions.find(i => i.institution_id === c.institution_id) }))
+        .filter(c => c.inst && !c.inst.is_hull);
+      if (!allPeers.some(p => p.institution_id === H2H_PEER_ID) && allPeers.length) {
+        H2H_PEER_ID = allPeers[0].institution_id;
+      }
+      const peerObj = allPeers.find(p => p.institution_id === H2H_PEER_ID);
+      const pSnap = peerObj ? (DATA.latest_snapshots[peerObj.course_key] || {}) : {};
+      const pMob = peerObj ? (DATA.latest_seo[peerObj.course_key]?.mobile || {}) : {};
+      const pDesk = peerObj ? (DATA.latest_seo[peerObj.course_key]?.desktop || {}) : {};
+      const hullDesk = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.desktop || {}) : {};
+
+      const intlLookup = (instId, country) => (DATA.latest_intl_reqs || []).find(r => r.institution_id === instId && r.country === country);
+      const hullIndia = intlLookup("hull", "India");
+      const peerIndia = peerObj ? intlLookup(peerObj.institution_id, "India") : null;
+      const hullPak = intlLookup("hull", "Pakistan");
+      const peerPak = peerObj ? intlLookup(peerObj.institution_id, "Pakistan") : null;
+
+      const deltaBadge = (hullVal, peerVal, higherIsBetter = true, unit = "") => {
+        if (typeof hullVal !== "number" || typeof peerVal !== "number") return `<span class="badge">—</span>`;
+        const diff = hullVal - peerVal;
+        if (diff === 0) return `<span class="badge">Parity</span>`;
+        const hullWins = higherIsBetter ? diff > 0 : diff < 0;
+        const sign = diff > 0 ? "+" : "";
+        return `<span class="badge ${hullWins ? 'good' : 'bad'}">${hullWins ? 'Hull leads' : 'Peer leads'} (${sign}${diff.toLocaleString()}${unit})</span>`;
+      };
+
+      const peerOptions = allPeers.map(p =>
+        `<option value="${esc(p.institution_id)}" ${p.institution_id === H2H_PEER_ID ? 'selected' : ''}>${esc(p.inst.name)}</option>`
+      ).join("");
+
+      const h2hRows = peerObj ? [
+        [
+          "UCAS Tariff (Min)",
+          hullSnap.ucas_tariff_min ? `${hullSnap.ucas_tariff_min} pts` : (hullSnap.entry_requirements || "—"),
+          pSnap.ucas_tariff_min ? `${pSnap.ucas_tariff_min} pts` : (pSnap.entry_requirements || "—"),
+          (hullSnap.ucas_tariff_min && pSnap.ucas_tariff_min) ? `<span class="badge">${hullSnap.ucas_tariff_min - pSnap.ucas_tariff_min === 0 ? 'Same' : (hullSnap.ucas_tariff_min > pSnap.ucas_tariff_min ? '+' : '') + (hullSnap.ucas_tariff_min - pSnap.ucas_tariff_min) + ' pts'}</span>` : `<span class="badge">Different scale</span>`
+        ],
+        [
+          "International Tuition Fee",
+          hullSnap.fee_intl_gbp ? `£${hullSnap.fee_intl_gbp.toLocaleString()}/yr` : "Not stated",
+          pSnap.fee_intl_gbp ? `£${pSnap.fee_intl_gbp.toLocaleString()}/yr` : "Not stated",
+          deltaBadge(hullSnap.fee_intl_gbp, pSnap.fee_intl_gbp, false, " £")
+        ],
+        [
+          "IELTS Gate (Overall)",
+          hullSnap.ielts_overall ? `${Number(hullSnap.ielts_overall).toFixed(1)} (min ${Number(hullSnap.ielts_min_component || 5.5).toFixed(1)})` : "—",
+          pSnap.ielts_overall ? `${Number(pSnap.ielts_overall).toFixed(1)} (min ${Number(pSnap.ielts_min_component || 5.5).toFixed(1)})` : "Not stated",
+          (hullSnap.ielts_overall && pSnap.ielts_overall) ? (hullSnap.ielts_overall === pSnap.ielts_overall ? `<span class="badge">Parity</span>` : `<span class="badge ${hullSnap.ielts_overall < pSnap.ielts_overall ? 'good' : 'warn'}">${hullSnap.ielts_overall < pSnap.ielts_overall ? 'Hull more accessible' : 'Peer lower gate'}</span>`) : `<span class="badge">—</span>`
+        ],
+        [
+          "Mobile Accessibility (WCAG)",
+          hullMob.accessibility_score != null ? `${hullMob.accessibility_score}/100` : "—",
+          pMob.accessibility_score != null ? `${pMob.accessibility_score}/100` : "—",
+          deltaBadge(hullMob.accessibility_score, pMob.accessibility_score, true, " pts")
+        ],
+        [
+          "Mobile Performance",
+          hullMob.perf_score != null ? `${hullMob.perf_score}/100` : "—",
+          pMob.perf_score != null ? `${pMob.perf_score}/100` : "—",
+          deltaBadge(hullMob.perf_score, pMob.perf_score, true, " pts")
+        ],
+        [
+          "Desktop Perf / A11y",
+          `${hullDesk.perf_score ?? '—'} / ${hullDesk.accessibility_score ?? '—'}`,
+          `${pDesk.perf_score ?? '—'} / ${pDesk.accessibility_score ?? '—'}`,
+          deltaBadge(hullDesk.perf_score, pDesk.perf_score, true, " perf")
+        ],
+        [
+          "Course Schema.org (SEO/AI)",
+          hullMob.has_course_schema ? "Yes (Course + Instance)" : "No",
+          pMob.has_course_schema ? "Yes" : "No",
+          hullMob.has_course_schema && !pMob.has_course_schema ? `<span class="badge good">Hull leads</span>` : (hullMob.has_course_schema === pMob.has_course_schema ? `<span class="badge">Parity</span>` : `<span class="badge bad">Peer leads</span>`)
+        ],
+        [
+          "Talking Heads (Videos)",
+          `${hullSnap.talking_heads_count ?? 0} video(s)`,
+          `${pSnap.talking_heads_count ?? 0} video(s)`,
+          deltaBadge(hullSnap.talking_heads_count ?? 0, pSnap.talking_heads_count ?? 0, true, "")
+        ],
+        [
+          "India / Pakistan UG Direct Entry",
+          `India: ${hullIndia?.direct_entry_ug || '—'}${hullIndia?.normalised_pct_min ? ' (' + hullIndia.normalised_pct_min + '%)' : ''} · Pak: ${hullPak?.direct_entry_ug || '—'}`,
+          `India: ${peerIndia?.direct_entry_ug || '—'}${peerIndia?.normalised_pct_min ? ' (' + peerIndia.normalised_pct_min + '%)' : ''} · Pak: ${peerPak?.direct_entry_ug || '—'}`,
+          (hullPak?.direct_entry_ug === "Yes" && peerPak?.direct_entry_ug === "Foundation Required") ? `<span class="badge good">Hull Direct Entry edge</span>` : `<span class="badge">See Tab 6</span>`
+        ]
+      ].map(r => `<tr><td style="font-weight:600;color:#cbd5e1;">${esc(r[0])}</td><td class="hull-col"><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td>${r[3]}</td></tr>`).join("") : "";
+
       el.innerHTML = `
         <div class="exec-grid">
           <div class="insight-card lead">
@@ -838,6 +953,32 @@
           </div>
         </div>
 
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:1rem;">Head-to-Head Scorecard: University of Hull vs. Competitor</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Pick any peer to compare commercial, international, and technical KPIs side-by-side</div>
+            </div>
+            <div>
+              <label style="font-size:0.8rem;color:var(--muted);margin-right:6px;">Compare against:</label>
+              <select class="h2h-select" onchange="setH2HPeer(this.value)">${peerOptions}</select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Benchmark KPI</th>
+                  <th class="hull-col">University of Hull (Baseline)</th>
+                  <th>${esc(peerObj ? peerObj.inst.name : 'Peer')}</th>
+                  <th>Position</th>
+                </tr>
+              </thead>
+              <tbody>${h2hRows}</tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="charts-grid">
           <div class="chart-card">
             <h3>International Tuition Fee Benchmark (£/yr, 2027/28)</h3>
@@ -864,6 +1005,11 @@
           </ul>
         </div>
       `;
+    }
+
+    function setH2HPeer(peerId) {
+      H2H_PEER_ID = peerId;
+      renderExec(filteredCourses());
     }
 
     function setDevice(dev) {
