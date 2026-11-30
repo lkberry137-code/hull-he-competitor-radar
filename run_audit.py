@@ -294,6 +294,7 @@ def main() -> None:
     )
     parser.add_argument("--verify-urls", action="store_true", help="Check that all configured URLs resolve HTTP 200")
     parser.add_argument("--only", type=str, default="", help="Comma-separated institution_ids to run (e.g. hull,lincoln)")
+    parser.add_argument("--subject", type=str, default="", help="Filter by subject_area (e.g. 'Law' or 'Business Management')")
     parser.add_argument("--skip-llm", action="store_true", help="Skip Gemini extraction (run DOM/SEO/Talking Heads only)")
     parser.add_argument("--force-llm", action="store_true", help="Ignore content-hash cache and re-run Gemini extraction")
     parser.add_argument("--skip-seo", action="store_true", help="Skip Google PageSpeed Insights API calls")
@@ -331,10 +332,13 @@ def main() -> None:
     if not args.export_only:
         inst_map = {i["institution_id"]: i for i in config["institutions"]}
         only_set = {x.strip().lower() for x in args.only.split(",") if x.strip()}
+        subject_filter = args.subject.strip().lower()
 
         for course in config["courses"]:
             inst_id = course["institution_id"]
             if only_set and inst_id.lower() not in only_set:
+                continue
+            if subject_filter and course.get("subject_area", "").strip().lower() != subject_filter:
                 continue
 
             inst = inst_map[inst_id]

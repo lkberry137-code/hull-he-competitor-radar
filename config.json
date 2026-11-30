@@ -179,6 +179,69 @@
       "degree_type": "BA",
       "ucas_code": "N200",
       "url": "https://courses.leeds.ac.uk/i475/business-management-ba"
+    },
+    {
+      "course_key": "hull-law-ug",
+      "institution_id": "hull",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons"
+    },
+    {
+      "course_key": "leeds-beckett-law-ug",
+      "institution_id": "leeds-beckett",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.leedsbeckett.ac.uk/courses/law-llb/"
+    },
+    {
+      "course_key": "york-st-john-law-ug",
+      "institution_id": "york-st-john",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/"
+    },
+    {
+      "course_key": "lincoln-law-ug",
+      "institution_id": "lincoln",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.lincoln.ac.uk/course/lawlawub/"
+    },
+    {
+      "course_key": "sheffield-hallam-law-ug",
+      "institution_id": "sheffield-hallam",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time"
+    },
+    {
+      "course_key": "york-law-ug",
+      "institution_id": "york",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/"
+    },
+    {
+      "course_key": "leeds-law-ug",
+      "institution_id": "leeds",
+      "subject_area": "Law",
+      "course_title": "LLB Law",
+      "degree_type": "LLB",
+      "ucas_code": "M100",
+      "url": "https://courses.leeds.ac.uk/3010/law-llb"
     }
   ]
 }

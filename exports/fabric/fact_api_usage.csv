@@ -159,3 +159,24 @@ usage_id,called_at,provider,model_or_endpoint,course_key,status,input_tokens,out
 158,2026-11-27T15:27:25Z,gemini,gemini-3.5-flash-lite (intl-l2),york-ghana,ok,3447,199,3646,0.000636,1136
 159,2026-11-27T15:28:16Z,gemini,gemini-3.5-flash-lite (intl-l2),york-bangladesh,ok,3417,191,3608,0.000627,1178
 160,2026-11-29T09:45:00Z,gemini,gemini-3.6-flash,hull-bm-ug,ok,6087,1060,8929,0.001549,13213
+161,2026-11-30T09:43:43Z,gemini,gemini-3.5-flash-lite,hull-law-ug,ok,6431,981,7412,0.001553,2895
+162,2026-11-30T09:44:14Z,pagespeed,psi-mobile,hull-law-ug,ok,0,0,0,0.0,31054
+163,2026-11-30T09:45:07Z,pagespeed,psi-desktop,hull-law-ug,ok,0,0,0,0.0,51761
+164,2026-11-30T09:47:41Z,gemini,gemini-3.6-flash,leeds-beckett-law-ug,ok,8927,860,11127,0.001855,42510
+165,2026-11-30T09:48:30Z,pagespeed,psi-mobile,leeds-beckett-law-ug,ok,0,0,0,0.0,42283
+166,2026-11-30T09:49:16Z,pagespeed,psi-desktop,leeds-beckett-law-ug,ok,0,0,0,0.0,44362
+167,2026-11-30T09:52:01Z,gemini,gemini-flash-lite-latest,york-st-john-law-ug,ok,8930,1109,10039,0.002005,3162
+168,2026-11-30T09:52:58Z,pagespeed,psi-mobile,york-st-john-law-ug,ok,0,0,0,0.0,56341
+169,2026-11-30T09:53:23Z,pagespeed,psi-desktop,york-st-john-law-ug,ok,0,0,0,0.0,24128
+170,2026-11-30T09:54:01Z,gemini,gemini-3.5-flash-lite,lincoln-law-ug,ok,9544,969,10513,0.002013,2513
+171,2026-11-30T09:54:37Z,pagespeed,psi-mobile,lincoln-law-ug,ok,0,0,0,0.0,35769
+172,2026-11-30T09:54:57Z,pagespeed,psi-desktop,lincoln-law-ug,ok,0,0,0,0.0,19702
+173,2026-11-30T09:56:37Z,gemini,gemini-3.6-flash,sheffield-hallam-law-ug,ok,16585,1040,20608,0.003112,29531
+174,2026-11-30T09:57:45Z,pagespeed,psi-mobile,sheffield-hallam-law-ug,ok,0,0,0,0.0,67678
+175,2026-11-30T10:00:46Z,pagespeed,psi-desktop,sheffield-hallam-law-ug,"error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read ",0,0,0,0.0,0
+176,2026-11-30T10:02:41Z,gemini,gemini-3.5-flash,york-law-ug,ok,6873,1161,9754,0.001728,44943
+177,2026-11-30T10:03:07Z,pagespeed,psi-mobile,york-law-ug,ok,0,0,0,0.0,26330
+178,2026-11-30T10:03:37Z,pagespeed,psi-desktop,york-law-ug,ok,0,0,0,0.0,29455
+179,2026-11-30T10:04:04Z,gemini,gemini-3.5-flash-lite,leeds-law-ug,ok,9750,1072,10822,0.002106,3013
+180,2026-11-30T10:04:24Z,pagespeed,psi-mobile,leeds-law-ug,ok,0,0,0,0.0,19376
+181,2026-11-30T10:04:49Z,pagespeed,psi-desktop,leeds-law-ug,ok,0,0,0,0.0,23740

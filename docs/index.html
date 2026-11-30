@@ -364,9 +364,13 @@
   <header>
     <div>
       <h1>University of Hull — HE Competitor &amp; Web/SEO Radar</h1>
-      <div class="sub">Pilot: Undergraduate Business Management &middot; Executive Briefing + Microsoft Fabric Star Schema</div>
+      <div class="sub" id="headerSub">Executive Briefing + Microsoft Fabric Star Schema</div>
     </div>
     <div class="header-actions">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span style="font-size:0.78rem;color:var(--muted);">Subject:</span>
+        <select class="h2h-select" id="subjectSelect" onchange="setSubject(this.value)"></select>
+      </div>
       <div class="meta-pill" id="metaPill">Loading data...</div>
       <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
     </div>
@@ -401,6 +405,7 @@
 
   <script>
     let DATA = null;
+    let ACTIVE_SUBJECT = "Business Management";
     let ACTIVE_COHORT = "All";
     let ACTIVE_DEVICE = "mobile";
     let ACTIVE_COUNTRY = "India";
@@ -504,6 +509,7 @@
     function filteredCourses() {
       const instMap = Object.fromEntries(DATA.institutions.map(i => [i.institution_id, i]));
       return DATA.courses
+        .filter(c => !ACTIVE_SUBJECT || c.subject_area === ACTIVE_SUBJECT)
         .map(c => ({ ...c, inst: instMap[c.institution_id] }))
         .filter(c => {
           if (!c.inst) return false;
@@ -945,8 +951,9 @@
 
       const usage = DATA.api_usage || {};
 
-      // 4. Head-to-Head Scorecard (Hull vs Selected Peer)
+      // 4. Head-to-Head Scorecard (Hull vs Selected Peer for active subject)
       const allPeers = DATA.courses
+        .filter(c => !ACTIVE_SUBJECT || c.subject_area === ACTIVE_SUBJECT)
         .map(c => ({ ...c, inst: DATA.institutions.find(i => i.institution_id === c.institution_id) }))
         .filter(c => c.inst && !c.inst.is_hull);
       if (!allPeers.some(p => p.institution_id === H2H_PEER_ID) && allPeers.length) {
@@ -1120,6 +1127,13 @@
       `;
     }
 
+    function setSubject(subj) {
+      ACTIVE_SUBJECT = subj;
+      const subEl = document.getElementById("headerSub");
+      if (subEl) subEl.textContent = `Subject: Undergraduate ${subj} · Executive Briefing + Microsoft Fabric Star Schema`;
+      renderAll();
+    }
+
     function setH2HPeer(peerId) {
       H2H_PEER_ID = peerId;
       renderExec(filteredCourses());
@@ -1154,6 +1168,16 @@
       }
 
       document.getElementById("metaPill").textContent = `Updated: ${DATA.generated_at}`;
+
+      // Populate Subject Area dropdown
+      const subjects = [...new Set(DATA.courses.map(c => c.subject_area).filter(Boolean))];
+      if (subjects.length && !subjects.includes(ACTIVE_SUBJECT)) ACTIVE_SUBJECT = subjects[0];
+      const subjSelect = document.getElementById("subjectSelect");
+      if (subjSelect) {
+        subjSelect.innerHTML = subjects.map(s => `<option value="${esc(s)}" ${s === ACTIVE_SUBJECT ? 'selected' : ''}>${esc(s)}</option>`).join("");
+      }
+      const subEl = document.getElementById("headerSub");
+      if (subEl) subEl.textContent = `Subject: Undergraduate ${ACTIVE_SUBJECT} · Executive Briefing + Microsoft Fabric Star Schema`;
 
       // Build cohort filter buttons
       const allCohorts = new Set(["All"]);
