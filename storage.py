@@ -802,7 +802,7 @@ def export_dashboard_json(
             ).fetchall()
         ]
 
-        # Latest mobile + desktop SEO metrics per course
+        # Latest mobile + desktop SEO metrics per course (prefer latest 'ok' Lighthouse run so --skip-seo never blanks scores)
         latest_seo: dict[str, dict[str, dict[str, Any]]] = {}
         for c in courses:
             ck = c["course_key"]
@@ -811,11 +811,20 @@ def export_dashboard_json(
                 row = conn.execute(
                     """
                     SELECT * FROM fact_web_seo_metrics
-                    WHERE course_key = ? AND device = ?
+                    WHERE course_key = ? AND device = ? AND psi_status = 'ok'
                     ORDER BY audit_id DESC LIMIT 1
                     """,
                     (ck, dev),
                 ).fetchone()
+                if not row:
+                    row = conn.execute(
+                        """
+                        SELECT * FROM fact_web_seo_metrics
+                        WHERE course_key = ? AND device = ?
+                        ORDER BY audit_id DESC LIMIT 1
+                        """,
+                        (ck, dev),
+                    ).fetchone()
                 if row:
                     latest_seo[ck][dev] = dict(row)
 

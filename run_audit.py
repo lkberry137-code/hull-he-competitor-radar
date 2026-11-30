@@ -474,15 +474,8 @@ def main() -> None:
                         print("    [Wayback] No usable 12-month snapshot found.")
 
             # 5. Web, Accessibility & SEO Benchmarking (Mobile + Desktop)
-            for device in ("mobile", "desktop"):
-                if args.skip_seo:
-                    psi = {
-                        "perf_score": None, "accessibility_score": None,
-                        "best_practices_score": None, "seo_score": None,
-                        "lcp_ms": None, "cls": None, "inp_ms": None,
-                        "psi_status": "skipped",
-                    }
-                else:
+            if not args.skip_seo:
+                for device in ("mobile", "desktop"):
                     print(f"    [PageSpeed] Auditing {device}...")
                     psi = seo_auditor.run_pagespeed_audit(resolved_url, strategy=device)
                     storage.log_api_usage(
@@ -499,22 +492,22 @@ def main() -> None:
                     )
                     time.sleep(1.0)
 
-                metric_row = {
-                    "audit_date": storage.utc_now_iso(),
-                    "course_key": ck,
-                    "url": resolved_url,
-                    "device": device,
-                    "perf_score": psi.get("perf_score"),
-                    "accessibility_score": psi.get("accessibility_score"),
-                    "best_practices_score": psi.get("best_practices_score"),
-                    "seo_score": psi.get("seo_score"),
-                    "lcp_ms": psi.get("lcp_ms"),
-                    "cls": psi.get("cls"),
-                    "inp_ms": psi.get("inp_ms"),
-                    **seo_dom,
-                    "psi_status": psi.get("psi_status", "ok"),
-                }
-                storage.save_web_seo_metric(metric_row)
+                    metric_row = {
+                        "audit_date": storage.utc_now_iso(),
+                        "course_key": ck,
+                        "url": resolved_url,
+                        "device": device,
+                        "perf_score": psi.get("perf_score"),
+                        "accessibility_score": psi.get("accessibility_score"),
+                        "best_practices_score": psi.get("best_practices_score"),
+                        "seo_score": psi.get("seo_score"),
+                        "lcp_ms": psi.get("lcp_ms"),
+                        "cls": psi.get("cls"),
+                        "inp_ms": psi.get("inp_ms"),
+                        **seo_dom,
+                        "psi_status": psi.get("psi_status", "ok"),
+                    }
+                    storage.save_web_seo_metric(metric_row)
 
             # Polite pause between universities
             time.sleep(1.5)

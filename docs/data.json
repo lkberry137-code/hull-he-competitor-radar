@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T09:45:02Z",
+  "generated_at": "2026-11-30T09:18:19Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -13,7 +13,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": "Contensis",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Baseline"
       ]
@@ -30,7 +30,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -49,7 +49,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -68,7 +68,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -87,7 +87,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Local",
         "Tariff Peers",
@@ -106,7 +106,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "WordPress",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -124,7 +124,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-11-29T09:44:19Z",
+      "updated_at": "2026-11-30T09:18:19Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -143,7 +143,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:41Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     },
     {
       "course_key": "leeds-beckett-bm-ug",
@@ -156,7 +156,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:19Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     },
     {
       "course_key": "york-st-john-bm-ug",
@@ -169,7 +169,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:19Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     },
     {
       "course_key": "lincoln-bm-ug",
@@ -182,7 +182,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:19Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     },
     {
       "course_key": "sheffield-hallam-bm-ug",
@@ -195,7 +195,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:19Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     },
     {
       "course_key": "york-bm-ug",
@@ -208,7 +208,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:19Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     },
     {
       "course_key": "leeds-bm-ug",
@@ -221,7 +221,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/i475/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-11-29T09:44:19Z"
+      "updated_at": "2026-11-30T09:18:19Z"
     }
   ],
   "latest_snapshots": {
@@ -3589,28 +3589,28 @@
   "latest_seo": {
     "hull-bm-ug": {
       "mobile": {
-        "audit_id": 123,
-        "audit_date": "2026-11-29T09:45:00Z",
+        "audit_id": 95,
+        "audit_date": "2026-11-24T14:39:15Z",
         "course_key": "hull-bm-ug",
         "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 36,
+        "accessibility_score": 89,
+        "best_practices_score": 96,
+        "seo_score": 92,
+        "lcp_ms": 8401.001,
+        "cls": 0.013,
+        "inp_ms": 271.0,
         "title_tag": "BA (Hons) Business Management degree | University of Hull",
         "title_len": 57,
         "meta_description": "Ready to stand out? Unlock powerful business management skills and dive into a specialism that excites you on our BA Business Management course. Apply now.",
         "meta_desc_len": 155,
         "h1_count": 1,
         "h2_count": 18,
-        "word_count": 1947,
+        "word_count": 2129,
         "canonical_url": "",
         "missing_alt_count": 26,
-        "total_images": 75,
+        "total_images": 76,
         "schema_types": "Course, CourseInstance, Offer, CollegeOrUniversity",
         "has_course_schema": 1,
         "has_faq_schema": 0,
@@ -3619,31 +3619,31 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, LinkedIn Insight, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 124,
-        "audit_date": "2026-11-29T09:45:00Z",
+        "audit_id": 96,
+        "audit_date": "2026-11-24T14:39:50Z",
         "course_key": "hull-bm-ug",
         "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 61,
+        "accessibility_score": 93,
+        "best_practices_score": 96,
+        "seo_score": 92,
+        "lcp_ms": 1441.0,
+        "cls": 0.081,
+        "inp_ms": 126.0,
         "title_tag": "BA (Hons) Business Management degree | University of Hull",
         "title_len": 57,
         "meta_description": "Ready to stand out? Unlock powerful business management skills and dive into a specialism that excites you on our BA Business Management course. Apply now.",
         "meta_desc_len": 155,
         "h1_count": 1,
         "h2_count": 18,
-        "word_count": 1947,
+        "word_count": 2129,
         "canonical_url": "",
         "missing_alt_count": 26,
-        "total_images": 75,
+        "total_images": 76,
         "schema_types": "Course, CourseInstance, Offer, CollegeOrUniversity",
         "has_course_schema": 1,
         "has_faq_schema": 0,
@@ -3652,23 +3652,23 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, LinkedIn Insight, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     },
     "leeds-beckett-bm-ug": {
       "mobile": {
-        "audit_id": 111,
-        "audit_date": "2026-11-25T14:53:48Z",
+        "audit_id": 97,
+        "audit_date": "2026-11-24T14:41:10Z",
         "course_key": "leeds-beckett-bm-ug",
         "url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 26,
+        "accessibility_score": 92,
+        "best_practices_score": 77,
+        "seo_score": 92,
+        "lcp_ms": 4228.051,
+        "cls": 0.406,
+        "inp_ms": 197.0,
         "title_tag": "BA (Hons) Business and Management Degree | Leeds Beckett University",
         "title_len": 67,
         "meta_description": "Turn your ambition into action. You'll learn first-hand how successful businesses are built, led, and grown in a world that never stands still.",
@@ -3687,21 +3687,21 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Hotjar, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 112,
-        "audit_date": "2026-11-25T14:53:48Z",
+        "audit_id": 98,
+        "audit_date": "2026-11-24T14:41:40Z",
         "course_key": "leeds-beckett-bm-ug",
         "url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 71,
+        "accessibility_score": 96,
+        "best_practices_score": 77,
+        "seo_score": 92,
+        "lcp_ms": 3218.0,
+        "cls": 0.019,
+        "inp_ms": 110.0,
         "title_tag": "BA (Hons) Business and Management Degree | Leeds Beckett University",
         "title_len": 67,
         "meta_description": "Turn your ambition into action. You'll learn first-hand how successful businesses are built, led, and grown in a world that never stands still.",
@@ -3720,23 +3720,23 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Hotjar, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     },
     "york-st-john-bm-ug": {
       "mobile": {
-        "audit_id": 113,
-        "audit_date": "2026-11-25T14:54:26Z",
+        "audit_id": 99,
+        "audit_date": "2026-11-24T14:42:57Z",
         "course_key": "york-st-john-bm-ug",
         "url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 34,
+        "accessibility_score": 94,
+        "best_practices_score": 77,
+        "seo_score": 100,
+        "lcp_ms": 16911.845,
+        "cls": 0.0,
+        "inp_ms": 226.0,
         "title_tag": "Business Management BA (Hons) | York St John University",
         "title_len": 55,
         "meta_description": "Learn the vital aspects of business management and gain practical experience with leading businesses.",
@@ -3755,21 +3755,21 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 114,
-        "audit_date": "2026-11-25T14:54:26Z",
+        "audit_id": 100,
+        "audit_date": "2026-11-24T14:43:19Z",
         "course_key": "york-st-john-bm-ug",
         "url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 75,
+        "accessibility_score": 99,
+        "best_practices_score": 77,
+        "seo_score": 100,
+        "lcp_ms": 1145.011,
+        "cls": 0.004,
+        "inp_ms": 103.0,
         "title_tag": "Business Management BA (Hons) | York St John University",
         "title_len": 55,
         "meta_description": "Learn the vital aspects of business management and gain practical experience with leading businesses.",
@@ -3788,23 +3788,23 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     },
     "lincoln-bm-ug": {
       "mobile": {
-        "audit_id": 115,
-        "audit_date": "2026-11-25T14:54:58Z",
+        "audit_id": 101,
+        "audit_date": "2026-11-24T14:43:57Z",
         "course_key": "lincoln-bm-ug",
         "url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 53,
+        "accessibility_score": 93,
+        "best_practices_score": 96,
+        "seo_score": 100,
+        "lcp_ms": 15040.624,
+        "cls": 0.0,
+        "inp_ms": 155.0,
         "title_tag": "Business and Management\n | BSc (Hons) | University of Lincoln",
         "title_len": 61,
         "meta_description": "Lead complex projects to success. Gain the skills to manage budgets, teams, and timelines with our MSc Project Management. Enrol today to get started.",
@@ -3823,21 +3823,21 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 116,
-        "audit_date": "2026-11-25T14:54:58Z",
+        "audit_id": 102,
+        "audit_date": "2026-11-24T14:44:18Z",
         "course_key": "lincoln-bm-ug",
         "url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 83,
+        "accessibility_score": 96,
+        "best_practices_score": 96,
+        "seo_score": 100,
+        "lcp_ms": 2622.192,
+        "cls": 0.001,
+        "inp_ms": 78.0,
         "title_tag": "Business and Management\n | BSc (Hons) | University of Lincoln",
         "title_len": 61,
         "meta_description": "Lead complex projects to success. Gain the skills to manage budgets, teams, and timelines with our MSc Project Management. Enrol today to get started.",
@@ -3856,23 +3856,23 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     },
     "sheffield-hallam-bm-ug": {
       "mobile": {
-        "audit_id": 117,
-        "audit_date": "2026-11-25T14:55:38Z",
+        "audit_id": 103,
+        "audit_date": "2026-11-24T14:45:08Z",
         "course_key": "sheffield-hallam-bm-ug",
         "url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 36,
+        "accessibility_score": 92,
+        "best_practices_score": 73,
+        "seo_score": 92,
+        "lcp_ms": 5626.01,
+        "cls": 0.392,
+        "inp_ms": 231.0,
         "title_tag": "BA (Honours) Business Management Full-time 2027  | Sheffield Hallam University",
         "title_len": 78,
         "meta_description": "Study Cyber Security with Forensics BSc (Hons) at Sheffield Hallam. Learn to secure systems and investigate cybercrime using digital forensics.",
@@ -3891,21 +3891,21 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 118,
-        "audit_date": "2026-11-25T14:55:38Z",
+        "audit_id": 104,
+        "audit_date": "2026-11-24T14:48:04Z",
         "course_key": "sheffield-hallam-bm-ug",
         "url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 54,
+        "accessibility_score": 91,
+        "best_practices_score": 73,
+        "seo_score": 92,
+        "lcp_ms": 1660.517,
+        "cls": 0.0,
+        "inp_ms": 122.0,
         "title_tag": "BA (Honours) Business Management Full-time 2027  | Sheffield Hallam University",
         "title_len": 78,
         "meta_description": "Study Cyber Security with Forensics BSc (Hons) at Sheffield Hallam. Learn to secure systems and investigate cybercrime using digital forensics.",
@@ -3924,23 +3924,23 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     },
     "york-bm-ug": {
       "mobile": {
-        "audit_id": 119,
-        "audit_date": "2026-11-25T14:56:19Z",
+        "audit_id": 105,
+        "audit_date": "2026-11-24T14:48:48Z",
         "course_key": "york-bm-ug",
         "url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 54,
+        "accessibility_score": 100,
+        "best_practices_score": 100,
+        "seo_score": 92,
+        "lcp_ms": 5284.867,
+        "cls": 0.0,
+        "inp_ms": 198.0,
         "title_tag": "Business and Management (BA) - Undergraduate, University of York",
         "title_len": 64,
         "meta_description": "Join academics and industry professionals at the forefront of effective and ethical business management.",
@@ -3959,21 +3959,21 @@
         "sticky_cta_detected": 0,
         "cms_platform": "WordPress",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Snapchat Pixel",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 120,
-        "audit_date": "2026-11-25T14:56:19Z",
+        "audit_id": 106,
+        "audit_date": "2026-11-24T14:49:08Z",
         "course_key": "york-bm-ug",
         "url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 91,
+        "accessibility_score": 100,
+        "best_practices_score": 100,
+        "seo_score": 92,
+        "lcp_ms": 521.076,
+        "cls": 0.002,
+        "inp_ms": 54.0,
         "title_tag": "Business and Management (BA) - Undergraduate, University of York",
         "title_len": 64,
         "meta_description": "Join academics and industry professionals at the forefront of effective and ethical business management.",
@@ -3992,23 +3992,23 @@
         "sticky_cta_detected": 0,
         "cms_platform": "WordPress",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Snapchat Pixel",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     },
     "leeds-bm-ug": {
       "mobile": {
-        "audit_id": 121,
-        "audit_date": "2026-11-25T14:57:03Z",
+        "audit_id": 107,
+        "audit_date": "2026-11-24T14:49:36Z",
         "course_key": "leeds-bm-ug",
         "url": "https://courses.leeds.ac.uk/i475/business-management-ba",
         "device": "mobile",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 54,
+        "accessibility_score": 97,
+        "best_practices_score": 77,
+        "seo_score": 100,
+        "lcp_ms": 4226.907,
+        "cls": 0.392,
+        "inp_ms": 172.0,
         "title_tag": "Business Management BA | University of Leeds",
         "title_len": 44,
         "meta_description": "This dynamic and flexible course will give you a comprehensive understanding of the functions and processes involved in managing complex organisations. Launch your career at one of the top ten universities most targeted by graduate employers (High Fliers, 2019).",
@@ -4027,21 +4027,21 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       },
       "desktop": {
-        "audit_id": 122,
-        "audit_date": "2026-11-25T14:57:03Z",
+        "audit_id": 108,
+        "audit_date": "2026-11-24T14:49:53Z",
         "course_key": "leeds-bm-ug",
         "url": "https://courses.leeds.ac.uk/i475/business-management-ba",
         "device": "desktop",
-        "perf_score": null,
-        "accessibility_score": null,
-        "best_practices_score": null,
-        "seo_score": null,
-        "lcp_ms": null,
-        "cls": null,
-        "inp_ms": null,
+        "perf_score": 77,
+        "accessibility_score": 97,
+        "best_practices_score": 77,
+        "seo_score": 100,
+        "lcp_ms": 938.007,
+        "cls": 0.207,
+        "inp_ms": 73.0,
         "title_tag": "Business Management BA | University of Leeds",
         "title_len": 44,
         "meta_description": "This dynamic and flexible course will give you a comprehensive understanding of the functions and processes involved in managing complex organisations. Launch your career at one of the top ten universities most targeted by graduate employers (High Fliers, 2019).",
@@ -4060,7 +4060,7 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "skipped"
+        "psi_status": "ok"
       }
     }
   },
@@ -4747,7 +4747,7 @@
     }
   ],
   "fabric_export": {
-    "exported_at": "2026-11-29T09:45:02Z",
+    "exported_at": "2026-11-30T09:18:19Z",
     "export_dir": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric",
     "format": "csv",
     "tables": [
@@ -4803,7 +4803,7 @@
   },
   "api_usage": {
     "gemini_total_calls": 90,
-    "gemini_calls_today": 1,
+    "gemini_calls_today": 0,
     "gemini_cache_hits": 28,
     "gemini_input_tokens": 364571,
     "gemini_output_tokens": 39102,
