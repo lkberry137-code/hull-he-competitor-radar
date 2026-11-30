@@ -298,6 +298,47 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .search-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+    }
+    .search-input:focus { outline: none; border-color: var(--hull); }
+    .chip-btn {
+      background: var(--surface-alt);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover, .chip-btn.active { border-color: var(--hull); color: var(--hull); background: var(--hull-bg); }
+    mark.hl {
+      background: #facc15;
+      color: #0f172a;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
     @media print {
       body { background: #fff !important; color: #111827 !important; }
       header { background: #fff !important; border-bottom: 2px solid #111827 !important; padding: 10px 0 !important; }
@@ -364,6 +405,7 @@
     let ACTIVE_DEVICE = "mobile";
     let ACTIVE_COUNTRY = "India";
     let H2H_PEER_ID = "sheffield-hallam";
+    let SEARCH_QUERY = "";
 
     const MATRIX_ROWS = [
       { label: "Entry Requirements (Home / UK)", key: "entry_requirements", quoteKey: "entry_requirements" },
@@ -400,6 +442,57 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function hl(str) {
+      const safe = esc(str);
+      const q = (SEARCH_QUERY || "").trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      // Word-boundary highlight for very short terms like "AI" so it doesn't highlight inside "available"
+      const re = q.length <= 2 ? new RegExp(`\\b(${escapedQ})\\b`, "gi") : new RegExp(`(${escapedQ})`, "gi");
+      return safe.replace(re, `<mark class="hl">$1</mark>`);
+    }
+
+    function matchesQuery(text) {
+      const q = (SEARCH_QUERY || "").trim();
+      if (!q) return true;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = q.length <= 2 ? new RegExp(`\\b${escapedQ}\\b`, "i") : new RegExp(escapedQ, "i");
+      return re.test(String(text || ""));
+    }
+
+    function searchBarHtml(countLabel) {
+      const presets = ["AI", "Placement", "Sustainability", "Consultancy", "AACSB", "Bloomberg"];
+      const chips = presets.map(p =>
+        `<button class="chip-btn ${SEARCH_QUERY.toLowerCase() === p.toLowerCase() ? 'active' : ''}" onclick="setSearch('${p}')">${p}</button>`
+      ).join("");
+      const clearBtn = SEARCH_QUERY
+        ? `<button class="chip-btn" onclick="setSearch('')" style="border-color:var(--red);color:#fca5a5;">Clear ×</button>`
+        : "";
+      return `
+        <div class="search-bar">
+          <input class="search-input" type="text" placeholder="Search keyword across all 7 universities (e.g. AI, placement)..." value="${esc(SEARCH_QUERY)}" oninput="setSearch(this.value, true)" />
+          <span style="font-size:0.76rem;color:var(--muted);">Quick filter:</span>
+          ${chips}
+          ${clearBtn}
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">${esc(countLabel)}</span>
+        </div>
+      `;
+    }
+
+    function setSearch(val, keepFocus = false) {
+      SEARCH_QUERY = val || "";
+      const courses = filteredCourses();
+      renderMatrix(courses);
+      renderChanges(courses);
+      if (keepFocus) {
+        const activePanel = document.querySelector(".panel.active .search-input");
+        if (activePanel) {
+          activePanel.focus();
+          activePanel.setSelectionRange(activePanel.value.length, activePanel.value.length);
+        }
+      }
     }
 
     function scoreBadge(val) {
@@ -457,14 +550,23 @@
         `;
       }).join("");
 
+      let matchedRows = 0;
       const body = MATRIX_ROWS.map(row => {
-        const cells = courses.map(c => {
+        const rowValues = courses.map(c => {
+          const snap = DATA.latest_snapshots[c.course_key] || {};
+          if (row.instFn) return row.instFn(c.inst);
+          if (row.fn) return row.fn(snap);
+          return snap[row.key] || "—";
+        });
+        if (SEARCH_QUERY.trim()) {
+          const rowHit = matchesQuery(row.label) || rowValues.some(v => matchesQuery(v));
+          if (!rowHit) return "";
+        }
+        matchedRows++;
+        const cells = courses.map((c, idx) => {
           const snap = DATA.latest_snapshots[c.course_key] || {};
           const isHull = c.inst.is_hull;
-          let val = "";
-          if (row.instFn) val = row.instFn(c.inst);
-          else if (row.fn) val = row.fn(snap);
-          else val = snap[row.key] || "—";
+          const val = rowValues[idx];
 
           let sourceFlagHtml = "";
           if (row.isModule && snap.module_source === "ucas_fallback") {
@@ -475,22 +577,29 @@
           }
           let quoteHtml = "";
           if (row.quoteKey && snap.evidence && snap.evidence[row.quoteKey]) {
-            quoteHtml = `<span class="quote">“${esc(snap.evidence[row.quoteKey])}”</span>`;
+            quoteHtml = `<span class="quote">“${hl(snap.evidence[row.quoteKey])}”</span>`;
           }
-          return `<td class="${isHull ? 'hull-col' : ''}">${sourceFlagHtml}${esc(val)}${quoteHtml}</td>`;
+          return `<td class="${isHull ? 'hull-col' : ''}">${sourceFlagHtml}${hl(val)}${quoteHtml}</td>`;
         }).join("");
-        return `<tr><td class="cat-col">${esc(row.label)}</td>${cells}</tr>`;
+        return `<tr><td class="cat-col">${hl(row.label)}</td>${cells}</tr>`;
       }).join("");
 
-      el.innerHTML = `<div class="table-wrap"><table><thead><tr><th class="cat-col">Audit Category</th>${headers}</tr></thead><tbody>${body}</tbody></table></div>`;
+      const statusTxt = SEARCH_QUERY.trim()
+        ? `Showing ${matchedRows} of ${MATRIX_ROWS.length} categories matching “${SEARCH_QUERY}”`
+        : `${MATRIX_ROWS.length} categories`;
+      el.innerHTML = `${searchBarHtml(statusTxt)}<div class="table-wrap"><table><thead><tr><th class="cat-col">Audit Category</th>${headers}</tr></thead><tbody>${body || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">No rows matched your search.</td></tr>'}</tbody></table></div>`;
     }
 
     function renderChanges(courses) {
       const el = document.getElementById("panel-changes");
       const courseMap = Object.fromEntries(courses.map(c => [c.course_key, c]));
-      const visible = DATA.changes.filter(ch => courseMap[ch.course_key]);
+      const visible = DATA.changes.filter(ch => {
+        if (!courseMap[ch.course_key]) return false;
+        if (!SEARCH_QUERY.trim()) return true;
+        return matchesQuery(`${courseMap[ch.course_key].inst.name} ${ch.field_name} ${ch.old_value} ${ch.new_value}`);
+      });
       if (!visible.length) {
-        el.innerHTML = `<div class="empty">No field-level changes recorded yet for this cohort. Run again after a competitor updates their page, or run with Wayback 12-month backfill enabled.</div>`;
+        el.innerHTML = `${searchBarHtml("0 matching changes")}<div class="empty">No field-level changes matched your filter.</div>`;
         return;
       }
       const rows = visible.map(ch => {
@@ -498,16 +607,20 @@
         const typeCls = ch.change_type === "added" ? "good" : ch.change_type === "removed" ? "bad" : "warn";
         return `
           <tr>
-            <td><strong>${esc(c.inst.name)}</strong><div style="font-size:0.76rem;color:var(--muted);">${esc(ch.detected_date)}</div></td>
+            <td><strong>${hl(c.inst.name)}</strong><div style="font-size:0.76rem;color:var(--muted);">${esc(ch.detected_date)}</div></td>
             <td><span class="badge">${esc(ch.comparison_type)}</span></td>
-            <td><code>${esc(ch.field_name)}</code></td>
+            <td><code>${hl(ch.field_name)}</code></td>
             <td><span class="badge ${typeCls}">${esc(ch.change_type)}</span></td>
-            <td style="max-width:340px;color:var(--muted);">${esc(ch.old_value || "—")}</td>
-            <td style="max-width:340px;">${esc(ch.new_value || "—")}</td>
+            <td style="max-width:340px;color:var(--muted);">${hl(ch.old_value || "—")}</td>
+            <td style="max-width:340px;">${hl(ch.new_value || "—")}</td>
           </tr>
         `;
       }).join("");
+      const statusTxt = SEARCH_QUERY.trim()
+        ? `${visible.length} changes matching “${SEARCH_QUERY}”`
+        : `${visible.length} tracked changes`;
       el.innerHTML = `
+        ${searchBarHtml(statusTxt)}
         <div class="table-wrap">
           <table>
             <thead><tr><th>Institution</th><th>Comparison</th><th>Field</th><th>Type</th><th>Previous Value</th><th>Current Value</th></tr></thead>
