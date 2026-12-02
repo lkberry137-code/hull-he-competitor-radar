@@ -164,6 +164,71 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null
+    },
+    {
+      "institution_id": "ntu",
+      "name": "Nottingham Trent University",
+      "is_hull": false,
+      "cohorts": ["National"],
+      "tef_rating": "Gold",
+      "times_rank": 49,
+      "guardian_rank": 54,
+      "cug_rank": 46,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null
+    },
+    {
+      "institution_id": "portsmouth",
+      "name": "University of Portsmouth",
+      "is_hull": false,
+      "cohorts": ["National"],
+      "tef_rating": "Gold",
+      "times_rank": 56,
+      "guardian_rank": 48,
+      "cug_rank": 53,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null
+    },
+    {
+      "institution_id": "coventry",
+      "name": "Coventry University",
+      "is_hull": false,
+      "cohorts": ["National"],
+      "tef_rating": "Gold",
+      "times_rank": 61,
+      "guardian_rank": 49,
+      "cug_rank": 55,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null
+    },
+    {
+      "institution_id": "dmu",
+      "name": "De Montfort University",
+      "is_hull": false,
+      "cohorts": ["National"],
+      "tef_rating": "Silver",
+      "times_rank": 108,
+      "guardian_rank": 102,
+      "cug_rank": 101,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null
+    },
+    {
+      "institution_id": "salford",
+      "name": "University of Salford",
+      "is_hull": false,
+      "cohorts": ["National"],
+      "tef_rating": "Silver",
+      "times_rank": 94,
+      "guardian_rank": 97,
+      "cug_rank": 98,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null
     }
   ],
   "courses": [
@@ -382,6 +447,56 @@
       "ucas_code": "M100",
       "cohorts": [],
       "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb"
+    },
+    {
+      "course_key": "ntu-bm-ug",
+      "institution_id": "ntu",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business Management and Marketing",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N2N5",
+      "cohorts": ["Subject League Table Peers", "Tariff / Clearing-Risk"],
+      "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing"
+    },
+    {
+      "course_key": "portsmouth-bm-ug",
+      "institution_id": "portsmouth",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business and Management",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N200",
+      "cohorts": ["Subject League Table Peers", "Tariff / Clearing-Risk"],
+      "url": "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management"
+    },
+    {
+      "course_key": "coventry-bm-ug",
+      "institution_id": "coventry",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business Management",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N200",
+      "cohorts": ["Subject League Table Peers", "Tariff / Clearing-Risk"],
+      "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/"
+    },
+    {
+      "course_key": "dmu-law-ug",
+      "institution_id": "dmu",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "cohorts": ["Subject League Table Peers", "Tariff / Clearing-Risk"],
+      "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx"
+    },
+    {
+      "course_key": "salford-law-ug",
+      "institution_id": "salford",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "cohorts": ["Subject League Table Peers", "Tariff / Clearing-Risk"],
+      "url": "https://www.salford.ac.uk/courses/undergraduate/law"
     }
   ]
 }

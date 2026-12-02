@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:48:30Z",
+  "generated_at": "2026-12-02T10:12:00Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -13,7 +13,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": "Contensis",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Baseline"
       ]
@@ -30,7 +30,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -47,7 +47,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -64,7 +64,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -81,7 +81,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -98,7 +98,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "WordPress",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -116,7 +116,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -134,7 +134,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -151,7 +151,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -168,7 +168,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local"
       ]
@@ -185,10 +185,95 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
+      ]
+    },
+    {
+      "institution_id": "ntu",
+      "name": "Nottingham Trent University",
+      "is_hull": 0,
+      "tef_rating": "Gold",
+      "times_rank": 49,
+      "guardian_rank": 54,
+      "cug_rank": 46,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Squiz Matrix / Funnelback",
+      "updated_at": "2026-12-02T09:58:11Z",
+      "cohorts": [
+        "National"
+      ]
+    },
+    {
+      "institution_id": "portsmouth",
+      "name": "University of Portsmouth",
+      "is_hull": 0,
+      "tef_rating": "Gold",
+      "times_rank": 56,
+      "guardian_rank": 48,
+      "cug_rank": 53,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": null,
+      "updated_at": "2026-12-02T09:58:11Z",
+      "cohorts": [
+        "National"
+      ]
+    },
+    {
+      "institution_id": "coventry",
+      "name": "Coventry University",
+      "is_hull": 0,
+      "tef_rating": "Gold",
+      "times_rank": 61,
+      "guardian_rank": 49,
+      "cug_rank": 55,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Unknown",
+      "updated_at": "2026-12-02T09:58:11Z",
+      "cohorts": [
+        "National"
+      ]
+    },
+    {
+      "institution_id": "dmu",
+      "name": "De Montfort University",
+      "is_hull": 0,
+      "tef_rating": "Silver",
+      "times_rank": 108,
+      "guardian_rank": 102,
+      "cug_rank": 101,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Contensis",
+      "updated_at": "2026-12-02T09:58:11Z",
+      "cohorts": [
+        "National"
+      ]
+    },
+    {
+      "institution_id": "salford",
+      "name": "University of Salford",
+      "is_hull": 0,
+      "tef_rating": "Silver",
+      "times_rank": 94,
+      "guardian_rank": 97,
+      "cug_rank": 98,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Drupal",
+      "updated_at": "2026-12-02T09:58:11Z",
+      "cohorts": [
+        "National"
       ]
     }
   ],
@@ -204,7 +289,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -220,7 +305,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -236,7 +321,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -252,7 +337,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -269,7 +354,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -286,7 +371,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": []
     },
     {
@@ -300,7 +385,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/i475/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": []
     },
     {
@@ -314,7 +399,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -330,7 +415,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -346,7 +431,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -363,7 +448,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/lawlawub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -380,7 +465,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -397,7 +482,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": []
     },
     {
@@ -411,7 +496,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/3010/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:19Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": []
     },
     {
@@ -425,7 +510,7 @@
       "resolved_url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:35:34Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -442,7 +527,7 @@
       "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:37:57Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -458,7 +543,7 @@
       "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:39:44Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": []
     },
     {
@@ -472,7 +557,7 @@
       "resolved_url": "https://www.bradford.ac.uk/courses/ug/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:40:56Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -488,7 +573,7 @@
       "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:43:00Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -504,7 +589,7 @@
       "resolved_url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:44:21Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -520,8 +605,93 @@
       "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-02T09:46:44Z",
+      "updated_at": "2026-12-02T09:58:11Z",
       "course_cohorts": []
+    },
+    {
+      "course_key": "ntu-bm-ug",
+      "institution_id": "ntu",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business Management and Marketing",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N2N5",
+      "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+      "resolved_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-02T09:58:26Z",
+      "course_cohorts": [
+        "Subject League Table Peers",
+        "Tariff / Clearing-Risk"
+      ]
+    },
+    {
+      "course_key": "portsmouth-bm-ug",
+      "institution_id": "portsmouth",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business and Management",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N200",
+      "url": "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management",
+      "resolved_url": null,
+      "http_status": null,
+      "is_active": 1,
+      "updated_at": "2026-12-02T09:58:11Z",
+      "course_cohorts": [
+        "Subject League Table Peers",
+        "Tariff / Clearing-Risk"
+      ]
+    },
+    {
+      "course_key": "coventry-bm-ug",
+      "institution_id": "coventry",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business Management",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N200",
+      "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+      "resolved_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-02T10:04:20Z",
+      "course_cohorts": [
+        "Subject League Table Peers",
+        "Tariff / Clearing-Risk"
+      ]
+    },
+    {
+      "course_key": "dmu-law-ug",
+      "institution_id": "dmu",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+      "resolved_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-02T10:06:54Z",
+      "course_cohorts": [
+        "Subject League Table Peers",
+        "Tariff / Clearing-Risk"
+      ]
+    },
+    {
+      "course_key": "salford-law-ug",
+      "institution_id": "salford",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.salford.ac.uk/courses/undergraduate/law",
+      "resolved_url": "https://www.salford.ac.uk/courses/undergraduate/law",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-02T10:09:53Z",
+      "course_cohorts": [
+        "Subject League Table Peers",
+        "Tariff / Clearing-Risk"
+      ]
     }
   ],
   "latest_snapshots": {
@@ -1595,6 +1765,210 @@
         "authentic_learning": "gain real-world experience alongside your studies, with our pro bono schemes or an optional placement year in industry.",
         "accreditations": "Our LLB Law is a qualifying law degree covering the seven foundations of legal knowledge and recognised by the Bar Standards Board.",
         "employability_outcomes": "Overall, 97% of Sheffield’s School of Law graduates are in work or further study 15 months after graduation (Graduate Outcomes Survey 2020-21)."
+      }
+    },
+    "ntu-bm-ug": {
+      "snapshot_id": 81,
+      "snapshot_date": "2026-12-02T10:00:11Z",
+      "course_key": "ntu-bm-ug",
+      "source_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+      "is_wayback_baseline": 0,
+      "wayback_timestamp": null,
+      "content_hash": "eb81dbe43b3e397811086ec4d58404543a5c3792da79da41e5435f3b131d61fc",
+      "word_count": 7552,
+      "entry_requirements": "104 - 112 UCAS tariff points from up to four qualifications.",
+      "ucas_tariff_min": 104,
+      "ucas_tariff_max": 112,
+      "international_opportunities": "Study abroad with international partners anywhere from Sweden to South Korea, Europe, USA, South America, Australasia, and South East Asia.",
+      "modules_yr1": "Principles of Marketing, Essentials of Business Development, Accounting and Finance for Managers, Foundations of Managing and Organising, Economics and Data Analysis for Managers, Personal and Academic Development",
+      "modules_yr2": "Buyer Behaviour, Research for Marketing, Campaign and Content Management, Applied Professional Development, People, Organisations and Society, International Business in a Changing Global Landscape, Artificial Intelligence and Digital Entrepreneurship, Managing the Global Supply Chain",
+      "modules_yr3": "Market Driven Strategies, Improving the Customer Experience, Digital Marketing Strategy, Developing Professional Impact, Applied Business Research Project, Sustainability Impact Project, Global Supply Chain Strategy, Global Workforce Management, International Tourism: Sustainability, Development and Impact",
+      "assessments": "Pitches and presentations, blogs, group poster showcases, business reports, consultancy and research projects, On the Day Timed Assessments",
+      "usps": "Triple Crown accredited; Top 10 in the UK for Marketing and Public Relations (The Guardian University Guide 2027); Top 5 in the UK for employability (Uni Compare 2027); Personalised experience with choice of specialist modules, placement, or study abroad",
+      "equipment_facilities": "Newton building, Dryden Enterprise Centre, market research reporting platforms and digital resources (Mintel, Passport, SPSS, Adobe Creative Cloud), Business Lab with Bloomberg terminals",
+      "authentic_learning": "Optional year-long paid placement, 12-15 week internship, live consultancy projects set by real organisations, enterprise projects, hands-on projects with real-world companies like L'Oreal, New Balance, Google, Deloitte, Jaguar Land Rover",
+      "employability_outcomes": "Recent graduates earning typically £32,400 after placement year within 15 months; graduate roles include Marketing Communications Managers, SEO and Social Media Executives, Copywriters, Business Development Manager; employers include Amazon, L'Oreal, Nike, Johnson & Johnson, Dyson, Nestle, McLaren Automotive, Beats by Dre, Microsoft, Red Bull Marketing",
+      "accreditations": "EQUIS, AACSB, AMBA, CMI, PRME, Market Research Society (MRS)",
+      "subject_ranking_claimed": "Top 10 in the UK for Marketing and Public Relations (The Guardian University Guide 2027), Top 5 in the UK for employability (Uni Compare 2027), TEF Gold 2023 winner",
+      "talking_heads_count": 2,
+      "talking_heads_summary": "HTML5 Video: The experience that took me from Nottingham to Disney | Rebekah's story; HTML5 Video: Placement | Chloe Hastilow's Placement at Pirelli Tyres",
+      "other_programmes": "Foundation preparation course, placement year option, study abroad option, Business Management and Human Resources, Business Management and Economics, Business Management and Accounting and Finance, Business Management and Entrepreneurship, Marketing",
+      "evidence_json": "{\"entry_requirements\": \"104 - 112 UCAS tariff points\", \"intl_entry\": \"We offer a Foundation preparation course for this degree. The course is offered through our partner Nottingham Trent International College\", \"fees\": \"£10,050 per year... £19,150 per year\", \"usps\": \"Triple Crown accredited... Top 10 in the UK for Marketing and Public Relations (The Guardian University Guide 2027)\", \"authentic_learning\": \"Our recent Business Management and Marketing students have secured placements with companies including Deloitte, Jaguar Land Rover, Muller and New Balance.\", \"accreditations\": \"Triple Crown accredited\", \"employability_outcomes\": \"Recent graduates from this course are typically earning £32,400 after completing a placement year within 15 months after leaving NTU.\"}",
+      "llm_model": "gemini-3.5-flash-lite",
+      "scrape_status": "ok",
+      "scrape_notes": "",
+      "module_source": "course_page",
+      "fees_home": "£10,050 per year (UK full-time)",
+      "fee_home_gbp": 10050,
+      "fees_international": "£19,150 per year (International full-time)",
+      "fee_intl_gbp": 19150,
+      "ielts_overall": null,
+      "ielts_min_component": null,
+      "ib_points": null,
+      "english_alt_tests": "Not stated on page",
+      "intl_foundation_pathway": "Nottingham Trent International College (NTIC)",
+      "intl_entry_summary": "112 UCAS Tariff points with equivalent international qualifications accepted, plus English language requirements and optional foundation preparation course through NTIC.",
+      "evidence": {
+        "entry_requirements": "104 - 112 UCAS tariff points",
+        "intl_entry": "We offer a Foundation preparation course for this degree. The course is offered through our partner Nottingham Trent International College",
+        "fees": "£10,050 per year... £19,150 per year",
+        "usps": "Triple Crown accredited... Top 10 in the UK for Marketing and Public Relations (The Guardian University Guide 2027)",
+        "authentic_learning": "Our recent Business Management and Marketing students have secured placements with companies including Deloitte, Jaguar Land Rover, Muller and New Balance.",
+        "accreditations": "Triple Crown accredited",
+        "employability_outcomes": "Recent graduates from this course are typically earning £32,400 after completing a placement year within 15 months after leaving NTU."
+      }
+    },
+    "coventry-bm-ug": {
+      "snapshot_id": 82,
+      "snapshot_date": "2026-12-02T10:05:45Z",
+      "course_key": "coventry-bm-ug",
+      "source_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+      "is_wayback_baseline": 0,
+      "wayback_timestamp": null,
+      "content_hash": "c4888075826226967f07a54f5bed4e536ebda1b7164766791f9ccd7e8bf81dc9",
+      "word_count": 6129,
+      "entry_requirements": "112 UCAS points; A level: BBC; GCSE: GCSE maths and English at grade 4 / C or Functional Skills Level 2; BTEC: DMM; T level: Merit in any subject; IB Diploma: 28 points.",
+      "ucas_tariff_min": 112,
+      "ucas_tariff_max": 112,
+      "international_opportunities": "International study or work placement year available",
+      "modules_yr1": "Marketing, Digital and Social Media, People and Organisations, Analytics for Decision-Making, Responsible Management, Sustainability and Entrepreneurship",
+      "modules_yr2": "Research and Insight, Data Driven Resource Management, Economy, Society and Environment, Managing and Leading People in a Global Context",
+      "modules_yr3": "Applied Project, Transformation Strategy, Critical Issues in Globalisation, Design Thinking and Project Management or One Planet Marketing",
+      "assessments": "Formal examinations, essays, group work, presentations, reports, projects, coursework and individual assignments",
+      "usps": "Guided by UN PRME principles; Problem-based learning through Business Simulation Suite; Common First Year with option to switch; Block learning model (one module for six weeks)",
+      "equipment_facilities": "DigiComm Lab, Business Simulation Suite",
+      "authentic_learning": "UK work placement or international study/work placement, live business simulations",
+      "employability_outcomes": "Recent graduates joined graduate schemes at National Grid, Ford, Opel and Royal Mail, and secured positions at TNT, Marks & Spencer, Mitchells and Butler, and Jaguar Land Rover.",
+      "accreditations": "Chartered Association of Business Schools (CABS), European Foundation for Management Development (EFMD), PRME, AACSB, Business Graduates Association (BGA), Small Business Charter (SBC)",
+      "subject_ranking_claimed": "TEF Gold 2023, 5 QS Stars for Teaching and Facilities, 4th Student City in England (Coventry)",
+      "talking_heads_count": 1,
+      "talking_heads_summary": "YouTube: What it’s like to study Business, Management and Entrepreneurship at Coventry University",
+      "other_programmes": "Degree with foundation year",
+      "evidence_json": "{\"entry_requirements\": \"UCAS points 112; A level BBC; IB Diploma 28 points\", \"intl_entry\": \"IELTS: 6.0 overall (with at least 5.5 in each component area)\", \"fees\": \"UK, Ireland*, Channel Islands or Isle of Man £9,790 per year; International £17,600 per year\", \"usps\": \"Guided by the UN Principles for Responsible Management Education (PRME)... Experience problem-based learning through our Business Simulation Suite\", \"authentic_learning\": \"Take a full professional placement or a study-abroad year to gain valuable work experience\", \"accreditations\": \"Coventry Business School is currently an active member of the Chartered Association of Business Schools... AACSB... EFMD\", \"employability_outcomes\": \"Recent graduates have gone on to join graduate schemes at National Grid, Ford, Opel and Royal Mail.\"}",
+      "llm_model": "gemini-3.5-flash-lite",
+      "scrape_status": "ok",
+      "scrape_notes": "",
+      "module_source": "course_page",
+      "fees_home": "£9,790 per year (UK full-time, 2026/27)",
+      "fee_home_gbp": 9790,
+      "fees_international": "£17,600 per year (International full-time, 2026/27)",
+      "fee_intl_gbp": 17600,
+      "ielts_overall": 6.0,
+      "ielts_min_component": 5.5,
+      "ib_points": 28,
+      "english_alt_tests": "Pre-sessional English programme, approved English language tests",
+      "intl_foundation_pathway": "Not stated on page",
+      "intl_entry_summary": "IELTS 6.0 overall with at least 5.5 in each component area, or pre-sessional English programme.",
+      "evidence": {
+        "entry_requirements": "UCAS points 112; A level BBC; IB Diploma 28 points",
+        "intl_entry": "IELTS: 6.0 overall (with at least 5.5 in each component area)",
+        "fees": "UK, Ireland*, Channel Islands or Isle of Man £9,790 per year; International £17,600 per year",
+        "usps": "Guided by the UN Principles for Responsible Management Education (PRME)... Experience problem-based learning through our Business Simulation Suite",
+        "authentic_learning": "Take a full professional placement or a study-abroad year to gain valuable work experience",
+        "accreditations": "Coventry Business School is currently an active member of the Chartered Association of Business Schools... AACSB... EFMD",
+        "employability_outcomes": "Recent graduates have gone on to join graduate schemes at National Grid, Ford, Opel and Royal Mail."
+      }
+    },
+    "dmu-law-ug": {
+      "snapshot_id": 83,
+      "snapshot_date": "2026-12-02T10:08:15Z",
+      "course_key": "dmu-law-ug",
+      "source_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+      "is_wayback_baseline": 0,
+      "wayback_timestamp": null,
+      "content_hash": "dfe56a06da8db974d099fa1f74b015f8e7948c1d02be0036837f93be32b76756",
+      "word_count": 8534,
+      "entry_requirements": "112 UCAS points; A Level: BBC; BTEC Extended Diploma: DMM; T Levels: Merit; Access to HE: Pass with 30 Level 3 credits at Merit; International Baccalaureate (IB): 28; GCSEs: 5 x GCSEs at grade 4/C or above including English and Maths",
+      "ucas_tariff_min": 112,
+      "ucas_tariff_max": 112,
+      "international_opportunities": "Study abroad for a year at one of DMU's partner universities across the globe via DMU Global, or international placement posts.",
+      "modules_yr1": "Legal Systems and Practice, Criminal Law, Contract Law, Public Law",
+      "modules_yr2": "Tort Law, Land Law, Professional Legal Skills and Practice, Choose specialist module (Family Law, Human Rights Law, International Law, Sports Law, Criminal Evidence, Companies and other Business Entities)",
+      "modules_yr3": "Equity and Trusts, Choose specialist module (Block 2), Choose specialist module (Block 3), Project or Professional Practice Preparation",
+      "assessments": "Coursework (presentations, essays, reports) and 100% portfolio in first year",
+      "usps": "1st in the East Midlands for teaching Law; Unique block teaching approach (study one module at a time); Magnificent Grade I listed 19th-century courtroom and mock courtroom; No textbook costs (free online access via Oxford Law Trove)",
+      "equipment_facilities": "19th-century Crown Court, contemporary mock courtroom and advocacy suite, Hugh Aston Building, The Yard extension, high-spec IT labs, Faculty Law Library",
+      "authentic_learning": "Optional paid placement year (min 40 weeks) with employers like Warner Bros, Toyota, Shoosmiths and Gateley; Law Lab Enterprise; Justice Clinic providing supervised legal advice to real clients; Bar Futures Programme; Law Link Mentorship Scheme",
+      "employability_outcomes": "96.2% of students agree that our course developed knowledge and skills for the future; Top 10 university for employability; Graduate employers include Crown Prosecution Service, Gowling WLG, Jaguar Land Rover",
+      "accreditations": "Foundations of Legal Knowledge (essential for progression to a bar course or prep for qualifying as a solicitor)",
+      "subject_ranking_claimed": "1st in the East Midlands for teaching on the course (NSS, 2026); No 2 in the UK and 13th in the world for legal research quality (THE World University Rankings by Subject 2026); Top 10 university for employability (Uni Compare, 2027)",
+      "talking_heads_count": 2,
+      "talking_heads_summary": "YouTube: Law Lab Enterprise at DMU; HTML5 Video: HTML5 Video",
+      "other_programmes": "Optional placement year; Law LLB with Business Law; Law LLB with Criminal Justice; Law LLB with Criminology",
+      "evidence_json": "{\"entry_requirements\": \"UCAS points: 112, A Level: BBC, BTEC Extended Diploma: DMM, International Baccalaureate (IB): 28\", \"intl_entry\": \"an IELTS score of 6.0 overall with 5.5 in each band (or equivalent) when you start the course is essential.\", \"fees\": \"2027/28 UK tuition fees: £10,050; 2027/28 international tuition: £17,600\", \"usps\": \"Students from the Law subject area voted us 1st in the East Midlands for teaching on the course\", \"authentic_learning\": \"Our students have completed placements with global names including Warner Bros and Toyota, as well as leading law firms like Shoosmiths and Gateley.\", \"accreditations\": \"Our Law LLB covers the Foundations of Legal Knowledge (essential for progression to a bar course or prep for qualifying as a solicitor).\", \"employability_outcomes\": \"96.2% of students agree that our course developed the knowledge and skills they needed for the future\"}",
+      "llm_model": "gemini-3.5-flash-lite",
+      "scrape_status": "ok",
+      "scrape_notes": "",
+      "module_source": "course_page",
+      "fees_home": "£10,050 per year (UK full-time, 2027/28)",
+      "fee_home_gbp": 10050,
+      "fees_international": "£17,600 per year (International full-time, 2027/28)",
+      "fee_intl_gbp": 17600,
+      "ielts_overall": 6.0,
+      "ielts_min_component": 5.5,
+      "ib_points": 28,
+      "english_alt_tests": "Equivalent English language qualifications, Centre for English Language Learning pre-sessional and in-sessional courses",
+      "intl_foundation_pathway": "Not stated on page",
+      "intl_entry_summary": "An IELTS score of 6.0 overall with 5.5 in each band (or equivalent) when starting the course is essential if English is not your first language.",
+      "evidence": {
+        "entry_requirements": "UCAS points: 112, A Level: BBC, BTEC Extended Diploma: DMM, International Baccalaureate (IB): 28",
+        "intl_entry": "an IELTS score of 6.0 overall with 5.5 in each band (or equivalent) when you start the course is essential.",
+        "fees": "2027/28 UK tuition fees: £10,050; 2027/28 international tuition: £17,600",
+        "usps": "Students from the Law subject area voted us 1st in the East Midlands for teaching on the course",
+        "authentic_learning": "Our students have completed placements with global names including Warner Bros and Toyota, as well as leading law firms like Shoosmiths and Gateley.",
+        "accreditations": "Our Law LLB covers the Foundations of Legal Knowledge (essential for progression to a bar course or prep for qualifying as a solicitor).",
+        "employability_outcomes": "96.2% of students agree that our course developed the knowledge and skills they needed for the future"
+      }
+    },
+    "salford-law-ug": {
+      "snapshot_id": 84,
+      "snapshot_date": "2026-12-02T10:10:52Z",
+      "course_key": "salford-law-ug",
+      "source_url": "https://www.salford.ac.uk/courses/undergraduate/law",
+      "is_wayback_baseline": 0,
+      "wayback_timestamp": null,
+      "content_hash": "f93852c662d2c1b9dcfb38eb2996d226836ab5214f958d316c526a6d0c422d2c",
+      "word_count": 5301,
+      "entry_requirements": "112 UCAS points (A-level 112 points; BTEC DMM; T-levels Merit; Access to HE 112 points; Scottish Highers 112 points; Irish Leaving Certificate 112 points; IB 31 points; European Baccalaureate 60% or above). GCSE Maths and English at grade C / level 4 or above.",
+      "ucas_tariff_min": 112,
+      "ucas_tariff_max": 112,
+      "international_opportunities": "Not stated on page",
+      "modules_yr1": "Contract Law, Tort Law, Legal Systems and Digital Legal Skills, Criminal Law, An Introduction to Legal Ethics and Concepts, Legal Writing and Analytical Skills",
+      "modules_yr2": "Public Law, European Union (EU) Law and the UK, Land Law, Legal Professional Development, Commercial and Consumer Law, Human Rights Law, Intellectual Property Law, Media Law",
+      "modules_yr3": "Equity and Trusts, Civil and Criminal Litigation, Company Law, Law in Action, Family Law, Employment Law, Caring for Clients in the Working Environment, AI and Law, Medical Law and Ethics, Criminal Justice and Punishment, Legal Research Project, Competition Law and the Digital Economy, Industrial Law, International Law, Environmental Law",
+      "assessments": "Coursework, exams, individual video presentation, research essay",
+      "usps": "Opportunity to shadow lawyers and judges; Support the local community through in-house SILKS law clinic; Explore the impact of technology and AI on law; Build essential digital skills using WestLaw, Bodyswaps, Microsoft Office, and Generative AI",
+      "equipment_facilities": "SILKS Law Clinic (Salford Information and Legal Knowledge Scheme)",
+      "authentic_learning": "SILKS law clinic, work placement year, lawyer and judge shadowing, live projects, business simulations",
+      "employability_outcomes": "Career roles include barrister, solicitor, chartered legal executive, paralegal, and barrister's clerk",
+      "accreditations": "This programme covers the foundational legal knowledge required by the Bar Standards Board.",
+      "subject_ranking_claimed": "Not stated on page",
+      "talking_heads_count": 2,
+      "talking_heads_summary": "YouTube: Study Law at Salford; YouTube: Studying Law at Salford Business School",
+      "other_programmes": "LLB (Hons) with foundation year, LLB (Hons) with placement year, LLB (Hons) Law with Criminology, BA (Hons) Business Management with Law",
+      "evidence_json": "{\"entry_requirements\": \"112 UCAS points; GCSE Maths and English at grade C / grade 4 or above.\", \"intl_entry\": \"Applicants will be required to show a proficiency in English, with an IELTS score of 6.0 (with no element below 5.5).\", \"fees\": \"Full-time £10,050 per year (Home) / £16,920 per year (International)\", \"usps\": \"You’ll also have the opportunity to shadow lawyers and judges, complete a year-long work placement, and support the local community through our legal advice schemes.\", \"authentic_learning\": \"Working under the supervision of professional lawyers, you’ll have the opportunity to develop your legal knowledge and your client-facing skills.\", \"accreditations\": \"This programme covers the foundational legal knowledge required by the Bar Standards Board.\", \"employability_outcomes\": \"An LLB Law degree at Salford gives you the knowledge, skills and real‑world experience you need to succeed in the legal sector and beyond.\"}",
+      "llm_model": "gemini-3.5-flash-lite",
+      "scrape_status": "ok",
+      "scrape_notes": "",
+      "module_source": "course_page",
+      "fees_home": "£10,050 per year (UK full-time, 2027/28)",
+      "fee_home_gbp": 10050,
+      "fees_international": "£16,920 per year (International full-time, 2027/28)",
+      "fee_intl_gbp": 16920,
+      "ielts_overall": 6.0,
+      "ielts_min_component": 5.5,
+      "ib_points": 31,
+      "english_alt_tests": "Not stated on page",
+      "intl_foundation_pathway": "International Foundation Year",
+      "intl_entry_summary": "Applicants require an IELTS score of 6.0 with no element below 5.5, or can enter via the International Foundation Year if requirements are not met.",
+      "evidence": {
+        "entry_requirements": "112 UCAS points; GCSE Maths and English at grade C / grade 4 or above.",
+        "intl_entry": "Applicants will be required to show a proficiency in English, with an IELTS score of 6.0 (with no element below 5.5).",
+        "fees": "Full-time £10,050 per year (Home) / £16,920 per year (International)",
+        "usps": "You’ll also have the opportunity to shadow lawyers and judges, complete a year-long work placement, and support the local community through our legal advice schemes.",
+        "authentic_learning": "Working under the supervision of professional lawyers, you’ll have the opportunity to develop your legal knowledge and your client-facing skills.",
+        "accreditations": "This programme covers the foundational legal knowledge required by the Bar Standards Board.",
+        "employability_outcomes": "An LLB Law degree at Salford gives you the knowledge, skills and real‑world experience you need to succeed in the legal sector and beyond."
       }
     }
   },
@@ -6028,6 +6402,279 @@
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Snapchat Pixel",
         "psi_status": "ok"
       }
+    },
+    "ntu-bm-ug": {
+      "mobile": {
+        "audit_id": 153,
+        "audit_date": "2026-12-02T10:00:58Z",
+        "course_key": "ntu-bm-ug",
+        "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+        "device": "mobile",
+        "perf_score": 39,
+        "accessibility_score": 92,
+        "best_practices_score": 100,
+        "seo_score": 92,
+        "lcp_ms": 4208.965,
+        "cls": 0.002,
+        "inp_ms": 270.0,
+        "title_tag": "Business Management and Marketing BA (Hons) Undergraduate course |\n    Nottingham Trent University",
+        "title_len": 98,
+        "meta_description": "Study business management and marketing at NTU — blend your natural creativity and strategic vision with a great all-round business education.",
+        "meta_desc_len": 142,
+        "h1_count": 1,
+        "h2_count": 24,
+        "word_count": 7077,
+        "canonical_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+        "missing_alt_count": 12,
+        "total_images": 91,
+        "schema_types": "VideoObject, SeekToAction, Course, CourseInstance, Schedule, Offer, CollegeOrUniversity",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 1,
+        "chat_widget": "The Ambassador Platform",
+        "sticky_cta_detected": 1,
+        "cms_platform": "Squiz Matrix / Funnelback",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Snapchat Pixel",
+        "psi_status": "ok"
+      },
+      "desktop": {
+        "audit_id": 154,
+        "audit_date": "2026-12-02T10:03:59Z",
+        "course_key": "ntu-bm-ug",
+        "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+        "device": "desktop",
+        "perf_score": null,
+        "accessibility_score": null,
+        "best_practices_score": null,
+        "seo_score": null,
+        "lcp_ms": null,
+        "cls": null,
+        "inp_ms": null,
+        "title_tag": "Business Management and Marketing BA (Hons) Undergraduate course |\n    Nottingham Trent University",
+        "title_len": 98,
+        "meta_description": "Study business management and marketing at NTU — blend your natural creativity and strategic vision with a great all-round business education.",
+        "meta_desc_len": 142,
+        "h1_count": 1,
+        "h2_count": 24,
+        "word_count": 7077,
+        "canonical_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+        "missing_alt_count": 12,
+        "total_images": 91,
+        "schema_types": "VideoObject, SeekToAction, Course, CourseInstance, Schedule, Offer, CollegeOrUniversity",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 1,
+        "chat_widget": "The Ambassador Platform",
+        "sticky_cta_detected": 1,
+        "cms_platform": "Squiz Matrix / Funnelback",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Snapchat Pixel",
+        "psi_status": "error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read "
+      }
+    },
+    "portsmouth-bm-ug": {},
+    "coventry-bm-ug": {
+      "mobile": {
+        "audit_id": 155,
+        "audit_date": "2026-12-02T10:06:15Z",
+        "course_key": "coventry-bm-ug",
+        "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+        "device": "mobile",
+        "perf_score": 43,
+        "accessibility_score": 97,
+        "best_practices_score": 96,
+        "seo_score": 100,
+        "lcp_ms": 16175.517,
+        "cls": 0.0,
+        "inp_ms": 272.0,
+        "title_tag": "BA (Hons) Business Management | Coventry University",
+        "title_len": 51,
+        "meta_description": "Gain the strategic thinking, data analysis and leadership skills that global businesses demand. Learn how to responsibly lead organisations in a fast-changing world.",
+        "meta_desc_len": 165,
+        "h1_count": 1,
+        "h2_count": 17,
+        "word_count": 5132,
+        "canonical_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+        "missing_alt_count": 2,
+        "total_images": 21,
+        "schema_types": "CollegeOrUniversity, PostalAddress, Course, EducationalOrganization, Organization",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 0,
+        "chat_widget": "Unibuddy",
+        "sticky_cta_detected": 0,
+        "cms_platform": "Unknown",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager",
+        "psi_status": "ok"
+      },
+      "desktop": {
+        "audit_id": 156,
+        "audit_date": "2026-12-02T10:06:36Z",
+        "course_key": "coventry-bm-ug",
+        "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+        "device": "desktop",
+        "perf_score": 88,
+        "accessibility_score": 100,
+        "best_practices_score": 96,
+        "seo_score": 100,
+        "lcp_ms": 1302.033,
+        "cls": 0.0,
+        "inp_ms": 96.0,
+        "title_tag": "BA (Hons) Business Management | Coventry University",
+        "title_len": 51,
+        "meta_description": "Gain the strategic thinking, data analysis and leadership skills that global businesses demand. Learn how to responsibly lead organisations in a fast-changing world.",
+        "meta_desc_len": 165,
+        "h1_count": 1,
+        "h2_count": 17,
+        "word_count": 5132,
+        "canonical_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+        "missing_alt_count": 2,
+        "total_images": 21,
+        "schema_types": "CollegeOrUniversity, PostalAddress, Course, EducationalOrganization, Organization",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 0,
+        "chat_widget": "Unibuddy",
+        "sticky_cta_detected": 0,
+        "cms_platform": "Unknown",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager",
+        "psi_status": "ok"
+      }
+    },
+    "dmu-law-ug": {
+      "mobile": {
+        "audit_id": 157,
+        "audit_date": "2026-12-02T10:08:48Z",
+        "course_key": "dmu-law-ug",
+        "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+        "device": "mobile",
+        "perf_score": 59,
+        "accessibility_score": 97,
+        "best_practices_score": 96,
+        "seo_score": 100,
+        "lcp_ms": 3751.019,
+        "cls": 0.081,
+        "inp_ms": 278.0,
+        "title_tag": "Law Degree LLB (Hons) - with optional placement year | De Montfort University (DMU)",
+        "title_len": 83,
+        "meta_description": "Study a qualifying law degree at DMU. No.1 in the East Midlands for teaching (NSS, law subject area, 2026). Real-world legal practice, taught by experts.",
+        "meta_desc_len": 153,
+        "h1_count": 3,
+        "h2_count": 15,
+        "word_count": 6412,
+        "canonical_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+        "missing_alt_count": 9,
+        "total_images": 34,
+        "schema_types": "CollegeOrUniversity, PostalAddress, Course",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 0,
+        "chat_widget": "WhatsApp",
+        "sticky_cta_detected": 1,
+        "cms_platform": "Contensis",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Microsoft Ads (UET), Snapchat Pixel",
+        "psi_status": "ok"
+      },
+      "desktop": {
+        "audit_id": 158,
+        "audit_date": "2026-12-02T10:09:36Z",
+        "course_key": "dmu-law-ug",
+        "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+        "device": "desktop",
+        "perf_score": 67,
+        "accessibility_score": 97,
+        "best_practices_score": 96,
+        "seo_score": 100,
+        "lcp_ms": 789.014,
+        "cls": 0.086,
+        "inp_ms": 132.0,
+        "title_tag": "Law Degree LLB (Hons) - with optional placement year | De Montfort University (DMU)",
+        "title_len": 83,
+        "meta_description": "Study a qualifying law degree at DMU. No.1 in the East Midlands for teaching (NSS, law subject area, 2026). Real-world legal practice, taught by experts.",
+        "meta_desc_len": 153,
+        "h1_count": 3,
+        "h2_count": 15,
+        "word_count": 6412,
+        "canonical_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+        "missing_alt_count": 9,
+        "total_images": 34,
+        "schema_types": "CollegeOrUniversity, PostalAddress, Course",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 0,
+        "chat_widget": "WhatsApp",
+        "sticky_cta_detected": 1,
+        "cms_platform": "Contensis",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Microsoft Ads (UET), Snapchat Pixel",
+        "psi_status": "ok"
+      }
+    },
+    "salford-law-ug": {
+      "mobile": {
+        "audit_id": 159,
+        "audit_date": "2026-12-02T10:11:19Z",
+        "course_key": "salford-law-ug",
+        "url": "https://www.salford.ac.uk/courses/undergraduate/law",
+        "device": "mobile",
+        "perf_score": 45,
+        "accessibility_score": 97,
+        "best_practices_score": 77,
+        "seo_score": 100,
+        "lcp_ms": 6152.045,
+        "cls": 0.001,
+        "inp_ms": 248.0,
+        "title_tag": "LLB (Hons) Law | University of Salford",
+        "title_len": 38,
+        "meta_description": "Build the core legal knowledge and practical skills you need for a successful career in law.",
+        "meta_desc_len": 92,
+        "h1_count": 1,
+        "h2_count": 11,
+        "word_count": 5255,
+        "canonical_url": "https://www.salford.ac.uk/courses/undergraduate/law",
+        "missing_alt_count": 7,
+        "total_images": 20,
+        "schema_types": "WebPage, CollegeOrUniversity, ImageObject, BreadcrumbList, ListItem, Course",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 0,
+        "chat_widget": "GeckoChat",
+        "sticky_cta_detected": 0,
+        "cms_platform": "Drupal",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET)",
+        "psi_status": "ok"
+      },
+      "desktop": {
+        "audit_id": 160,
+        "audit_date": "2026-12-02T10:11:58Z",
+        "course_key": "salford-law-ug",
+        "url": "https://www.salford.ac.uk/courses/undergraduate/law",
+        "device": "desktop",
+        "perf_score": 62,
+        "accessibility_score": 97,
+        "best_practices_score": 73,
+        "seo_score": 100,
+        "lcp_ms": 1242.156,
+        "cls": 0.003,
+        "inp_ms": 125.0,
+        "title_tag": "LLB (Hons) Law | University of Salford",
+        "title_len": 38,
+        "meta_description": "Build the core legal knowledge and practical skills you need for a successful career in law.",
+        "meta_desc_len": 92,
+        "h1_count": 1,
+        "h2_count": 11,
+        "word_count": 5255,
+        "canonical_url": "https://www.salford.ac.uk/courses/undergraduate/law",
+        "missing_alt_count": 7,
+        "total_images": 20,
+        "schema_types": "WebPage, CollegeOrUniversity, ImageObject, BreadcrumbList, ListItem, Course",
+        "has_course_schema": 1,
+        "has_faq_schema": 0,
+        "has_video_schema": 0,
+        "chat_widget": "GeckoChat",
+        "sticky_cta_detected": 0,
+        "cms_platform": "Drupal",
+        "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET)",
+        "psi_status": "ok"
+      }
     }
   },
   "latest_intl_reqs": [
@@ -6713,39 +7360,39 @@
     }
   ],
   "fabric_export": {
-    "exported_at": "2026-12-02T09:48:30Z",
+    "exported_at": "2026-12-02T10:12:00Z",
     "export_dir": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric",
     "format": "csv",
     "tables": [
       {
         "table": "dim_institutions",
-        "rows": 11,
+        "rows": 16,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\dim_institutions.csv",
-        "size_bytes": 1129
+        "size_bytes": 1547
       },
       {
         "table": "bridge_institution_cohorts",
-        "rows": 14,
+        "rows": 19,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\bridge_institution_cohorts.csv",
-        "size_bytes": 327
+        "size_bytes": 413
       },
       {
         "table": "bridge_course_cohorts",
-        "rows": 21,
+        "rows": 31,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\bridge_course_cohorts.csv",
-        "size_bytes": 906
+        "size_bytes": 1302
       },
       {
         "table": "dim_courses",
-        "rows": 21,
+        "rows": 26,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\dim_courses.csv",
-        "size_bytes": 5013
+        "size_bytes": 6269
       },
       {
         "table": "fact_course_snapshots",
-        "rows": 80,
+        "rows": 84,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_snapshots.csv",
-        "size_bytes": 251964
+        "size_bytes": 266463
       },
       {
         "table": "fact_course_changes",
@@ -6755,9 +7402,9 @@
       },
       {
         "table": "fact_web_seo_metrics",
-        "rows": 152,
+        "rows": 160,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_web_seo_metrics.csv",
-        "size_bytes": 90145
+        "size_bytes": 95703
       },
       {
         "table": "fact_intl_country_reqs",
@@ -6767,25 +7414,181 @@
       },
       {
         "table": "fact_api_usage",
-        "rows": 202,
+        "rows": 214,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_api_usage.csv",
-        "size_bytes": 19868
+        "size_bytes": 20986
       }
     ]
   },
   "api_usage": {
-    "gemini_total_calls": 104,
-    "gemini_calls_today": 7,
+    "gemini_total_calls": 108,
+    "gemini_calls_today": 11,
     "gemini_cache_hits": 28,
-    "gemini_input_tokens": 511325,
-    "gemini_output_tokens": 54106,
-    "gemini_total_tokens": 565431,
-    "estimated_cost_usd": 0.10916,
-    "estimated_cost_gbp": 0.08624,
-    "pagespeed_total_calls": 70,
-    "pagespeed_calls_today": 14,
+    "gemini_input_tokens": 552198,
+    "gemini_output_tokens": 58152,
+    "gemini_total_tokens": 610350,
+    "estimated_cost_usd": 0.11772,
+    "estimated_cost_gbp": 0.093,
+    "pagespeed_total_calls": 78,
+    "pagespeed_calls_today": 22,
     "pagespeed_daily_quota": 25000,
     "recent_calls": [
+      {
+        "usage_id": 214,
+        "called_at": "2026-12-02T10:11:57Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
+        "course_key": "salford-law-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 37597
+      },
+      {
+        "usage_id": 213,
+        "called_at": "2026-12-02T10:11:18Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
+        "course_key": "salford-law-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 26817
+      },
+      {
+        "usage_id": 212,
+        "called_at": "2026-12-02T10:10:52Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "salford-law-ug",
+        "status": "ok",
+        "input_tokens": 7917,
+        "output_tokens": 987,
+        "total_tokens": 8904,
+        "estimated_cost_usd": 0.00178,
+        "latency_ms": 2517
+      },
+      {
+        "usage_id": 211,
+        "called_at": "2026-12-02T10:09:35Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
+        "course_key": "dmu-law-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 46607
+      },
+      {
+        "usage_id": 210,
+        "called_at": "2026-12-02T10:08:47Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
+        "course_key": "dmu-law-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 32433
+      },
+      {
+        "usage_id": 209,
+        "called_at": "2026-12-02T10:08:15Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "dmu-law-ug",
+        "status": "ok",
+        "input_tokens": 12486,
+        "output_tokens": 1122,
+        "total_tokens": 13608,
+        "estimated_cost_usd": 0.002546,
+        "latency_ms": 3087
+      },
+      {
+        "usage_id": 208,
+        "called_at": "2026-12-02T10:06:35Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
+        "course_key": "coventry-bm-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 20095
+      },
+      {
+        "usage_id": 207,
+        "called_at": "2026-12-02T10:06:14Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
+        "course_key": "coventry-bm-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 29164
+      },
+      {
+        "usage_id": 206,
+        "called_at": "2026-12-02T10:05:45Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "coventry-bm-ug",
+        "status": "ok",
+        "input_tokens": 9308,
+        "output_tokens": 891,
+        "total_tokens": 10199,
+        "estimated_cost_usd": 0.001931,
+        "latency_ms": 2657
+      },
+      {
+        "usage_id": 205,
+        "called_at": "2026-12-02T10:03:58Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
+        "course_key": "ntu-bm-ug",
+        "status": "error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read ",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 0
+      },
+      {
+        "usage_id": 204,
+        "called_at": "2026-12-02T10:00:57Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
+        "course_key": "ntu-bm-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 45729
+      },
+      {
+        "usage_id": 203,
+        "called_at": "2026-12-02T10:00:11Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "ntu-bm-ug",
+        "status": "ok",
+        "input_tokens": 11162,
+        "output_tokens": 1046,
+        "total_tokens": 12208,
+        "estimated_cost_usd": 0.002302,
+        "latency_ms": 3048
+      },
       {
         "usage_id": 202,
         "called_at": "2026-12-02T09:48:28Z",
@@ -7409,162 +8212,6 @@
         "total_tokens": 3704,
         "estimated_cost_usd": 0.000642,
         "latency_ms": 29609
-      },
-      {
-        "usage_id": 154,
-        "called_at": "2026-11-27T15:24:44Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (intl-l2)",
-        "course_key": "york-india",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 153,
-        "called_at": "2026-11-27T15:24:43Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.5-flash-lite (intl-l2)",
-        "course_key": "sheffield-hallam-bangladesh",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 152,
-        "called_at": "2026-11-27T15:24:41Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (intl-l2)",
-        "course_key": "sheffield-hallam-ghana",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 151,
-        "called_at": "2026-11-27T15:24:40Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (intl-l2)",
-        "course_key": "sheffield-hallam-pakistan",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 150,
-        "called_at": "2026-11-27T15:24:38Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.5-flash-lite (intl-l2)",
-        "course_key": "sheffield-hallam-china",
-        "status": "ok",
-        "input_tokens": 1180,
-        "output_tokens": 215,
-        "total_tokens": 1395,
-        "estimated_cost_usd": 0.000306,
-        "latency_ms": 1142
-      },
-      {
-        "usage_id": 149,
-        "called_at": "2026-11-27T15:23:00Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.6-flash (intl-l2)",
-        "course_key": "sheffield-hallam-nigeria",
-        "status": "ok",
-        "input_tokens": 1087,
-        "output_tokens": 221,
-        "total_tokens": 1308,
-        "estimated_cost_usd": 0.000296,
-        "latency_ms": 40131
-      },
-      {
-        "usage_id": 148,
-        "called_at": "2026-11-27T15:22:08Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.5-flash-lite (intl-l2)",
-        "course_key": "sheffield-hallam-india",
-        "status": "ok",
-        "input_tokens": 962,
-        "output_tokens": 198,
-        "total_tokens": 1160,
-        "estimated_cost_usd": 0.000263,
-        "latency_ms": 789
-      },
-      {
-        "usage_id": 147,
-        "called_at": "2026-11-27T15:20:32Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (intl-l2)",
-        "course_key": "lincoln-bangladesh",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 146,
-        "called_at": "2026-11-27T15:20:31Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.6-flash (intl-l2)",
-        "course_key": "lincoln-ghana",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 145,
-        "called_at": "2026-11-27T15:20:29Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (intl-l2)",
-        "course_key": "lincoln-pakistan",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 144,
-        "called_at": "2026-11-27T15:20:28Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (intl-l2)",
-        "course_key": "lincoln-china",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
-      },
-      {
-        "usage_id": 143,
-        "called_at": "2026-11-27T15:20:26Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.5-flash-lite (intl-l2)",
-        "course_key": "lincoln-nigeria",
-        "status": "cache_hit",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 0
       }
     ]
   }
