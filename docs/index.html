@@ -1105,14 +1105,19 @@
         ]
       ].map(r => `<tr><td style="font-weight:600;color:#cbd5e1;">${esc(r[0])}</td><td class="hull-col"><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td>${r[3]}</td></tr>`).join("") : "";
 
+      const hullLeadSummary = (() => {
+        const acc = hullSnap.accreditations && !hullSnap.accreditations.toLowerCase().startsWith("not stated")
+          ? `<strong>${esc(hullSnap.accreditations.slice(0, 85))}</strong>, `
+          : "";
+        return `Hull (${esc(ACTIVE_SUBJECT)}) features ${acc}<strong>Course Schema.org</strong> live, <strong>${hullSnap.talking_heads_count ?? 2} embedded videos</strong>, and <strong>Direct UG Entry</strong> for ${esc(directCountries.join(", ") || "India & Pakistan")}.`;
+      })();
+
       el.innerHTML = `
         <div class="exec-grid">
           <div class="insight-card lead">
-            <div class="tag">Where Hull Leads</div>
-            <h3>Accreditation, Schema &amp; Direct Intl Entry</h3>
-            <p>
-              Hull holds <strong>dual AMBA &amp; AACSB</strong> (top 2% globally), ships <strong>Course Schema.org</strong> (ahead of Lincoln, YSJ &amp; Leeds), embeds <strong>${hullSnap.talking_heads_count ?? 2} videos</strong> (vs. 0 at Lincoln/YSJ/Leeds Beckett), and offers <strong>Direct UG Entry</strong> for ${esc(directCountries.join(", ") || "India & Pakistan")}.
-            </p>
+            <div class="tag">Where Hull Leads (${esc(ACTIVE_SUBJECT)})</div>
+            <h3>Positioning, Schema &amp; Direct Intl Entry</h3>
+            <p>${hullLeadSummary}</p>
           </div>
           <div class="insight-card warn">
             <div class="tag">Commercial Pricing Signal</div>
@@ -1325,7 +1330,11 @@
                       <a href="${esc(c.resolved_url || c.url)}" target="_blank">${esc(c.course_title)} ↗</a>
                     </div>
                   </div>
-                  ${c.inst.is_hull ? '<span class="badge hull">Hull Baseline</span>' : `<span class="badge">${esc((c.inst.cohorts || [])[0] || 'Peer')}</span>`}
+                  <div style="text-align:right;max-width:145px;">
+                    ${c.inst.is_hull
+                      ? '<span class="badge hull">Hull Baseline</span>'
+                      : (c.all_cohorts || c.inst.cohorts || ['Peer']).map(co => `<span class="badge">${esc(co)}</span>`).join("")}
+                  </div>
                 </div>
                 ${flagHtml}
                 <div style="font-size:0.84rem;">${formatModHtml(val, activeRow.isModule)}</div>
