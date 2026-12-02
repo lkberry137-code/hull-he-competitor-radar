@@ -379,6 +379,7 @@
   <div class="toolbar">
     <div class="tabs">
       <button class="tab-btn active" data-tab="exec">0. Executive Briefing</button>
+      <button class="tab-btn" data-tab="academic">★ Academic View (Programme Leader)</button>
       <button class="tab-btn" data-tab="matrix">1. Course Audit Matrix</button>
       <button class="tab-btn" data-tab="changes">2. What Changed (Diffs)</button>
       <button class="tab-btn" data-tab="seo">3. Web, Accessibility &amp; SEO</button>
@@ -395,6 +396,7 @@
     <div class="cards" id="kpiCards"></div>
 
     <section class="panel active" id="panel-exec"></section>
+    <section class="panel" id="panel-academic"></section>
     <section class="panel" id="panel-matrix"></section>
     <section class="panel" id="panel-changes"></section>
     <section class="panel" id="panel-seo"></section>
@@ -1127,6 +1129,199 @@
       `;
     }
 
+    function renderAcademic(courses) {
+      const el = document.getElementById("panel-academic");
+      if (!courses.length) { el.innerHTML = `<div class="empty">No courses loaded for this subject.</div>`; return; }
+
+      const hullCourse = courses.find(c => c.inst.is_hull);
+      const hullSnap = hullCourse ? (DATA.latest_snapshots[hullCourse.course_key] || {}) : {};
+      const peers = courses.filter(c => !c.inst.is_hull);
+      const isLaw = (ACTIVE_SUBJECT || "").toLowerCase().includes("law");
+
+      // Subject-tailored Curriculum & Pedagogy Theme Radar
+      const themes = isLaw
+        ? [
+            { name: "Law Clinic / Pro Bono", re: /\b(clinic|pro[\s-]?bono|legal advice centre|helpdesk)\b/i },
+            { name: "Mooting / Advocacy", re: /\b(moot|mooting|advocacy|courtroom)\b/i },
+            { name: "SQE / Bar Prep", re: /\b(sqe|solicitors qualifying|bar training|qualifying law|barristers?)\b/i },
+            { name: "Human Rights / Social Justice", re: /\b(human rights|social justice|refugee|international justice)\b/i },
+            { name: "Commercial / Tech / AI Law", re: /\b(commercial law|company law|intellectual property|cyber|artificial intelligence|\bai\b|tech)\b/i },
+            { name: "Placement / Work Experience", re: /\b(placement|westminster|work experience|sandwich|internship)\b/i },
+            { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|european legal|international partner|exchange)\b/i }
+          ]
+        : [
+            { name: "AI & Data Analytics", re: /\b(artificial intelligence|\bai\b|analytics|data visualisation|data decisions|coding|python|power bi)\b/i },
+            { name: "Sustainability / ESG / Ethics", re: /\b(sustainab|esg|ethics|responsible business|responsible management|prme|csr)\b/i },
+            { name: "Live Consultancy / Client Briefs", re: /\b(consultancy|live brief|live project|authentic business|business lab|client brief)\b/i },
+            { name: "Entrepreneurship / Enterprise", re: /\b(entrepreneur|enterprise|hatchery|start[\s-]?up|own business)\b/i },
+            { name: "Placement / Year in Industry", re: /\b(placement|year in industry|sandwich|internship)\b/i },
+            { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|global mobility|exchange|denmark)\b/i },
+            { name: "PSRB Accreditation", re: /\b(aacsb|amba|equis|cima|cmi|ilm|cim|cipd)\b/i }
+          ];
+
+      const fullBlob = (snap) => [
+        snap.modules_yr1, snap.modules_yr2, snap.modules_yr3,
+        snap.usps, snap.authentic_learning, snap.assessments,
+        snap.equipment_facilities, snap.accreditations,
+        snap.international_opportunities, snap.other_programmes
+      ].filter(Boolean).join(" | ");
+
+      const themeHeaders = courses.map(c =>
+        `<th class="${c.inst.is_hull ? 'hull-col' : ''}" style="min-width:120px;">${esc(c.inst.name.replace(" University", "").replace("University of ", ""))}</th>`
+      ).join("");
+
+      const themeStats = [];
+      const themeRows = themes.map(th => {
+        let peerHits = 0;
+        let hullHit = false;
+        const cells = courses.map(c => {
+          const snap = DATA.latest_snapshots[c.course_key] || {};
+          const blob = fullBlob(snap);
+          const m = blob.match(th.re);
+          const hit = Boolean(m);
+          if (c.inst.is_hull) hullHit = hit;
+          else if (hit) peerHits++;
+          return `<td class="${c.inst.is_hull ? 'hull-col' : ''}" style="text-align:center;">
+            ${hit ? `<span class="badge good">✓ Explicit</span>` : `<span style="color:var(--muted);font-size:0.78rem;">—</span>`}
+          </td>`;
+        }).join("");
+        themeStats.push({ name: th.name, hullHit, peerHits, totalPeers: peers.length });
+        return `<tr><td class="cat-col">${esc(th.name)}</td>${cells}</tr>`;
+      }).join("");
+
+      // Auto-compute constructive Academic 3-Bucket Insights
+      const peerLeadingThemes = themeStats
+        .filter(t => !t.hullHit && t.peerHits >= 2)
+        .map(t => `<strong>${esc(t.name)}</strong> (${t.peerHits}/${t.totalPeers} peers)`);
+      const hullLeadingThemes = themeStats
+        .filter(t => t.hullHit)
+        .map(t => t.name);
+
+      const visibilityGaps = [];
+      if (!hullSnap.assessments || hullSnap.assessments.toLowerCase().startsWith("not stated")) {
+        visibilityGaps.push("Assessment breakdown (coursework vs. exams)");
+      }
+      if (!hullSnap.ib_points) {
+        visibilityGaps.push("IB Diploma points equivalent");
+      }
+      if (!hullSnap.fees_home || hullSnap.fees_home.toLowerCase().startsWith("not stated")) {
+        visibilityGaps.push("Home (UK) tuition fee on default view");
+      }
+      const lowerIeltsPeers = peers.filter(c => {
+        const ps = DATA.latest_snapshots[c.course_key] || {};
+        return hullSnap.ielts_overall && ps.ielts_overall && ps.ielts_overall < hullSnap.ielts_overall;
+      }).map(c => c.inst.name.replace(" University", "").replace("University of ", ""));
+
+      const academicFields = [
+        { label: "Entry Gate (Tariff & IELTS)", fn: (s) => `${s.entry_requirements || '—'} · IELTS: ${s.ielts_overall ? Number(s.ielts_overall).toFixed(1) + ' (min ' + Number(s.ielts_min_component || 5.5).toFixed(1) + ')' : 'Not stated'}` },
+        { label: "Accreditations & Recognition", key: "accreditations", quoteKey: "accreditations" },
+        { label: "Authentic Learning & Placements", key: "authentic_learning", quoteKey: "authentic_learning" },
+        { label: "Assessments", key: "assessments" },
+        { label: "Year 1 Modules", key: "modules_yr1", isModule: true },
+        { label: "Year 2 Modules", key: "modules_yr2", isModule: true },
+        { label: "Year 3 / Final Year Modules", key: "modules_yr3", isModule: true },
+        { label: "Employability & Graduate Roles", key: "employability_outcomes", quoteKey: "employability_outcomes" }
+      ];
+
+      const acadHeaders = courses.map(c => `
+        <th class="uni-col ${c.inst.is_hull ? 'hull-col' : ''}">
+          <div>${esc(c.inst.name)}</div>
+          <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">
+            <a href="${esc(c.resolved_url || c.url)}" target="_blank">${esc(c.course_title)} ↗</a>
+          </div>
+        </th>
+      `).join("");
+
+      const acadBody = academicFields.map(row => {
+        const cells = courses.map(c => {
+          const snap = DATA.latest_snapshots[c.course_key] || {};
+          const val = row.fn ? row.fn(snap) : (snap[row.key] || "—");
+          let flagHtml = "";
+          if (row.isModule && snap.module_source === "ucas_fallback") {
+            flagHtml = `<div style="margin-bottom:4px;"><span class="badge warn">⚠ UCAS Fallback</span></div>`;
+          }
+          let quoteHtml = "";
+          if (row.quoteKey && snap.evidence && snap.evidence[row.quoteKey]) {
+            quoteHtml = `<span class="quote">“${esc(snap.evidence[row.quoteKey])}”</span>`;
+          }
+          return `<td class="${c.inst.is_hull ? 'hull-col' : ''}">${flagHtml}${esc(val)}${quoteHtml}</td>`;
+        }).join("");
+        return `<tr><td class="cat-col">${esc(row.label)}</td>${cells}</tr>`;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="h2h-card" style="border-left:4px solid var(--hull);">
+          <div class="h2h-header" style="margin-bottom:0;">
+            <div>
+              <strong style="font-size:1.05rem;">Programme Leader &amp; Faculty Liaison View — Undergraduate ${esc(ACTIVE_SUBJECT)}</strong>
+              <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">
+                Curriculum themes, modules, assessments &amp; accreditation evidence pack for programme review, validation &amp; annual monitoring (zero digital/SEO jargon).
+              </div>
+            </div>
+            <button class="print-btn" onclick="window.print()">Export Revalidation Brief (PDF)</button>
+          </div>
+        </div>
+
+        <div class="exec-grid">
+          <div class="insight-card lead">
+            <div class="tag">1. Where Hull Differentiates</div>
+            <h3>Strong Curriculum &amp; External Recognition</h3>
+            <p>
+              <strong>Accreditations:</strong> ${esc(hullSnap.accreditations || 'See course matrix')}.<br/>
+              <strong>Themes clearly evidenced on Hull’s page:</strong> ${esc(hullLeadingThemes.slice(0, 5).join(", ") || "See radar below")}.
+            </p>
+          </div>
+          <div class="insight-card warn">
+            <div class="tag">2. Where Peers Are Moving</div>
+            <h3>Curriculum &amp; Entry Gate Discussion Points</h3>
+            <p>
+              ${peerLeadingThemes.length ? `Themes explicitly highlighted by peers that aren’t yet explicit on Hull’s page: ${peerLeadingThemes.join(", ")}.` : `Hull matches peers across all tracked curriculum themes.`}
+              ${lowerIeltsPeers.length ? `<br/><br/><strong>IELTS Context:</strong> ${esc(lowerIeltsPeers.join(" & "))} sit 0.5 band lower than Hull’s IELTS ${Number(hullSnap.ielts_overall).toFixed(1)} — worth reviewing for academic readiness vs. international conversion.` : ""}
+            </p>
+          </div>
+          <div class="insight-card">
+            <div class="tag">3. “We Do This, But Students Can’t See It”</div>
+            <h3>Quick Web-Copy Visibility Wins</h3>
+            <p>
+              ${visibilityGaps.length
+                ? `Items currently returning <em>“Not stated on page”</em> on Hull’s ${esc(ACTIVE_SUBJECT)} page: <strong>${esc(visibilityGaps.join("; "))}</strong>. Surfacing these clearly helps prospective students compare Hull fairly against peers.`
+                : `Hull’s ${esc(ACTIVE_SUBJECT)} page clearly surfaces assessments, IB points, and fees inline.`}
+            </p>
+          </div>
+        </div>
+
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:0.98rem;">Curriculum &amp; Pedagogy Theme Radar (${esc(ACTIVE_SUBJECT)})</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Scans Year 1–3 modules, authentic learning &amp; course copy across all ${courses.length} universities</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="cat-col">Curriculum / Pedagogy Theme</th>${themeHeaders}</tr></thead>
+              <tbody>${themeRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:0.98rem;">Side-by-Side Curriculum, Assessment &amp; Employability Evidence</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Ready for Programme Validation / Periodic Review packs — verbatim quotes &amp; clickable source URLs included</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th class="cat-col">Academic Dimension</th>${acadHeaders}</tr></thead>
+              <tbody>${acadBody}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function setSubject(subj) {
       ACTIVE_SUBJECT = subj;
       const subEl = document.getElementById("headerSub");
@@ -1148,6 +1343,7 @@
       const courses = filteredCourses();
       renderKPIs(courses);
       renderExec(courses);
+      renderAcademic(courses);
       renderMatrix(courses);
       renderChanges(courses);
       renderSEO(courses);
