@@ -519,7 +519,13 @@
     }
 
     function searchBarHtml(countLabel) {
-      const presets = ["AI", "Placement", "Sustainability", "Consultancy", "AACSB", "Bloomberg"];
+      const subj = (ACTIVE_SUBJECT || "").toLowerCase();
+      let presets = ["AI", "Placement", "Study Abroad", "Accreditation", "Sustainability", "Project"];
+      if (subj.includes("business")) {
+        presets = ["AI", "Placement", "Sustainability", "Consultancy", "AACSB", "Bloomberg"];
+      } else if (subj.includes("law")) {
+        presets = ["Clinic", "Mooting", "SQE", "Pro Bono", "Human Rights", "Placement", "AI"];
+      }
       const chips = presets.map(p =>
         `<button class="chip-btn ${SEARCH_QUERY.toLowerCase() === p.toLowerCase() ? 'active' : ''}" onclick="setSearch('${p}')">${p}</button>`
       ).join("");
@@ -1453,6 +1459,7 @@
 
     function setSubject(subj) {
       ACTIVE_SUBJECT = subj;
+      SEARCH_QUERY = "";
       const subEl = document.getElementById("headerSub");
       if (subEl) subEl.textContent = `Subject: Undergraduate ${subj} · Executive Briefing + Microsoft Fabric Star Schema`;
       renderAll();
