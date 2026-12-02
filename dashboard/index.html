@@ -339,6 +339,53 @@
       border-radius: 3px;
       font-weight: 700;
     }
+    .acad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .acad-card {
+      background: #141e33;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .acad-card.is-hull {
+      background: rgba(56, 189, 248, 0.10);
+      border-color: var(--hull);
+      border-width: 2px;
+    }
+    .acad-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .mod-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+    .mod-list li { margin-bottom: 4px; }
+    .scroll-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sticky-hull {
+      position: sticky;
+      left: 190px;
+      z-index: 2;
+      background: #12283d !important;
+      box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35);
+    }
+    th.sticky-hull { z-index: 3; background: #14324c !important; }
     @media print {
       body { background: #fff !important; color: #111827 !important; }
       header { background: #fff !important; border-bottom: 2px solid #111827 !important; padding: 10px 0 !important; }
@@ -413,6 +460,8 @@
     let ACTIVE_COUNTRY = "India";
     let H2H_PEER_ID = "sheffield-hallam";
     let SEARCH_QUERY = "";
+    let ACAD_VIEW_MODE = "cards"; // 'cards' (Option 1) or 'table' (Option 3)
+    let ACAD_DIMENSION = "Year 1 Modules";
 
     const MATRIX_ROWS = [
       { label: "Entry Requirements (Home / UK)", key: "entry_requirements", quoteKey: "entry_requirements" },
@@ -1213,18 +1262,70 @@
       }).map(c => c.inst.name.replace(" University", "").replace("University of ", ""));
 
       const academicFields = [
-        { label: "Entry Gate (Tariff & IELTS)", fn: (s) => `${s.entry_requirements || '—'} · IELTS: ${s.ielts_overall ? Number(s.ielts_overall).toFixed(1) + ' (min ' + Number(s.ielts_min_component || 5.5).toFixed(1) + ')' : 'Not stated'}` },
-        { label: "Accreditations & Recognition", key: "accreditations", quoteKey: "accreditations" },
-        { label: "Authentic Learning & Placements", key: "authentic_learning", quoteKey: "authentic_learning" },
-        { label: "Assessments", key: "assessments" },
         { label: "Year 1 Modules", key: "modules_yr1", isModule: true },
         { label: "Year 2 Modules", key: "modules_yr2", isModule: true },
-        { label: "Year 3 / Final Year Modules", key: "modules_yr3", isModule: true },
-        { label: "Employability & Graduate Roles", key: "employability_outcomes", quoteKey: "employability_outcomes" }
+        { label: "Year 3 Modules", key: "modules_yr3", isModule: true },
+        { label: "Entry Gate (Tariff & IELTS)", fn: (s) => `${s.entry_requirements || '—'} · IELTS: ${s.ielts_overall ? Number(s.ielts_overall).toFixed(1) + ' (min ' + Number(s.ielts_min_component || 5.5).toFixed(1) + ')' : 'Not stated'}` },
+        { label: "Accreditations", key: "accreditations", quoteKey: "accreditations" },
+        { label: "Authentic Learning & Placements", key: "authentic_learning", quoteKey: "authentic_learning" },
+        { label: "Assessments", key: "assessments" },
+        { label: "Employability & Roles", key: "employability_outcomes", quoteKey: "employability_outcomes" }
       ];
 
+      if (!academicFields.some(f => f.label === ACAD_DIMENSION)) {
+        ACAD_DIMENSION = academicFields[0].label;
+      }
+
+      const formatModHtml = (val, isModule) => {
+        if (!isModule || !val || val.toLowerCase().startsWith("not stated")) return esc(val || "—");
+        const items = String(val).split(/,\s*(?![^()]*\))/).map(s => s.trim()).filter(Boolean);
+        if (items.length <= 1) return esc(val);
+        return `<ul class="mod-list">${items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`;
+      };
+
+      // Option 1: Tabbed Dimension Cards (Zero Horizontal Scroll)
+      const activeRow = academicFields.find(f => f.label === ACAD_DIMENSION) || academicFields[0];
+      const dimPills = academicFields.map(f =>
+        `<button class="cohort-btn ${f.label === ACAD_DIMENSION ? 'active' : ''}" onclick="setAcadDim('${esc(f.label)}')">${esc(f.label)}</button>`
+      ).join("");
+
+      const dimCardsHtml = `
+        <div class="device-toggle" style="flex-wrap:wrap;margin-top:4px;">
+          ${dimPills}
+        </div>
+        <div class="acad-grid">
+          ${courses.map(c => {
+            const snap = DATA.latest_snapshots[c.course_key] || {};
+            const val = activeRow.fn ? activeRow.fn(snap) : (snap[activeRow.key] || "—");
+            const flagHtml = (activeRow.isModule && snap.module_source === "ucas_fallback")
+              ? `<div style="margin-bottom:6px;"><span class="badge warn">⚠ UCAS Fallback (not on course page)</span></div>`
+              : "";
+            const quoteHtml = (activeRow.quoteKey && snap.evidence && snap.evidence[activeRow.quoteKey])
+              ? `<span class="quote">“${esc(snap.evidence[activeRow.quoteKey])}”</span>`
+              : "";
+            return `
+              <div class="acad-card ${c.inst.is_hull ? 'is-hull' : ''}">
+                <div class="acad-card-head">
+                  <div>
+                    <strong style="font-size:0.95rem;${c.inst.is_hull ? 'color:var(--hull);' : ''}">${esc(c.inst.name)}</strong>
+                    <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">
+                      <a href="${esc(c.resolved_url || c.url)}" target="_blank">${esc(c.course_title)} ↗</a>
+                    </div>
+                  </div>
+                  ${c.inst.is_hull ? '<span class="badge hull">Hull Baseline</span>' : `<span class="badge">${esc((c.inst.cohorts || [])[0] || 'Peer')}</span>`}
+                </div>
+                ${flagHtml}
+                <div style="font-size:0.84rem;">${formatModHtml(val, activeRow.isModule)}</div>
+                ${quoteHtml}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // Option 3: Full 7-Uni Table with Sticky Hull Column + Top Scroll Buttons
       const acadHeaders = courses.map(c => `
-        <th class="uni-col ${c.inst.is_hull ? 'hull-col' : ''}">
+        <th class="uni-col ${c.inst.is_hull ? 'hull-col sticky-hull' : ''}">
           <div>${esc(c.inst.name)}</div>
           <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">
             <a href="${esc(c.resolved_url || c.url)}" target="_blank">${esc(c.course_title)} ↗</a>
@@ -1244,10 +1345,24 @@
           if (row.quoteKey && snap.evidence && snap.evidence[row.quoteKey]) {
             quoteHtml = `<span class="quote">“${esc(snap.evidence[row.quoteKey])}”</span>`;
           }
-          return `<td class="${c.inst.is_hull ? 'hull-col' : ''}">${flagHtml}${esc(val)}${quoteHtml}</td>`;
+          return `<td class="${c.inst.is_hull ? 'hull-col sticky-hull' : ''}">${flagHtml}${formatModHtml(val, row.isModule)}${quoteHtml}</td>`;
         }).join("");
         return `<tr><td class="cat-col">${esc(row.label)}</td>${cells}</tr>`;
       }).join("");
+
+      const fullTableHtml = `
+        <div class="scroll-controls">
+          <button class="chip-btn" onclick="scrollAcadTable(-360)">◀ Scroll Peers Left</button>
+          <button class="chip-btn" onclick="scrollAcadTable(360)">Scroll Peers Right ▶</button>
+          <span style="font-size:0.76rem;color:var(--muted);">University of Hull stays frozen on the left while peers scroll</span>
+        </div>
+        <div class="table-wrap" id="acadTableWrap">
+          <table>
+            <thead><tr><th class="cat-col">Academic Dimension</th>${acadHeaders}</tr></thead>
+            <tbody>${acadBody}</tbody>
+          </table>
+        </div>
+      `;
 
       el.innerHTML = `
         <div class="h2h-card" style="border-left:4px solid var(--hull);">
@@ -1308,18 +1423,32 @@
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
-              <strong style="font-size:0.98rem;">Side-by-Side Curriculum, Assessment &amp; Employability Evidence</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Ready for Programme Validation / Periodic Review packs — verbatim quotes &amp; clickable source URLs included</div>
+              <strong style="font-size:0.98rem;">Curriculum, Assessment &amp; Employability Evidence</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Switch between zero-scroll Dimension Cards (default) or the Full 7-University Sticky-Hull Table</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="cohort-btn ${ACAD_VIEW_MODE === 'cards' ? 'active' : ''}" onclick="setAcadViewMode('cards')">Dimension Cards (No Scroll)</button>
+              <button class="cohort-btn ${ACAD_VIEW_MODE === 'table' ? 'active' : ''}" onclick="setAcadViewMode('table')">Full Table (Sticky Hull)</button>
             </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th class="cat-col">Academic Dimension</th>${acadHeaders}</tr></thead>
-              <tbody>${acadBody}</tbody>
-            </table>
-          </div>
+          ${ACAD_VIEW_MODE === 'cards' ? dimCardsHtml : fullTableHtml}
         </div>
       `;
+    }
+
+    function setAcadViewMode(mode) {
+      ACAD_VIEW_MODE = mode;
+      renderAcademic(filteredCourses());
+    }
+
+    function setAcadDim(dim) {
+      ACAD_DIMENSION = dim;
+      renderAcademic(filteredCourses());
+    }
+
+    function scrollAcadTable(dx) {
+      const wrap = document.getElementById("acadTableWrap");
+      if (wrap) wrap.scrollBy({ left: dx, behavior: "smooth" });
     }
 
     function setSubject(subj) {
