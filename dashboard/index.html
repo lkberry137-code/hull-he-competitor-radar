@@ -563,16 +563,23 @@
       return `<span class="score ${cls}">${val}</span>`;
     }
 
+    function combinedCohorts(course, inst) {
+      return [...new Set([...(inst.cohorts || []), ...(course.course_cohorts || [])])];
+    }
+
     function filteredCourses() {
       const instMap = Object.fromEntries(DATA.institutions.map(i => [i.institution_id, i]));
       return DATA.courses
         .filter(c => !ACTIVE_SUBJECT || c.subject_area === ACTIVE_SUBJECT)
-        .map(c => ({ ...c, inst: instMap[c.institution_id] }))
+        .map(c => {
+          const inst = instMap[c.institution_id];
+          return { ...c, inst, all_cohorts: inst ? combinedCohorts(c, inst) : [] };
+        })
         .filter(c => {
           if (!c.inst) return false;
           if (c.inst.is_hull) return true; // Always pin Hull
           if (ACTIVE_COHORT === "All") return true;
-          return (c.inst.cohorts || []).includes(ACTIVE_COHORT);
+          return c.all_cohorts.includes(ACTIVE_COHORT);
         })
         .sort((a, b) => (b.inst.is_hull ? 1 : 0) - (a.inst.is_hull ? 1 : 0));
     }
@@ -601,7 +608,7 @@
 
       const headers = courses.map(c => {
         const isHull = c.inst.is_hull;
-        const badges = (c.inst.cohorts || []).map(co => `<span class="badge ${isHull ? 'hull' : ''}">${esc(co)}</span>`).join("");
+        const badges = (c.all_cohorts || c.inst.cohorts || []).map(co => `<span class="badge ${isHull ? 'hull' : ''}">${esc(co)}</span>`).join("");
         return `
           <th class="uni-col ${isHull ? 'hull-col' : ''}">
             <div style="font-size:0.95rem;">${esc(c.inst.name)}</div>
@@ -1457,11 +1464,37 @@
       if (wrap) wrap.scrollBy({ left: dx, behavior: "smooth" });
     }
 
+    function rebuildCohortFilters() {
+      const container = document.getElementById("cohortFilters");
+      container.innerHTML = `<span style="font-size:0.8rem;color:var(--muted);">Cohort:</span>`;
+      const instMap = Object.fromEntries(DATA.institutions.map(i => [i.institution_id, i]));
+      const subjectCourses = DATA.courses.filter(c => !ACTIVE_SUBJECT || c.subject_area === ACTIVE_SUBJECT);
+      const allCohorts = new Set(["All"]);
+      subjectCourses.forEach(c => {
+        const inst = instMap[c.institution_id];
+        if (!inst) return;
+        combinedCohorts(c, inst).forEach(co => { if (co !== "Baseline") allCohorts.add(co); });
+      });
+      if (!allCohorts.has(ACTIVE_COHORT)) ACTIVE_COHORT = "All";
+      [...allCohorts].forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "cohort-btn" + (c === ACTIVE_COHORT ? " active" : "");
+        btn.textContent = c;
+        btn.onclick = () => {
+          ACTIVE_COHORT = c;
+          container.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.textContent === c));
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
+    }
+
     function setSubject(subj) {
       ACTIVE_SUBJECT = subj;
       SEARCH_QUERY = "";
       const subEl = document.getElementById("headerSub");
       if (subEl) subEl.textContent = `Subject: Undergraduate ${subj} · Executive Briefing + Microsoft Fabric Star Schema`;
+      rebuildCohortFilters();
       renderAll();
     }
 
@@ -1511,21 +1544,8 @@
       const subEl = document.getElementById("headerSub");
       if (subEl) subEl.textContent = `Subject: Undergraduate ${ACTIVE_SUBJECT} · Executive Briefing + Microsoft Fabric Star Schema`;
 
-      // Build cohort filter buttons
-      const allCohorts = new Set(["All"]);
-      DATA.institutions.forEach(i => (i.cohorts || []).forEach(c => { if (c !== "Baseline") allCohorts.add(c); }));
-      const container = document.getElementById("cohortFilters");
-      [...allCohorts].forEach(c => {
-        const btn = document.createElement("button");
-        btn.className = "cohort-btn" + (c === ACTIVE_COHORT ? " active" : "");
-        btn.textContent = c;
-        btn.onclick = () => {
-          ACTIVE_COHORT = c;
-          container.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.textContent === c));
-          renderAll();
-        };
-        container.appendChild(btn);
-      });
+      // Build dynamic cohort filter buttons (institution + subject-specific course cohorts)
+      rebuildCohortFilters();
 
       // Tab switching
       document.querySelectorAll(".tab-btn").forEach(btn => {

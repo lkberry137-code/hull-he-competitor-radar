@@ -85,6 +85,13 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
             );
 
+            CREATE TABLE IF NOT EXISTS bridge_course_cohorts (
+                course_key TEXT NOT NULL,
+                cohort_name TEXT NOT NULL,
+                PRIMARY KEY (course_key, cohort_name),
+                FOREIGN KEY (course_key) REFERENCES dim_courses(course_key)
+            );
+
             CREATE TABLE IF NOT EXISTS dim_courses (
                 course_key TEXT PRIMARY KEY,
                 institution_id TEXT NOT NULL,
@@ -343,6 +350,18 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
                     now,
                 ),
             )
+            conn.execute(
+                "DELETE FROM bridge_course_cohorts WHERE course_key = ?",
+                (course["course_key"],),
+            )
+            for c_cohort in course.get("cohorts", []):
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO bridge_course_cohorts (course_key, cohort_name)
+                    VALUES (?, ?)
+                    """,
+                    (course["course_key"], c_cohort),
+                )
         conn.commit()
     finally:
         conn.close()
@@ -689,6 +708,7 @@ def export_fabric_star_schema(
     tables = [
         "dim_institutions",
         "bridge_institution_cohorts",
+        "bridge_course_cohorts",
         "dim_courses",
         "fact_course_snapshots",
         "fact_course_changes",
@@ -772,6 +792,12 @@ def export_dashboard_json(
             inst["cohorts"] = cohort_map.get(inst["institution_id"], [])
 
         courses = [dict(r) for r in conn.execute("SELECT * FROM dim_courses WHERE is_active = 1").fetchall()]
+        course_cohort_rows = [dict(r) for r in conn.execute("SELECT * FROM bridge_course_cohorts").fetchall()]
+        course_cohort_map: dict[str, list[str]] = {}
+        for ccr in course_cohort_rows:
+            course_cohort_map.setdefault(ccr["course_key"], []).append(ccr["cohort_name"])
+        for c in courses:
+            c["course_cohorts"] = course_cohort_map.get(c["course_key"], [])
 
         # Latest live snapshot per course
         latest_snapshots: dict[str, dict[str, Any]] = {}
