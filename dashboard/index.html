@@ -463,9 +463,36 @@
     let ACAD_VIEW_MODE = "cards"; // 'cards' (Option 1) or 'table' (Option 3)
     let ACAD_DIMENSION = "Year 1 Modules";
 
+    function tariffToAlevel(pts) {
+      // Exact official UCAS 3 A-level tariff mapping (A*=56, A=48, B=40, C=32, D=24, E=16)
+      const map = {
+        168: "A*A*A*", 160: "A*A*A", 152: "A*AA", 144: "AAA",
+        136: "AAB", 128: "ABB", 120: "BBB", 112: "BBC",
+        104: "BCC", 96: "CCC", 88: "CCD", 80: "CDD",
+        72: "DDD", 64: "DDE", 56: "DEE", 48: "EEE"
+      };
+      const n = Number(pts);
+      if (!n || Number.isNaN(n)) return "";
+      if (map[n]) return map[n];
+      // Nearest 8-point UCAS step if non-standard
+      const nearest = Math.max(48, Math.min(168, Math.round(n / 8) * 8));
+      return map[nearest] || "";
+    }
+
+    function formatTariffText(s) {
+      if (!s || !s.ucas_tariff_min) return "Not stated / Grades only";
+      const minP = s.ucas_tariff_min;
+      const maxP = s.ucas_tariff_max && s.ucas_tariff_max !== minP ? s.ucas_tariff_max : null;
+      const ptsStr = maxP ? `${minP}–${maxP} pts` : `${minP} pts`;
+      const gMin = tariffToAlevel(minP);
+      const gMax = maxP ? tariffToAlevel(maxP) : "";
+      const illus = gMin ? (gMax && gMax !== gMin ? `${gMin}–${gMax}` : gMin) : "";
+      return illus ? `${ptsStr} (illustrative A-level: ${illus})` : ptsStr;
+    }
+
     const MATRIX_ROWS = [
       { label: "Entry Requirements (Home / UK)", key: "entry_requirements", quoteKey: "entry_requirements" },
-      { label: "UCAS Tariff Range", fn: (s) => (s.ucas_tariff_min ? `${s.ucas_tariff_min}${s.ucas_tariff_max && s.ucas_tariff_max !== s.ucas_tariff_min ? '–' + s.ucas_tariff_max : ''} pts` : "Not stated / Grades only") },
+      { label: "UCAS Tariff Range", fn: (s) => formatTariffText(s) },
       { label: "Intl Entry — IELTS (Normalised)", fn: (s) => (s.ielts_overall ? `IELTS ${Number(s.ielts_overall).toFixed(1)}${s.ielts_min_component ? ' (min ' + Number(s.ielts_min_component).toFixed(1) + ')' : ''}` : "Not stated on page") },
       { label: "Intl Entry — IB Diploma (Normalised)", fn: (s) => (s.ib_points ? `${s.ib_points} IB points` : "Not stated on page") },
       { label: "Intl Entry — Summary & Alt English Tests", fn: (s) => {
@@ -1051,8 +1078,8 @@
       const h2hRows = peerObj ? [
         [
           "UCAS Tariff (Min)",
-          hullSnap.ucas_tariff_min ? `${hullSnap.ucas_tariff_min} pts` : (hullSnap.entry_requirements || "—"),
-          pSnap.ucas_tariff_min ? `${pSnap.ucas_tariff_min} pts` : (pSnap.entry_requirements || "—"),
+          hullSnap.ucas_tariff_min ? formatTariffText(hullSnap) : (hullSnap.entry_requirements || "—"),
+          pSnap.ucas_tariff_min ? formatTariffText(pSnap) : (pSnap.entry_requirements || "—"),
           (hullSnap.ucas_tariff_min && pSnap.ucas_tariff_min) ? `<span class="badge">${hullSnap.ucas_tariff_min - pSnap.ucas_tariff_min === 0 ? 'Same' : (hullSnap.ucas_tariff_min > pSnap.ucas_tariff_min ? '+' : '') + (hullSnap.ucas_tariff_min - pSnap.ucas_tariff_min) + ' pts'}</span>` : `<span class="badge">Different scale</span>`
         ],
         [
@@ -1283,7 +1310,11 @@
         { label: "Year 1 Modules", key: "modules_yr1", isModule: true },
         { label: "Year 2 Modules", key: "modules_yr2", isModule: true },
         { label: "Year 3 Modules", key: "modules_yr3", isModule: true },
-        { label: "Entry Gate (Tariff & IELTS)", fn: (s) => `${s.entry_requirements || '—'} · IELTS: ${s.ielts_overall ? Number(s.ielts_overall).toFixed(1) + ' (min ' + Number(s.ielts_min_component || 5.5).toFixed(1) + ')' : 'Not stated'}` },
+        { label: "Entry Gate (Tariff & IELTS)", fn: (s) => {
+            const tariffBit = s.ucas_tariff_min ? ` · ${formatTariffText(s)}` : "";
+            const ieltsBit = s.ielts_overall ? ` · IELTS ${Number(s.ielts_overall).toFixed(1)} (min ${Number(s.ielts_min_component || 5.5).toFixed(1)})` : " · IELTS: Not stated";
+            return `${s.entry_requirements || '—'}${tariffBit}${ieltsBit}`;
+          } },
         { label: "Accreditations", key: "accreditations", quoteKey: "accreditations" },
         { label: "Authentic Learning & Placements", key: "authentic_learning", quoteKey: "authentic_learning" },
         { label: "Assessments", key: "assessments" },
