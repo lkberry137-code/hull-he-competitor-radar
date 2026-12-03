@@ -386,6 +386,81 @@
       box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35);
     }
     th.sticky-hull { z-index: 3; background: #14324c !important; }
+    .beta-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid var(--amber);
+      color: #fcd34d;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+      letter-spacing: 0.05em;
+    }
+    button.tab-btn.active .beta-pill {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #fff;
+      color: #fff;
+    }
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .slider-box {
+      background: #141e33;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--hull);
+      cursor: pointer;
+    }
+    .rank-medal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .rank-medal.r1 { background: rgba(250, 204, 21, 0.22); color: #fde047; border: 1px solid #eab308; }
+    .rank-medal.r2 { background: rgba(203, 213, 225, 0.18); color: #e2e8f0; border: 1px solid #94a3b8; }
+    .rank-medal.r3 { background: rgba(217, 119, 6, 0.22); color: #fdba74; border: 1px solid #d97706; }
+    .evidence-row td {
+      background: #131c2e;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      padding: 10px 16px;
+    }
+    .ev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .ev-item {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
     @media print {
       body { background: #fff !important; color: #111827 !important; }
       header { background: #fff !important; border-bottom: 2px solid #111827 !important; padding: 10px 0 !important; }
@@ -427,6 +502,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="exec">0. Executive Briefing</button>
       <button class="tab-btn" data-tab="academic">★ Academic View (Programme Leader)</button>
+      <button class="tab-btn" data-tab="drivers">🏆 Key Drivers Ranking <span class="beta-pill">BETA</span></button>
       <button class="tab-btn" data-tab="matrix">1. Course Audit Matrix</button>
       <button class="tab-btn" data-tab="changes">2. What Changed (Diffs)</button>
       <button class="tab-btn" data-tab="seo">3. Web, Accessibility &amp; SEO</button>
@@ -444,6 +520,7 @@
 
     <section class="panel active" id="panel-exec"></section>
     <section class="panel" id="panel-academic"></section>
+    <section class="panel" id="panel-drivers"></section>
     <section class="panel" id="panel-matrix"></section>
     <section class="panel" id="panel-changes"></section>
     <section class="panel" id="panel-seo"></section>
@@ -462,6 +539,16 @@
     let SEARCH_QUERY = "";
     let ACAD_VIEW_MODE = "cards"; // 'cards' (Option 1) or 'table' (Option 3)
     let ACAD_DIMENSION = "Year 1 Modules";
+    let DRIVER_PRESET = "balanced";
+    let DRIVER_WEIGHTS = {
+      employability: 25,
+      curriculum: 20,
+      trust: 15,
+      transparency: 15,
+      voice: 10,
+      digital: 15
+    };
+    let DRIVER_EXPANDED = new Set();
 
     function tariffToAlevel(pts) {
       // Exact official UCAS 3 A-level tariff mapping (A*=56, A=48, B=40, C=32, D=24, E=16)
@@ -1504,6 +1591,400 @@
       if (wrap) wrap.scrollBy({ left: dx, behavior: "smooth" });
     }
 
+    const DRIVER_DEFS = [
+      { id: "employability", short: "Employability", label: "Employability & Outcomes", basis: "UCAS (~80% career motivation) & HEPI ROI" },
+      { id: "curriculum", short: "Curriculum", label: "Curriculum Clarity & Modernity", basis: "UCAS & QS (modules, assessments, themes)" },
+      { id: "trust", short: "Trust & PSRB", label: "External Trust & Accreditations", basis: "QS & HEPI (PSRB badges, TEF, rankings)" },
+      { id: "transparency", short: "Entry & Fees", label: "Entry & Financial Transparency", basis: "UCAS & BUILA (tariff, fees, IELTS, pathways)" },
+      { id: "voice", short: "Student Voice", label: "Student Voice & Engagement", basis: "QS & Net Natives (videos, chat, USPs)" },
+      { id: "digital", short: "Digital/WCAG", label: "Digital, Mobile & WCAG UX", basis: "Pickle Jar & ContentEd (Mobile A11y, Perf, Schema)" }
+    ];
+
+    const DRIVER_PRESETS = {
+      balanced: { label: "Sector Balanced (Default)", weights: { employability: 25, curriculum: 20, trust: 15, transparency: 15, voice: 10, digital: 15 } },
+      academic: { label: "Faculty / Academic Focus", weights: { employability: 25, curriculum: 35, trust: 20, transparency: 10, voice: 5, digital: 5 } },
+      intl: { label: "International Recruitment", weights: { employability: 25, curriculum: 15, trust: 15, transparency: 30, voice: 10, digital: 5 } },
+      digital: { label: "Digital & Conversion", weights: { employability: 15, curriculum: 15, trust: 10, transparency: 15, voice: 15, digital: 30 } }
+    };
+
+    function hasRealText(val) {
+      if (val === null || val === undefined) return false;
+      const s = String(val).trim().toLowerCase();
+      if (!s || s === "—" || s === "-" || s === "none" || s === "n/a") return false;
+      if (s.startsWith("not stated") || s.startsWith("none stated") || s.startsWith("no ") || s.startsWith("not explicitly")) return false;
+      return true;
+    }
+
+    function scoreCourseDrivers(c) {
+      const snap = DATA.latest_snapshots[c.course_key] || {};
+      const mob = DATA.latest_seo[c.course_key]?.mobile || {};
+      const inst = c.inst || {};
+      const isLaw = (c.subject_area || ACTIVE_SUBJECT || "").toLowerCase().includes("law");
+
+      const blob = [
+        snap.modules_yr1, snap.modules_yr2, snap.modules_yr3,
+        snap.usps, snap.authentic_learning, snap.assessments,
+        snap.equipment_facilities, snap.accreditations,
+        snap.international_opportunities, snap.employability_outcomes, snap.other_programmes
+      ].filter(Boolean).join(" | ");
+
+      // 1. Employability & Outcomes
+      let emp = 0, empHits = [], empMiss = [];
+      if (hasRealText(snap.employability_outcomes)) {
+        emp += 35;
+        empHits.push("Career outcomes stated");
+        if (/(%|£|salary|graduate|roles?|career|employed|solicitor|barrister|manager|analyst|consultant)/i.test(snap.employability_outcomes) && snap.employability_outcomes.length > 70) {
+          emp += 15;
+          empHits.push("Specific roles/stats");
+        } else {
+          empMiss.push("Add concrete graduate stats/roles");
+        }
+      } else { empMiss.push("Career outcomes not stated"); }
+
+      if (hasRealText(snap.authentic_learning)) {
+        emp += 25;
+        empHits.push("Applied learning stated");
+        if (/(placement|sandwich|year in industry|clinic|pro[\s-]?bono|consultancy|live brief|moot|work experience|internship)/i.test(snap.authentic_learning)) {
+          emp += 10;
+          empHits.push("Placement/live practice");
+        }
+      } else { empMiss.push("Placements/applied learning not stated"); }
+
+      if (hasRealText(snap.international_opportunities)) {
+        emp += 15;
+        empHits.push("Study abroad/global options");
+      } else { empMiss.push("Study abroad not surfaced"); }
+      emp = Math.min(100, emp);
+
+      // 2. Curriculum Clarity & Modernity
+      let cur = 0, curHits = [], curMiss = [];
+      const isFallback = snap.module_source === "ucas_fallback";
+      const yrFields = [["Yr 1", snap.modules_yr1], ["Yr 2", snap.modules_yr2], ["Yr 3", snap.modules_yr3]];
+      let yrsOnPage = 0;
+      yrFields.forEach(([lbl, val]) => {
+        if (hasRealText(val)) {
+          cur += isFallback ? 5 : 15;
+          yrsOnPage++;
+        }
+      });
+      if (yrsOnPage === 3 && !isFallback) curHits.push("Yr 1–3 modules on page");
+      else if (isFallback) curMiss.push("Modules only via UCAS fallback");
+      else if (yrsOnPage > 0) curHits.push(`${yrsOnPage}/3 module years on page`);
+      else curMiss.push("Modules missing on page");
+
+      if (hasRealText(snap.assessments)) { cur += 20; curHits.push("Assessments stated"); }
+      else { curMiss.push("Assessment breakdown missing"); }
+
+      if (hasRealText(snap.equipment_facilities)) { cur += 15; curHits.push("Facilities/labs stated"); }
+      else { curMiss.push("Facilities not highlighted"); }
+
+      const themeRegexes = isLaw
+        ? [/\b(clinic|pro[\s-]?bono|legal advice)\b/i, /\b(moot|advocacy|courtroom)\b/i, /\b(sqe|solicitors qualifying|bar training)\b/i, /\b(human rights|social justice)\b/i, /\b(commercial|artificial intelligence|\bai\b|tech|cyber)\b/i]
+        : [/\b(artificial intelligence|\bai\b|analytics|data)\b/i, /\b(sustainab|esg|ethics|responsible)\b/i, /\b(consultancy|live brief|live project|client)\b/i, /\b(entrepreneur|enterprise|start[\s-]?up)\b/i, /\b(placement|year in industry|sandwich)\b/i];
+      const themeMatches = themeRegexes.filter(re => re.test(blob)).length;
+      cur += Math.round((themeMatches / themeRegexes.length) * 20);
+      curHits.push(`${themeMatches}/${themeRegexes.length} modern subject themes`);
+      cur = Math.min(100, cur);
+
+      // 3. External Trust & Accreditations
+      let tr = 0, trHits = [], trMiss = [];
+      if (hasRealText(snap.accreditations)) {
+        tr += 45;
+        trHits.push("PSRB accreditation stated");
+        if (/(aacsb|amba|equis|cmi|cim|cima|cipd|sra|bsb|bar standards|solicitors regulation|qualifying law)/i.test(snap.accreditations)) {
+          tr += 10;
+          trHits.push("Recognised sector body");
+        }
+      } else { trMiss.push("No PSRB accreditation surfaced"); }
+
+      if (hasRealText(snap.subject_ranking_claimed)) { tr += 25; trHits.push("Subject ranking proof on page"); }
+      else { trMiss.push("No subject ranking claim on page"); }
+
+      const tef = String(inst.tef_rating || "").toLowerCase();
+      if (tef.includes("gold")) { tr += 20; trHits.push("TEF Gold"); }
+      else if (tef.includes("silver")) { tr += 12; trHits.push("TEF Silver"); }
+      else if (tef.includes("bronze")) { tr += 6; trHits.push("TEF Bronze"); }
+      else { trMiss.push("TEF rating not recorded"); }
+      tr = Math.min(100, tr);
+
+      // 4. Entry & Financial Transparency
+      let tp = 0, tpHits = [], tpMiss = [];
+      if (hasRealText(snap.entry_requirements)) { tp += 20; tpHits.push("Home entry reqs clear"); }
+      else { tpMiss.push("Entry reqs missing"); }
+      if (snap.ucas_tariff_min || /\b[A-E]{3}\b/.test(snap.entry_requirements || "")) { tp += 10; tpHits.push("Tariff/grades parsed"); }
+
+      if (hasRealText(snap.fees_home) || snap.fee_home_gbp) { tp += 20; tpHits.push("Home fee visible"); }
+      else { tpMiss.push("Home fee not stated"); }
+
+      if (hasRealText(snap.fees_international) || snap.fee_intl_gbp) { tp += 20; tpHits.push("Intl fee visible"); }
+      else { tpMiss.push("Intl fee not stated"); }
+
+      if (snap.ielts_overall) { tp += 15; tpHits.push(`IELTS ${Number(snap.ielts_overall).toFixed(1)} stated`); }
+      else { tpMiss.push("IELTS not stated on page"); }
+
+      if (hasRealText(snap.english_alt_tests) || hasRealText(snap.intl_foundation_pathway) || snap.ib_points) {
+        tp += 15;
+        tpHits.push("IB / Alt English / Pathway stated");
+      } else { tpMiss.push("IB / Alt English / Pathway missing"); }
+      tp = Math.min(100, tp);
+
+      // 5. Student Voice & Engagement
+      let vc = 0, vcHits = [], vcMiss = [];
+      const vids = Number(snap.talking_heads_count || 0);
+      if (vids >= 2) { vc += 60; vcHits.push(`${vids} talking-head videos`); }
+      else if (vids === 1) { vc += 40; vcHits.push("1 talking-head video"); vcMiss.push("Add 2nd student/staff video"); }
+      else { vcMiss.push("No talking-head videos"); }
+
+      if (hasRealText(mob.chat_widget)) { vc += 25; vcHits.push(`Chat: ${mob.chat_widget}`); }
+      else { vcMiss.push("No live chat / Unibuddy detected"); }
+
+      if (hasRealText(snap.usps)) { vc += 15; vcHits.push("Clear USPs articulated"); }
+      else { vcMiss.push("USPs not clearly stated"); }
+      vc = Math.min(100, vc);
+
+      // 6. Digital, Mobile & WCAG Experience
+      let dg = 0, dgHits = [], dgMiss = [];
+      if (typeof mob.accessibility_score === "number") {
+        dg += Math.round((mob.accessibility_score / 100) * 50);
+        if (mob.accessibility_score >= 95) dgHits.push(`Mobile A11y ${mob.accessibility_score}/100`);
+        else dgMiss.push(`Mobile A11y ${mob.accessibility_score}/100 (target 95+)`);
+      } else { dgMiss.push("No Mobile A11y score"); }
+
+      if (typeof mob.perf_score === "number") {
+        dg += Math.round((mob.perf_score / 100) * 30);
+        if (mob.perf_score >= 70) dgHits.push(`Mobile Perf ${mob.perf_score}/100`);
+        else dgMiss.push(`Mobile Perf ${mob.perf_score}/100`);
+      } else { dgMiss.push("No Mobile Perf score"); }
+
+      if (mob.has_course_schema) { dg += 20; dgHits.push("Course Schema.org live"); }
+      else { dgMiss.push("Missing Course Schema.org"); }
+      dg = Math.min(100, dg);
+
+      return {
+        employability: { score: emp, hits: empHits, miss: empMiss },
+        curriculum: { score: cur, hits: curHits, miss: curMiss },
+        trust: { score: tr, hits: trHits, miss: trMiss },
+        transparency: { score: tp, hits: tpHits, miss: tpMiss },
+        voice: { score: vc, hits: vcHits, miss: vcMiss },
+        digital: { score: dg, hits: dgHits, miss: dgMiss }
+      };
+    }
+
+    function applyDriverPreset(presetKey) {
+      const p = DRIVER_PRESETS[presetKey];
+      if (!p) return;
+      DRIVER_PRESET = presetKey;
+      DRIVER_WEIGHTS = { ...p.weights };
+      renderDrivers(filteredCourses());
+    }
+
+    function setDriverWeight(driverId, val) {
+      DRIVER_PRESET = "custom";
+      DRIVER_WEIGHTS[driverId] = Number(val);
+      renderDrivers(filteredCourses());
+    }
+
+    function toggleDriverEvidence(courseKey) {
+      if (DRIVER_EXPANDED.has(courseKey)) DRIVER_EXPANDED.delete(courseKey);
+      else DRIVER_EXPANDED.add(courseKey);
+      renderDrivers(filteredCourses());
+    }
+
+    function renderDrivers(courses) {
+      const el = document.getElementById("panel-drivers");
+      if (!courses.length) { el.innerHTML = `<div class="empty">No courses loaded for this subject.</div>`; return; }
+
+      const totalW = Object.values(DRIVER_WEIGHTS).reduce((a, b) => a + b, 0) || 1;
+      const normW = Object.fromEntries(Object.entries(DRIVER_WEIGHTS).map(([k, v]) => [k, v / totalW]));
+
+      // Score and rank every course in the active subject/cohort
+      const scored = courses.map(c => {
+        const drivers = scoreCourseDrivers(c);
+        const weighted = Math.round(
+          DRIVER_DEFS.reduce((acc, d) => acc + drivers[d.id].score * (normW[d.id] || 0), 0)
+        );
+        return { course: c, drivers, weighted };
+      }).sort((a, b) => b.weighted - a.weighted || (b.course.inst.is_hull ? 1 : 0) - (a.course.inst.is_hull ? 1 : 0));
+
+      const hullIdx = scored.findIndex(x => x.course.inst.is_hull);
+      const hullItem = hullIdx >= 0 ? scored[hullIdx] : null;
+      const topItem = scored[0];
+
+      // Compute Hull's rank per individual driver
+      let hullStrengthHtml = "—";
+      let hullWinsHtml = "—";
+      if (hullItem) {
+        const perDriverRanks = DRIVER_DEFS.map(d => {
+          const sortedD = [...scored].sort((a, b) => b.drivers[d.id].score - a.drivers[d.id].score);
+          const rank = sortedD.findIndex(x => x.course.inst.is_hull) + 1;
+          return {
+            def: d,
+            rank,
+            score: hullItem.drivers[d.id].score,
+            hits: hullItem.drivers[d.id].hits,
+            miss: hullItem.drivers[d.id].miss
+          };
+        });
+        const strongest = [...perDriverRanks].sort((a, b) => a.rank - b.rank || b.score - a.score).slice(0, 2);
+        const weakest = [...perDriverRanks].sort((a, b) => a.score - b.score || b.rank - a.rank).slice(0, 2);
+
+        hullStrengthHtml = strongest.map(s =>
+          `<strong>${esc(s.def.short)}</strong> (#${s.rank} of ${scored.length}, ${s.score}/100) — ${esc(s.hits.slice(0, 2).join(", ") || "Strong coverage")}`
+        ).join("<br/>");
+
+        hullWinsHtml = weakest.map(w =>
+          `<strong>${esc(w.def.short)}</strong> (#${w.rank} of ${scored.length}, ${w.score}/100) — ${esc(w.miss.slice(0, 2).join("; ") || "Close to parity")}`
+        ).join("<br/>");
+      }
+
+      const presetButtons = Object.entries(DRIVER_PRESETS).map(([k, p]) =>
+        `<button class="cohort-btn ${DRIVER_PRESET === k ? 'active' : ''}" onclick="applyDriverPreset('${k}')">${esc(p.label)}</button>`
+      ).join("") + (DRIVER_PRESET === "custom" ? `<span class="badge warn" style="margin-left:4px;">Custom Weights</span>` : "");
+
+      const slidersHtml = DRIVER_DEFS.map(d => {
+        const raw = DRIVER_WEIGHTS[d.id] ?? 0;
+        const pct = Math.round((raw / totalW) * 100);
+        return `
+          <div class="slider-box">
+            <div class="slider-head">
+              <span>${esc(d.short)}</span>
+              <span style="color:var(--hull);font-variant-numeric:tabular-nums;">${pct}%</span>
+            </div>
+            <input type="range" min="0" max="50" step="5" value="${raw}" oninput="setDriverWeight('${d.id}', this.value)" />
+            <div style="font-size:0.71rem;color:var(--muted);margin-top:3px;">${esc(d.basis)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const driverHeaders = DRIVER_DEFS.map(d => {
+        const pct = Math.round(((DRIVER_WEIGHTS[d.id] || 0) / totalW) * 100);
+        return `<th style="text-align:center;min-width:92px;" title="${esc(d.label + ' — ' + d.basis)}">${esc(d.short)}<div style="font-size:0.7rem;color:var(--muted);font-weight:500;">${pct}% wt</div></th>`;
+      }).join("");
+
+      const rowsHtml = scored.map((item, idx) => {
+        const rank = idx + 1;
+        const c = item.course;
+        const isHull = c.inst.is_hull;
+        const medalCls = rank === 1 ? "r1" : rank === 2 ? "r2" : rank === 3 ? "r3" : "";
+        const badges = (c.all_cohorts || c.inst.cohorts || []).map(co => `<span class="badge ${isHull ? 'hull' : ''}">${esc(co)}</span>`).join("");
+        const barColor = isHull ? "var(--hull)" : (item.weighted >= 75 ? "var(--green)" : item.weighted >= 55 ? "#6366f1" : "var(--amber)");
+        const expanded = DRIVER_EXPANDED.has(c.course_key);
+
+        const driverCells = DRIVER_DEFS.map(d => {
+          const ds = item.drivers[d.id];
+          const cls = ds.score >= 75 ? "good" : ds.score >= 50 ? "warn" : "bad";
+          const tip = `✓ ${ds.hits.join(', ') || 'None'} | Gaps: ${ds.miss.join(', ') || 'None'}`;
+          return `<td style="text-align:center;" title="${esc(tip)}"><span class="score ${cls}">${ds.score}</span></td>`;
+        }).join("");
+
+        const mainRow = `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td style="text-align:center;width:54px;"><span class="rank-medal ${medalCls}">#${rank}</span></td>
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:210px;">
+              <strong>${esc(c.inst.name)}</strong>
+              <div style="font-size:0.75rem;color:var(--muted);margin:2px 0;">
+                <a href="${esc(c.resolved_url || c.url)}" target="_blank">${esc(c.course_title)} ↗</a>
+              </div>
+              <div>${badges}</div>
+            </td>
+            <td style="min-width:170px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="font-size:0.96rem;min-width:34px;color:${isHull ? 'var(--hull)' : 'var(--text)'};">${item.weighted}</strong>
+                <div class="bar-track" style="flex:1;height:14px;">
+                  <div class="bar-fill" style="width:${item.weighted}%;background:${barColor};"></div>
+                </div>
+              </div>
+              <div style="margin-top:4px;">
+                <button class="chip-btn" style="padding:2px 8px;font-size:0.71rem;" onclick="toggleDriverEvidence('${esc(c.course_key)}')">
+                  ${expanded ? "Hide Evidence ▲" : "Inspect Evidence ▼"}
+                </button>
+              </div>
+            </td>
+            ${driverCells}
+          </tr>
+        `;
+
+        if (!expanded) return mainRow;
+
+        const evCards = DRIVER_DEFS.map(d => {
+          const ds = item.drivers[d.id];
+          return `
+            <div class="ev-item">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <strong>${esc(d.label)}</strong>
+                <span style="color:var(--hull);font-weight:700;">${ds.score}/100</span>
+              </div>
+              ${ds.hits.length ? `<div style="color:#86efac;margin-bottom:3px;">✓ ${esc(ds.hits.join(" · "))}</div>` : ""}
+              ${ds.miss.length ? `<div style="color:#fcd34d;">△ ${esc(ds.miss.join(" · "))}</div>` : `<div style="color:var(--muted);">No gaps flagged</div>`}
+            </div>
+          `;
+        }).join("");
+
+        return mainRow + `<tr class="evidence-row"><td colspan="${3 + DRIVER_DEFS.length}"><div class="ev-grid">${evCards}</div></td></tr>`;
+      }).join("");
+
+      const gapToFirst = hullItem && topItem ? topItem.weighted - hullItem.weighted : 0;
+
+      el.innerHTML = `
+        <div class="h2h-card" style="border-left:4px solid var(--amber);">
+          <div class="h2h-header" style="margin-bottom:6px;">
+            <div>
+              <strong style="font-size:1.05rem;">Key Drivers Leaderboard — ${esc(ACTIVE_SUBJECT)} <span class="beta-pill">BETA</span></strong>
+              <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">
+                Ranks competitor pages against 6 UK HE sector-evidenced student decision drivers (<strong>UCAS, HEPI, QS, Pickle Jar &amp; Net Natives</strong>) — designed to sit <em>alongside</em> the objective baseline views and ready to absorb Faculty Liaison’s custom driver priorities.
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;">
+            <span style="font-size:0.8rem;color:var(--muted);">Weight Preset:</span>
+            ${presetButtons}
+          </div>
+          <div class="sliders-grid">${slidersHtml}</div>
+        </div>
+
+        <div class="exec-grid">
+          <div class="insight-card ${hullIdx === 0 ? 'lead' : ''}">
+            <div class="tag">Hull Ranked Position (${esc(ACTIVE_COHORT)})</div>
+            <h3>${hullItem ? `#${hullIdx + 1} of ${scored.length} — Score ${hullItem.weighted}/100` : "—"}</h3>
+            <p>
+              ${hullItem
+                ? (hullIdx === 0
+                    ? `University of Hull currently ranks <strong>#1</strong> under these weights.`
+                    : `Leader: <strong>${esc(topItem.course.inst.name)}</strong> (${topItem.weighted}/100) — Hull sits <strong>${gapToFirst} pts</strong> behind #1. Drag sliders above to test faculty vs. recruitment priorities.`)
+                : "Hull not present in current filter."}
+            </p>
+          </div>
+          <div class="insight-card lead">
+            <div class="tag">Where Hull Ranks Strongest</div>
+            <h3>Top-Performing Drivers</h3>
+            <p>${hullStrengthHtml}</p>
+          </div>
+          <div class="insight-card warn">
+            <div class="tag">Fastest Wins to Climb the Table</div>
+            <h3>Highest-Leverage Gaps on Hull’s Page</h3>
+            <p>${hullWinsHtml}</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:center;">Rank</th>
+                <th>Institution &amp; Course</th>
+                <th>Weighted Score (/100)</th>
+                ${driverHeaders}
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;font-size:0.76rem;color:var(--muted);">
+          <strong>Methodology Note (Beta):</strong> Every score is computed transparently in-browser from captured factual signals (no opaque AI grading). Hover any driver score or click <em>Inspect Evidence</em> on any row to audit the exact signals counted. Objective, unranked page comparisons remain untouched in Tabs 0, ★ Academic View, and 1.
+        </div>
+      `;
+    }
+
     function rebuildCohortFilters() {
       const container = document.getElementById("cohortFilters");
       container.innerHTML = `<span style="font-size:0.8rem;color:var(--muted);">Cohort:</span>`;
@@ -1553,6 +2034,7 @@
       renderKPIs(courses);
       renderExec(courses);
       renderAcademic(courses);
+      renderDrivers(courses);
       renderMatrix(courses);
       renderChanges(courses);
       renderSEO(courses);
