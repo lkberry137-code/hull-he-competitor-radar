@@ -2791,6 +2791,9 @@
 
         ${(() => {
           const outByInst = Object.fromEntries(allOutcomes.map(o => [o.institution_id, o]));
+          const hasCompletion = allOutcomes.some(o => o.completion_pct != null);
+          const hasFirst21 = allOutcomes.some(o => o.first_or_21_pct != null);
+          const fifthColHeader = hasFirst21 ? "First / 2:1 %" : (hasCompletion ? "Completion % (OfS B3)" : "First / 2:1 %");
           const outRows = visibleInsts.map(inst => {
             const o = outByInst[inst.institution_id];
             const isHull = inst.is_hull;
@@ -2808,20 +2811,23 @@
               const cls = n >= goodAt ? "good" : (n >= warnAt ? "warn" : "bad");
               return `<span class="badge ${cls}">${n.toFixed(1)}%</span>`;
             };
-            const srcBadge = o.data_source === "discover_uni_csv"
-              ? `<span class="badge good">Discover Uni CSV</span>`
-              : `<span class="badge warn">Discover Uni Grounded</span>`;
+            const srcBadge = o.data_source === "ofs_b3_dfe_leo"
+              ? `<span class="badge good">OfS B3 + DfE LEO</span>`
+              : (o.data_source === "discover_uni_csv"
+                ? `<span class="badge good">Discover Uni CSV</span>`
+                : `<span class="badge warn">Discover Uni Grounded</span>`);
+            const fifthVal = hasFirst21 ? pctBadge(o.first_or_21_pct, 78, 65) : pctBadge(o.completion_pct, 88, 80);
             return `
               <tr class="${isHull ? 'hull-col' : ''}">
                 <td class="${isHull ? 'hull-col' : ''}">
                   <strong>${esc(inst.name)}</strong>
-                  <div style="font-size:0.72rem;color:var(--muted);">UKPRN: ${esc(inst.ukprn || '—')}${o.source_url ? ` · <a href="${esc(o.source_url)}" target="_blank">Discover Uni ↗</a>` : ""}</div>
+                  <div style="font-size:0.72rem;color:var(--muted);">UKPRN: ${esc(inst.ukprn || '—')}${o.source_url ? ` · <a href="${esc(o.source_url)}" target="_blank">Official Data ↗</a>` : ""}</div>
                 </td>
                 <td style="text-align:center;"><strong>${o.median_salary_15m_gbp != null ? '£' + Number(o.median_salary_15m_gbp).toLocaleString() : '—'}</strong></td>
-                <td style="text-align:center;">${pctBadge(o.highly_skilled_pct, 70, 55)}</td>
-                <td style="text-align:center;">${pctBadge(o.in_work_or_study_pct, 88, 78)}</td>
+                <td style="text-align:center;">${pctBadge(o.highly_skilled_pct, 70, 62)}</td>
+                <td style="text-align:center;">${pctBadge(o.in_work_or_study_pct, 90, 84)}</td>
                 <td style="text-align:center;">${pctBadge(o.continuation_pct, 90, 82)}</td>
-                <td style="text-align:center;">${pctBadge(o.first_or_21_pct, 78, 65)}</td>
+                <td style="text-align:center;">${fifthVal}</td>
                 <td style="font-size:0.76rem;">${srcBadge}<div style="color:var(--muted);margin-top:2px;">${esc(o.survey_year || '')}</div></td>
               </tr>
             `;
@@ -2832,25 +2838,25 @@
               <div class="h2h-header">
                 <div>
                   <strong style="font-size:1rem;">Official Student Outcomes (Salary, Skilled Jobs &amp; Continuation) — ${esc(ACTIVE_SUBJECT)}</strong>
-                  <div style="font-size:0.78rem;color:var(--muted);">Discover Uni / OfS Graduate Outcomes (15 months post-graduation) &amp; Year 1 Continuation joined on UKPRN</div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Official Office for Students (OfS Condition B3, 2026 release) &amp; DfE/HMRC LEO Graduate Outcomes joined on verified UKPRNs</div>
                 </div>
                 ${allOutcomes.length ? `<span class="badge good">${allOutcomes.length} institutions loaded</span>` : `<span class="badge na">Pending --outcomes-csv</span>`}
               </div>
               <div class="exec-explainer">
                 <div class="ex-title">How to Read Official Student Outcomes (Plain-English Guide)</div>
                 This table answers the #1 question parents and applicants ask: <em>“Will this degree lead to a good job?”</em>
-                <strong>15m Median Salary</strong> and <strong>Highly Skilled %</strong> come from the national HESA Graduate Outcomes survey 15 months after graduating; <strong>Continuation %</strong> shows how many first-year students stay on course into Year 2 (a core OfS B3 regulatory metric); <strong>First / 2:1 %</strong> reflects good honours attainment.
+                <strong>Median Salary</strong> and <strong>In Work / Study %</strong> come from official HMRC/DfE Longitudinal Education Outcomes (1 year post-graduation, tax year 2022/23); <strong>Highly Skilled %</strong> (OfS Progression), <strong>Continuation %</strong> (Year 1 → Year 2), and <strong>Completion %</strong> come directly from the Office for Students Condition B3 dataset (Nov 2026 release).
               </div>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
                       <th>Institution (UKPRN)</th>
-                      <th style="text-align:center;">15m Median Salary</th>
+                      <th style="text-align:center;">Median Salary (1yr LEO)</th>
                       <th style="text-align:center;">Highly Skilled %</th>
                       <th style="text-align:center;">In Work / Study %</th>
                       <th style="text-align:center;">Continuation %</th>
-                      <th style="text-align:center;">First / 2:1 %</th>
+                      <th style="text-align:center;">${fifthColHeader}</th>
                       <th>Source &amp; Year</th>
                     </tr>
                   </thead>

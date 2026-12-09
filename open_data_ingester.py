@@ -266,7 +266,9 @@ def load_discover_uni_outcomes_csv(
     col_hs = _pick_col(hmap, ["highly_skilled_pct", "highly_skilled", "go_high_skilled", "skilled_pct", "pro_man"])
     col_ws = _pick_col(hmap, ["in_work_or_study_pct", "in_work_or_study", "work_or_study_pct", "go_work_study", "workstudy"])
     col_cont = _pick_col(hmap, ["continuation_pct", "continuation", "cont_pct", "continue_pct"])
+    col_comp = _pick_col(hmap, ["completion_pct", "completion", "comp_pct"])
     col_deg = _pick_col(hmap, ["first_or_21_pct", "first_21_pct", "good_honours_pct", "upper_class_pct", "first_or_upper_second"])
+    col_src = _pick_col(hmap, ["data_source", "source"])
     col_url = _pick_col(hmap, ["source_url", "discover_uni_url", "url"])
 
     if not col_ukprn:
@@ -291,9 +293,10 @@ def load_discover_uni_outcomes_csv(
         hs = _parse_float(row.get(col_hs)) if col_hs else None
         ws = _parse_float(row.get(col_ws)) if col_ws else None
         cont = _parse_float(row.get(col_cont)) if col_cont else None
+        comp = _parse_float(row.get(col_comp)) if col_comp else None
         deg = _parse_float(row.get(col_deg)) if col_deg else None
 
-        if all(v is None for v in (sal, hs, ws, cont, deg)):
+        if all(v is None for v in (sal, hs, ws, cont, comp, deg)):
             continue
 
         def _round1(v: float | None) -> float | None:
@@ -303,6 +306,9 @@ def load_discover_uni_outcomes_csv(
         src_url = str(row.get(col_url) or "").strip() if col_url else ""
         if not src_url:
             src_url = f"https://discoveruni.gov.uk/course-finder/results/?institutions={ukprn}"
+        data_source = str(row.get(col_src) or "").strip() if col_src else ""
+        if not data_source:
+            data_source = "discover_uni_csv"
 
         key = (inst["institution_id"], matched_subj)
         existing = records_by_key.get(key)
@@ -320,8 +326,9 @@ def load_discover_uni_outcomes_csv(
             "highly_skilled_pct": _round1(hs),
             "in_work_or_study_pct": _round1(ws),
             "continuation_pct": _round1(cont),
+            "completion_pct": _round1(comp),
             "first_or_21_pct": _round1(deg),
-            "data_source": "discover_uni_csv",
+            "data_source": data_source,
             "source_url": src_url,
         }
 

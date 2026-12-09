@@ -352,6 +352,7 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 highly_skilled_pct REAL,
                 in_work_or_study_pct REAL,
                 continuation_pct REAL,
+                completion_pct REAL,
                 first_or_21_pct REAL,
                 data_source TEXT NOT NULL,
                 source_url TEXT,
@@ -449,6 +450,10 @@ def init_db(db_path: Path = DB_PATH) -> None:
         ):
             if col_name not in seo_cols:
                 conn.execute(f"ALTER TABLE fact_web_seo_metrics ADD COLUMN {col_name} {col_def}")
+
+        out_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_graduate_outcomes)").fetchall()}
+        if "completion_pct" not in out_cols:
+            conn.execute("ALTER TABLE fact_graduate_outcomes ADD COLUMN completion_pct REAL")
 
         cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_course_snapshots)").fetchall()}
         for col_name, col_def in (
@@ -1158,6 +1163,7 @@ def save_graduate_outcome(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
         "highly_skilled_pct": rec.get("highly_skilled_pct"),
         "in_work_or_study_pct": rec.get("in_work_or_study_pct"),
         "continuation_pct": rec.get("continuation_pct"),
+        "completion_pct": rec.get("completion_pct"),
         "first_or_21_pct": rec.get("first_or_21_pct"),
         "data_source": rec.get("data_source") or "discover_uni_csv",
         "source_url": rec.get("source_url") or "",
@@ -1169,11 +1175,11 @@ def save_graduate_outcome(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
             INSERT INTO fact_graduate_outcomes (
                 snapshot_date, institution_id, ukprn, subject_area, survey_year,
                 median_salary_15m_gbp, highly_skilled_pct, in_work_or_study_pct,
-                continuation_pct, first_or_21_pct, data_source, source_url
+                continuation_pct, completion_pct, first_or_21_pct, data_source, source_url
             ) VALUES (
                 :snapshot_date, :institution_id, :ukprn, :subject_area, :survey_year,
                 :median_salary_15m_gbp, :highly_skilled_pct, :in_work_or_study_pct,
-                :continuation_pct, :first_or_21_pct, :data_source, :source_url
+                :continuation_pct, :completion_pct, :first_or_21_pct, :data_source, :source_url
             )
             """,
             payload,

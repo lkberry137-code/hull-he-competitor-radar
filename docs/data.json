@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:31:20Z",
+  "generated_at": "2026-12-09T16:47:32Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -15,7 +15,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Kingston upon Hull",
       "ons_area_code": "E06000010",
       "ror_id": "https://ror.org/04nkhwh30",
@@ -43,7 +43,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Leeds",
       "ons_area_code": "E08000035",
       "ror_id": "https://ror.org/02xsh5r57",
@@ -70,7 +70,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "York",
       "ons_area_code": "E06000014",
       "ror_id": "https://ror.org/00z5fkj61",
@@ -97,7 +97,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Lincoln",
       "ons_area_code": "E07000138",
       "ror_id": "https://ror.org/03yeq9x20",
@@ -125,7 +125,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
       "ror_id": "https://ror.org/019wt1929",
@@ -153,7 +153,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Bradford",
       "ons_area_code": "E08000032",
       "ror_id": "https://ror.org/00vs8d940",
@@ -181,7 +181,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Newcastle upon Tyne",
       "ons_area_code": "E08000021",
       "ror_id": "https://ror.org/049e6bc10",
@@ -208,7 +208,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Middlesbrough",
       "ons_area_code": "E06000002",
       "ror_id": "https://ror.org/03z28gk75",
@@ -235,7 +235,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "York",
       "ons_area_code": "E06000014",
       "ror_id": "https://ror.org/04m01e293",
@@ -264,7 +264,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Leeds",
       "ons_area_code": "E08000035",
       "ror_id": "https://ror.org/024mrxd33",
@@ -293,7 +293,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
       "ror_id": "https://ror.org/05krs5044",
@@ -322,7 +322,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Nottingham",
       "ons_area_code": "E06000018",
       "ror_id": "https://ror.org/04xyxjd90",
@@ -349,7 +349,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Portsmouth",
       "ons_area_code": "E06000044",
       "ror_id": "https://ror.org/03ykbk197",
@@ -377,7 +377,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Coventry",
       "ons_area_code": "E08000026",
       "ror_id": "https://ror.org/01tgmhj36",
@@ -404,7 +404,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Leicester",
       "ons_area_code": "E06000016",
       "ror_id": "https://ror.org/0312pnr83",
@@ -431,7 +431,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "city": "Salford",
       "ons_area_code": "E08000006",
       "ror_id": "https://ror.org/01tmqtf75",
@@ -458,7 +458,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -474,7 +474,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -490,7 +490,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -506,7 +506,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -523,7 +523,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -540,7 +540,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -557,7 +557,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -573,7 +573,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": []
     },
     {
@@ -587,7 +587,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": []
     },
     {
@@ -601,7 +601,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": []
     },
     {
@@ -615,7 +615,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -631,7 +631,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -647,7 +647,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -664,7 +664,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -681,7 +681,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -698,7 +698,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -714,7 +714,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -730,7 +730,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -746,7 +746,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": []
     },
     {
@@ -760,7 +760,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": []
     },
     {
@@ -774,7 +774,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": []
     },
     {
@@ -788,7 +788,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -805,7 +805,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -822,7 +822,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -839,7 +839,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -856,7 +856,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:31:07Z",
+      "updated_at": "2026-12-09T16:47:31Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -13676,7 +13676,520 @@
       "llm_model": ""
     }
   ],
-  "latest_graduate_outcomes": [],
+  "latest_graduate_outcomes": [
+    {
+      "outcome_id": 32,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "salford",
+      "ukprn": "10007156",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21500,
+      "highly_skilled_pct": 69.0,
+      "in_work_or_study_pct": 89.0,
+      "continuation_pct": 90.1,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 87.5
+    },
+    {
+      "outcome_id": 31,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "salford",
+      "ukprn": "10007156",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23700,
+      "highly_skilled_pct": 64.7,
+      "in_work_or_study_pct": 82.2,
+      "continuation_pct": 85.8,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 82.5
+    },
+    {
+      "outcome_id": 30,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "dmu",
+      "ukprn": "10001883",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21200,
+      "highly_skilled_pct": 66.9,
+      "in_work_or_study_pct": 93.1,
+      "continuation_pct": 89.4,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 90.4
+    },
+    {
+      "outcome_id": 29,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "dmu",
+      "ukprn": "10001883",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23700,
+      "highly_skilled_pct": 65.4,
+      "in_work_or_study_pct": 87.2,
+      "continuation_pct": 68.5,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 88.5
+    },
+    {
+      "outcome_id": 28,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "coventry",
+      "ukprn": "10001726",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21900,
+      "highly_skilled_pct": 61.9,
+      "in_work_or_study_pct": 89.4,
+      "continuation_pct": 79.8,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 86.4
+    },
+    {
+      "outcome_id": 27,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "coventry",
+      "ukprn": "10001726",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 25200,
+      "highly_skilled_pct": 61.8,
+      "in_work_or_study_pct": 85.0,
+      "continuation_pct": 72.2,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 81.1
+    },
+    {
+      "outcome_id": 26,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "portsmouth",
+      "ukprn": "10007155",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21500,
+      "highly_skilled_pct": 75.5,
+      "in_work_or_study_pct": 90.0,
+      "continuation_pct": 91.7,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 85.0
+    },
+    {
+      "outcome_id": 25,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "portsmouth",
+      "ukprn": "10007155",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 25900,
+      "highly_skilled_pct": 67.4,
+      "in_work_or_study_pct": 88.4,
+      "continuation_pct": 86.6,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 89.4
+    },
+    {
+      "outcome_id": 24,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "ntu",
+      "ukprn": "10004797",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23000,
+      "highly_skilled_pct": 72.0,
+      "in_work_or_study_pct": 92.9,
+      "continuation_pct": 94.3,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 92.7
+    },
+    {
+      "outcome_id": 23,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "ntu",
+      "ukprn": "10004797",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 25900,
+      "highly_skilled_pct": 73.4,
+      "in_work_or_study_pct": 88.4,
+      "continuation_pct": 90.3,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 93.0
+    },
+    {
+      "outcome_id": 22,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "sheffield",
+      "ukprn": "10007157",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23400,
+      "highly_skilled_pct": 76.9,
+      "in_work_or_study_pct": 92.8,
+      "continuation_pct": 96.1,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 92.8
+    },
+    {
+      "outcome_id": 21,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "sheffield",
+      "ukprn": "10007157",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 25600,
+      "highly_skilled_pct": 77.9,
+      "in_work_or_study_pct": 88.8,
+      "continuation_pct": 95.7,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 93.4
+    },
+    {
+      "outcome_id": 20,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "leeds",
+      "ukprn": "10007795",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 24500,
+      "highly_skilled_pct": 77.3,
+      "in_work_or_study_pct": 94.2,
+      "continuation_pct": 97.4,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 95.8
+    },
+    {
+      "outcome_id": 19,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "leeds",
+      "ukprn": "10007795",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 29200,
+      "highly_skilled_pct": 83.8,
+      "in_work_or_study_pct": 91.6,
+      "continuation_pct": 93.5,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 94.8
+    },
+    {
+      "outcome_id": 18,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "york",
+      "ukprn": "10007167",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 24500,
+      "highly_skilled_pct": 80.0,
+      "in_work_or_study_pct": 95.0,
+      "continuation_pct": 96.8,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 97.0
+    },
+    {
+      "outcome_id": 17,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "york",
+      "ukprn": "10007167",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 28500,
+      "highly_skilled_pct": 79.2,
+      "in_work_or_study_pct": 93.2,
+      "continuation_pct": 94.8,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 97.0
+    },
+    {
+      "outcome_id": 16,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "teesside",
+      "ukprn": "10007161",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21500,
+      "highly_skilled_pct": 59.6,
+      "in_work_or_study_pct": 92.5,
+      "continuation_pct": 79.1,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 81.3
+    },
+    {
+      "outcome_id": 15,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "teesside",
+      "ukprn": "10007161",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 26600,
+      "highly_skilled_pct": 75.5,
+      "in_work_or_study_pct": 89.7,
+      "continuation_pct": 80.4,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 84.6
+    },
+    {
+      "outcome_id": 14,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "northumbria",
+      "ukprn": "10001282",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 22300,
+      "highly_skilled_pct": 75.7,
+      "in_work_or_study_pct": 93.8,
+      "continuation_pct": 88.2,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 84.6
+    },
+    {
+      "outcome_id": 13,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "northumbria",
+      "ukprn": "10001282",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 25600,
+      "highly_skilled_pct": 74.9,
+      "in_work_or_study_pct": 90.5,
+      "continuation_pct": 86.1,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 85.4
+    },
+    {
+      "outcome_id": 12,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "bradford",
+      "ukprn": "10007785",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 19300,
+      "highly_skilled_pct": 59.3,
+      "in_work_or_study_pct": 89.7,
+      "continuation_pct": 92.5,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 86.7
+    },
+    {
+      "outcome_id": 11,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "bradford",
+      "ukprn": "10007785",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23000,
+      "highly_skilled_pct": 59.9,
+      "in_work_or_study_pct": 88.6,
+      "continuation_pct": 72.7,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 87.8
+    },
+    {
+      "outcome_id": 10,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "sheffield-hallam",
+      "ukprn": "10005790",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21900,
+      "highly_skilled_pct": 69.6,
+      "in_work_or_study_pct": 94.6,
+      "continuation_pct": 89.0,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 87.1
+    },
+    {
+      "outcome_id": 9,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "sheffield-hallam",
+      "ukprn": "10005790",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 24500,
+      "highly_skilled_pct": 68.8,
+      "in_work_or_study_pct": 91.8,
+      "continuation_pct": 88.0,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 86.9
+    },
+    {
+      "outcome_id": 8,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "lincoln",
+      "ukprn": "10007151",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21500,
+      "highly_skilled_pct": 71.3,
+      "in_work_or_study_pct": 92.8,
+      "continuation_pct": 92.5,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 93.0
+    },
+    {
+      "outcome_id": 7,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "lincoln",
+      "ukprn": "10007151",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 28800,
+      "highly_skilled_pct": 69.4,
+      "in_work_or_study_pct": 91.2,
+      "continuation_pct": 89.4,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 93.7
+    },
+    {
+      "outcome_id": 6,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "york-st-john",
+      "ukprn": "10007713",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 21200,
+      "highly_skilled_pct": 68.1,
+      "in_work_or_study_pct": 99.2,
+      "continuation_pct": 90.4,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 91.3
+    },
+    {
+      "outcome_id": 5,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "york-st-john",
+      "ukprn": "10007713",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23500,
+      "highly_skilled_pct": 64.7,
+      "in_work_or_study_pct": 90.5,
+      "continuation_pct": 82.9,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 81.8
+    },
+    {
+      "outcome_id": 4,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "leeds-beckett",
+      "ukprn": "10003861",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 20400,
+      "highly_skilled_pct": 69.5,
+      "in_work_or_study_pct": 91.4,
+      "continuation_pct": 93.0,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 83.8
+    },
+    {
+      "outcome_id": 3,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "leeds-beckett",
+      "ukprn": "10003861",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23700,
+      "highly_skilled_pct": 68.9,
+      "in_work_or_study_pct": 90.5,
+      "continuation_pct": 84.7,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 82.2
+    },
+    {
+      "outcome_id": 2,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "hull",
+      "ukprn": "10007149",
+      "subject_area": "Law",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 23000,
+      "highly_skilled_pct": 67.7,
+      "in_work_or_study_pct": 91.4,
+      "continuation_pct": 89.5,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 84.6
+    },
+    {
+      "outcome_id": 1,
+      "snapshot_date": "2026-12-09T16:47:31Z",
+      "institution_id": "hull",
+      "ukprn": "10007149",
+      "subject_area": "Business Management",
+      "survey_year": "OfS 2026 / LEO 2022-23",
+      "median_salary_15m_gbp": 24500,
+      "highly_skilled_pct": 71.4,
+      "in_work_or_study_pct": 86.7,
+      "continuation_pct": 92.7,
+      "first_or_21_pct": null,
+      "data_source": "ofs_b3_dfe_leo",
+      "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/",
+      "completion_pct": 93.2
+    }
+  ],
   "latest_intl_enrolments": [],
   "latest_ukvi_visa_trends": [],
   "latest_city_affordability": [
@@ -13891,7 +14404,7 @@
   ],
   "latest_research_metrics": [],
   "fabric_export": {
-    "exported_at": "2026-12-09T16:31:20Z",
+    "exported_at": "2026-12-09T16:47:32Z",
     "export_dir": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric",
     "format": "parquet",
     "tables": [
@@ -13963,9 +14476,9 @@
       },
       {
         "table": "fact_graduate_outcomes",
-        "rows": 0,
+        "rows": 32,
         "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_graduate_outcomes.parquet",
-        "size_bytes": 6547
+        "size_bytes": 10540
       },
       {
         "table": "fact_intl_enrolments",
