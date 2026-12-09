@@ -16,6 +16,7 @@ from typing import Any
 
 import extractor
 import harvester
+import sentiment_harvester
 import seo_auditor
 import storage
 
@@ -286,6 +287,263 @@ def run_intl_countries_audit(config: dict[str, Any], args: argparse.Namespace) -
             )
 
 
+def ingest_nss_csv(
+    csv_path: str,
+    config: dict[str, Any],
+    subjects: list[str] | None = None,
+) -> int:
+    """Load an official OfS / Discover Uni NSS CSV file into fact_nss_metrics (matched on UKPRN)."""
+    print(f"\n=== Loading Official OfS / Discover Uni NSS CSV: {csv_path} ===")
+    rows = sentiment_harvester.load_ofs_nss_csv(csv_path, config, subjects=subjects)
+    if not rows:
+        print("  [WARNING] No matching UKPRN / subject rows found in the provided NSS CSV.")
+        return 0
+    for rec in rows:
+        storage.save_nss_metric(rec)
+        print(
+            f"  [OfS CSV] {rec['institution_id']:18} | {rec['subject_area']:19} | "
+            f"Overall={rec['overall_positivity_pct']}% | Teaching={rec['teaching_pct']}% "
+            f"(level={rec['subject_level']}, year={rec['survey_year']})"
+        )
+    print(f"  Saved {len(rows)} official NSS record(s) to fact_nss_metrics.")
+    return len(rows)
+
+
+def run_sentiment_pulse_audit(config: dict[str, Any], args: argparse.Namespace) -> None:
+    """
+    Layer 3 (Beta): HE Applicant Sentiment & NSS Pulse across Law & Business Management
+    (or filtered via --subject / --only).
+    """
+    inst_map = {i["institution_id"]: i for i in config.get("institutions", [])}
+    only_set = {x.strip().lower() for x in args.only.split(",") if x.strip()}
+    subject_filter = (args.subject or "").strip().lower()
+
+    # Discover all configured subjects in stable order (e.g. Business Management, Law)
+    all_subjects: list[str] = []
+    for c in config.get("courses", []):
+        s = c.get("subject_area", "").strip()
+        if s and s not in all_subjects:
+            all_subjects.append(s)
+
+    target_subjects = [
+        s for s in all_subjects if not subject_filter or s.lower() == subject_filter
+    ]
+    if not target_subjects:
+        print(f"  [ERROR] No configured courses match --subject '{args.subject}'. Available: {', '.join(all_subjects)}")
+        return
+
+    # 1. Optional official OfS/Discover Uni NSS CSV ingest first
+    if args.nss_csv:
+        try:
+            ingest_nss_csv(args.nss_csv, config, subjects=target_subjects)
+        except Exception as exc:
+            print(f"  [NSS CSV ERROR] {exc}")
+
+    print(f"\n=== Layer 3 (Beta): Applicant Sentiment & NSS Pulse ({', '.join(target_subjects)}) ===")
+
+    for subj in target_subjects:
+        subj_courses = [
+            c for c in config.get("courses", [])
+            if c.get("subject_area", "").strip() == subj
+            and (not only_set or c["institution_id"].lower() in only_set)
+        ]
+        # Deduplicate institutions per subject while preserving course title context
+        seen_insts: set[str] = set()
+        print(f"\n--- Subject: {subj} ({len(subj_courses)} institution(s)) ---")
+
+        for course in subj_courses:
+            inst_id = course["institution_id"]
+            if inst_id in seen_insts:
+                continue
+            seen_insts.add(inst_id)
+            inst = inst_map.get(inst_id)
+            if not inst:
+                continue
+
+            subj_slug = subj.lower().replace(" ", "-")
+            usage_key = f"{inst_id}-{subj_slug}"
+            print(f"\n>>> [{inst['name']} × {subj}] (UKPRN: {inst.get('ukprn') or 'n/a'})")
+
+            # A. Harvest live applicant discussions (Reddit r/UniUK + TSR with graceful WAF skip)
+            harvested = sentiment_harvester.harvest_institution_sentiment(
+                inst, subj, force_refresh=args.force_refresh
+            )
+            mentions = harvested["mentions"]
+            corpus_hash = harvested["content_hash"]
+            tsr_msg = "WAF skipped" if harvested["tsr_waf_blocked"] else harvested["tsr_status"]
+            cache_tag = " [24h cache]" if harvested["reddit_from_cache"] else ""
+            print(
+                f"    [Harvest] Reddit={harvested['reddit_status']} ({len([m for m in mentions if m['source_platform'] == 'reddit'])} posts){cache_tag} | "
+                f"TSR={tsr_msg}"
+            )
+
+            # B. Hash-gated Gemini 6-aspect sentiment extraction (with Search Grounding fallback)
+            if args.skip_llm:
+                storage.save_sentiment_mentions(inst_id, subj, mentions, content_hash=corpus_hash)
+                print("    [Sentiment LLM] Skipped (--skip-llm).")
+            else:
+                use_grounded = len(mentions) < 2
+                effective_hash = (
+                    corpus_hash
+                    if not use_grounded
+                    else harvester.compute_content_hash(f"grounded::{inst_id}::{subj}")
+                )
+                cached_aspects = (
+                    None
+                    if args.force_llm
+                    else storage.get_cached_sentiment_by_hash(inst_id, subj, effective_hash)
+                )
+
+                if cached_aspects:
+                    print(f"    [Sentiment cache hit] Corpus hash unchanged ({effective_hash[:10]}) — skipping Gemini call.")
+                    storage.log_api_usage(
+                        provider="gemini",
+                        model_or_endpoint=f"{cached_aspects[0].get('llm_model') or 'cache'} (sentiment-l3)",
+                        course_key=usage_key,
+                        status="cache_hit",
+                    )
+                    if mentions:
+                        storage.save_sentiment_mentions(inst_id, subj, mentions, content_hash=effective_hash)
+                else:
+                    try:
+                        if not use_grounded:
+                            print(f"    [Gemini L3] Extracting 6-aspect sentiment from {len(mentions)} live mention(s)...")
+                            res = extractor.extract_sentiment_aspects_gemini(
+                                institution_name=inst["name"],
+                                subject_area=subj,
+                                mentions=mentions,
+                                data_source=harvested["data_source"],
+                            )
+                        else:
+                            print("    [Gemini L3 Grounded] Live forum hits sparse (<2) — running Google Search Grounding fallback...")
+                            res = extractor.extract_sentiment_grounded_gemini(
+                                institution_name=inst["name"],
+                                subject_area=subj,
+                                aliases=inst.get("search_aliases") or [inst["name"]],
+                            )
+                    except Exception as exc:
+                        print(f"    [Sentiment LLM ERROR] {exc}")
+                        res = extractor.empty_sentiment_extraction(f"LLM error: {str(exc)[:100]}")
+
+                    usage = res.get("_usage") or {}
+                    if usage:
+                        mode_tag = "sentiment-l3-grounded" if use_grounded else "sentiment-l3"
+                        storage.log_api_usage(
+                            provider="gemini",
+                            model_or_endpoint=f"{usage.get('model', '')} ({mode_tag})",
+                            course_key=usage_key,
+                            status="ok",
+                            input_tokens=usage.get("input_tokens", 0),
+                            output_tokens=usage.get("output_tokens", 0),
+                            total_tokens=usage.get("total_tokens", 0),
+                            estimated_cost_usd=usage.get("estimated_cost_usd", 0.0),
+                            latency_ms=usage.get("latency_ms", 0),
+                        )
+
+                    if mentions:
+                        storage.save_sentiment_mentions(
+                            inst_id,
+                            subj,
+                            mentions,
+                            per_mention_sentiments=res.get("per_mention_sentiments"),
+                            content_hash=effective_hash,
+                        )
+                    if res.get("llm_model"):
+                        storage.save_sentiment_aspects(inst_id, subj, res, content_hash=effective_hash)
+                        print(
+                            f"      ↳ Overall: {res.get('overall_label')} ({res.get('overall_sentiment_score')}) | "
+                            f"Source: {res.get('data_source')}"
+                        )
+
+            # C. NSS Benchmark (prefer official OfS CSV; otherwise grounded Discover Uni / NSS fallback)
+            existing_ofs = storage.get_latest_nss_metric(inst_id, subj, source_type="ofs_csv")
+            if existing_ofs:
+                print(
+                    f"    [NSS] Using official OfS CSV record: Overall={existing_ofs.get('overall_positivity_pct')}% "
+                    f"| Teaching={existing_ofs.get('teaching_pct')}% ({existing_ofs.get('survey_year')})"
+                )
+            elif not args.skip_llm:
+                existing_grounded = (
+                    None
+                    if args.force_llm
+                    else storage.get_latest_nss_metric(inst_id, subj, source_type="discover_uni_grounded")
+                )
+                if existing_grounded:
+                    print(
+                        f"    [NSS cache hit] Discover Uni grounded record already stored "
+                        f"(Overall={existing_grounded.get('overall_positivity_pct')}%) — skipping Gemini call."
+                    )
+                    storage.log_api_usage(
+                        provider="gemini",
+                        model_or_endpoint=f"{existing_grounded.get('llm_model') or 'cache'} (nss-l3)",
+                        course_key=usage_key,
+                        status="cache_hit",
+                    )
+                else:
+                    print("    [Gemini NSS Fallback] Querying Discover Uni / OfS NSS via Search Grounding...")
+                    nss_res = extractor.extract_nss_grounded_gemini(
+                        institution_name=inst["name"],
+                        subject_area=subj,
+                        ukprn=str(inst.get("ukprn") or ""),
+                        course_title=course.get("course_title", ""),
+                    )
+                    n_usage = nss_res.get("_usage") or {}
+                    if n_usage:
+                        storage.log_api_usage(
+                            provider="gemini",
+                            model_or_endpoint=f"{n_usage.get('model', '')} (nss-l3-grounded)",
+                            course_key=usage_key,
+                            status="ok",
+                            input_tokens=n_usage.get("input_tokens", 0),
+                            output_tokens=n_usage.get("output_tokens", 0),
+                            total_tokens=n_usage.get("total_tokens", 0),
+                            estimated_cost_usd=n_usage.get("estimated_cost_usd", 0.0),
+                            latency_ms=n_usage.get("latency_ms", 0),
+                        )
+                    has_any_nss = any(
+                        nss_res.get(k) is not None
+                        for k in (
+                            "overall_positivity_pct",
+                            "teaching_pct",
+                            "learning_opps_pct",
+                            "assessment_feedback_pct",
+                            "academic_support_pct",
+                            "organisation_mgmt_pct",
+                            "learning_resources_pct",
+                            "student_voice_pct",
+                        )
+                    )
+                    if has_any_nss:
+                        nss_rec = {
+                            "snapshot_date": storage.utc_now_iso(),
+                            "institution_id": inst_id,
+                            "ukprn": str(inst.get("ukprn") or ""),
+                            "subject_area": subj,
+                            **{k: v for k, v in nss_res.items() if k != "_usage"},
+                        }
+                        storage.save_nss_metric(nss_rec)
+                        print(
+                            f"      ↳ Discover Uni NSS ({nss_rec['survey_year']}, {nss_rec['subject_level']}): "
+                            f"Overall={nss_rec['overall_positivity_pct']}% | Teaching={nss_rec['teaching_pct']}%"
+                        )
+                    else:
+                        print(f"      ↳ [NSS] No verifiable Discover Uni scores returned ({nss_res.get('notes', '')}).")
+
+            time.sleep(0.8)
+
+
+def _export_and_maybe_serve(args: argparse.Namespace) -> None:
+    print("\n=== Exporting MS Fabric Star Schema & Local Dashboard ===")
+    fabric_summary = storage.export_fabric_star_schema()
+    print(f"  Format: {fabric_summary['format'].upper()} → {fabric_summary['export_dir']}")
+    for t in fabric_summary["tables"]:
+        print(f"    - {t['table']:28} | {t['rows']:4} rows | {t['size_bytes']:,} bytes")
+    dash_json = storage.export_dashboard_json(fabric_summary=fabric_summary)
+    print(f"  Dashboard data updated: {dash_json}")
+    if args.serve:
+        cmd_serve(args.port)
+
+
 def main() -> None:
     load_dotenv_simple(BASE_DIR / ".env")
 
@@ -301,6 +559,17 @@ def main() -> None:
     parser.add_argument("--skip-wayback", action="store_true", help="Skip Wayback Machine 12-month baseline fetch")
     parser.add_argument("--force-refresh", action="store_true", help="Bypass the 24h local HTML cache and re-fetch live pages")
     parser.add_argument("--intl-countries", action="store_true", help="Run Layer 2 priority international country equivalencies audit")
+    parser.add_argument(
+        "--sentiment-pulse",
+        action="store_true",
+        help="Run Layer 3 (Beta): HE Applicant Sentiment & NSS Pulse (both Law & Business Management by default, or filterable with --subject)",
+    )
+    parser.add_argument(
+        "--nss-csv",
+        type=str,
+        default="",
+        help="Path to official OfS / Discover Uni NSS CSV file (joined on UKPRN into fact_nss_metrics)",
+    )
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
     parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default 8765)")
@@ -318,15 +587,18 @@ def main() -> None:
 
     if args.intl_countries:
         run_intl_countries_audit(config, args)
-        print("\n=== Exporting MS Fabric Star Schema & Local Dashboard ===")
-        fabric_summary = storage.export_fabric_star_schema()
-        print(f"  Format: {fabric_summary['format'].upper()} → {fabric_summary['export_dir']}")
-        for t in fabric_summary["tables"]:
-            print(f"    - {t['table']:28} | {t['rows']:4} rows | {t['size_bytes']:,} bytes")
-        dash_json = storage.export_dashboard_json(fabric_summary=fabric_summary)
-        print(f"  Dashboard data updated: {dash_json}")
-        if args.serve:
-            cmd_serve(args.port)
+        _export_and_maybe_serve(args)
+        return
+
+    if args.sentiment_pulse:
+        run_sentiment_pulse_audit(config, args)
+        _export_and_maybe_serve(args)
+        return
+
+    if args.nss_csv:
+        subj_list = [args.subject.strip()] if args.subject.strip() else None
+        ingest_nss_csv(args.nss_csv, config, subjects=subj_list)
+        _export_and_maybe_serve(args)
         return
 
     if not args.export_only:

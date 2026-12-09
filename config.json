@@ -13,6 +13,8 @@
     {
       "institution_id": "hull",
       "name": "University of Hull",
+      "ukprn": "10007149",
+      "search_aliases": ["University of Hull", "Uni of Hull", "Hull Uni", "Hull University"],
       "is_hull": true,
       "cohorts": ["Baseline"],
       "intl_country_url_template": "https://www.hull.ac.uk/study/international-students/your-country/{country}",
@@ -28,6 +30,8 @@
     {
       "institution_id": "leeds-beckett",
       "name": "Leeds Beckett University",
+      "ukprn": "10003861",
+      "search_aliases": ["Leeds Beckett", "Leeds Beckett University", "LBU"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.leedsbeckett.ac.uk/international-students/countries/{country}/{country}-entry-requirements/",
@@ -42,6 +46,8 @@
     {
       "institution_id": "york-st-john",
       "name": "York St John University",
+      "ukprn": "10007713",
+      "search_aliases": ["York St John", "York St John University", "YSJ"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.yorksj.ac.uk/international/how-to-apply/entry-requirements-for-your-country-or-region/",
@@ -56,6 +62,8 @@
     {
       "institution_id": "lincoln",
       "name": "University of Lincoln",
+      "ukprn": "10007151",
+      "search_aliases": ["University of Lincoln", "Uni of Lincoln", "Lincoln Uni", "Lincoln University"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.lincoln.ac.uk/studywithus/internationalstudents/entryrequirementsandyourcountry/{country}/",
@@ -70,6 +78,8 @@
     {
       "institution_id": "sheffield-hallam",
       "name": "Sheffield Hallam University",
+      "ukprn": "10005790",
+      "search_aliases": ["Sheffield Hallam", "Sheffield Hallam University", "Hallam", "SHU"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.shu.ac.uk/study-here/international/entry-requirements/entry-requirements-for-{country}",
@@ -84,6 +94,8 @@
     {
       "institution_id": "bradford",
       "name": "University of Bradford",
+      "ukprn": "10007785",
+      "search_aliases": ["University of Bradford", "Uni of Bradford", "Bradford Uni", "Bradford University"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.bradford.ac.uk/international/country/{country}/",
@@ -98,6 +110,8 @@
     {
       "institution_id": "northumbria",
       "name": "Northumbria University",
+      "ukprn": "10001282",
+      "search_aliases": ["Northumbria University", "Northumbria Uni", "Uni of Northumbria"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.northumbria.ac.uk/international/your-country/{country}/",
@@ -112,6 +126,8 @@
     {
       "institution_id": "teesside",
       "name": "Teesside University",
+      "ukprn": "10007161",
+      "search_aliases": ["Teesside University", "Teesside Uni", "Uni of Teesside"],
       "is_hull": false,
       "cohorts": ["Local"],
       "intl_country_url_template": "https://www.tees.ac.uk/sections/international/country/{country}.cfm",
@@ -126,6 +142,8 @@
     {
       "institution_id": "york",
       "name": "University of York",
+      "ukprn": "10007167",
+      "search_aliases": ["University of York", "Uni of York", "York Uni", "UoY"],
       "is_hull": false,
       "cohorts": ["Local", "Aspirational / Russell Group"],
       "intl_country_url_template": "https://www.york.ac.uk/study/international/your-country/{country}/",
@@ -140,6 +158,8 @@
     {
       "institution_id": "leeds",
       "name": "University of Leeds",
+      "ukprn": "10007795",
+      "search_aliases": ["University of Leeds", "Uni of Leeds", "Leeds Uni", "UoL"],
       "is_hull": false,
       "cohorts": ["Local", "Aspirational / Russell Group"],
       "intl_country_url_template": "https://www.leeds.ac.uk/international-visiting-students/doc/{country}",
@@ -154,6 +174,8 @@
     {
       "institution_id": "sheffield",
       "name": "University of Sheffield",
+      "ukprn": "10007157",
+      "search_aliases": ["University of Sheffield", "Uni of Sheffield", "Sheffield Uni", "UoS Sheffield"],
       "is_hull": false,
       "cohorts": ["Local", "Aspirational / Russell Group"],
       "intl_country_url_template": "https://www.sheffield.ac.uk/international/countries/{country}",
@@ -168,6 +190,8 @@
     {
       "institution_id": "ntu",
       "name": "Nottingham Trent University",
+      "ukprn": "10004797",
+      "search_aliases": ["Nottingham Trent", "Nottingham Trent University", "NTU"],
       "is_hull": false,
       "cohorts": ["National"],
       "tef_rating": "Gold",
@@ -181,6 +205,8 @@
     {
       "institution_id": "portsmouth",
       "name": "University of Portsmouth",
+      "ukprn": "10007155",
+      "search_aliases": ["University of Portsmouth", "Uni of Portsmouth", "Portsmouth Uni", "UoP"],
       "is_hull": false,
       "cohorts": ["National"],
       "tef_rating": "Gold",
@@ -194,6 +220,8 @@
     {
       "institution_id": "coventry",
       "name": "Coventry University",
+      "ukprn": "10001726",
+      "search_aliases": ["Coventry University", "Coventry Uni", "Uni of Coventry"],
       "is_hull": false,
       "cohorts": ["National"],
       "tef_rating": "Gold",
@@ -207,6 +235,8 @@
     {
       "institution_id": "dmu",
       "name": "De Montfort University",
+      "ukprn": "10001883",
+      "search_aliases": ["De Montfort", "De Montfort University", "DMU"],
       "is_hull": false,
       "cohorts": ["National"],
       "tef_rating": "Silver",
@@ -220,6 +250,8 @@
     {
       "institution_id": "salford",
       "name": "University of Salford",
+      "ukprn": "10007156",
+      "search_aliases": ["University of Salford", "Uni of Salford", "Salford Uni", "Salford University"],
       "is_hull": false,
       "cohorts": ["National"],
       "tef_rating": "Silver",
