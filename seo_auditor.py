@@ -8,10 +8,12 @@ from __future__ import annotations
 import os
 import time
 from typing import Any
+from urllib.parse import urlparse
 
 import requests
 
 PSI_ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
+CRUX_ENDPOINT = "https://chromeuxreport.googleapis.com/v1/records:queryRecord"
 
 
 def _score_100(categories: dict[str, Any], key: str) -> int | None:
@@ -26,6 +28,110 @@ def _audit_num(audits: dict[str, Any], key: str) -> float | None:
     if val is None:
         return None
     return round(float(val), 3)
+
+
+def _normalise_crux_form_factor(form_factor: str) -> str:
+    ff = (form_factor or "PHONE").strip().upper()
+    if ff in ("MOBILE", "PHONE"):
+        return "PHONE"
+    if ff in ("DESKTOP", "PC"):
+        return "DESKTOP"
+    if ff == "TABLET":
+        return "TABLET"
+    return "PHONE"
+
+
+def _extract_crux_p75(metrics: dict[str, Any], key: str, as_float: bool = False) -> float | None:
+    raw = ((metrics.get(key) or {}).get("percentiles") or {}).get("p75")
+    if raw is None or raw == "":
+        return None
+    try:
+        val = float(raw)
+        return round(val, 3) if as_float else round(val, 1)
+    except (TypeError, ValueError):
+        return None
+
+
+def fetch_crux_metrics(
+    url: str,
+    form_factor: str = "PHONE",
+    timeout: int = 20,
+) -> dict[str, Any]:
+    """
+    Query Google Chrome UX Report (CrUX) API for 28-day real-user Core Web Vitals
+    (p75 LCP, p75 INP, p75 CLS) using PAGESPEED_API_KEY.
+    Attempts exact URL lookup first; on HTTP 404 (insufficient traffic), falls back
+    to the university's origin and sets crux_scope='origin' (else 'url' or 'none').
+    """
+    empty: dict[str, Any] = {
+        "crux_lcp_p75_ms": None,
+        "crux_inp_p75_ms": None,
+        "crux_cls_p75": None,
+        "crux_scope": "none",
+        "crux_status": "skipped_no_key",
+        "latency_ms": 0,
+    }
+    api_key = os.getenv("PAGESPEED_API_KEY", "").strip()
+    if not api_key:
+        return empty
+
+    ff = _normalise_crux_form_factor(form_factor)
+    parsed = urlparse(url)
+    origin = f"{parsed.scheme}://{parsed.netloc}" if parsed.scheme and parsed.netloc else ""
+
+    attempts: list[tuple[str, dict[str, Any]]] = [
+        ("url", {"url": url, "formFactor": ff}),
+    ]
+    if origin:
+        attempts.append(("origin", {"origin": origin, "formFactor": ff}))
+
+    t0 = time.monotonic()
+    last_status = "not_found"
+    for scope, body in attempts:
+        try:
+            resp = requests.post(
+                CRUX_ENDPOINT,
+                params={"key": api_key},
+                json=body,
+                headers={"Content-Type": "application/json"},
+                timeout=timeout,
+            )
+            latency_ms = int((time.monotonic() - t0) * 1000)
+            if resp.status_code == 404:
+                last_status = "not_found"
+                continue
+            if resp.status_code == 429:
+                return {**empty, "crux_status": "rate_limited", "latency_ms": latency_ms}
+            if resp.status_code != 200:
+                last_status = f"http_{resp.status_code}"
+                continue
+
+            record = (resp.json() or {}).get("record") or {}
+            metrics = record.get("metrics") or {}
+            lcp = _extract_crux_p75(metrics, "largest_contentful_paint", as_float=False)
+            inp = _extract_crux_p75(metrics, "interaction_to_next_paint", as_float=False)
+            cls = _extract_crux_p75(metrics, "cumulative_layout_shift", as_float=True)
+
+            if lcp is None and inp is None and cls is None:
+                last_status = "empty_record"
+                continue
+
+            return {
+                "crux_lcp_p75_ms": lcp,
+                "crux_inp_p75_ms": inp,
+                "crux_cls_p75": cls,
+                "crux_scope": scope,
+                "crux_status": "ok",
+                "latency_ms": latency_ms,
+            }
+        except Exception as exc:
+            last_status = f"error: {str(exc)[:80]}"
+
+    return {
+        **empty,
+        "crux_status": last_status,
+        "latency_ms": int((time.monotonic() - t0) * 1000),
+    }
 
 
 def run_pagespeed_audit(url: str, strategy: str = "mobile", timeout: int = 90) -> dict[str, Any]:

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:11:45Z",
+  "generated_at": "2026-12-09T16:31:20Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -15,7 +15,10 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Kingston upon Hull",
+      "ons_area_code": "E06000010",
+      "ror_id": "https://ror.org/04nkhwh30",
       "cohorts": [
         "Baseline"
       ],
@@ -40,7 +43,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Leeds",
+      "ons_area_code": "E08000035",
+      "ror_id": "https://ror.org/02xsh5r57",
       "cohorts": [
         "Local"
       ],
@@ -64,7 +70,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "York",
+      "ons_area_code": "E06000014",
+      "ror_id": "https://ror.org/00z5fkj61",
       "cohorts": [
         "Local"
       ],
@@ -88,7 +97,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Lincoln",
+      "ons_area_code": "E07000138",
+      "ror_id": "https://ror.org/03yeq9x20",
       "cohorts": [
         "Local"
       ],
@@ -113,7 +125,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Sheffield",
+      "ons_area_code": "E08000039",
+      "ror_id": "https://ror.org/019wt1929",
       "cohorts": [
         "Local"
       ],
@@ -138,7 +153,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Bradford",
+      "ons_area_code": "E08000032",
+      "ror_id": "https://ror.org/00vs8d940",
       "cohorts": [
         "Local"
       ],
@@ -163,7 +181,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Newcastle upon Tyne",
+      "ons_area_code": "E08000021",
+      "ror_id": "https://ror.org/049e6bc10",
       "cohorts": [
         "Local"
       ],
@@ -187,7 +208,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Middlesbrough",
+      "ons_area_code": "E06000002",
+      "ror_id": "https://ror.org/03z28gk75",
       "cohorts": [
         "Local"
       ],
@@ -211,7 +235,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "York",
+      "ons_area_code": "E06000014",
+      "ror_id": "https://ror.org/04m01e293",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -237,7 +264,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Leeds",
+      "ons_area_code": "E08000035",
+      "ror_id": "https://ror.org/024mrxd33",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -263,7 +293,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Sheffield",
+      "ons_area_code": "E08000039",
+      "ror_id": "https://ror.org/05krs5044",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -289,7 +322,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Nottingham",
+      "ons_area_code": "E06000018",
+      "ror_id": "https://ror.org/04xyxjd90",
       "cohorts": [
         "National"
       ],
@@ -313,7 +349,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Portsmouth",
+      "ons_area_code": "E06000044",
+      "ror_id": "https://ror.org/03ykbk197",
       "cohorts": [
         "National"
       ],
@@ -338,7 +377,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Coventry",
+      "ons_area_code": "E08000026",
+      "ror_id": "https://ror.org/01tgmhj36",
       "cohorts": [
         "National"
       ],
@@ -362,7 +404,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Leicester",
+      "ons_area_code": "E06000016",
+      "ror_id": "https://ror.org/0312pnr83",
       "cohorts": [
         "National"
       ],
@@ -386,7 +431,10 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
+      "city": "Salford",
+      "ons_area_code": "E08000006",
+      "ror_id": "https://ror.org/01tmqtf75",
       "cohorts": [
         "National"
       ],
@@ -410,7 +458,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -426,7 +474,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -442,7 +490,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -458,7 +506,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -475,7 +523,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -492,7 +540,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -509,7 +557,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -525,7 +573,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": []
     },
     {
@@ -539,7 +587,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": []
     },
     {
@@ -553,7 +601,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": []
     },
     {
@@ -567,7 +615,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -583,7 +631,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -599,7 +647,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -616,7 +664,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -633,7 +681,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -650,7 +698,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -666,7 +714,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -682,7 +730,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -698,7 +746,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": []
     },
     {
@@ -712,7 +760,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": []
     },
     {
@@ -726,7 +774,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": []
     },
     {
@@ -740,7 +788,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -757,7 +805,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -774,7 +822,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -791,7 +839,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -808,7 +856,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-09T16:03:22Z",
+      "updated_at": "2026-12-09T16:31:07Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -13628,7 +13676,329 @@
       "llm_model": ""
     }
   ],
-  "fabric_export": {},
+  "latest_graduate_outcomes": [],
+  "latest_intl_enrolments": [],
+  "latest_ukvi_visa_trends": [],
+  "latest_city_affordability": [
+    {
+      "affordability_id": 16,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "salford",
+      "city": "Salford",
+      "ons_area_code": "E08000006",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1177,
+      "one_bed_rent_gbp": 891,
+      "rent_yoy_pct": 3.0,
+      "affordability_rank_in_cohort": 12,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 15,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "dmu",
+      "city": "Leicester",
+      "ons_area_code": "E06000016",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1020,
+      "one_bed_rent_gbp": 713,
+      "rent_yoy_pct": 0.4,
+      "affordability_rank_in_cohort": 8,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 14,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "coventry",
+      "city": "Coventry",
+      "ons_area_code": "E08000026",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1023,
+      "one_bed_rent_gbp": 760,
+      "rent_yoy_pct": 2.0,
+      "affordability_rank_in_cohort": 9,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 13,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "portsmouth",
+      "city": "Portsmouth",
+      "ons_area_code": "E06000044",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1385,
+      "one_bed_rent_gbp": 910,
+      "rent_yoy_pct": 3.7,
+      "affordability_rank_in_cohort": 16,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 12,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "ntu",
+      "city": "Nottingham",
+      "ons_area_code": "E06000018",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1017,
+      "one_bed_rent_gbp": 736,
+      "rent_yoy_pct": 1.6,
+      "affordability_rank_in_cohort": 7,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 11,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "sheffield",
+      "city": "Sheffield",
+      "ons_area_code": "E08000039",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 940,
+      "one_bed_rent_gbp": 694,
+      "rent_yoy_pct": 3.6,
+      "affordability_rank_in_cohort": 4,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 10,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "leeds",
+      "city": "Leeds",
+      "ons_area_code": "E08000035",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1149,
+      "one_bed_rent_gbp": 784,
+      "rent_yoy_pct": 4.1,
+      "affordability_rank_in_cohort": 10,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 9,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "york",
+      "city": "York",
+      "ons_area_code": "E06000014",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1209,
+      "one_bed_rent_gbp": 881,
+      "rent_yoy_pct": 6.7,
+      "affordability_rank_in_cohort": 13,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 8,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "teesside",
+      "city": "Middlesbrough",
+      "ons_area_code": "E06000002",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 698,
+      "one_bed_rent_gbp": 497,
+      "rent_yoy_pct": 3.5,
+      "affordability_rank_in_cohort": 2,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 7,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "northumbria",
+      "city": "Newcastle upon Tyne",
+      "ons_area_code": "E08000021",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1225,
+      "one_bed_rent_gbp": 819,
+      "rent_yoy_pct": 6.1,
+      "affordability_rank_in_cohort": 15,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 6,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "bradford",
+      "city": "Bradford",
+      "ons_area_code": "E08000032",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 743,
+      "one_bed_rent_gbp": 547,
+      "rent_yoy_pct": 2.3,
+      "affordability_rank_in_cohort": 3,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 5,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "sheffield-hallam",
+      "city": "Sheffield",
+      "ons_area_code": "E08000039",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 940,
+      "one_bed_rent_gbp": 694,
+      "rent_yoy_pct": 3.6,
+      "affordability_rank_in_cohort": 4,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 4,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "lincoln",
+      "city": "Lincoln",
+      "ons_area_code": "E07000138",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 952,
+      "one_bed_rent_gbp": 665,
+      "rent_yoy_pct": 3.2,
+      "affordability_rank_in_cohort": 6,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 3,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "york-st-john",
+      "city": "York",
+      "ons_area_code": "E06000014",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1209,
+      "one_bed_rent_gbp": 881,
+      "rent_yoy_pct": 6.7,
+      "affordability_rank_in_cohort": 13,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 2,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "leeds-beckett",
+      "city": "Leeds",
+      "ons_area_code": "E08000035",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 1149,
+      "one_bed_rent_gbp": 784,
+      "rent_yoy_pct": 4.1,
+      "affordability_rank_in_cohort": 10,
+      "data_source": "ons_pipr_xlsx"
+    },
+    {
+      "affordability_id": 1,
+      "snapshot_date": "2026-12-09T16:31:19Z",
+      "institution_id": "hull",
+      "city": "Kingston upon Hull",
+      "ons_area_code": "E06000010",
+      "reference_period": "2026-10",
+      "median_monthly_rent_gbp": 697,
+      "one_bed_rent_gbp": 501,
+      "rent_yoy_pct": 6.9,
+      "affordability_rank_in_cohort": 1,
+      "data_source": "ons_pipr_xlsx"
+    }
+  ],
+  "latest_research_metrics": [],
+  "fabric_export": {
+    "exported_at": "2026-12-09T16:31:20Z",
+    "export_dir": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric",
+    "format": "parquet",
+    "tables": [
+      {
+        "table": "dim_institutions",
+        "rows": 16,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/dim_institutions.parquet",
+        "size_bytes": 12300
+      },
+      {
+        "table": "bridge_institution_cohorts",
+        "rows": 19,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/bridge_institution_cohorts.parquet",
+        "size_bytes": 2059
+      },
+      {
+        "table": "bridge_course_cohorts",
+        "rows": 31,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/bridge_course_cohorts.parquet",
+        "size_bytes": 2126
+      },
+      {
+        "table": "dim_courses",
+        "rows": 26,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/dim_courses.parquet",
+        "size_bytes": 8279
+      },
+      {
+        "table": "fact_course_snapshots",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_course_snapshots.parquet",
+        "size_bytes": 19151
+      },
+      {
+        "table": "fact_course_changes",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_course_changes.parquet",
+        "size_bytes": 5030
+      },
+      {
+        "table": "fact_web_seo_metrics",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_web_seo_metrics.parquet",
+        "size_bytes": 15948
+      },
+      {
+        "table": "fact_intl_country_reqs",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_intl_country_reqs.parquet",
+        "size_bytes": 7692
+      },
+      {
+        "table": "fact_sentiment_mentions",
+        "rows": 94,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_sentiment_mentions.parquet",
+        "size_bytes": 26734
+      },
+      {
+        "table": "fact_sentiment_aspects",
+        "rows": 156,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_sentiment_aspects.parquet",
+        "size_bytes": 47925
+      },
+      {
+        "table": "fact_nss_metrics",
+        "rows": 32,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_nss_metrics.parquet",
+        "size_bytes": 16881
+      },
+      {
+        "table": "fact_graduate_outcomes",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_graduate_outcomes.parquet",
+        "size_bytes": 6547
+      },
+      {
+        "table": "fact_intl_enrolments",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_intl_enrolments.parquet",
+        "size_bytes": 5046
+      },
+      {
+        "table": "fact_ukvi_visa_trends",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_ukvi_visa_trends.parquet",
+        "size_bytes": 3705
+      },
+      {
+        "table": "fact_city_affordability",
+        "rows": 16,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_city_affordability.parquet",
+        "size_bytes": 8109
+      },
+      {
+        "table": "fact_research_metrics",
+        "rows": 0,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_research_metrics.parquet",
+        "size_bytes": 5717
+      },
+      {
+        "table": "fact_api_usage",
+        "rows": 26,
+        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_api_usage.parquet",
+        "size_bytes": 8558
+      }
+    ]
+  },
   "api_usage": {
     "gemini_total_calls": 26,
     "gemini_calls_today": 26,

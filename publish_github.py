@@ -30,6 +30,7 @@ PUBLISH_FILES = [
     "run_audit.py",
     "harvester.py",
     "sentiment_harvester.py",
+    "open_data_ingester.py",
     "extractor.py",
     "seo_auditor.py",
     "storage.py",
