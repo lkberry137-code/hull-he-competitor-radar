@@ -723,11 +723,12 @@ def extract_sentiment_aspects_gemini(
     }
 
     last_err = ""
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     for m in candidate_models:
-        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
         t0 = time.monotonic()
         try:
-            resp = requests.post(endpoint, json=payload, timeout=50)
+            resp = requests.post(endpoint, headers=headers, json=payload, timeout=50)
         except Exception as exc:
             last_err = f"{m}: {exc}"
             continue
@@ -798,11 +799,12 @@ def extract_sentiment_grounded_gemini(
         "generationConfig": {"temperature": 0.1},
     }
 
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     for m in candidate_models:
-        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
         t0 = time.monotonic()
         try:
-            resp = requests.post(endpoint, json=payload, timeout=55)
+            resp = requests.post(endpoint, headers=headers, json=payload, timeout=55)
         except Exception:
             continue
         latency_ms = int((time.monotonic() - t0) * 1000)
@@ -902,11 +904,12 @@ def extract_nss_grounded_gemini(
         "generationConfig": {"temperature": 0.1},
     }
 
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
     for m in candidate_models:
-        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
         t0 = time.monotonic()
         try:
-            resp = requests.post(endpoint, json=payload, timeout=50)
+            resp = requests.post(endpoint, headers=headers, json=payload, timeout=50)
         except Exception:
             continue
         latency_ms = int((time.monotonic() - t0) * 1000)

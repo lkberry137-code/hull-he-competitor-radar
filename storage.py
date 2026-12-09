@@ -1283,6 +1283,31 @@ def export_dashboard_json(
                 nss_seen.add(pair)
                 latest_nss_rows.append(nr)
 
+        # Preserve prior exported Layer 1/2/3 sections if running in a fresh DB (e.g. sentiment-only cloud run)
+        docs_dir = BASE_DIR / "docs"
+        existing_payload: dict[str, Any] = {}
+        existing_json_path = docs_dir / "data.json"
+        if existing_json_path.exists():
+            try:
+                existing_payload = json.loads(existing_json_path.read_text(encoding="utf-8"))
+            except Exception:
+                existing_payload = {}
+
+        if not latest_snapshots and existing_payload.get("latest_snapshots"):
+            latest_snapshots = existing_payload["latest_snapshots"]
+        if not changes and existing_payload.get("changes"):
+            changes = existing_payload["changes"]
+        if not any(latest_seo.values()) and existing_payload.get("latest_seo"):
+            latest_seo = existing_payload["latest_seo"]
+        if not intl_rows and existing_payload.get("latest_intl_reqs"):
+            intl_rows = existing_payload["latest_intl_reqs"]
+        if not sentiment_aspect_rows and existing_payload.get("latest_sentiment_aspects"):
+            sentiment_aspect_rows = existing_payload["latest_sentiment_aspects"]
+        if not sentiment_mention_rows and existing_payload.get("latest_sentiment_mentions"):
+            sentiment_mention_rows = existing_payload["latest_sentiment_mentions"]
+        if not latest_nss_rows and existing_payload.get("latest_nss_metrics"):
+            latest_nss_rows = existing_payload["latest_nss_metrics"]
+
         payload = {
             "generated_at": utc_now_iso(),
             "institutions": institutions,
@@ -1300,7 +1325,6 @@ def export_dashboard_json(
         json_text = json.dumps(payload, indent=2, ensure_ascii=False)
         output_path.write_text(json_text, encoding="utf-8")
         # Also mirror into docs/ for GitHub Pages publishing
-        docs_dir = BASE_DIR / "docs"
         docs_dir.mkdir(parents=True, exist_ok=True)
         (docs_dir / "data.json").write_text(json_text, encoding="utf-8")
         dash_html = BASE_DIR / "dashboard" / "index.html"
