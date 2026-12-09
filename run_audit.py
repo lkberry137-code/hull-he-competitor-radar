@@ -16,6 +16,7 @@ from typing import Any
 
 import extractor
 import harvester
+import open_data_ingester
 import sentiment_harvester
 import seo_auditor
 import storage
@@ -532,6 +533,134 @@ def run_sentiment_pulse_audit(config: dict[str, Any], args: argparse.Namespace) 
             time.sleep(0.8)
 
 
+def run_open_data_enrichment(config: dict[str, Any], args: argparse.Namespace) -> None:
+    """
+    Phase 2: Open Data Enrichment runner covering Workstreams 2A, 2C, and 2D
+    for both Business Management and Law (filterable with --subject and --only).
+    """
+    only_set = {x.strip().lower() for x in (args.only or "").split(",") if x.strip()}
+    if (args.subject or "").strip():
+        target_subjects = [args.subject.strip()]
+    else:
+        target_subjects = ["Business Management", "Law"]
+
+    run_all = bool(getattr(args, "open_data", False))
+
+    # 2A — Graduate Outcomes & Continuation (Discover Uni / OfS CSV or grounded fallback)
+    outcomes_csv = getattr(args, "outcomes_csv", "") or ""
+    if outcomes_csv or run_all:
+        print(f"\n=== Phase 2A: Graduate Outcomes & Continuation ({', '.join(target_subjects)}) ===")
+        rows, usage_events = open_data_ingester.ingest_graduate_outcomes(
+            config,
+            csv_path=outcomes_csv or None,
+            subjects=target_subjects,
+            only_inst_ids=only_set or None,
+            skip_llm=bool(args.skip_llm),
+        )
+        for u in usage_events:
+            storage.log_api_usage(
+                provider="gemini",
+                model_or_endpoint=f"{u.get('model', '')} (outcomes-grounded)",
+                course_key=u.get("course_key", ""),
+                status="ok",
+                input_tokens=u.get("input_tokens", 0),
+                output_tokens=u.get("output_tokens", 0),
+                total_tokens=u.get("total_tokens", 0),
+                estimated_cost_usd=u.get("estimated_cost_usd", 0.0),
+                latency_ms=u.get("latency_ms", 0),
+            )
+        for rec in rows:
+            storage.save_graduate_outcome(rec)
+            print(
+                f"  [Outcomes] {rec['institution_id']:18} | {rec['subject_area']:19} | "
+                f"Salary=£{rec.get('median_salary_15m_gbp') or '—'} | "
+                f"Skilled={rec.get('highly_skilled_pct')}% | Cont={rec.get('continuation_pct')}% ({rec['data_source']})"
+            )
+        if not rows:
+            print("  [Outcomes] No local Discover Uni CSV found and LLM fallback skipped/returned no rows.")
+
+    # 2C — HESA Domicile Enrolments
+    hesa_csv = getattr(args, "hesa_csv", "") or ""
+    if hesa_csv or (run_all and open_data_ingester.DEFAULT_HESA_CSV.exists()):
+        src = hesa_csv or str(open_data_ingester.DEFAULT_HESA_CSV)
+        print(f"\n=== Phase 2C: HESA Domicile Enrolments ({src}) ===")
+        enrol_rows = open_data_ingester.load_hesa_domicile_csv(src, config)
+        if only_set:
+            enrol_rows = [r for r in enrol_rows if r["institution_id"].lower() in only_set]
+        saved = storage.save_intl_enrolments(enrol_rows)
+        print(f"  [HESA] Saved {saved} institution x market enrolment record(s).")
+
+    # 2C — Home Office UKVI Visa Trends
+    ukvi_csv = getattr(args, "ukvi_csv", "") or ""
+    if ukvi_csv or (run_all and open_data_ingester.DEFAULT_UKVI_CSV.exists()):
+        src = ukvi_csv or str(open_data_ingester.DEFAULT_UKVI_CSV)
+        print(f"\n=== Phase 2C: Home Office UKVI Student Visa Trends ({src}) ===")
+        visa_rows = open_data_ingester.load_ukvi_visas_csv(src, config)
+        saved = storage.save_ukvi_visa_trends(visa_rows)
+        print(f"  [UKVI] Saved {saved} quarterly student visa trend record(s).")
+
+    # 2D — ONS City Cost of Living / Private Rents (PIPR)
+    ons_csv = getattr(args, "ons_csv", "") or ""
+    if ons_csv or run_all:
+        print("\n=== Phase 2D: ONS City Cost of Living (Private Rents / PIPR) ===")
+        try:
+            if ons_csv:
+                aff_rows = open_data_ingester.load_ons_rents_file(ons_csv, config)
+            elif open_data_ingester.DEFAULT_ONS_CSV.exists():
+                aff_rows = open_data_ingester.load_ons_rents_file(open_data_ingester.DEFAULT_ONS_CSV, config)
+            else:
+                aff_rows = open_data_ingester.fetch_ons_rents_live(config, force_refresh=args.force_refresh)
+            if only_set:
+                aff_rows = [r for r in aff_rows if r["institution_id"].lower() in only_set]
+            saved = storage.save_city_affordability(aff_rows)
+            for ar in sorted(aff_rows, key=lambda x: x.get("affordability_rank_in_cohort") or 99):
+                print(
+                    f"  [ONS] #{ar.get('affordability_rank_in_cohort') or '—':<2} | {ar['institution_id']:18} | "
+                    f"{ar['city']:20} | Median=£{ar.get('median_monthly_rent_gbp')}/mo | "
+                    f"1-Bed=£{ar.get('one_bed_rent_gbp')}/mo | YoY={ar.get('rent_yoy_pct')}% ({ar.get('reference_period')})"
+                )
+            print(f"  [ONS] Saved {saved} city affordability record(s).")
+        except Exception as exc:
+            print(f"  [ONS WARNING] Could not load ONS rental data: {exc}")
+
+    # 2D — OpenAlex Live Research Momentum
+    if run_all or getattr(args, "research_pulse", False):
+        print(f"\n=== Phase 2D: OpenAlex Research Momentum ({', '.join(target_subjects)}) ===")
+        inst_map = {i["institution_id"]: i for i in config["institutions"]}
+        pairs: list[tuple[str, str]] = []
+        seen_pairs: set[tuple[str, str]] = set()
+        for c in config["courses"]:
+            iid = c["institution_id"]
+            subj = c.get("subject_area", "")
+            if subj not in target_subjects:
+                continue
+            if only_set and iid.lower() not in only_set:
+                continue
+            if (iid, subj) not in seen_pairs:
+                seen_pairs.add((iid, subj))
+                pairs.append((iid, subj))
+
+        saved_res = 0
+        for iid, subj in pairs:
+            inst = inst_map[iid]
+            res = open_data_ingester.fetch_openalex_research_metrics(
+                inst, subj, window_years=3, force_refresh=args.force_refresh
+            )
+            if res.get("status") == "ok":
+                storage.save_research_metric(res)
+                saved_res += 1
+                cache_tag = "cache" if res.get("from_cache") else "live"
+                print(
+                    f"  [OpenAlex:{cache_tag}] {iid:18} | {subj:19} | "
+                    f"Works={res['works_count_3yr']} | Cites/Work={res['citations_per_work']} | OA={res.get('open_access_pct')}%"
+                )
+            else:
+                print(f"  [OpenAlex:{res.get('status')}] {iid:18} | {subj:19} | {res.get('note', '')}")
+            if not res.get("from_cache"):
+                time.sleep(0.25)
+        print(f"  [OpenAlex] Saved {saved_res} research momentum record(s).")
+
+
 def _export_and_maybe_serve(args: argparse.Namespace) -> None:
     print("\n=== Exporting MS Fabric Star Schema & Local Dashboard ===")
     fabric_summary = storage.export_fabric_star_schema()
@@ -570,6 +699,16 @@ def main() -> None:
         default="",
         help="Path to official OfS / Discover Uni NSS CSV file (joined on UKPRN into fact_nss_metrics)",
     )
+    parser.add_argument(
+        "--open-data",
+        action="store_true",
+        help="Run Phase 2 Open Data Enrichment (Discover Uni Outcomes, HESA, UKVI, ONS Rents, OpenAlex Research)",
+    )
+    parser.add_argument("--outcomes-csv", type=str, default="", help="Path to Discover Uni / OfS Graduate Outcomes CSV")
+    parser.add_argument("--hesa-csv", type=str, default="", help="Path to HESA provider-by-domicile enrolments CSV")
+    parser.add_argument("--ukvi-csv", type=str, default="", help="Path to Home Office UKVI quarterly student visas CSV")
+    parser.add_argument("--ons-csv", type=str, default="", help="Path to ONS Private Rental Market / PIPR CSV or XLSX")
+    parser.add_argument("--research-pulse", action="store_true", help="Run OpenAlex 3-year Research Momentum benchmark standalone")
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
     parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default 8765)")
@@ -598,6 +737,20 @@ def main() -> None:
     if args.nss_csv:
         subj_list = [args.subject.strip()] if args.subject.strip() else None
         ingest_nss_csv(args.nss_csv, config, subjects=subj_list)
+        _export_and_maybe_serve(args)
+        return
+
+    if any(
+        [
+            args.open_data,
+            args.outcomes_csv,
+            args.hesa_csv,
+            args.ukvi_csv,
+            args.ons_csv,
+            args.research_pulse,
+        ]
+    ):
+        run_open_data_enrichment(config, args)
         _export_and_maybe_serve(args)
         return
 
@@ -749,7 +902,7 @@ def main() -> None:
                     else:
                         print("    [Wayback] No usable 12-month snapshot found.")
 
-            # 5. Web, Accessibility & SEO Benchmarking (Mobile + Desktop)
+            # 5. Web, Accessibility & SEO Benchmarking (Mobile + Desktop: Lighthouse Lab + CrUX Real-User Field)
             if not args.skip_seo:
                 for device in ("mobile", "desktop"):
                     print(f"    [PageSpeed] Auditing {device}...")
@@ -761,10 +914,22 @@ def main() -> None:
                         status=psi.get("psi_status", "ok"),
                         latency_ms=psi.get("latency_ms", 0),
                     )
+                    ff = "PHONE" if device == "mobile" else "DESKTOP"
+                    crux = seo_auditor.fetch_crux_metrics(resolved_url, form_factor=ff)
+                    if crux.get("crux_status") != "skipped_no_key":
+                        storage.log_api_usage(
+                            provider="crux",
+                            model_or_endpoint=f"crux-{ff.lower()}",
+                            course_key=ck,
+                            status=crux.get("crux_status", "ok"),
+                            latency_ms=crux.get("latency_ms", 0),
+                        )
                     print(
                         f"      ↳ {device}: Perf={psi.get('perf_score')} | "
                         f"A11y={psi.get('accessibility_score')} | "
-                        f"SEO={psi.get('seo_score')} | status={psi.get('psi_status')}"
+                        f"SEO={psi.get('seo_score')} | "
+                        f"CrUX({crux.get('crux_scope')}) LCP={crux.get('crux_lcp_p75_ms')}ms | "
+                        f"status={psi.get('psi_status')}"
                     )
                     time.sleep(1.0)
 
@@ -780,6 +945,10 @@ def main() -> None:
                         "lcp_ms": psi.get("lcp_ms"),
                         "cls": psi.get("cls"),
                         "inp_ms": psi.get("inp_ms"),
+                        "crux_lcp_p75_ms": crux.get("crux_lcp_p75_ms"),
+                        "crux_inp_p75_ms": crux.get("crux_inp_p75_ms"),
+                        "crux_cls_p75": crux.get("crux_cls_p75"),
+                        "crux_scope": crux.get("crux_scope"),
                         **seo_dom,
                         "psi_status": psi.get("psi_status", "ok"),
                     }

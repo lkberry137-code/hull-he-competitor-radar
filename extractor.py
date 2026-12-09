@@ -992,4 +992,140 @@ def extract_nss_grounded_gemini(
     return empty
 
 
+GRADUATE_OUTCOMES_GROUNDED_PROMPT = """You are a UK Higher Education official-data analyst.
+Use Google Search to look up the most recent published Discover Uni / HESA Graduate Outcomes & OfS Continuation figures for the specified UK university (UKPRN provided) and undergraduate subject area.
+
+STRICT RULES:
+1. Return ONLY verified official figures found in Discover Uni (discoveruni.gov.uk), Office for Students (officeforstudents.org.uk), or HESA Graduate Outcomes search results. NEVER invent or guess numbers — return null for any metric you cannot verify.
+2. `median_salary_15m_gbp` must be an integer in GBP (e.g. 26000) or null.
+3. Percentage metrics (`highly_skilled_pct`, `in_work_or_study_pct`, `continuation_pct`, `first_or_21_pct`) must be numeric 0-100 or null.
+4. Return ONLY a valid JSON object (no markdown fences, no commentary) with EXACTLY these keys:
+{
+  "survey_year": "string e.g. '2023/24' or '2024'",
+  "median_salary_15m_gbp": integer or null,
+  "highly_skilled_pct": float (0-100) or null,
+  "in_work_or_study_pct": float (0-100) or null,
+  "continuation_pct": float (0-100) or null,
+  "first_or_21_pct": float (0-100) or null,
+  "notes": "short 1-sentence provenance note (e.g. Discover Uni Graduate Outcomes 2023/24)"
+}
+"""
+
+
+def extract_graduate_outcomes_grounded_gemini(
+    institution_name: str,
+    subject_area: str,
+    ukprn: str = "",
+    course_title: str = "",
+    model: str | None = None,
+) -> dict[str, Any]:
+    """
+    Optional Search Grounding fallback for Discover Uni / OfS Graduate Outcomes
+    and Continuation when no local Discover Uni CSV is present.
+    """
+    empty: dict[str, Any] = {
+        "survey_year": "",
+        "median_salary_15m_gbp": None,
+        "highly_skilled_pct": None,
+        "in_work_or_study_pct": None,
+        "continuation_pct": None,
+        "first_or_21_pct": None,
+        "data_source": "discover_uni_grounded",
+        "source_url": "",
+        "notes": "GEMINI_API_KEY not configured",
+        "llm_model": "",
+    }
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key or api_key == "your_gemini_api_key_here":
+        return empty
+
+    chosen_model = (model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)).strip()
+    candidate_models = [chosen_model] + [m for m in FALLBACK_MODELS if m != chosen_model]
+
+    ukprn_hint = f" (UKPRN {ukprn})" if ukprn else ""
+    course_hint = f" — specifically {course_title}" if course_title else ""
+    user_prompt = (
+        f"Find the latest Discover Uni / HESA Graduate Outcomes and OfS Continuation statistics for "
+        f"{institution_name}{ukprn_hint} undergraduate {subject_area}{course_hint}. "
+        f"Return median salary 15 months after graduation (GBP), % in highly skilled work/study, "
+        f"% in work or further study, % continuation after Year 1, and % First/2:1 degrees as JSON."
+    )
+    payload = {
+        "system_instruction": {"parts": [{"text": GRADUATE_OUTCOMES_GROUNDED_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.1},
+    }
+
+    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+    for m in candidate_models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+        t0 = time.monotonic()
+        try:
+            resp = requests.post(endpoint, headers=headers, json=payload, timeout=55)
+        except Exception:
+            continue
+        latency_ms = int((time.monotonic() - t0) * 1000)
+
+        if resp.status_code in (404, 429, 500, 503):
+            time.sleep(1.0)
+            continue
+        if resp.status_code != 200:
+            continue
+
+        data = resp.json()
+        try:
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(_strip_json_fences(raw_text))
+        except Exception:
+            continue
+
+        chunks = (data["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks") or []
+        source_urls = [
+            (ch.get("web") or {}).get("uri", "")
+            for ch in chunks
+            if (ch.get("web") or {}).get("uri")
+        ]
+
+        raw_sal = parsed.get("median_salary_15m_gbp")
+        salary_gbp: int | None = None
+        if raw_sal is not None and raw_sal != "":
+            try:
+                sal_val = int(round(float(str(raw_sal).replace("£", "").replace(",", "").strip())))
+                if 10000 <= sal_val <= 150000:
+                    salary_gbp = sal_val
+            except (TypeError, ValueError):
+                salary_gbp = None
+
+        usage_meta = data.get("usageMetadata") or {}
+        in_tok = int(usage_meta.get("promptTokenCount") or 0)
+        out_tok = int(usage_meta.get("candidatesTokenCount") or 0)
+        est_cost = round((in_tok / 1_000_000) * 0.15 + (out_tok / 1_000_000) * 0.60, 6)
+
+        return {
+            "survey_year": str(parsed.get("survey_year") or "").strip(),
+            "median_salary_15m_gbp": salary_gbp,
+            "highly_skilled_pct": _clamp_pct(parsed.get("highly_skilled_pct")),
+            "in_work_or_study_pct": _clamp_pct(parsed.get("in_work_or_study_pct")),
+            "continuation_pct": _clamp_pct(parsed.get("continuation_pct")),
+            "first_or_21_pct": _clamp_pct(parsed.get("first_or_21_pct")),
+            "data_source": "discover_uni_grounded",
+            "source_url": source_urls[0] if source_urls else "https://discoveruni.gov.uk/",
+            "notes": str(parsed.get("notes") or "Grounded Discover Uni Graduate Outcomes lookup").strip(),
+            "llm_model": m,
+            "_usage": {
+                "model": m,
+                "input_tokens": in_tok,
+                "output_tokens": out_tok,
+                "total_tokens": in_tok + out_tok,
+                "estimated_cost_usd": est_cost,
+                "latency_ms": latency_ms,
+            },
+        }
+
+    empty["notes"] = "Grounded Discover Uni outcomes lookup returned no verifiable data"
+    return empty
+
+
+
 

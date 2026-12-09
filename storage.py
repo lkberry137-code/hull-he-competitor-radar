@@ -67,6 +67,9 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 institution_id TEXT PRIMARY KEY,
                 name TEXT NOT NULL,
                 ukprn TEXT,
+                city TEXT,
+                ons_area_code TEXT,
+                ror_id TEXT,
                 search_aliases_json TEXT,
                 is_hull INTEGER NOT NULL DEFAULT 0,
                 tef_rating TEXT,
@@ -186,6 +189,10 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 lcp_ms REAL,
                 cls REAL,
                 inp_ms REAL,
+                crux_lcp_p75_ms REAL,
+                crux_inp_p75_ms REAL,
+                crux_cls_p75 REAL,
+                crux_scope TEXT,
                 title_tag TEXT,
                 title_len INTEGER,
                 meta_description TEXT,
@@ -333,16 +340,115 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_nss_inst_subj
                 ON fact_nss_metrics (institution_id, subject_area, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_graduate_outcomes (
+                outcome_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                ukprn TEXT,
+                subject_area TEXT NOT NULL,
+                survey_year TEXT,
+                median_salary_15m_gbp INTEGER,
+                highly_skilled_pct REAL,
+                in_work_or_study_pct REAL,
+                continuation_pct REAL,
+                first_or_21_pct REAL,
+                data_source TEXT NOT NULL,
+                source_url TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_grad_outcomes_inst_subj
+                ON fact_graduate_outcomes (institution_id, subject_area, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_intl_enrolments (
+                enrolment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                ukprn TEXT,
+                academic_year TEXT NOT NULL,
+                country TEXT NOT NULL,
+                ug_enrolments INTEGER DEFAULT 0,
+                pg_enrolments INTEGER DEFAULT 0,
+                total_enrolments INTEGER DEFAULT 0,
+                data_source TEXT DEFAULT 'hesa_csv',
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_intl_enrolments_inst_country
+                ON fact_intl_enrolments (institution_id, country, academic_year DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_ukvi_visa_trends (
+                visa_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                quarter TEXT NOT NULL,
+                country TEXT NOT NULL,
+                student_visas_granted INTEGER NOT NULL,
+                yoy_change_pct REAL,
+                data_source TEXT DEFAULT 'ukvi_csv'
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_ukvi_country_quarter
+                ON fact_ukvi_visa_trends (country, quarter DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_city_affordability (
+                affordability_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                city TEXT,
+                ons_area_code TEXT,
+                reference_period TEXT,
+                median_monthly_rent_gbp INTEGER,
+                one_bed_rent_gbp INTEGER,
+                rent_yoy_pct REAL,
+                affordability_rank_in_cohort INTEGER,
+                data_source TEXT NOT NULL,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_city_affordability_inst
+                ON fact_city_affordability (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_research_metrics (
+                research_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                subject_area TEXT NOT NULL,
+                window_years INTEGER NOT NULL DEFAULT 3,
+                works_count_3yr INTEGER DEFAULT 0,
+                cited_by_count_3yr INTEGER DEFAULT 0,
+                citations_per_work REAL DEFAULT 0.0,
+                open_access_pct REAL,
+                top_research_topics TEXT,
+                openalex_url TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_research_inst_subj
+                ON fact_research_metrics (institution_id, subject_area, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
         inst_cols = {c[1] for c in conn.execute("PRAGMA table_info(dim_institutions)").fetchall()}
         for col_name, col_def in (
             ("ukprn", "TEXT"),
+            ("city", "TEXT"),
+            ("ons_area_code", "TEXT"),
+            ("ror_id", "TEXT"),
             ("search_aliases_json", "TEXT"),
         ):
             if col_name not in inst_cols:
                 conn.execute(f"ALTER TABLE dim_institutions ADD COLUMN {col_name} {col_def}")
+
+        seo_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_web_seo_metrics)").fetchall()}
+        for col_name, col_def in (
+            ("crux_lcp_p75_ms", "REAL"),
+            ("crux_inp_p75_ms", "REAL"),
+            ("crux_cls_p75", "REAL"),
+            ("crux_scope", "TEXT"),
+        ):
+            if col_name not in seo_cols:
+                conn.execute(f"ALTER TABLE fact_web_seo_metrics ADD COLUMN {col_name} {col_def}")
 
         cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_course_snapshots)").fetchall()}
         for col_name, col_def in (
@@ -373,14 +479,18 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
             conn.execute(
                 """
                 INSERT INTO dim_institutions (
-                    institution_id, name, ukprn, search_aliases_json, is_hull, tef_rating,
+                    institution_id, name, ukprn, city, ons_area_code, ror_id,
+                    search_aliases_json, is_hull, tef_rating,
                     times_rank, guardian_rank, cug_rank,
                     subject_rank_times, subject_rank_guardian, subject_rank_cug,
                     updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(institution_id) DO UPDATE SET
                     name = excluded.name,
                     ukprn = excluded.ukprn,
+                    city = excluded.city,
+                    ons_area_code = excluded.ons_area_code,
+                    ror_id = excluded.ror_id,
                     search_aliases_json = excluded.search_aliases_json,
                     is_hull = excluded.is_hull,
                     tef_rating = excluded.tef_rating,
@@ -396,6 +506,9 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
                     inst["institution_id"],
                     inst["name"],
                     inst.get("ukprn"),
+                    inst.get("city"),
+                    inst.get("ons_area_code"),
+                    inst.get("ror_id"),
                     json.dumps(inst.get("search_aliases") or [], ensure_ascii=False),
                     1 if inst.get("is_hull") else 0,
                     inst.get("tef_rating"),
@@ -761,6 +874,13 @@ def save_intl_country_req(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
 
 
 def save_web_seo_metric(metric: dict[str, Any], db_path: Path = DB_PATH) -> None:
+    payload = {
+        "crux_lcp_p75_ms": None,
+        "crux_inp_p75_ms": None,
+        "crux_cls_p75": None,
+        "crux_scope": None,
+        **metric,
+    }
     conn = get_conn(db_path)
     try:
         conn.execute(
@@ -769,6 +889,7 @@ def save_web_seo_metric(metric: dict[str, Any], db_path: Path = DB_PATH) -> None
                 audit_date, course_key, url, device,
                 perf_score, accessibility_score, best_practices_score, seo_score,
                 lcp_ms, cls, inp_ms,
+                crux_lcp_p75_ms, crux_inp_p75_ms, crux_cls_p75, crux_scope,
                 title_tag, title_len, meta_description, meta_desc_len,
                 h1_count, h2_count, word_count, canonical_url,
                 missing_alt_count, total_images, schema_types,
@@ -778,6 +899,7 @@ def save_web_seo_metric(metric: dict[str, Any], db_path: Path = DB_PATH) -> None
                 :audit_date, :course_key, :url, :device,
                 :perf_score, :accessibility_score, :best_practices_score, :seo_score,
                 :lcp_ms, :cls, :inp_ms,
+                :crux_lcp_p75_ms, :crux_inp_p75_ms, :crux_cls_p75, :crux_scope,
                 :title_tag, :title_len, :meta_description, :meta_desc_len,
                 :h1_count, :h2_count, :word_count, :canonical_url,
                 :missing_alt_count, :total_images, :schema_types,
@@ -785,7 +907,7 @@ def save_web_seo_metric(metric: dict[str, Any], db_path: Path = DB_PATH) -> None
                 :chat_widget, :sticky_cta_detected, :cms_platform, :martech_pixels, :psi_status
             )
             """,
-            metric,
+            payload,
         )
         conn.commit()
     finally:
@@ -1019,13 +1141,217 @@ def save_nss_metric(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
         conn.close()
 
 
+# =============================================================================
+# Phase 2: Open Data Enrichment Storage Helpers
+# =============================================================================
+
+
+def save_graduate_outcome(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
+    """Persist a Discover Uni / OfS graduate outcome & continuation row."""
+    payload = {
+        "snapshot_date": rec.get("snapshot_date") or utc_now_iso(),
+        "institution_id": rec["institution_id"],
+        "ukprn": rec.get("ukprn") or "",
+        "subject_area": rec["subject_area"],
+        "survey_year": rec.get("survey_year") or "",
+        "median_salary_15m_gbp": rec.get("median_salary_15m_gbp"),
+        "highly_skilled_pct": rec.get("highly_skilled_pct"),
+        "in_work_or_study_pct": rec.get("in_work_or_study_pct"),
+        "continuation_pct": rec.get("continuation_pct"),
+        "first_or_21_pct": rec.get("first_or_21_pct"),
+        "data_source": rec.get("data_source") or "discover_uni_csv",
+        "source_url": rec.get("source_url") or "",
+    }
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_graduate_outcomes (
+                snapshot_date, institution_id, ukprn, subject_area, survey_year,
+                median_salary_15m_gbp, highly_skilled_pct, in_work_or_study_pct,
+                continuation_pct, first_or_21_pct, data_source, source_url
+            ) VALUES (
+                :snapshot_date, :institution_id, :ukprn, :subject_area, :survey_year,
+                :median_salary_15m_gbp, :highly_skilled_pct, :in_work_or_study_pct,
+                :continuation_pct, :first_or_21_pct, :data_source, :source_url
+            )
+            """,
+            payload,
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
+def save_intl_enrolments(records: list[dict[str, Any]], db_path: Path = DB_PATH) -> int:
+    """Upsert HESA provider-by-domicile international enrolment records."""
+    if not records:
+        return 0
+    conn = get_conn(db_path)
+    now = utc_now_iso()
+    saved = 0
+    try:
+        for rec in records:
+            conn.execute(
+                """
+                DELETE FROM fact_intl_enrolments
+                WHERE institution_id = ? AND academic_year = ? AND country = ?
+                """,
+                (rec["institution_id"], rec["academic_year"], rec["country"]),
+            )
+            conn.execute(
+                """
+                INSERT INTO fact_intl_enrolments (
+                    snapshot_date, institution_id, ukprn, academic_year, country,
+                    ug_enrolments, pg_enrolments, total_enrolments, data_source
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    rec.get("snapshot_date") or now,
+                    rec["institution_id"],
+                    rec.get("ukprn") or "",
+                    rec["academic_year"],
+                    rec["country"],
+                    int(rec.get("ug_enrolments") or 0),
+                    int(rec.get("pg_enrolments") or 0),
+                    int(rec.get("total_enrolments") or 0),
+                    rec.get("data_source") or "hesa_csv",
+                ),
+            )
+            saved += 1
+        conn.commit()
+        return saved
+    finally:
+        conn.close()
+
+
+def save_ukvi_visa_trends(records: list[dict[str, Any]], db_path: Path = DB_PATH) -> int:
+    """Upsert Home Office UKVI quarterly student visa grant records."""
+    if not records:
+        return 0
+    conn = get_conn(db_path)
+    now = utc_now_iso()
+    saved = 0
+    try:
+        for rec in records:
+            conn.execute(
+                """
+                DELETE FROM fact_ukvi_visa_trends
+                WHERE quarter = ? AND country = ?
+                """,
+                (rec["quarter"], rec["country"]),
+            )
+            conn.execute(
+                """
+                INSERT INTO fact_ukvi_visa_trends (
+                    snapshot_date, quarter, country, student_visas_granted,
+                    yoy_change_pct, data_source
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    rec.get("snapshot_date") or now,
+                    rec["quarter"],
+                    rec["country"],
+                    int(rec.get("student_visas_granted") or 0),
+                    rec.get("yoy_change_pct"),
+                    rec.get("data_source") or "ukvi_csv",
+                ),
+            )
+            saved += 1
+        conn.commit()
+        return saved
+    finally:
+        conn.close()
+
+
+def save_city_affordability(records: list[dict[str, Any]], db_path: Path = DB_PATH) -> int:
+    """Upsert ONS private rental / city affordability records per institution."""
+    if not records:
+        return 0
+    conn = get_conn(db_path)
+    now = utc_now_iso()
+    saved = 0
+    try:
+        for rec in records:
+            conn.execute(
+                """
+                DELETE FROM fact_city_affordability
+                WHERE institution_id = ? AND reference_period = ?
+                """,
+                (rec["institution_id"], rec.get("reference_period") or ""),
+            )
+            conn.execute(
+                """
+                INSERT INTO fact_city_affordability (
+                    snapshot_date, institution_id, city, ons_area_code, reference_period,
+                    median_monthly_rent_gbp, one_bed_rent_gbp, rent_yoy_pct,
+                    affordability_rank_in_cohort, data_source
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    rec.get("snapshot_date") or now,
+                    rec["institution_id"],
+                    rec.get("city") or "",
+                    rec.get("ons_area_code") or "",
+                    rec.get("reference_period") or "",
+                    rec.get("median_monthly_rent_gbp"),
+                    rec.get("one_bed_rent_gbp"),
+                    rec.get("rent_yoy_pct"),
+                    rec.get("affordability_rank_in_cohort"),
+                    rec.get("data_source") or "ons_pipr_csv",
+                ),
+            )
+            saved += 1
+        conn.commit()
+        return saved
+    finally:
+        conn.close()
+
+
+def save_research_metric(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
+    """Persist an OpenAlex trailing-window research momentum record."""
+    payload = {
+        "snapshot_date": rec.get("snapshot_date") or utc_now_iso(),
+        "institution_id": rec["institution_id"],
+        "subject_area": rec["subject_area"],
+        "window_years": int(rec.get("window_years") or 3),
+        "works_count_3yr": int(rec.get("works_count_3yr") or 0),
+        "cited_by_count_3yr": int(rec.get("cited_by_count_3yr") or 0),
+        "citations_per_work": float(rec.get("citations_per_work") or 0.0),
+        "open_access_pct": rec.get("open_access_pct"),
+        "top_research_topics": rec.get("top_research_topics") or "",
+        "openalex_url": rec.get("openalex_url") or "",
+    }
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_research_metrics (
+                snapshot_date, institution_id, subject_area, window_years,
+                works_count_3yr, cited_by_count_3yr, citations_per_work,
+                open_access_pct, top_research_topics, openalex_url
+            ) VALUES (
+                :snapshot_date, :institution_id, :subject_area, :window_years,
+                :works_count_3yr, :cited_by_count_3yr, :citations_per_work,
+                :open_access_pct, :top_research_topics, :openalex_url
+            )
+            """,
+            payload,
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
     """
-    Export all star-schema dimension, bridge, and fact tables (including Layer 2 Intl
-    and Layer 3 Sentiment & NSS tables) to Apache Parquet (.parquet) for MS Fabric Lakehouse
-    (plus CSV fallback if pyarrow is unavailable).
+    Export all star-schema dimension, bridge, and fact tables (including Layer 2 Intl,
+    Layer 3 Sentiment & NSS, and Phase 2 Open Data tables) to Apache Parquet (.parquet)
+    for MS Fabric Lakehouse (plus CSV fallback if pyarrow is unavailable).
     """
     custom_env_dir = os.getenv("FABRIC_EXPORT_DIR", "").strip()
     out_dir = Path(custom_env_dir) if (export_dir is None and custom_env_dir) else (export_dir or DEFAULT_FABRIC_DIR)
@@ -1043,6 +1369,11 @@ def export_fabric_star_schema(
         "fact_sentiment_mentions",
         "fact_sentiment_aspects",
         "fact_nss_metrics",
+        "fact_graduate_outcomes",
+        "fact_intl_enrolments",
+        "fact_ukvi_visa_trends",
+        "fact_city_affordability",
+        "fact_research_metrics",
         "fact_api_usage",
     ]
 
@@ -1283,7 +1614,91 @@ def export_dashboard_json(
                 nss_seen.add(pair)
                 latest_nss_rows.append(nr)
 
-        # Preserve prior exported Layer 1/2/3 sections if running in a fresh DB (e.g. sentiment-only cloud run)
+        # Phase 2 (2A): Latest Graduate Outcomes per (institution x subject), preferring official CSV
+        grad_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_graduate_outcomes
+                ORDER BY CASE WHEN data_source = 'discover_uni_csv' THEN 0 ELSE 1 END, outcome_id DESC
+                """
+            ).fetchall()
+        ]
+        grad_seen: set[tuple[str, str]] = set()
+        latest_grad_outcomes: list[dict[str, Any]] = []
+        for gr in grad_all:
+            pair = (gr["institution_id"], gr["subject_area"])
+            if pair not in grad_seen:
+                grad_seen.add(pair)
+                latest_grad_outcomes.append(gr)
+
+        # Phase 2 (2C): Latest HESA international enrolments per (institution x country)
+        enrol_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_intl_enrolments
+                ORDER BY academic_year DESC, enrolment_id DESC
+                """
+            ).fetchall()
+        ]
+        enrol_seen: set[tuple[str, str]] = set()
+        latest_intl_enrolments: list[dict[str, Any]] = []
+        for er in enrol_all:
+            pair = (er["institution_id"], er["country"])
+            if pair not in enrol_seen:
+                enrol_seen.add(pair)
+                latest_intl_enrolments.append(er)
+
+        # Phase 2 (2C): Latest UKVI quarterly visa trends (keep full recent series + latest per country)
+        latest_ukvi_visas = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_ukvi_visa_trends
+                ORDER BY quarter DESC, country ASC
+                LIMIT 240
+                """
+            ).fetchall()
+        ]
+
+        # Phase 2 (2D): Latest ONS city affordability per institution
+        aff_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_city_affordability
+                ORDER BY reference_period DESC, affordability_id DESC
+                """
+            ).fetchall()
+        ]
+        aff_seen: set[str] = set()
+        latest_city_affordability: list[dict[str, Any]] = []
+        for ar in aff_all:
+            iid = ar["institution_id"]
+            if iid not in aff_seen:
+                aff_seen.add(iid)
+                latest_city_affordability.append(ar)
+
+        # Phase 2 (2D): Latest OpenAlex research momentum per (institution x subject)
+        res_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_research_metrics
+                ORDER BY research_id DESC
+                """
+            ).fetchall()
+        ]
+        res_seen: set[tuple[str, str]] = set()
+        latest_research_metrics: list[dict[str, Any]] = []
+        for rr in res_all:
+            pair = (rr["institution_id"], rr["subject_area"])
+            if pair not in res_seen:
+                res_seen.add(pair)
+                latest_research_metrics.append(rr)
+
+        # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
         existing_json_path = docs_dir / "data.json"
@@ -1307,6 +1722,16 @@ def export_dashboard_json(
             sentiment_mention_rows = existing_payload["latest_sentiment_mentions"]
         if not latest_nss_rows and existing_payload.get("latest_nss_metrics"):
             latest_nss_rows = existing_payload["latest_nss_metrics"]
+        if not latest_grad_outcomes and existing_payload.get("latest_graduate_outcomes"):
+            latest_grad_outcomes = existing_payload["latest_graduate_outcomes"]
+        if not latest_intl_enrolments and existing_payload.get("latest_intl_enrolments"):
+            latest_intl_enrolments = existing_payload["latest_intl_enrolments"]
+        if not latest_ukvi_visas and existing_payload.get("latest_ukvi_visa_trends"):
+            latest_ukvi_visas = existing_payload["latest_ukvi_visa_trends"]
+        if not latest_city_affordability and existing_payload.get("latest_city_affordability"):
+            latest_city_affordability = existing_payload["latest_city_affordability"]
+        if not latest_research_metrics and existing_payload.get("latest_research_metrics"):
+            latest_research_metrics = existing_payload["latest_research_metrics"]
 
         payload = {
             "generated_at": utc_now_iso(),
@@ -1319,6 +1744,11 @@ def export_dashboard_json(
             "latest_sentiment_aspects": sentiment_aspect_rows,
             "latest_sentiment_mentions": sentiment_mention_rows,
             "latest_nss_metrics": latest_nss_rows,
+            "latest_graduate_outcomes": latest_grad_outcomes,
+            "latest_intl_enrolments": latest_intl_enrolments,
+            "latest_ukvi_visa_trends": latest_ukvi_visas,
+            "latest_city_affordability": latest_city_affordability,
+            "latest_research_metrics": latest_research_metrics,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }

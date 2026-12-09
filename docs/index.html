@@ -521,6 +521,49 @@
       .hull-col { background: #e0f2fe !important; }
       a { color: #0369a1 !important; }
     }
+    .exec-explainer {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 4px solid var(--hull);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .exec-explainer .ex-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hull);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .visa-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .visa-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .visa-card:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .visa-card.active { border-color: var(--hull); background: rgba(56, 189, 248, 0.09); }
+    .visa-card .vc-country { font-size: 0.8rem; font-weight: 700; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .visa-card .vc-num { font-size: 1.12rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .visa-card .vc-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .cwv-pill { display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; margin: 1px 2px 1px 0; }
+    .cwv-good { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .cwv-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .cwv-bad { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .cwv-na { background: rgba(148, 163, 184, 0.12); color: #94a3b8; }
   </style>
 </head>
 <body>
@@ -861,12 +904,42 @@
       `;
     }
 
+    function cwvBadge(metric, val) {
+      if (val === null || val === undefined || val === "") return `<span class="cwv-pill cwv-na">—</span>`;
+      const n = Number(val);
+      if (Number.isNaN(n)) return `<span class="cwv-pill cwv-na">—</span>`;
+      if (metric === "lcp") {
+        const cls = n <= 2500 ? "cwv-good" : (n <= 4000 ? "cwv-warn" : "cwv-bad");
+        return `<span class="cwv-pill ${cls}">LCP ${(n / 1000).toFixed(2)}s</span>`;
+      }
+      if (metric === "inp") {
+        const cls = n <= 200 ? "cwv-good" : (n <= 500 ? "cwv-warn" : "cwv-bad");
+        return `<span class="cwv-pill ${cls}">INP ${Math.round(n)}ms</span>`;
+      }
+      if (metric === "cls") {
+        const cls = n <= 0.1 ? "cwv-good" : (n <= 0.25 ? "cwv-warn" : "cwv-bad");
+        return `<span class="cwv-pill ${cls}">CLS ${n.toFixed(2)}</span>`;
+      }
+      return `<span class="cwv-pill cwv-na">${esc(val)}</span>`;
+    }
+
     function renderSEO(courses) {
       const el = document.getElementById("panel-seo");
       const rows = courses.map(c => {
         const m = (DATA.latest_seo[c.course_key] || {})[ACTIVE_DEVICE] || {};
         const isHull = c.inst.is_hull;
         const lcp = m.lcp_ms ? `${(m.lcp_ms / 1000).toFixed(2)}s` : "—";
+        const cruxScope = (m.crux_scope || "none").toLowerCase();
+        const hasCrux = cruxScope !== "none" && (m.crux_lcp_p75_ms != null || m.crux_inp_p75_ms != null || m.crux_cls_p75 != null);
+        const scopeTag = cruxScope === "url"
+          ? `<span class="badge good" title="Measured on this exact course page over 28 days">URL</span>`
+          : (cruxScope === "origin"
+            ? `<span class="badge warn" title="Course URL had low traffic; fell back to university domain origin">Origin</span>`
+            : `<span class="badge na">No Field Data</span>`);
+        const cruxCell = hasCrux
+          ? `<div>${cwvBadge("lcp", m.crux_lcp_p75_ms)}${cwvBadge("inp", m.crux_inp_p75_ms)}${cwvBadge("cls", m.crux_cls_p75)}</div><div style="margin-top:3px;">${scopeTag}</div>`
+          : `<div style="color:var(--muted);font-size:0.78rem;">Pending CrUX audit</div><div>${scopeTag}</div>`;
+
         const schemaBadges = [
           m.has_course_schema ? `<span class="badge good">Course</span>` : `<span class="badge bad">No Course</span>`,
           m.has_faq_schema ? `<span class="badge good">FAQ</span>` : "",
@@ -879,19 +952,30 @@
             <td>${scoreBadge(m.accessibility_score)}</td>
             <td>${scoreBadge(m.best_practices_score)}</td>
             <td>${scoreBadge(m.seo_score)}</td>
-            <td>${lcp} / CLS: ${m.cls ?? '—'}</td>
+            <td style="font-size:0.8rem;">
+              <div><strong>${lcp}</strong></div>
+              <div style="color:var(--muted);font-size:0.74rem;">CLS: ${m.cls ?? '—'} · INP/TBT: ${m.inp_ms != null ? Math.round(m.inp_ms) + 'ms' : '—'}</div>
+            </td>
+            <td style="min-width:190px;">${cruxCell}</td>
             <td>${schemaBadges}<div style="font-size:0.74rem;color:var(--muted);margin-top:3px;">${esc(m.schema_types || 'None')}</div></td>
             <td>${esc(m.chat_widget || '—')}</td>
-            <td style="max-width:240px;font-size:0.78rem;">${esc(m.martech_pixels || '—')}</td>
+            <td style="max-width:220px;font-size:0.78rem;">${esc(m.martech_pixels || '—')}</td>
             <td style="font-size:0.78rem;">H1: ${m.h1_count ?? '—'} | Missing Alt: ${m.missing_alt_count ?? '—'}/${m.total_images ?? '—'}<div style="color:var(--muted);">Title (${m.title_len ?? 0}ch)</div></td>
           </tr>
         `;
       }).join("");
 
       el.innerHTML = `
+        <div class="exec-explainer">
+          <div class="ex-title">How to Read Lab vs. Real-User Speed (Plain-English Guide)</div>
+          <strong>Lighthouse (Lab)</strong> runs a single simulated test from a Google server — ideal for spotting code regressions before launch.
+          <strong>CrUX 28-Day (Real Users)</strong> measures how fast the page actually felt for real prospective students browsing on real phones and laptops over the last 28 days (Google uses this for Search ranking).
+          <em>URL</em> means data for this exact course page; <em>Origin</em> means the course page had low traffic so Google reported the whole university website instead.
+          Green thresholds: LCP &le; 2.5s, INP &le; 200ms, CLS &le; 0.10.
+        </div>
         <div class="device-toggle">
-          <span style="font-size:0.84rem;color:var(--muted);">Lighthouse Device:</span>
-          <button class="cohort-btn ${ACTIVE_DEVICE === 'mobile' ? 'active' : ''}" onclick="setDevice('mobile')">Mobile</button>
+          <span style="font-size:0.84rem;color:var(--muted);">Device View (Lighthouse Lab &amp; CrUX Field):</span>
+          <button class="cohort-btn ${ACTIVE_DEVICE === 'mobile' ? 'active' : ''}" onclick="setDevice('mobile')">Mobile (Phone)</button>
           <button class="cohort-btn ${ACTIVE_DEVICE === 'desktop' ? 'active' : ''}" onclick="setDevice('desktop')">Desktop</button>
         </div>
         <div class="table-wrap">
@@ -899,11 +983,12 @@
             <thead>
               <tr>
                 <th>Institution / CMS</th>
-                <th>Perf</th>
+                <th>Lab Perf</th>
                 <th>A11y</th>
                 <th>Best Prac</th>
                 <th>SEO</th>
-                <th>LCP / CLS</th>
+                <th>Lab LCP / CLS</th>
+                <th>Real-User CrUX (28-Day p75)</th>
                 <th>Schema.org</th>
                 <th>Chat Widget</th>
                 <th>MarTech Pixels</th>
@@ -1022,13 +1107,15 @@
     function renderIntl() {
       const el = document.getElementById("panel-intl");
       const allReqs = DATA.latest_intl_reqs || [];
-      if (!allReqs.length) {
-        el.innerHTML = `<div class="empty">No Layer 2 country equivalencies loaded yet. Run <code>.\\run.ps1 --intl-countries</code> to populate India, Nigeria, China, Pakistan, Ghana &amp; Bangladesh.</div>`;
+      const allEnrols = DATA.latest_intl_enrolments || [];
+      const allVisas = DATA.latest_ukvi_visa_trends || [];
+
+      if (!allReqs.length && !allEnrols.length && !allVisas.length) {
+        el.innerHTML = `<div class="empty">No Layer 2 country equivalencies or HESA/UKVI data loaded yet. Run <code>.\\run.ps1 --intl-countries</code> or <code>--open-data</code> to populate India, Nigeria, China, Pakistan, Ghana &amp; Bangladesh.</div>`;
         return;
       }
 
       const countries = ["India", "Nigeria", "China", "Pakistan", "Ghana", "Bangladesh"];
-      const instMap = Object.fromEntries(DATA.institutions.map(i => [i.institution_id, i]));
       const visibleInsts = DATA.institutions
         .filter(i => i.is_hull || ACTIVE_COHORT === "All" || (i.cohorts || []).includes(ACTIVE_COHORT))
         .sort((a, b) => (b.is_hull ? 1 : 0) - (a.is_hull ? 1 : 0));
@@ -1036,16 +1123,54 @@
       const reqMap = Object.fromEntries(
         allReqs.filter(r => r.country === ACTIVE_COUNTRY).map(r => [r.institution_id, r])
       );
+      const enrolMap = Object.fromEntries(
+        allEnrols.filter(e => e.country === ACTIVE_COUNTRY).map(e => [e.institution_id, e])
+      );
 
-      const pills = countries.map(c =>
-        `<button class="cohort-btn ${c === ACTIVE_COUNTRY ? 'active' : ''}" onclick="setCountry('${c}')">${esc(c)}</button>`
-      ).join("");
+      // Latest UKVI visa quarter per priority market
+      const latestVisaByCountry = {};
+      allVisas.forEach(v => {
+        if (!latestVisaByCountry[v.country] || String(v.quarter || "") > String(latestVisaByCountry[v.country].quarter || "")) {
+          latestVisaByCountry[v.country] = v;
+        }
+      });
+
+      const visaCardsHtml = countries.map(c => {
+        const v = latestVisaByCountry[c];
+        const isAct = c === ACTIVE_COUNTRY;
+        let yoyHtml = `<span class="badge na">UKVI pending</span>`;
+        if (v && v.yoy_change_pct !== null && v.yoy_change_pct !== undefined) {
+          const y = Number(v.yoy_change_pct);
+          const arrow = y >= 0 ? "▲" : "▼";
+          const cls = y >= 0 ? "good" : "bad";
+          yoyHtml = `<span class="badge ${cls}">${arrow} ${Math.abs(y).toFixed(1)}% YoY</span>`;
+        } else if (v) {
+          yoyHtml = `<span class="badge">YoY n/a</span>`;
+        }
+        return `
+          <div class="visa-card ${isAct ? 'active' : ''}" onclick="setCountry('${c}')">
+            <div class="vc-country"><span>${esc(c)}</span>${yoyHtml}</div>
+            <div class="vc-num">${v ? Number(v.student_visas_granted || 0).toLocaleString() : '—'}</div>
+            <div class="vc-sub">${v ? `UK student visas (${esc(v.quarter)})` : 'Load --ukvi-csv for UKVI demand'}</div>
+          </div>
+        `;
+      }).join("");
+
+      const activeVisa = latestVisaByCountry[ACTIVE_COUNTRY];
+      const activeVisaSummary = activeVisa
+        ? `<strong>${esc(ACTIVE_COUNTRY)} UKVI Visa Demand (${esc(activeVisa.quarter)}):</strong> ${Number(activeVisa.student_visas_granted || 0).toLocaleString()} student visas granted${activeVisa.yoy_change_pct != null ? ` (${Number(activeVisa.yoy_change_pct) >= 0 ? '▲ +' : '▼ '}${Number(activeVisa.yoy_change_pct).toFixed(1)}% YoY)` : ''}.`
+        : `Click any priority market card above to filter entry rules &amp; HESA enrolments.`;
 
       const rows = visibleInsts.map(inst => {
         const r = reqMap[inst.institution_id];
+        const en = enrolMap[inst.institution_id];
         const isHull = inst.is_hull;
+        const enrolCell = en
+          ? `<strong>${Number(en.total_enrolments || 0).toLocaleString()}</strong><div style="font-size:0.74rem;color:var(--muted);">UG ${Number(en.ug_enrolments || 0).toLocaleString()} · PG ${Number(en.pg_enrolments || 0).toLocaleString()} (${esc(en.academic_year || '')})</div>`
+          : `<span style="color:var(--muted);font-size:0.78rem;">Load --hesa-csv</span>`;
+
         if (!r) {
-          return `<tr class="${isHull ? 'hull-col' : ''}"><td><strong>${esc(inst.name)}</strong></td><td colspan="6" style="color:var(--muted);">Not yet captured for ${esc(ACTIVE_COUNTRY)}</td></tr>`;
+          return `<tr class="${isHull ? 'hull-col' : ''}"><td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong></td><td>${enrolCell}</td><td colspan="6" style="color:var(--muted);">Entry rules not yet captured for ${esc(ACTIVE_COUNTRY)}</td></tr>`;
         }
         const deCls = r.direct_entry_ug === "Yes" ? "good" : (r.direct_entry_ug === "Foundation Required" ? "bad" : "warn");
         const ewCls = r.english_waiver_accepted === "Yes" ? "good" : (r.english_waiver_accepted === "No" ? "bad" : "na");
@@ -1057,26 +1182,31 @@
               <strong>${esc(inst.name)}</strong>
               <div style="font-size:0.75rem;margin-top:2px;"><a href="${esc(r.source_url)}" target="_blank">Country Page ↗</a></div>
             </td>
+            <td style="min-width:145px;">${enrolCell}</td>
             <td><span class="badge ${deCls}">${esc(r.direct_entry_ug || '—')}</span></td>
             <td>${pctHtml}</td>
-            <td style="min-width:170px;">${esc(r.primary_qualification || '—')}</td>
-            <td style="min-width:240px;">${esc(r.required_score_summary || '—')}${quoteHtml}</td>
+            <td style="min-width:165px;">${esc(r.primary_qualification || '—')}</td>
+            <td style="min-width:230px;">${esc(r.required_score_summary || '—')}${quoteHtml}</td>
             <td><span class="badge ${ewCls}">${esc(r.english_waiver_accepted || '—')}</span><div style="font-size:0.76rem;color:var(--muted);margin-top:3px;">${esc(r.english_waiver_details || '')}</div></td>
-            <td style="min-width:200px;font-size:0.8rem;">${esc(r.foundation_or_pathway_notes || '—')}</td>
+            <td style="min-width:190px;font-size:0.8rem;">${esc(r.foundation_or_pathway_notes || '—')}</td>
           </tr>
         `;
       }).join("");
 
       el.innerHTML = `
-        <div class="device-toggle" style="flex-wrap:wrap;">
-          <span style="font-size:0.84rem;color:var(--muted);">Priority Market:</span>
-          ${pills}
+        <div class="exec-explainer">
+          <div class="ex-title">How to Read International Market Demand &amp; Share (Plain-English Guide)</div>
+          This view pairs <strong>who is actually coming to the UK</strong> (Home Office UKVI quarterly student visa grants with year-on-year ▲/▼ growth) and <strong>how many students each competitor enrols</strong> (official HESA domicile data) alongside every university’s published entry gates and English waivers.
+          Markets growing strongly where a competitor has high enrolments — or where Hull’s entry threshold is tighter — highlight immediate recruitment opportunities.
         </div>
+        <div class="visa-strip">${visaCardsHtml}</div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">${activeVisaSummary}</div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Institution</th>
+                <th>HESA Enrolments (${esc(ACTIVE_COUNTRY)})</th>
                 <th>UG Direct Entry?</th>
                 <th>Min %</th>
                 <th>Primary Qualification</th>
@@ -1342,6 +1472,8 @@
           </div>
         </div>
 
+        ${buildResearchMomentumSection(courses, true)}
+
         <div class="teams-card">
           <div class="teams-header">
             <div>
@@ -1353,6 +1485,85 @@
           <ul class="teams-list">
             ${digestItems.join("") || '<li>No competitor changes detected in the latest cycle.</li>'}
           </ul>
+        </div>
+      `;
+    }
+
+    function buildResearchMomentumSection(courses, compact) {
+      const allRes = (DATA.latest_research_metrics || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
+      const resByInst = Object.fromEntries(allRes.map(r => [r.institution_id, r]));
+      const visibleInsts = [];
+      const seenI = new Set();
+      courses.forEach(c => {
+        if (!seenI.has(c.institution_id)) {
+          seenI.add(c.institution_id);
+          visibleInsts.push(c.inst);
+        }
+      });
+      visibleInsts.sort((a, b) => {
+        if (a.is_hull !== b.is_hull) return a.is_hull ? -1 : 1;
+        const wa = resByInst[a.institution_id]?.works_count_3yr || 0;
+        const wb = resByInst[b.institution_id]?.works_count_3yr || 0;
+        return wb - wa;
+      });
+
+      const hasAny = visibleInsts.some(i => resByInst[i.institution_id]);
+      const shownInsts = compact ? visibleInsts.slice(0, 8) : visibleInsts;
+      const rows = shownInsts.map(inst => {
+        const rm = resByInst[inst.institution_id];
+        const isHull = inst.is_hull;
+        if (!rm) {
+          return `
+            <tr class="${isHull ? 'hull-col' : ''}">
+              <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong></td>
+              <td colspan="5" style="color:var(--muted);font-size:0.79rem;">Run <code>--research-pulse</code> or <code>--open-data</code> to fetch OpenAlex 3-year benchmark</td>
+            </tr>
+          `;
+        }
+        const oaCls = rm.open_access_pct >= 65 ? "good" : (rm.open_access_pct >= 45 ? "warn" : "na");
+        return `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td class="${isHull ? 'hull-col' : ''}">
+              <strong>${esc(inst.name)}</strong>
+              ${rm.openalex_url ? `<div style="font-size:0.72rem;margin-top:2px;"><a href="${esc(rm.openalex_url)}" target="_blank">OpenAlex Works ↗</a></div>` : ""}
+            </td>
+            <td style="text-align:center;"><strong>${Number(rm.works_count_3yr || 0).toLocaleString()}</strong></td>
+            <td style="text-align:center;">${Number(rm.cited_by_count_3yr || 0).toLocaleString()}</td>
+            <td style="text-align:center;"><strong>${Number(rm.citations_per_work || 0).toFixed(2)}</strong></td>
+            <td style="text-align:center;"><span class="badge ${oaCls}">${rm.open_access_pct != null ? Number(rm.open_access_pct).toFixed(1) + '%' : '—'}</span></td>
+            <td style="font-size:0.78rem;color:#cbd5e1;max-width:300px;">${esc(rm.top_research_topics || '—')}</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:0.98rem;">Live Research Momentum (Post-REF Benchmark — OpenAlex 3-Year Trailing, ${esc(ACTIVE_SUBJECT)})</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Trailing 3-year peer-reviewed output, citation impact &amp; Open Access share joined via verified ROR IDs</div>
+            </div>
+            ${hasAny ? `<span class="badge good">OpenAlex Live</span>` : `<span class="badge na">Pending --research-pulse</span>`}
+          </div>
+          <div class="exec-explainer">
+            <div class="ex-title">Why This Matters Between REF Cycles (Plain-English Guide)</div>
+            Official REF research rankings only publish once every 7 years. <strong>OpenAlex</strong> tracks published journal articles and books in real time across the last 3 years — showing which competitor departments are actively publishing, getting cited, and making research Open Access right now so programme leaders can keep research-led teaching claims current.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Institution</th>
+                  <th style="text-align:center;">3-Yr Works</th>
+                  <th style="text-align:center;">Citations (Top 100)</th>
+                  <th style="text-align:center;">Citations / Work</th>
+                  <th style="text-align:center;">Open Access %</th>
+                  <th>Top Active Research Topics</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
         </div>
       `;
     }
@@ -1620,6 +1831,8 @@
           </div>
           ${ACAD_VIEW_MODE === 'cards' ? dimCardsHtml : fullTableHtml}
         </div>
+
+        ${buildResearchMomentumSection(courses, false)}
       `;
     }
 
@@ -2094,6 +2307,8 @@
       const allAspects = (DATA.latest_sentiment_aspects || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allMentions = (DATA.latest_sentiment_mentions || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allNss = (DATA.latest_nss_metrics || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
+      const allOutcomes = (DATA.latest_graduate_outcomes || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
+      const allAffordability = DATA.latest_city_affordability || [];
 
       const guideHtml = `
         <div class="guide-card">
@@ -2135,7 +2350,7 @@
         return;
       }
 
-      if (!allAspects.length && !allNss.length) {
+      if (!allAspects.length && !allNss.length && !allOutcomes.length && !allAffordability.length) {
         el.innerHTML = guideHtml + `
           <div class="empty">
             <strong style="color:var(--text);font-size:0.98rem;">No Layer 3 Applicant Sentiment or NSS data captured for ${esc(ACTIVE_SUBJECT)} yet.</strong>
@@ -2453,6 +2668,99 @@
           </div>
         </div>
 
+        ${(() => {
+          const affByInst = Object.fromEntries(allAffordability.map(a => [a.institution_id, a]));
+          const hullAff = affByInst["hull"] || null;
+          const hullRent = hullAff && hullAff.median_monthly_rent_gbp != null ? Number(hullAff.median_monthly_rent_gbp) : null;
+          const orderedAffInsts = [...visibleInsts].sort((a, b) => {
+            if (a.is_hull !== b.is_hull) return a.is_hull ? -1 : 1;
+            const ra = affByInst[a.institution_id]?.median_monthly_rent_gbp ?? 99999;
+            const rb = affByInst[b.institution_id]?.median_monthly_rent_gbp ?? 99999;
+            return ra - rb;
+          });
+          const affRows = orderedAffInsts.map(inst => {
+            const af = affByInst[inst.institution_id];
+            const valAsp = (aspectByInst[inst.institution_id] || {})["value_and_cost_of_living"];
+            const isHull = inst.is_hull;
+            const sentPill = valAsp ? sentimentScorePill(valAsp.sentiment_score, valAsp.sentiment_label) : `<span class="badge na">—</span>`;
+            if (!af) {
+              return `
+                <tr class="${isHull ? 'hull-col' : ''}">
+                  <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(inst.city || '—')} (${esc(inst.ons_area_code || '—')})</div></td>
+                  <td style="text-align:center;">${sentPill}</td>
+                  <td colspan="6" style="color:var(--muted);font-size:0.79rem;">Run <code>--open-data</code> or <code>--ons-csv</code> to load ONS Private Rents</td>
+                </tr>
+              `;
+            }
+            const rent = af.median_monthly_rent_gbp != null ? Number(af.median_monthly_rent_gbp) : null;
+            const oneBed = af.one_bed_rent_gbp != null ? Number(af.one_bed_rent_gbp) : null;
+            const rank = af.affordability_rank_in_cohort;
+            const rankBadge = rank === 1
+              ? `<span class="badge good">#1 Cheapest</span>`
+              : (rank && rank <= 4 ? `<span class="badge good">#${rank}</span>` : (rank ? `<span class="badge">#${rank}</span>` : "—"));
+            let diffHtml = `<span class="badge">Baseline</span>`;
+            if (!isHull && hullRent != null && rent != null) {
+              const annualDiff = (rent - hullRent) * 12;
+              if (annualDiff > 0) diffHtml = `<span class="badge good">Hull saves £${annualDiff.toLocaleString()}/yr</span>`;
+              else if (annualDiff < 0) diffHtml = `<span class="badge warn">£${Math.abs(annualDiff).toLocaleString()}/yr cheaper</span>`;
+              else diffHtml = `<span class="badge">Same city rent</span>`;
+            }
+            const yoyCls = af.rent_yoy_pct != null ? (Number(af.rent_yoy_pct) <= 4 ? "good" : (Number(af.rent_yoy_pct) <= 7 ? "warn" : "bad")) : "na";
+            return `
+              <tr class="${isHull ? 'hull-col' : ''}">
+                <td class="${isHull ? 'hull-col' : ''}">
+                  <strong>${esc(inst.name)}</strong>
+                  <div style="font-size:0.74rem;color:var(--muted);">${esc(af.city || inst.city || '—')} · ONS <code>${esc(af.ons_area_code || inst.ons_area_code || '')}</code></div>
+                </td>
+                <td style="text-align:center;">${sentPill}</td>
+                <td style="text-align:center;">${rankBadge}</td>
+                <td style="text-align:center;"><strong>${rent != null ? '£' + rent.toLocaleString() + '/mo' : '—'}</strong></td>
+                <td style="text-align:center;">${oneBed != null ? '£' + oneBed.toLocaleString() + '/mo' : '—'}</td>
+                <td style="text-align:center;"><span class="badge ${yoyCls}">${af.rent_yoy_pct != null ? (Number(af.rent_yoy_pct) > 0 ? '+' : '') + Number(af.rent_yoy_pct).toFixed(1) + '%' : '—'}</span></td>
+                <td>${diffHtml}</td>
+                <td style="font-size:0.76rem;color:var(--muted);">${esc(af.reference_period || '—')}<div style="font-size:0.71rem;">${esc(af.data_source || 'ONS PIPR')}</div></td>
+              </tr>
+            `;
+          }).join("");
+
+          const hullAffHeadline = hullAff && hullRent != null
+            ? `Hull’s official ONS average private rent is <strong>£${hullRent.toLocaleString()}/month</strong> (1-bed: <strong>£${hullAff.one_bed_rent_gbp != null ? Number(hullAff.one_bed_rent_gbp).toLocaleString() : '—'}/mo</strong>, ranked <strong>#${hullAff.affordability_rank_in_cohort || '—'}</strong> most affordable in the 16-university cohort as of ${esc(hullAff.reference_period || '')}).`
+            : `Run <code>python run_audit.py --open-data</code> to pull official ONS Price Index of Private Rents (PIPR) monthly figures keyed by local authority code.`;
+
+          return `
+            <div class="h2h-card">
+              <div class="h2h-header">
+                <div>
+                  <strong style="font-size:1rem;">City Cost of Living &amp; Private Rents (ONS Official Proof vs. Value Sentiment)</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">Office for National Statistics Price Index of Private Rents (PIPR) paired directly beside each university’s <em>Value &amp; Cost</em> sentiment</div>
+                </div>
+                ${allAffordability.length ? `<span class="badge good">Official ONS PIPR</span>` : `<span class="badge na">Pending ONS</span>`}
+              </div>
+              <div class="exec-explainer">
+                <div class="ex-title">Why Pair ONS Rents With Value Sentiment? (Plain-English Guide)</div>
+                Prospective students and parents consistently cite cost of living as a top-3 decision factor. Pairing organic <strong>Value &amp; Cost</strong> chatter with official <strong>ONS Local Authority rental prices</strong> gives Marketing &amp; Recruitment auditable, government-backed proof of how much a student saves living in Hull compared with York, Leeds, Sheffield, or national peers. ${hullAffHeadline}
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Institution &amp; City (ONS Code)</th>
+                      <th style="text-align:center;">Value Sentiment</th>
+                      <th style="text-align:center;">Cohort Rank</th>
+                      <th style="text-align:center;">Median Rent / Mo</th>
+                      <th style="text-align:center;">1-Bed Rent / Mo</th>
+                      <th style="text-align:center;">Rent YoY %</th>
+                      <th>Annual vs. Hull</th>
+                      <th>Period &amp; Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>${affRows}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })()}
+
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
@@ -2480,6 +2788,78 @@
             </table>
           </div>
         </div>
+
+        ${(() => {
+          const outByInst = Object.fromEntries(allOutcomes.map(o => [o.institution_id, o]));
+          const outRows = visibleInsts.map(inst => {
+            const o = outByInst[inst.institution_id];
+            const isHull = inst.is_hull;
+            if (!o) {
+              return `
+                <tr class="${isHull ? 'hull-col' : ''}">
+                  <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong><div style="font-size:0.72rem;color:var(--muted);">UKPRN: ${esc(inst.ukprn || '—')}</div></td>
+                  <td colspan="6" style="color:var(--muted);font-size:0.79rem;">Load <code>--outcomes-csv data/discover_uni_outcomes.csv</code> or run <code>--open-data</code></td>
+                </tr>
+              `;
+            }
+            const pctBadge = (v, goodAt = 80, warnAt = 65) => {
+              if (v === null || v === undefined) return `<span style="color:var(--muted);">—</span>`;
+              const n = Number(v);
+              const cls = n >= goodAt ? "good" : (n >= warnAt ? "warn" : "bad");
+              return `<span class="badge ${cls}">${n.toFixed(1)}%</span>`;
+            };
+            const srcBadge = o.data_source === "discover_uni_csv"
+              ? `<span class="badge good">Discover Uni CSV</span>`
+              : `<span class="badge warn">Discover Uni Grounded</span>`;
+            return `
+              <tr class="${isHull ? 'hull-col' : ''}">
+                <td class="${isHull ? 'hull-col' : ''}">
+                  <strong>${esc(inst.name)}</strong>
+                  <div style="font-size:0.72rem;color:var(--muted);">UKPRN: ${esc(inst.ukprn || '—')}${o.source_url ? ` · <a href="${esc(o.source_url)}" target="_blank">Discover Uni ↗</a>` : ""}</div>
+                </td>
+                <td style="text-align:center;"><strong>${o.median_salary_15m_gbp != null ? '£' + Number(o.median_salary_15m_gbp).toLocaleString() : '—'}</strong></td>
+                <td style="text-align:center;">${pctBadge(o.highly_skilled_pct, 70, 55)}</td>
+                <td style="text-align:center;">${pctBadge(o.in_work_or_study_pct, 88, 78)}</td>
+                <td style="text-align:center;">${pctBadge(o.continuation_pct, 90, 82)}</td>
+                <td style="text-align:center;">${pctBadge(o.first_or_21_pct, 78, 65)}</td>
+                <td style="font-size:0.76rem;">${srcBadge}<div style="color:var(--muted);margin-top:2px;">${esc(o.survey_year || '')}</div></td>
+              </tr>
+            `;
+          }).join("");
+
+          return `
+            <div class="h2h-card">
+              <div class="h2h-header">
+                <div>
+                  <strong style="font-size:1rem;">Official Student Outcomes (Salary, Skilled Jobs &amp; Continuation) — ${esc(ACTIVE_SUBJECT)}</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">Discover Uni / OfS Graduate Outcomes (15 months post-graduation) &amp; Year 1 Continuation joined on UKPRN</div>
+                </div>
+                ${allOutcomes.length ? `<span class="badge good">${allOutcomes.length} institutions loaded</span>` : `<span class="badge na">Pending --outcomes-csv</span>`}
+              </div>
+              <div class="exec-explainer">
+                <div class="ex-title">How to Read Official Student Outcomes (Plain-English Guide)</div>
+                This table answers the #1 question parents and applicants ask: <em>“Will this degree lead to a good job?”</em>
+                <strong>15m Median Salary</strong> and <strong>Highly Skilled %</strong> come from the national HESA Graduate Outcomes survey 15 months after graduating; <strong>Continuation %</strong> shows how many first-year students stay on course into Year 2 (a core OfS B3 regulatory metric); <strong>First / 2:1 %</strong> reflects good honours attainment.
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Institution (UKPRN)</th>
+                      <th style="text-align:center;">15m Median Salary</th>
+                      <th style="text-align:center;">Highly Skilled %</th>
+                      <th style="text-align:center;">In Work / Study %</th>
+                      <th style="text-align:center;">Continuation %</th>
+                      <th style="text-align:center;">First / 2:1 %</th>
+                      <th>Source &amp; Year</th>
+                    </tr>
+                  </thead>
+                  <tbody>${outRows}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })()}
 
         <div class="h2h-card">
           <div class="h2h-header">
