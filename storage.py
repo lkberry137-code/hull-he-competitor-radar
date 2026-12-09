@@ -965,8 +965,9 @@ def save_sentiment_mentions(
     per_mention_sentiments: dict[str, Any] | None = None,
     content_hash: str = "",
     db_path: Path = DB_PATH,
+    replace_existing: bool = True,
 ) -> int:
-    """Persist harvested applicant/student mentions (replacing prior rows for same external_id)."""
+    """Persist harvested applicant/student mentions for (institution_id, subject_area)."""
     if not mentions:
         return 0
     conn = get_conn(db_path)
@@ -974,18 +975,27 @@ def save_sentiment_mentions(
     per_map = per_mention_sentiments or {}
     saved = 0
     try:
+        if replace_existing:
+            conn.execute(
+                """
+                DELETE FROM fact_sentiment_mentions
+                WHERE institution_id = ? AND subject_area = ?
+                """,
+                (institution_id, subject_area),
+            )
         for m in mentions:
             ext_id = str(m.get("external_id") or "").strip()
             platform = str(m.get("source_platform") or "reddit").strip()
             if not ext_id:
                 continue
-            conn.execute(
-                """
-                DELETE FROM fact_sentiment_mentions
-                WHERE institution_id = ? AND subject_area = ? AND source_platform = ? AND external_id = ?
-                """,
-                (institution_id, subject_area, platform, ext_id),
-            )
+            if not replace_existing:
+                conn.execute(
+                    """
+                    DELETE FROM fact_sentiment_mentions
+                    WHERE institution_id = ? AND subject_area = ? AND source_platform = ? AND external_id = ?
+                    """,
+                    (institution_id, subject_area, platform, ext_id),
+                )
             sent = per_map.get(ext_id) if isinstance(per_map.get(ext_id), dict) else {}
             conn.execute(
                 """

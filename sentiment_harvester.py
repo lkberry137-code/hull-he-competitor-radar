@@ -98,8 +98,43 @@ TSR_WAF_PATTERNS = [
 ]
 
 
+DEFAULT_MAX_AGE_MONTHS = 24
+
+
 def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _cutoff_datetime(
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
+    now: datetime | None = None,
+) -> datetime:
+    """Compute the UTC rolling cutoff timestamp for forum post freshness."""
+    ref = now or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    days = int(round(max_age_months * 30.4375))
+    return ref - timedelta(days=days)
+
+
+def is_within_cutoff(
+    published_at: str,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
+    now: datetime | None = None,
+) -> bool:
+    """Return True when published_at falls within the rolling max_age_months window."""
+    if max_age_months is None or max_age_months <= 0:
+        return True
+    raw = str(published_at or "").strip()
+    if not raw:
+        return True
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return True
+    return dt >= _cutoff_datetime(max_age_months=max_age_months, now=now)
 
 
 def _cache_path(cache_key: str) -> Path:
@@ -232,15 +267,17 @@ def harvest_reddit_uniuk(
     top_comments_per_post: int = 5,
     force_refresh: bool = False,
     timeout: int = 15,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
 ) -> dict[str, Any]:
     """
     Search public Reddit r/UniUK JSON API for posts mentioning the institution
     (prioritising subject-specific discussions, then general student experience)
-    and attach top comments. Cached locally for 24 hours.
+    and attach top comments. Enforces a rolling freshness cutoff (default 24 months)
+    and caches locally for 24 hours.
     """
     inst_id = institution["institution_id"]
     aliases = institution.get("search_aliases") or [institution["name"]]
-    cache_key = f"reddit_uniuk::{inst_id}::{subject_area.lower()}::{max_posts}"
+    cache_key = f"reddit_uniuk::{inst_id}::{subject_area.lower()}::{max_posts}::{max_age_months}m"
 
     if not force_refresh:
         cached = _load_fresh_cache(cache_key, max_age_hours=24.0)
@@ -252,8 +289,9 @@ def harvest_reddit_uniuk(
     subj_terms = SUBJECT_SEARCH_TERMS.get(subject_area, [subject_area])[:3]
     subj_clause = " OR ".join(f'"{t}"' for t in subj_terms)
 
+    subj_tf = "year" if (max_age_months and max_age_months <= 12) else "all"
     queries = [
-        ("subject_specific", f"({alias_clause}) ({subj_clause})", "all"),
+        ("subject_specific", f"({alias_clause}) ({subj_clause})", subj_tf),
         ("institution_general", f"({alias_clause})", "year"),
     ]
 
@@ -262,6 +300,7 @@ def harvest_reddit_uniuk(
     mentions: list[dict[str, Any]] = []
     status = "ok"
     note = ""
+    skipped_stale = 0
 
     for scope, q, timeframe in queries:
         if len(mentions) >= max_posts:
@@ -274,7 +313,7 @@ def harvest_reddit_uniuk(
                     "restrict_sr": "on",
                     "sort": "relevance",
                     "t": timeframe,
-                    "limit": max_posts,
+                    "limit": max(max_posts * 2, 20),
                 },
                 headers=headers,
                 timeout=timeout,
@@ -317,9 +356,6 @@ def harvest_reddit_uniuk(
             if not _alias_matches_text(aliases, combined):
                 continue
 
-            seen_ids.add(pid)
-            permalink = str(post.get("permalink") or "")
-            post_url = f"https://www.reddit.com{permalink}" if permalink else str(post.get("url") or "")
             created_utc = post.get("created_utc")
             published_at = ""
             if created_utc:
@@ -329,6 +365,14 @@ def harvest_reddit_uniuk(
                     )
                 except Exception:
                     published_at = ""
+
+            if not is_within_cutoff(published_at, max_age_months=max_age_months):
+                skipped_stale += 1
+                continue
+
+            seen_ids.add(pid)
+            permalink = str(post.get("permalink") or "")
+            post_url = f"https://www.reddit.com{permalink}" if permalink else str(post.get("url") or "")
 
             top_comments: list[dict[str, Any]] = []
             if int(post.get("num_comments") or 0) > 0 and permalink:
@@ -380,6 +424,7 @@ def harvest_reddit_uniuk(
             top_comments_per_post=top_comments_per_post,
             force_refresh=force_refresh,
             timeout=min(timeout, 8),
+            max_age_months=max_age_months,
         )
         if pp_res.get("mentions"):
             _save_cache(cache_key, pp_res)
@@ -390,6 +435,8 @@ def harvest_reddit_uniuk(
         "note": note,
         "mentions": mentions,
         "from_cache": False,
+        "max_age_months": max_age_months,
+        "skipped_stale": skipped_stale,
     }
     # Cache successful or cleanly empty responses for 24h (avoid caching transient rate-limit failures)
     if status == "ok":
@@ -451,6 +498,7 @@ def _harvest_reddit_pullpush(
     top_comments_per_post: int = 5,
     force_refresh: bool = False,
     timeout: int = 8,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
 ) -> dict[str, Any]:
     """Fallback r/UniUK harvester via public Pullpush Reddit archive API."""
     aliases = institution.get("search_aliases") or [institution["name"]]
@@ -463,20 +511,29 @@ def _harvest_reddit_pullpush(
     ]
     seen_ids: set[str] = set()
     mentions: list[dict[str, Any]] = []
+    skipped_stale = 0
+    after_epoch = (
+        int(_cutoff_datetime(max_age_months).timestamp())
+        if (max_age_months and max_age_months > 0)
+        else None
+    )
 
     for scope, q in queries:
         if len(mentions) >= max_posts:
             break
         try:
+            params: dict[str, Any] = {
+                "subreddit": "UniUK",
+                "q": q,
+                "size": max(15, max_posts * 2),
+                "sort": "desc",
+                "sort_type": "score",
+            }
+            if after_epoch is not None:
+                params["after"] = after_epoch
             resp = requests.get(
                 "https://api.pullpush.io/reddit/search/submission/",
-                params={
-                    "subreddit": "UniUK",
-                    "q": q,
-                    "size": max(15, max_posts * 2),
-                    "sort": "desc",
-                    "sort_type": "score",
-                },
+                params=params,
                 headers={"User-Agent": REDDIT_USER_AGENT},
                 timeout=timeout,
             )
@@ -500,9 +557,6 @@ def _harvest_reddit_pullpush(
             if not _alias_matches_text(aliases, combined):
                 continue
 
-            seen_ids.add(pid)
-            permalink = str(post.get("permalink") or f"/r/UniUK/comments/{pid}/")
-            post_url = f"https://www.reddit.com{permalink}"
             created_utc = post.get("created_utc")
             published_at = ""
             if created_utc:
@@ -512,6 +566,14 @@ def _harvest_reddit_pullpush(
                     )
                 except Exception:
                     published_at = ""
+
+            if not is_within_cutoff(published_at, max_age_months=max_age_months):
+                skipped_stale += 1
+                continue
+
+            seen_ids.add(pid)
+            permalink = str(post.get("permalink") or f"/r/UniUK/comments/{pid}/")
+            post_url = f"https://www.reddit.com{permalink}"
 
             top_comments = _fetch_pullpush_comments(
                 pid, limit=top_comments_per_post, force_refresh=force_refresh, timeout=timeout
@@ -551,6 +613,8 @@ def _harvest_reddit_pullpush(
         "note": f"Harvested {len(mentions)} r/UniUK thread(s) via Pullpush archive fallback",
         "mentions": mentions,
         "from_cache": False,
+        "max_age_months": max_age_months,
+        "skipped_stale": skipped_stale,
     }
 
 
@@ -573,6 +637,7 @@ def harvest_tsr_mentions(
     max_threads: int = 6,
     force_refresh: bool = False,
     timeout: int = 12,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
 ) -> dict[str, Any]:
     """
     Attempt lightweight public search on The Student Room (TSR).
@@ -581,7 +646,7 @@ def harvest_tsr_mentions(
     inst_id = institution["institution_id"]
     aliases = institution.get("search_aliases") or [institution["name"]]
     primary_name = aliases[0]
-    cache_key = f"tsr_search::{inst_id}::{subject_area.lower()}"
+    cache_key = f"tsr_search::{inst_id}::{subject_area.lower()}::{max_age_months}m"
 
     if not force_refresh:
         cached = _load_fresh_cache(cache_key, max_age_hours=24.0)
@@ -640,6 +705,13 @@ def harvest_tsr_mentions(
         if not _alias_matches_text(aliases, f"{title} {parent_text}"):
             continue
 
+        published_at = ""
+        time_el = a.parent.find("time") if a.parent else None
+        if time_el and time_el.get("datetime"):
+            published_at = str(time_el.get("datetime") or "").strip()
+        if not is_within_cutoff(published_at, max_age_months=max_age_months):
+            continue
+
         seen_urls.add(full_url)
         tid_match = re.search(r"t=(\d+)", full_url)
         ext_id = tid_match.group(1) if tid_match else hashlib.sha1(full_url.encode("utf-8")).hexdigest()[:12]
@@ -657,7 +729,7 @@ def harvest_tsr_mentions(
                 "full_text": f"TSR Thread: {title}\nSnippet: {parent_text[:900]}",
                 "top_comments": [],
                 "url": full_url,
-                "published_at": "",
+                "published_at": published_at,
                 "upvotes": 0,
                 "comment_count": 0,
             }
@@ -671,6 +743,7 @@ def harvest_tsr_mentions(
         "note": f"Harvested {len(mentions)} TSR thread(s)",
         "mentions": mentions,
         "from_cache": False,
+        "max_age_months": max_age_months,
     }
     _save_cache(cache_key, res)
     return res
@@ -680,16 +753,18 @@ def harvest_institution_sentiment(
     institution: dict[str, Any],
     subject_area: str,
     force_refresh: bool = False,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
 ) -> dict[str, Any]:
     """
     Harvest all available live applicant discussion sources (Reddit r/UniUK + TSR)
-    for one institution x subject pair, returning deduplicated mentions and a corpus hash.
+    for one institution x subject pair within the rolling max_age_months window,
+    returning deduplicated mentions and a corpus hash.
     """
     reddit_res = harvest_reddit_uniuk(
-        institution, subject_area, force_refresh=force_refresh
+        institution, subject_area, force_refresh=force_refresh, max_age_months=max_age_months
     )
     tsr_res = harvest_tsr_mentions(
-        institution, subject_area, force_refresh=force_refresh
+        institution, subject_area, force_refresh=force_refresh, max_age_months=max_age_months
     )
 
     mentions = list(reddit_res.get("mentions") or []) + list(tsr_res.get("mentions") or [])
@@ -712,6 +787,7 @@ def harvest_institution_sentiment(
         "subject_area": subject_area,
         "mentions": mentions,
         "live_mention_count": len(mentions),
+        "max_age_months": max_age_months,
         "reddit_status": reddit_res.get("status", "unknown"),
         "reddit_note": reddit_res.get("note", ""),
         "reddit_from_cache": bool(reddit_res.get("from_cache")),

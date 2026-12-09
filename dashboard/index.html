@@ -2310,6 +2310,27 @@
       const allOutcomes = (DATA.latest_graduate_outcomes || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allAffordability = DATA.latest_city_affordability || [];
 
+      const redditCount = allMentions.filter(m => m.source_platform === "reddit").length;
+      const tsrCount = allMentions.filter(m => m.source_platform === "tsr").length;
+      const validDates = allMentions
+        .map(m => String(m.published_at || "").slice(0, 10))
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .sort();
+      const fmtMonthYear = (ymd) => {
+        if (!ymd || ymd.length < 7) return "";
+        const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const [y, m] = ymd.split("-");
+        const mi = parseInt(m, 10) - 1;
+        return (mi >= 0 && mi < 12) ? `${months[mi]} ${y}` : ymd.slice(0, 7);
+      };
+      const dateRangeLabel = validDates.length
+        ? `${fmtMonthYear(validDates[0])} – ${fmtMonthYear(validDates[validDates.length - 1])}`
+        : "No dated posts";
+      const windowPillHtml = `<span class="badge good" title="Strict rolling 24-month cutoff enforced by sentiment_harvester.py (--sentiment-max-age-months 24)">Window: Last 24 months (${esc(dateRangeLabel)})</span>`;
+      const sourceStatusPillHtml = tsrCount > 0
+        ? `<span class="badge good">Active live sources: Reddit r/UniUK (${redditCount} posts) · The Student Room (${tsrCount} posts)</span>`
+        : `<span class="badge warn" title="The Student Room does not provide a public API and blocks automated requests behind Cloudflare WAF, so it is skipped cleanly without error">Active live source: Reddit r/UniUK (${redditCount} posts) · The Student Room: Skipped (Cloudflare WAF)</span>`;
+
       const guideHtml = `
         <div class="guide-card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -2317,6 +2338,10 @@
               <strong style="font-size:1.02rem;">How This Tab Works — Applicant Sentiment &amp; NSS Pulse <span class="beta-pill">BETA</span></strong>
               <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
                 A plain-English guide to reading online student chatter alongside official National Student Survey (NSS) results for <strong>${esc(ACTIVE_SUBJECT)}</strong>.
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;">
+                ${windowPillHtml}
+                ${sourceStatusPillHtml}
               </div>
             </div>
             <button class="chip-btn" onclick="toggleSentimentGuide()">
@@ -2326,8 +2351,8 @@
           ${SENTIMENT_GUIDE_OPEN ? `
             <div class="guide-grid">
               <div class="guide-step">
-                <strong>1. What applicants say online (6 practical themes)</strong>
-                We gather public student and applicant threads from Reddit (<code>r/UniUK</code> + top comments) and The Student Room where open. If a university has fewer than 2 live posts, we fall back to Google Search Grounding (clearly badged as <em>Search Grounded</em>). Each university is scored from <strong>-100 (negative)</strong> to <strong>+100 (positive)</strong> across 6 areas: Teaching, Accommodation, City &amp; Life, Value/Cost, Employability, and Support.
+                <strong>1. What applicants say online (6 practical themes · 24-month window)</strong>
+                We enforce a strict rolling <strong>24-month cutoff</strong> (configurable via <code>--sentiment-max-age-months</code>) so legacy threads cannot skew current perception. Public student and applicant threads are gathered from Reddit (<code>r/UniUK</code> + top comments); The Student Room is checked opportunistically and skipped cleanly when Cloudflare WAF blocks access (TSR has no public API). Each university is scored from <strong>-100 (negative)</strong> to <strong>+100 (positive)</strong> across 6 areas: Teaching, Accommodation, City &amp; Life, Value/Cost, Employability, and Support.
               </div>
               <div class="guide-step">
                 <strong>2. Official NSS fact-check (Office for Students)</strong>
@@ -2339,7 +2364,7 @@
               </div>
             </div>
             <div style="margin-top:10px;font-size:0.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <span><strong>Refresh data:</strong> <code>.\\run.ps1 --sentiment-pulse</code> (runs both Law &amp; Business Management) or add <code>--nss-csv path\\to\\ofs_nss.csv</code> for official OfS figures.</span>
+              <span><strong>Refresh data:</strong> <code>.\\run.ps1 --sentiment-pulse</code> (runs both Law &amp; Business Management · 24-month cutoff) or add <code>--nss-csv path\\to\\ofs_nss.csv</code> for official OfS figures.</span>
             </div>
           ` : ""}
         </div>
@@ -2871,7 +2896,11 @@
           <div class="h2h-header">
             <div>
               <strong style="font-size:1rem;">Sampled Forum Discussions &amp; Mentions (${filteredMentions.length})</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Public Reddit <code>r/UniUK</code> threads (+ top comments) and accessible TSR threads captured for ${esc(ACTIVE_SUBJECT)}</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Verified public forum threads captured for ${esc(ACTIVE_SUBJECT)} within the rolling 24-month window</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center;">
+                ${windowPillHtml}
+                ${sourceStatusPillHtml}
+              </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <select class="h2h-select" onchange="setSentimentInstFilter(this.value)">${instFilterOpts}</select>

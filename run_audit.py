@@ -366,15 +366,20 @@ def run_sentiment_pulse_audit(config: dict[str, Any], args: argparse.Namespace) 
             print(f"\n>>> [{inst['name']} × {subj}] (UKPRN: {inst.get('ukprn') or 'n/a'})")
 
             # A. Harvest live applicant discussions (Reddit r/UniUK + TSR with graceful WAF skip)
+            max_age_months = getattr(
+                args, "sentiment_max_age_months", sentiment_harvester.DEFAULT_MAX_AGE_MONTHS
+            )
             harvested = sentiment_harvester.harvest_institution_sentiment(
-                inst, subj, force_refresh=args.force_refresh
+                inst, subj, force_refresh=args.force_refresh, max_age_months=max_age_months
             )
             mentions = harvested["mentions"]
             corpus_hash = harvested["content_hash"]
             tsr_msg = "WAF skipped" if harvested["tsr_waf_blocked"] else harvested["tsr_status"]
             cache_tag = " [24h cache]" if harvested["reddit_from_cache"] else ""
+            window_tag = f"last {max_age_months}m" if max_age_months and max_age_months > 0 else "all-time"
             print(
-                f"    [Harvest] Reddit={harvested['reddit_status']} ({len([m for m in mentions if m['source_platform'] == 'reddit'])} posts){cache_tag} | "
+                f"    [Harvest ({window_tag})] Reddit={harvested['reddit_status']} "
+                f"({len([m for m in mentions if m['source_platform'] == 'reddit'])} posts){cache_tag} | "
                 f"TSR={tsr_msg}"
             )
 
@@ -692,6 +697,12 @@ def main() -> None:
         "--sentiment-pulse",
         action="store_true",
         help="Run Layer 3 (Beta): HE Applicant Sentiment & NSS Pulse (both Law & Business Management by default, or filterable with --subject)",
+    )
+    parser.add_argument(
+        "--sentiment-max-age-months",
+        type=int,
+        default=sentiment_harvester.DEFAULT_MAX_AGE_MONTHS,
+        help="Rolling freshness cutoff in months for Layer 3 forum posts (default: 24; 0 disables cutoff)",
     )
     parser.add_argument(
         "--nss-csv",
