@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import re
 import time
+import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -369,6 +371,20 @@ def harvest_reddit_uniuk(
 
         time.sleep(0.6)
 
+    # Automatic fallback to Pullpush public r/UniUK archive when reddit.com blocks datacenter IPs (HTTP 403/429)
+    if not mentions and status in ("blocked", "rate_limited"):
+        pp_res = _harvest_reddit_pullpush(
+            institution=institution,
+            subject_area=subject_area,
+            max_posts=max_posts,
+            top_comments_per_post=top_comments_per_post,
+            force_refresh=force_refresh,
+            timeout=min(timeout, 8),
+        )
+        if pp_res.get("mentions"):
+            _save_cache(cache_key, pp_res)
+            return pp_res
+
     result = {
         "status": status,
         "note": note,
@@ -379,6 +395,163 @@ def harvest_reddit_uniuk(
     if status == "ok":
         _save_cache(cache_key, result)
     return result
+
+
+def _fetch_pullpush_comments(
+    post_id: str,
+    limit: int = 5,
+    force_refresh: bool = False,
+    timeout: int = 8,
+) -> list[dict[str, Any]]:
+    cache_key = f"pullpush_comments::{post_id}::{limit}"
+    if not force_refresh:
+        cached = _load_fresh_cache(cache_key, max_age_hours=24.0)
+        if cached is not None:
+            return cached.get("comments", [])
+
+    try:
+        resp = requests.get(
+            "https://api.pullpush.io/reddit/search/comment/",
+            params={"link_id": post_id, "size": 20, "sort": "desc", "sort_type": "score"},
+            headers={"User-Agent": REDDIT_USER_AGENT},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return []
+        rows = resp.json().get("data") or []
+    except Exception:
+        return []
+
+    comments: list[dict[str, Any]] = []
+    for cdata in rows:
+        author = str(cdata.get("author") or "").strip()
+        body = str(cdata.get("body") or "").strip()
+        if not body or author in ("AutoModerator", "[deleted]"):
+            continue
+        if body.lower() in ("[deleted]", "[removed]") or len(body) < 25:
+            continue
+        comments.append(
+            {
+                "author": author,
+                "score": int(cdata.get("score") or 0),
+                "body": re.sub(r"\s+", " ", body)[:800],
+            }
+        )
+        if len(comments) >= limit:
+            break
+
+    _save_cache(cache_key, {"comments": comments})
+    return comments
+
+
+def _harvest_reddit_pullpush(
+    institution: dict[str, Any],
+    subject_area: str,
+    max_posts: int = 10,
+    top_comments_per_post: int = 5,
+    force_refresh: bool = False,
+    timeout: int = 8,
+) -> dict[str, Any]:
+    """Fallback r/UniUK harvester via public Pullpush Reddit archive API."""
+    aliases = institution.get("search_aliases") or [institution["name"]]
+    primary = aliases[0]
+    subj_kw = "law" if "law" in subject_area.lower() else "business management"
+
+    queries = [
+        ("subject_specific", f"{primary} {subj_kw}"),
+        ("institution_general", primary),
+    ]
+    seen_ids: set[str] = set()
+    mentions: list[dict[str, Any]] = []
+
+    for scope, q in queries:
+        if len(mentions) >= max_posts:
+            break
+        try:
+            resp = requests.get(
+                "https://api.pullpush.io/reddit/search/submission/",
+                params={
+                    "subreddit": "UniUK",
+                    "q": q,
+                    "size": max(15, max_posts * 2),
+                    "sort": "desc",
+                    "sort_type": "score",
+                },
+                headers={"User-Agent": REDDIT_USER_AGENT},
+                timeout=timeout,
+            )
+            if resp.status_code != 200:
+                continue
+            rows = resp.json().get("data") or []
+        except Exception:
+            continue
+
+        for post in rows:
+            if len(mentions) >= max_posts:
+                break
+            pid = str(post.get("id") or "").strip()
+            if not pid or pid in seen_ids:
+                continue
+            title = re.sub(r"\s+", " ", str(post.get("title") or "")).strip()
+            selftext = re.sub(r"\s+", " ", str(post.get("selftext") or "")).strip()
+            if selftext.lower() in ("[deleted]", "[removed]"):
+                selftext = ""
+            combined = f"{title} {selftext}"
+            if not _alias_matches_text(aliases, combined):
+                continue
+
+            seen_ids.add(pid)
+            permalink = str(post.get("permalink") or f"/r/UniUK/comments/{pid}/")
+            post_url = f"https://www.reddit.com{permalink}"
+            created_utc = post.get("created_utc")
+            published_at = ""
+            if created_utc:
+                try:
+                    published_at = datetime.fromtimestamp(float(created_utc), tz=timezone.utc).strftime(
+                        "%Y-%m-%dT%H:%M:%SZ"
+                    )
+                except Exception:
+                    published_at = ""
+
+            top_comments = _fetch_pullpush_comments(
+                pid, limit=top_comments_per_post, force_refresh=force_refresh, timeout=timeout
+            )
+            comments_blob = " | ".join(
+                f"[Comment +{c['score']}]: {c['body']}" for c in top_comments
+            )
+            full_text = f"Title: {title}\nPost: {selftext[:1400]}"
+            if comments_blob:
+                full_text += f"\nTop Comments: {comments_blob[:2600]}"
+
+            actual_scope = (
+                "subject_specific"
+                if (scope == "subject_specific" or _subject_matches_text(subject_area, combined))
+                else "institution_general"
+            )
+            excerpt_src = selftext or (top_comments[0]["body"] if top_comments else title)
+            mentions.append(
+                {
+                    "source_platform": "reddit",
+                    "external_id": pid,
+                    "query_scope": actual_scope,
+                    "title": title[:260],
+                    "excerpt": excerpt_src[:420],
+                    "full_text": full_text[:4500],
+                    "top_comments": top_comments,
+                    "url": post_url,
+                    "published_at": published_at,
+                    "upvotes": int(post.get("score") or 0),
+                    "comment_count": int(post.get("num_comments") or len(top_comments)),
+                }
+            )
+            time.sleep(0.25)
+
+    return {
+        "status": "ok_pullpush" if mentions else "blocked",
+        "note": f"Harvested {len(mentions)} r/UniUK thread(s) via Pullpush archive fallback",
+        "mentions": mentions,
+        "from_cache": False,
+    }
 
 
 def is_tsr_waf_blocked(html: str, status_code: int) -> bool:
@@ -613,16 +786,48 @@ def _match_theme_column(label: str) -> str | None:
     return None
 
 
+def _iter_csv_rows(path: Path):
+    """Stream CSV rows from a .csv file or an official OfS .zip archive (preferring reg_ft.csv)."""
+    if path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(path) as zf:
+            csv_names = [n for n in zf.namelist() if n.lower().endswith(".csv")]
+            preferred = next((n for n in csv_names if "reg_ft" in n.lower()), None) or (
+                csv_names[0] if csv_names else None
+            )
+            if not preferred:
+                return
+            with zf.open(preferred) as raw_f:
+                reader = csv.DictReader(io.TextIOWrapper(raw_f, encoding="utf-8-sig", errors="replace"))
+                yield reader.fieldnames or []
+                for row in reader:
+                    yield row
+        return
+
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            yield reader.fieldnames or []
+            for row in reader:
+                yield row
+    except UnicodeDecodeError:
+        with path.open("r", encoding="latin-1", newline="") as f:
+            reader = csv.DictReader(f)
+            yield reader.fieldnames or []
+            for row in reader:
+                yield row
+
+
 def load_ofs_nss_csv(
     csv_path: str | Path,
     config: dict[str, Any],
     subjects: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Load an official Office for Students (OfS) or Discover Uni NSS CSV file and map rows
-    to configured institutions via verified UKPRN (with institution-name fallback).
+    Load an official Office for Students (OfS) or Discover Uni NSS CSV (or ZIP) file
+    and map rows to configured institutions via verified UKPRN (with name fallback).
 
-    Supports both:
+    Supports:
+    - Official OfS NSS 2025/2026 publication CSVs (e.g. reg_ft.csv / publication_csv_cuts.zip)
     - Long-format OfS NSS CSVs (one row per Provider x Subject x Theme/Question)
     - Wide-format CSVs (one row per Provider x Subject with theme % columns)
     """
@@ -644,24 +849,31 @@ def load_ofs_nss_csv(
         for alias in inst.get("search_aliases") or []:
             name_to_inst[alias.strip().lower()] = inst
 
-    # Read CSV rows with UTF-8 BOM support and latin-1 fallback
+    row_iter = _iter_csv_rows(path)
     try:
-        raw_text = path.read_text(encoding="utf-8-sig")
-    except UnicodeDecodeError:
-        raw_text = path.read_text(encoding="latin-1")
-
-    reader = csv.DictReader(raw_text.splitlines())
-    if not reader.fieldnames:
+        fieldnames = next(row_iter)
+    except StopIteration:
+        return []
+    if not fieldnames:
         return []
 
-    field_low = {f.strip().lower() for f in reader.fieldnames if f}
-    is_long_format = any(
-        k in field_low for k in ("question", "theme", "question number", "scale", "question_code")
+    field_low = {f.strip().lower() for f in fieldnames if f}
+    is_official_ofs_schema = (
+        "question_number" in field_low and "positivity_measure" in field_low and "cah_name" in field_low
     )
+    is_long_format = is_official_ofs_schema or any(
+        k in field_low
+        for k in ("question", "theme", "question number", "question_number", "scale", "question_code")
+    )
+
+    # Infer default year from filename (e.g. NSS2026 -> 2026)
+    yr_match = re.search(r"(202[3-9])", path.name)
+    default_year = yr_match.group(1) if yr_match else ("2026" if is_official_ofs_schema else "2025")
 
     # Aggregate records keyed by (institution_id, subject_area, subject_level)
     buckets: dict[tuple[str, str, str], dict[str, Any]] = {}
     theme_acc: dict[tuple[str, str, str], dict[str, list[float]]] = {}
+    delta_acc: dict[tuple[str, str, str], list[float]] = {}
 
     def _ensure_bucket(
         inst: dict[str, Any], subj: str, subj_level: str, survey_year: str
@@ -674,7 +886,7 @@ def load_ofs_nss_csv(
                 "ukprn": _normalise_ukprn(inst.get("ukprn")),
                 "subject_area": subj,
                 "subject_level": subj_level,
-                "survey_year": survey_year or "2025",
+                "survey_year": survey_year or default_year,
                 "overall_positivity_pct": None,
                 "teaching_pct": None,
                 "learning_opps_pct": None,
@@ -687,14 +899,73 @@ def load_ofs_nss_csv(
                 "respondents_count": None,
                 "benchmark_delta_pct": None,
                 "source_type": "ofs_csv",
-                "source_url": str(path.name),
-                "notes": f"Loaded from official OfS/Discover Uni CSV ({path.name})",
+                "source_url": "https://www.officeforstudents.org.uk/data-and-analysis/national-student-survey-data/download-the-nss-data/"
+                if is_official_ofs_schema
+                else str(path.name),
+                "notes": f"Loaded from official OfS NSS {survey_year or default_year} CSV ({path.name})",
                 "llm_model": "",
             }
             theme_acc[key] = {}
+            delta_acc[key] = []
         return buckets[key]
 
-    for row in reader:
+    for row in row_iter:
+        # Fast-path UKPRN check for huge 400MB+ official OfS CSVs
+        if is_official_ofs_schema:
+            ukprn = _normalise_ukprn(row.get("UKPRN"))
+            inst = ukprn_to_inst.get(ukprn)
+            if not inst:
+                continue
+            q_num = (row.get("QUESTION_NUMBER") or "").strip()
+            if not q_num.startswith("Theme "):
+                continue
+            lvl = (row.get("LEVEL_OF_STUDY") or "").strip().lower()
+            if lvl not in ("first degree", "all undergraduates"):
+                continue
+            s_lvl_raw = (row.get("SUBJECT_LEVEL") or "").strip().upper()
+            if s_lvl_raw not in ("CAH1", "ALL", ""):
+                continue
+            cah_code = (row.get("CAH_CODE") or "").strip().upper()
+            cah_name = (row.get("CAH_NAME") or "").strip()
+            if s_lvl_raw == "CAH1":
+                if cah_code == "CAH16":
+                    matched_subj, subj_level = "Law", "subject"
+                elif cah_code == "CAH17":
+                    matched_subj, subj_level = "Business Management", "subject"
+                else:
+                    continue
+            else:
+                matched_subj, subj_level = _match_nss_subject(cah_name)
+                if matched_subj is None:
+                    continue
+
+            col_name = _match_theme_column(q_num)
+            val = _clean_float(row.get("POSITIVITY_MEASURE"))
+            if not col_name or val is None:
+                continue
+            resp_rate = _clean_float(row.get("PUB_RESPRATE"))
+            respondents = _clean_int(row.get("PUB_RESPONSE_HEADCOUNT") or row.get("NUMBER_RESPONSES"))
+            bench_delta = _clean_float(row.get("DIFFERENCE"))
+
+            # Prefer 'First degree' rows cleanly; if All undergraduates also exists, store cleanly
+            subjs_to_fill = target_subjects if matched_subj == "ALL" else [matched_subj]
+            for subj in subjs_to_fill:
+                if subj not in target_subjects:
+                    continue
+                b = _ensure_bucket(inst, subj, subj_level, default_year)
+                b_key = (inst["institution_id"], subj, subj_level)
+                if resp_rate is not None and b["response_rate_pct"] is None:
+                    b["response_rate_pct"] = resp_rate
+                if respondents is not None and (b["respondents_count"] is None or respondents > b["respondents_count"]):
+                    b["respondents_count"] = respondents
+                if bench_delta is not None:
+                    delta_acc[b_key].append(bench_delta)
+                # Prefer First degree over All undergraduates if both appear for the same theme
+                if lvl == "first degree" or not theme_acc[b_key].get(col_name):
+                    theme_acc[b_key][col_name] = [val]
+            continue
+
+        # General-purpose CSV path (custom OfS / Discover Uni long or wide CSV)
         raw_ukprn = _pick_col(row, ["ukprn", "pubukprn", "provider ukprn", "provider_ukprn"])
         ukprn = _normalise_ukprn(raw_ukprn)
         inst = ukprn_to_inst.get(ukprn) if ukprn else None
@@ -711,16 +982,18 @@ def load_ofs_nss_csv(
             continue
 
         # Filter to Full-time / First degree / All students if mode/level columns exist
-        mode = _pick_col(row, ["mode of study", "mode", "kismode"]).lower()
+        mode = _pick_col(row, ["mode of study", "mode_of_study", "mode", "kismode"]).lower()
         if mode and mode not in ("full-time", "full time", "all", "all modes", "1"):
             continue
-        level = _pick_col(row, ["level of study", "level"]).lower()
+        level = _pick_col(row, ["level of study", "level_of_study", "level"]).lower()
         if level and level not in ("first degree", "all undergraduates", "all", "undergraduate"):
             continue
 
         raw_subj = _pick_col(
             row,
             [
+                "cah_name",
+                "cah_code",
                 "subject",
                 "subject name",
                 "subject_area",
@@ -736,13 +1009,14 @@ def load_ofs_nss_csv(
         if matched_subj is None:
             continue
 
-        survey_year = _pick_col(row, ["year", "survey_year", "academic year", "nss year"]) or "2025"
-        resp_rate = _clean_float(_pick_col(row, ["response rate (%)", "response rate", "response_rate_pct", "response_rate"]))
-        respondents = _clean_int(_pick_col(row, ["respondents", "responses", "number of respondents", "respondents_count", "population"]))
+        survey_year = _pick_col(row, ["year", "survey_year", "academic year", "nss year"]) or default_year
+        resp_rate = _clean_float(_pick_col(row, ["pub_resprate", "response rate (%)", "response rate", "response_rate_pct", "response_rate"]))
+        respondents = _clean_int(_pick_col(row, ["pub_response_headcount", "respondents", "responses", "number of respondents", "respondents_count", "population"]))
         bench_delta = _clean_float(
             _pick_col(
                 row,
                 [
+                    "difference",
                     "difference from benchmark",
                     "benchmark_delta_pct",
                     "difference (%)",
@@ -761,16 +1035,17 @@ def load_ofs_nss_csv(
                 b["response_rate_pct"] = resp_rate
             if respondents is not None and (b["respondents_count"] is None or respondents > b["respondents_count"]):
                 b["respondents_count"] = respondents
-            if bench_delta is not None and b["benchmark_delta_pct"] is None:
-                b["benchmark_delta_pct"] = bench_delta
+            if bench_delta is not None:
+                delta_acc[b_key].append(bench_delta)
 
             if is_long_format:
-                q_label = _pick_col(row, ["theme", "question", "question number", "scale", "question_code"])
+                q_label = _pick_col(row, ["question_number", "theme", "question", "question number", "scale", "question_code"])
                 col_name = _match_theme_column(q_label)
                 val = _clean_float(
                     _pick_col(
                         row,
                         [
+                            "positivity_measure",
                             "positivity measure (%)",
                             "positivity measure",
                             "positivity (%)",
@@ -821,6 +1096,8 @@ def load_ofs_nss_csv(
             present_themes = [rec[c] for c in theme_cols if rec[c] is not None]
             if present_themes:
                 rec["overall_positivity_pct"] = round(sum(present_themes) / len(present_themes), 1)
+        if rec["benchmark_delta_pct"] is None and delta_acc.get(b_key):
+            rec["benchmark_delta_pct"] = round(sum(delta_acc[b_key]) / len(delta_acc[b_key]), 1)
 
         # Skip empty rows where no NSS percentage was parsed
         if rec["overall_positivity_pct"] is None and all(rec[c] is None for c in theme_cols):
@@ -832,3 +1109,4 @@ def load_ofs_nss_csv(
             final_by_pair[pair_key] = rec
 
     return list(final_by_pair.values())
+
