@@ -29,6 +29,7 @@ PUBLISH_FILES = [
     "config.json",
     "run_audit.py",
     "harvester.py",
+    "sentiment_harvester.py",
     "extractor.py",
     "seo_auditor.py",
     "storage.py",

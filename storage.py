@@ -66,6 +66,8 @@ def init_db(db_path: Path = DB_PATH) -> None:
             CREATE TABLE IF NOT EXISTS dim_institutions (
                 institution_id TEXT PRIMARY KEY,
                 name TEXT NOT NULL,
+                ukprn TEXT,
+                search_aliases_json TEXT,
                 is_hull INTEGER NOT NULL DEFAULT 0,
                 tef_rating TEXT,
                 times_rank INTEGER,
@@ -247,9 +249,101 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_intl_reqs_inst_country
                 ON fact_intl_country_reqs (institution_id, country, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_sentiment_mentions (
+                mention_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                harvested_at TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                subject_area TEXT NOT NULL,
+                source_platform TEXT NOT NULL,
+                external_id TEXT NOT NULL,
+                query_scope TEXT,
+                title TEXT,
+                excerpt TEXT,
+                url TEXT,
+                published_at TEXT,
+                upvotes INTEGER DEFAULT 0,
+                comment_count INTEGER DEFAULT 0,
+                sentiment_score REAL,
+                sentiment_label TEXT,
+                primary_aspect TEXT,
+                content_hash TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_sentiment_mentions_inst_subj
+                ON fact_sentiment_mentions (institution_id, subject_area, harvested_at DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_sentiment_aspects (
+                aspect_row_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                subject_area TEXT NOT NULL,
+                aspect_key TEXT NOT NULL,
+                aspect_label TEXT NOT NULL,
+                sentiment_score REAL,
+                sentiment_label TEXT NOT NULL,
+                mention_count INTEGER DEFAULT 0,
+                key_themes TEXT,
+                praise_points TEXT,
+                friction_points TEXT,
+                verbatim_quote TEXT,
+                quote_source_url TEXT,
+                overall_sentiment_score REAL,
+                overall_label TEXT,
+                executive_summary TEXT,
+                top_applicant_questions TEXT,
+                data_source TEXT NOT NULL,
+                content_hash TEXT NOT NULL,
+                llm_model TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_sentiment_aspects_hash
+                ON fact_sentiment_aspects (institution_id, subject_area, content_hash);
+
+            CREATE INDEX IF NOT EXISTS idx_sentiment_aspects_inst_subj
+                ON fact_sentiment_aspects (institution_id, subject_area, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_nss_metrics (
+                nss_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                ukprn TEXT,
+                subject_area TEXT NOT NULL,
+                subject_level TEXT NOT NULL DEFAULT 'subject',
+                survey_year TEXT,
+                overall_positivity_pct REAL,
+                teaching_pct REAL,
+                learning_opps_pct REAL,
+                assessment_feedback_pct REAL,
+                academic_support_pct REAL,
+                organisation_mgmt_pct REAL,
+                learning_resources_pct REAL,
+                student_voice_pct REAL,
+                response_rate_pct REAL,
+                respondents_count INTEGER,
+                benchmark_delta_pct REAL,
+                source_type TEXT NOT NULL,
+                source_url TEXT,
+                notes TEXT,
+                llm_model TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_nss_inst_subj
+                ON fact_nss_metrics (institution_id, subject_area, snapshot_date DESC);
             """
         )
-        # Lightweight schema migration for existing SQLite databases
+        # Lightweight schema migrations for existing SQLite databases
+        inst_cols = {c[1] for c in conn.execute("PRAGMA table_info(dim_institutions)").fetchall()}
+        for col_name, col_def in (
+            ("ukprn", "TEXT"),
+            ("search_aliases_json", "TEXT"),
+        ):
+            if col_name not in inst_cols:
+                conn.execute(f"ALTER TABLE dim_institutions ADD COLUMN {col_name} {col_def}")
+
         cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_course_snapshots)").fetchall()}
         for col_name, col_def in (
             ("module_source", "TEXT DEFAULT 'course_page'"),
@@ -279,13 +373,15 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
             conn.execute(
                 """
                 INSERT INTO dim_institutions (
-                    institution_id, name, is_hull, tef_rating,
+                    institution_id, name, ukprn, search_aliases_json, is_hull, tef_rating,
                     times_rank, guardian_rank, cug_rank,
                     subject_rank_times, subject_rank_guardian, subject_rank_cug,
                     updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(institution_id) DO UPDATE SET
                     name = excluded.name,
+                    ukprn = excluded.ukprn,
+                    search_aliases_json = excluded.search_aliases_json,
                     is_hull = excluded.is_hull,
                     tef_rating = excluded.tef_rating,
                     times_rank = excluded.times_rank,
@@ -299,6 +395,8 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
                 (
                     inst["institution_id"],
                     inst["name"],
+                    inst.get("ukprn"),
+                    json.dumps(inst.get("search_aliases") or [], ensure_ascii=False),
                     1 if inst.get("is_hull") else 0,
                     inst.get("tef_rating"),
                     inst.get("times_rank"),
@@ -694,11 +792,239 @@ def save_web_seo_metric(metric: dict[str, Any], db_path: Path = DB_PATH) -> None
         conn.close()
 
 
+# =============================================================================
+# Layer 3 (Beta): Applicant Sentiment & NSS Storage Helpers
+# =============================================================================
+
+
+def get_cached_sentiment_by_hash(
+    institution_id: str,
+    subject_area: str,
+    content_hash: str,
+    db_path: Path = DB_PATH,
+) -> list[dict[str, Any]] | None:
+    """Return prior LLM-populated 6-aspect rows if this exact corpus hash was already analysed."""
+    conn = get_conn(db_path)
+    try:
+        latest_row = conn.execute(
+            """
+            SELECT snapshot_date FROM fact_sentiment_aspects
+            WHERE institution_id = ? AND subject_area = ? AND content_hash = ?
+              AND llm_model IS NOT NULL AND llm_model != ''
+            ORDER BY aspect_row_id DESC LIMIT 1
+            """,
+            (institution_id, subject_area, content_hash),
+        ).fetchone()
+        if not latest_row:
+            return None
+        rows = conn.execute(
+            """
+            SELECT * FROM fact_sentiment_aspects
+            WHERE institution_id = ? AND subject_area = ? AND content_hash = ?
+              AND snapshot_date = ?
+            ORDER BY aspect_row_id ASC
+            """,
+            (institution_id, subject_area, content_hash, latest_row["snapshot_date"]),
+        ).fetchall()
+        return [dict(r) for r in rows] if rows else None
+    finally:
+        conn.close()
+
+
+def save_sentiment_mentions(
+    institution_id: str,
+    subject_area: str,
+    mentions: list[dict[str, Any]],
+    per_mention_sentiments: dict[str, Any] | None = None,
+    content_hash: str = "",
+    db_path: Path = DB_PATH,
+) -> int:
+    """Persist harvested applicant/student mentions (replacing prior rows for same external_id)."""
+    if not mentions:
+        return 0
+    conn = get_conn(db_path)
+    now = utc_now_iso()
+    per_map = per_mention_sentiments or {}
+    saved = 0
+    try:
+        for m in mentions:
+            ext_id = str(m.get("external_id") or "").strip()
+            platform = str(m.get("source_platform") or "reddit").strip()
+            if not ext_id:
+                continue
+            conn.execute(
+                """
+                DELETE FROM fact_sentiment_mentions
+                WHERE institution_id = ? AND subject_area = ? AND source_platform = ? AND external_id = ?
+                """,
+                (institution_id, subject_area, platform, ext_id),
+            )
+            sent = per_map.get(ext_id) if isinstance(per_map.get(ext_id), dict) else {}
+            conn.execute(
+                """
+                INSERT INTO fact_sentiment_mentions (
+                    harvested_at, institution_id, subject_area, source_platform, external_id,
+                    query_scope, title, excerpt, url, published_at, upvotes, comment_count,
+                    sentiment_score, sentiment_label, primary_aspect, content_hash
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    now,
+                    institution_id,
+                    subject_area,
+                    platform,
+                    ext_id,
+                    m.get("query_scope") or "subject_specific",
+                    m.get("title") or "",
+                    m.get("excerpt") or "",
+                    m.get("url") or "",
+                    m.get("published_at") or "",
+                    int(m.get("upvotes") or 0),
+                    int(m.get("comment_count") or 0),
+                    sent.get("sentiment_score"),
+                    sent.get("sentiment_label"),
+                    sent.get("primary_aspect"),
+                    content_hash,
+                ),
+            )
+            saved += 1
+        conn.commit()
+        return saved
+    finally:
+        conn.close()
+
+
+def save_sentiment_aspects(
+    institution_id: str,
+    subject_area: str,
+    extracted: dict[str, Any],
+    content_hash: str,
+    db_path: Path = DB_PATH,
+) -> int:
+    """Persist all 6 extracted sentiment aspects for an institution x subject snapshot."""
+    aspects = extracted.get("aspects") or []
+    if not aspects:
+        return 0
+    conn = get_conn(db_path)
+    now = utc_now_iso()
+    top_qs = extracted.get("top_applicant_questions") or []
+    top_qs_str = " ; ".join(str(q).strip() for q in top_qs if str(q).strip()) if isinstance(top_qs, list) else str(top_qs)
+    try:
+        rows_to_insert = []
+        for asp in aspects:
+            rows_to_insert.append(
+                {
+                    "snapshot_date": now,
+                    "institution_id": institution_id,
+                    "subject_area": subject_area,
+                    "aspect_key": asp["aspect_key"],
+                    "aspect_label": asp.get("aspect_label") or asp["aspect_key"],
+                    "sentiment_score": asp.get("sentiment_score"),
+                    "sentiment_label": asp.get("sentiment_label") or "Not Discussed",
+                    "mention_count": int(asp.get("mention_count") or 0),
+                    "key_themes": asp.get("key_themes") or "",
+                    "praise_points": asp.get("praise_points") or "",
+                    "friction_points": asp.get("friction_points") or "",
+                    "verbatim_quote": asp.get("verbatim_quote") or "",
+                    "quote_source_url": asp.get("quote_source_url") or "",
+                    "overall_sentiment_score": extracted.get("overall_sentiment_score"),
+                    "overall_label": extracted.get("overall_label") or "Insufficient Data",
+                    "executive_summary": extracted.get("executive_summary") or "",
+                    "top_applicant_questions": top_qs_str,
+                    "data_source": extracted.get("data_source") or "reddit_live",
+                    "content_hash": content_hash,
+                    "llm_model": extracted.get("llm_model") or "",
+                }
+            )
+        conn.executemany(
+            """
+            INSERT INTO fact_sentiment_aspects (
+                snapshot_date, institution_id, subject_area, aspect_key, aspect_label,
+                sentiment_score, sentiment_label, mention_count, key_themes,
+                praise_points, friction_points, verbatim_quote, quote_source_url,
+                overall_sentiment_score, overall_label, executive_summary,
+                top_applicant_questions, data_source, content_hash, llm_model
+            ) VALUES (
+                :snapshot_date, :institution_id, :subject_area, :aspect_key, :aspect_label,
+                :sentiment_score, :sentiment_label, :mention_count, :key_themes,
+                :praise_points, :friction_points, :verbatim_quote, :quote_source_url,
+                :overall_sentiment_score, :overall_label, :executive_summary,
+                :top_applicant_questions, :data_source, :content_hash, :llm_model
+            )
+            """,
+            rows_to_insert,
+        )
+        conn.commit()
+        return len(rows_to_insert)
+    finally:
+        conn.close()
+
+
+def get_latest_nss_metric(
+    institution_id: str,
+    subject_area: str,
+    source_type: str | None = None,
+    db_path: Path = DB_PATH,
+) -> dict[str, Any] | None:
+    conn = get_conn(db_path)
+    try:
+        if source_type:
+            row = conn.execute(
+                """
+                SELECT * FROM fact_nss_metrics
+                WHERE institution_id = ? AND subject_area = ? AND source_type = ?
+                ORDER BY nss_id DESC LIMIT 1
+                """,
+                (institution_id, subject_area, source_type),
+            ).fetchone()
+        else:
+            row = conn.execute(
+                """
+                SELECT * FROM fact_nss_metrics
+                WHERE institution_id = ? AND subject_area = ?
+                ORDER BY CASE WHEN source_type = 'ofs_csv' THEN 0 ELSE 1 END, nss_id DESC
+                LIMIT 1
+                """,
+                (institution_id, subject_area),
+            ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def save_nss_metric(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_nss_metrics (
+                snapshot_date, institution_id, ukprn, subject_area, subject_level, survey_year,
+                overall_positivity_pct, teaching_pct, learning_opps_pct,
+                assessment_feedback_pct, academic_support_pct, organisation_mgmt_pct,
+                learning_resources_pct, student_voice_pct, response_rate_pct,
+                respondents_count, benchmark_delta_pct, source_type, source_url, notes, llm_model
+            ) VALUES (
+                :snapshot_date, :institution_id, :ukprn, :subject_area, :subject_level, :survey_year,
+                :overall_positivity_pct, :teaching_pct, :learning_opps_pct,
+                :assessment_feedback_pct, :academic_support_pct, :organisation_mgmt_pct,
+                :learning_resources_pct, :student_voice_pct, :response_rate_pct,
+                :respondents_count, :benchmark_delta_pct, :source_type, :source_url, :notes, :llm_model
+            )
+            """,
+            rec,
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
     """
-    Export all 6 star-schema tables to Apache Parquet (.parquet) for MS Fabric Lakehouse
+    Export all star-schema dimension, bridge, and fact tables (including Layer 2 Intl
+    and Layer 3 Sentiment & NSS tables) to Apache Parquet (.parquet) for MS Fabric Lakehouse
     (plus CSV fallback if pyarrow is unavailable).
     """
     custom_env_dir = os.getenv("FABRIC_EXPORT_DIR", "").strip()
@@ -714,6 +1040,9 @@ def export_fabric_star_schema(
         "fact_course_changes",
         "fact_web_seo_metrics",
         "fact_intl_country_reqs",
+        "fact_sentiment_mentions",
+        "fact_sentiment_aspects",
+        "fact_nss_metrics",
         "fact_api_usage",
     ]
 
@@ -790,6 +1119,11 @@ def export_dashboard_json(
             cohort_map.setdefault(cr["institution_id"], []).append(cr["cohort_name"])
         for inst in institutions:
             inst["cohorts"] = cohort_map.get(inst["institution_id"], [])
+            raw_aliases = inst.get("search_aliases_json")
+            try:
+                inst["search_aliases"] = json.loads(raw_aliases) if raw_aliases else []
+            except Exception:
+                inst["search_aliases"] = []
 
         courses = [dict(r) for r in conn.execute("SELECT * FROM dim_courses WHERE is_active = 1").fetchall()]
         course_cohort_rows = [dict(r) for r in conn.execute("SELECT * FROM bridge_course_cohorts").fetchall()]
@@ -904,6 +1238,51 @@ def export_dashboard_json(
             ).fetchall()
         ]
 
+        # Latest Layer 3 (Beta): 6-aspect sentiment per (institution x subject)
+        sentiment_aspect_rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT a.* FROM fact_sentiment_aspects a
+                INNER JOIN (
+                    SELECT institution_id, subject_area, aspect_key, MAX(aspect_row_id) AS max_id
+                    FROM fact_sentiment_aspects
+                    GROUP BY institution_id, subject_area, aspect_key
+                ) m ON a.aspect_row_id = m.max_id
+                ORDER BY a.subject_area, a.institution_id, a.aspect_row_id
+                """
+            ).fetchall()
+        ]
+
+        sentiment_mention_rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_sentiment_mentions
+                ORDER BY upvotes DESC, harvested_at DESC
+                LIMIT 400
+                """
+            ).fetchall()
+        ]
+
+        # Latest Layer 3 (Beta): NSS metrics per (institution x subject), preferring official ofs_csv over grounded fallback
+        nss_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_nss_metrics
+                ORDER BY CASE WHEN source_type = 'ofs_csv' THEN 0 ELSE 1 END, nss_id DESC
+                """
+            ).fetchall()
+        ]
+        nss_seen: set[tuple[str, str]] = set()
+        latest_nss_rows: list[dict[str, Any]] = []
+        for nr in nss_all:
+            pair = (nr["institution_id"], nr["subject_area"])
+            if pair not in nss_seen:
+                nss_seen.add(pair)
+                latest_nss_rows.append(nr)
+
         payload = {
             "generated_at": utc_now_iso(),
             "institutions": institutions,
@@ -912,6 +1291,9 @@ def export_dashboard_json(
             "changes": changes,
             "latest_seo": latest_seo,
             "latest_intl_reqs": intl_rows,
+            "latest_sentiment_aspects": sentiment_aspect_rows,
+            "latest_sentiment_mentions": sentiment_mention_rows,
+            "latest_nss_metrics": latest_nss_rows,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }
@@ -927,3 +1309,4 @@ def export_dashboard_json(
         return output_path
     finally:
         conn.close()
+

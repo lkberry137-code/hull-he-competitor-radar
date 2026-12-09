@@ -393,3 +393,601 @@ def extract_intl_country_req_gemini(
     raise RuntimeError(f"All Gemini models failed for {institution_name}/{country} ({last_err})")
 
 
+# =============================================================================
+# Layer 3 (Beta): 6-Aspect Applicant Sentiment & Grounded Discover Uni / NSS
+# =============================================================================
+
+SENTIMENT_ASPECTS: list[tuple[str, str]] = [
+    ("teaching_and_course", "Teaching & Course Quality"),
+    ("accommodation", "Accommodation & Campus"),
+    ("city_and_student_life", "City & Student Life"),
+    ("value_and_cost_of_living", "Value & Cost of Living"),
+    ("employability_and_reputation", "Employability & Reputation"),
+    ("support_and_admin", "Support & Admin"),
+]
+
+SENTIMENT_ASPECT_LABEL_MAP: dict[str, str] = dict(SENTIMENT_ASPECTS)
+
+SENTIMENT_LIVE_PROMPT = """You are a UK Higher Education student-insight analyst working for the University of Hull.
+Analyse the provided real applicant and student forum posts/comments (Reddit r/UniUK and/or The Student Room) for the specified UK university and subject area.
+
+STRICT RULES:
+1. Base EVERY score, theme, and quote STRICTLY on the provided forum posts/comments. NEVER fabricate quotes or invent opinions not present in the source text.
+2. Score EACH of the EXACT 6 aspects below:
+   - `teaching_and_course` (lecturers, modules, contact hours, course quality, exams/assessments)
+   - `accommodation` (halls, private student housing, campus quality, facilities)
+   - `city_and_student_life` (nightlife, safety, campus vibe, societies, social life, transport)
+   - `value_and_cost_of_living` (rent affordability, cost of living, bursaries, value for tuition)
+   - `employability_and_reputation` (graduate prospects, placements, employer links, prestige/perception)
+   - `support_and_admin` (student wellbeing, mental health, personal tutors, timetabling, university admin)
+3. For each aspect:
+   - `sentiment_score`: float from -1.0 (strongly negative) to +1.0 (strongly positive), or null if NOT discussed in the provided mentions.
+   - `sentiment_label`: strictly one of "Positive", "Mixed", "Negative", or "Not Discussed".
+   - `mention_count`: integer count of provided posts/comments touching this aspect (0 if not discussed).
+   - `verbatim_quote`: exact short verbatim quote (max 30 words) copied word-for-word from the provided posts/comments, or "" if not discussed.
+   - `quote_source_url`: the exact URL of the post that `verbatim_quote` came from, or "".
+4. Also provide `per_mention_sentiments` mapping each provided `external_id` to its concise sentiment (`sentiment_score`, `sentiment_label`, `primary_aspect`).
+
+Return ONLY a valid JSON object with EXACTLY this structure:
+{
+  "overall_sentiment_score": float (-1.0 to 1.0) or null,
+  "overall_label": "Positive | Mixed | Negative | Insufficient Data",
+  "executive_summary": "2-sentence plain-English synthesis for HE Marketing & Recruitment",
+  "top_applicant_questions": ["question or comparison 1", "question or comparison 2"],
+  "aspects": [
+    {
+      "aspect_key": "teaching_and_course",
+      "sentiment_score": float or null,
+      "sentiment_label": "Positive | Mixed | Negative | Not Discussed",
+      "mention_count": integer,
+      "key_themes": "concise 1-sentence theme summary or 'Not discussed in sampled posts'",
+      "praise_points": "short semicolon-separated positives or ''",
+      "friction_points": "short semicolon-separated concerns or ''",
+      "verbatim_quote": "short exact quote from provided posts or ''",
+      "quote_source_url": "exact URL from provided posts or ''"
+    }
+  ],
+  "per_mention_sentiments": {
+    "external_id_here": {
+      "sentiment_score": float,
+      "sentiment_label": "Positive | Mixed | Negative",
+      "primary_aspect": "one of the 6 aspect_key values"
+    }
+  }
+}
+"""
+
+SENTIMENT_GROUNDED_PROMPT = """You are a UK Higher Education student-insight analyst working for the University of Hull.
+Live forum scraping returned few or no direct posts for this university/subject.
+Use Google Search to inspect recent public UK student & applicant discussions (Reddit r/UniUK, The Student Room, Whatuni, StudentCrowd, Discover Uni) for the specified university and undergraduate subject area.
+
+STRICT RULES:
+1. Rely ONLY on real student/applicant reviews and discussions returned by Google Search. Do not fabricate quotes.
+2. Score EACH of the EXACT 6 aspects:
+   - `teaching_and_course`
+   - `accommodation`
+   - `city_and_student_life`
+   - `value_and_cost_of_living`
+   - `employability_and_reputation`
+   - `support_and_admin`
+3. For each aspect, provide `sentiment_score` (-1.0 to +1.0, or null if no evidence found), `sentiment_label` ("Positive" | "Mixed" | "Negative" | "Not Discussed"), `mention_count` (estimated distinct threads/reviews consulted, >= 0), `key_themes`, `praise_points`, `friction_points`, `verbatim_quote` (exact short quote from a search result if available, else ""), and `quote_source_url` (URL if available, else "").
+4. Return ONLY a valid JSON object (no markdown fences, no commentary) with keys:
+{
+  "overall_sentiment_score": float (-1.0 to 1.0) or null,
+  "overall_label": "Positive | Mixed | Negative | Insufficient Data",
+  "executive_summary": "2-sentence plain-English synthesis grounded in search results",
+  "top_applicant_questions": ["common applicant question 1", "common applicant question 2"],
+  "aspects": [
+    {
+      "aspect_key": "teaching_and_course",
+      "sentiment_score": float or null,
+      "sentiment_label": "Positive | Mixed | Negative | Not Discussed",
+      "mention_count": integer,
+      "key_themes": "concise 1-sentence summary",
+      "praise_points": "concise positives or ''",
+      "friction_points": "concise concerns or ''",
+      "verbatim_quote": "short verbatim quote from search results or ''",
+      "quote_source_url": "source URL or ''"
+    }
+  ]
+}
+"""
+
+NSS_GROUNDED_PROMPT = """You are a UK Higher Education official-data analyst.
+Use Google Search to look up the most recent published National Student Survey (NSS) positivity scores from Discover Uni (discoveruni.gov.uk), the Office for Students (officeforstudents.org.uk), or the university's official NSS/Discover Uni course listing for the specified UK university (UKPRN provided) and undergraduate subject area.
+
+STRICT RULES:
+1. Return ONLY verified NSS percentage scores (0 to 100) found in search results. NEVER invent or guess numbers — return null for any theme you cannot verify.
+2. Prefer subject-level NSS scores (e.g. Law or Business and Management); if only provider-wide/institution-level NSS scores are publicly verifiable, set `subject_level` to "institution" and explain briefly in `notes`.
+3. Return ONLY a valid JSON object (no markdown fences, no commentary) with EXACTLY these keys:
+{
+  "survey_year": "string e.g. '2025' or '2024'",
+  "subject_level": "subject | institution",
+  "overall_positivity_pct": float (0-100) or null,
+  "teaching_pct": float (0-100) or null,
+  "learning_opps_pct": float (0-100) or null,
+  "assessment_feedback_pct": float (0-100) or null,
+  "academic_support_pct": float (0-100) or null,
+  "organisation_mgmt_pct": float (0-100) or null,
+  "learning_resources_pct": float (0-100) or null,
+  "student_voice_pct": float (0-100) or null,
+  "response_rate_pct": float (0-100) or null,
+  "respondents_count": integer or null,
+  "benchmark_delta_pct": float or null,
+  "notes": "short 1-sentence provenance note (e.g. Discover Uni / OfS NSS 2025)"
+}
+"""
+
+
+def _strip_json_fences(raw_text: str) -> str:
+    txt = (raw_text or "").strip()
+    if txt.startswith("```"):
+        parts = txt.split("```")
+        if len(parts) >= 2:
+            txt = parts[1].strip()
+            if txt.lower().startswith("json"):
+                txt = txt[4:].strip()
+    # Extract outermost JSON object if extra prose wraps it
+    if not txt.startswith("{"):
+        start = txt.find("{")
+        end = txt.rfind("}")
+        if start >= 0 and end > start:
+            txt = txt[start : end + 1]
+    return txt
+
+
+def _clamp_score(val: Any) -> float | None:
+    if val is None or val == "":
+        return None
+    try:
+        f = float(val)
+        return round(max(-1.0, min(1.0, f)), 3)
+    except (TypeError, ValueError):
+        return None
+
+
+def _clamp_pct(val: Any) -> float | None:
+    if val is None or val == "":
+        return None
+    try:
+        s = str(val).strip().replace("%", "")
+        f = float(s)
+        if 0.0 <= f <= 100.0:
+            return round(f, 1)
+        return None
+    except (TypeError, ValueError):
+        return None
+
+
+def empty_sentiment_extraction(note: str = "LLM extraction skipped") -> dict[str, Any]:
+    return {
+        "overall_sentiment_score": None,
+        "overall_label": "Insufficient Data",
+        "executive_summary": note,
+        "top_applicant_questions": [],
+        "aspects": [
+            {
+                "aspect_key": k,
+                "aspect_label": lbl,
+                "sentiment_score": None,
+                "sentiment_label": "Not Discussed",
+                "mention_count": 0,
+                "key_themes": note,
+                "praise_points": "",
+                "friction_points": "",
+                "verbatim_quote": "",
+                "quote_source_url": "",
+            }
+            for k, lbl in SENTIMENT_ASPECTS
+        ],
+        "per_mention_sentiments": {},
+        "data_source": "skipped",
+        "llm_model": "",
+    }
+
+
+def _normalise_sentiment_payload(
+    parsed: dict[str, Any],
+    data_source: str,
+    model_name: str,
+    fallback_urls: list[str] | None = None,
+) -> dict[str, Any]:
+    raw_aspects = parsed.get("aspects") or []
+    by_key: dict[str, dict[str, Any]] = {}
+    if isinstance(raw_aspects, list):
+        for item in raw_aspects:
+            if isinstance(item, dict) and item.get("aspect_key"):
+                by_key[str(item["aspect_key"]).strip()] = item
+    elif isinstance(raw_aspects, dict):
+        for k, item in raw_aspects.items():
+            if isinstance(item, dict):
+                by_key[str(k).strip()] = item
+
+    norm_aspects: list[dict[str, Any]] = []
+    valid_scores: list[float] = []
+    default_url = (fallback_urls or [""])[0]
+
+    for key, label in SENTIMENT_ASPECTS:
+        src = by_key.get(key) or {}
+        score = _clamp_score(src.get("sentiment_score"))
+        raw_lbl = str(src.get("sentiment_label") or "").strip()
+        if raw_lbl not in ("Positive", "Mixed", "Negative", "Not Discussed"):
+            if score is None:
+                raw_lbl = "Not Discussed"
+            elif score >= 0.2:
+                raw_lbl = "Positive"
+            elif score <= -0.2:
+                raw_lbl = "Negative"
+            else:
+                raw_lbl = "Mixed"
+        if score is not None:
+            valid_scores.append(score)
+        quote = str(src.get("verbatim_quote") or "").strip()
+        q_url = str(src.get("quote_source_url") or "").strip()
+        if quote and not q_url and default_url:
+            q_url = default_url
+        try:
+            m_cnt = max(0, int(src.get("mention_count") or 0))
+        except (TypeError, ValueError):
+            m_cnt = 0
+        norm_aspects.append(
+            {
+                "aspect_key": key,
+                "aspect_label": label,
+                "sentiment_score": score,
+                "sentiment_label": raw_lbl,
+                "mention_count": m_cnt,
+                "key_themes": str(src.get("key_themes") or "Not discussed in sampled posts").strip(),
+                "praise_points": str(src.get("praise_points") or "").strip(),
+                "friction_points": str(src.get("friction_points") or "").strip(),
+                "verbatim_quote": quote,
+                "quote_source_url": q_url,
+            }
+        )
+
+    overall_score = _clamp_score(parsed.get("overall_sentiment_score"))
+    if overall_score is None and valid_scores:
+        overall_score = round(sum(valid_scores) / len(valid_scores), 3)
+
+    overall_label = str(parsed.get("overall_label") or "").strip()
+    if overall_label not in ("Positive", "Mixed", "Negative", "Insufficient Data"):
+        if overall_score is None:
+            overall_label = "Insufficient Data"
+        elif overall_score >= 0.2:
+            overall_label = "Positive"
+        elif overall_score <= -0.2:
+            overall_label = "Negative"
+        else:
+            overall_label = "Mixed"
+
+    top_qs = parsed.get("top_applicant_questions") or []
+    if isinstance(top_qs, str):
+        top_qs = [q.strip() for q in top_qs.split(";") if q.strip()]
+    elif not isinstance(top_qs, list):
+        top_qs = []
+
+    return {
+        "overall_sentiment_score": overall_score,
+        "overall_label": overall_label,
+        "executive_summary": str(parsed.get("executive_summary") or "").strip(),
+        "top_applicant_questions": [str(q).strip() for q in top_qs if str(q).strip()][:6],
+        "aspects": norm_aspects,
+        "per_mention_sentiments": parsed.get("per_mention_sentiments")
+        if isinstance(parsed.get("per_mention_sentiments"), dict)
+        else {},
+        "data_source": data_source,
+        "llm_model": model_name,
+    }
+
+
+def extract_sentiment_aspects_gemini(
+    institution_name: str,
+    subject_area: str,
+    mentions: list[dict[str, Any]],
+    data_source: str = "reddit_live",
+    model: str | None = None,
+) -> dict[str, Any]:
+    """
+    Hash-gated Gemini 6-aspect sentiment extractor operating strictly over harvested
+    live forum mentions (Reddit r/UniUK and/or TSR) with verbatim quote grounding.
+    """
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key or api_key == "your_gemini_api_key_here":
+        return empty_sentiment_extraction("GEMINI_API_KEY not configured")
+    if not mentions:
+        return empty_sentiment_extraction("No live mentions provided")
+
+    chosen_model = (model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)).strip()
+    candidate_models = [chosen_model] + [m for m in FALLBACK_MODELS if m != chosen_model]
+
+    blocks: list[str] = []
+    for idx, m in enumerate(mentions[:14], start=1):
+        blocks.append(
+            f"[Mention {idx}] external_id={m.get('external_id')} | platform={m.get('source_platform')} | "
+            f"scope={m.get('query_scope')} | upvotes={m.get('upvotes', 0)} | date={m.get('published_at', '')}\n"
+            f"URL: {m.get('url', '')}\n"
+            f"{str(m.get('full_text') or m.get('excerpt') or '')[:3000]}"
+        )
+    corpus = "\n\n---\n\n".join(blocks)[:90000]
+
+    user_prompt = (
+        f"Institution: {institution_name}\n"
+        f"Subject Area: {subject_area}\n"
+        f"Sampled Mentions Count: {len(mentions)}\n\n"
+        f"--- FORUM MENTIONS START ---\n{corpus}\n--- FORUM MENTIONS END ---"
+    )
+    payload = {
+        "system_instruction": {"parts": [{"text": SENTIMENT_LIVE_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
+    }
+
+    last_err = ""
+    for m in candidate_models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        t0 = time.monotonic()
+        try:
+            resp = requests.post(endpoint, json=payload, timeout=50)
+        except Exception as exc:
+            last_err = f"{m}: {exc}"
+            continue
+        latency_ms = int((time.monotonic() - t0) * 1000)
+
+        if resp.status_code in (404, 429, 500, 503):
+            last_err = f"{m} HTTP {resp.status_code}"
+            time.sleep(1.0)
+            continue
+        if resp.status_code != 200:
+            raise RuntimeError(f"Gemini API HTTP {resp.status_code}: {resp.text[:250]}")
+
+        data = resp.json()
+        try:
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(_strip_json_fences(raw_text))
+        except Exception as exc:
+            last_err = f"{m} parse error: {exc}"
+            continue
+
+        usage_meta = data.get("usageMetadata") or {}
+        in_tok = int(usage_meta.get("promptTokenCount") or 0)
+        out_tok = int(usage_meta.get("candidatesTokenCount") or 0)
+        est_cost = round((in_tok / 1_000_000) * 0.15 + (out_tok / 1_000_000) * 0.60, 6)
+
+        norm = _normalise_sentiment_payload(parsed, data_source=data_source, model_name=m)
+        norm["_usage"] = {
+            "model": m,
+            "input_tokens": in_tok,
+            "output_tokens": out_tok,
+            "total_tokens": in_tok + out_tok,
+            "estimated_cost_usd": est_cost,
+            "latency_ms": latency_ms,
+        }
+        return norm
+
+    raise RuntimeError(f"All Gemini models failed for sentiment extraction ({last_err})")
+
+
+def extract_sentiment_grounded_gemini(
+    institution_name: str,
+    subject_area: str,
+    aliases: list[str] | None = None,
+    model: str | None = None,
+) -> dict[str, Any]:
+    """
+    Search Grounding fallback for Layer 3 sentiment when live Reddit/TSR mentions
+    are sparse or blocked. Queries UK student discussions via Gemini Google Search Grounding.
+    """
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key or api_key == "your_gemini_api_key_here":
+        return empty_sentiment_extraction("GEMINI_API_KEY not configured")
+
+    chosen_model = (model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)).strip()
+    candidate_models = [chosen_model] + [m for m in FALLBACK_MODELS if m != chosen_model]
+
+    alias_hint = f" (also known as {', '.join(aliases[:3])})" if aliases else ""
+    query_text = (
+        f"Search recent UK student and applicant discussions (Reddit r/UniUK, The Student Room, "
+        f"Whatuni, StudentCrowd) about studying undergraduate {subject_area} at {institution_name}{alias_hint}. "
+        f"Assess sentiment across the 6 aspects (teaching_and_course, accommodation, city_and_student_life, "
+        f"value_and_cost_of_living, employability_and_reputation, support_and_admin) with verbatim quotes and source URLs as JSON."
+    )
+    payload = {
+        "system_instruction": {"parts": [{"text": SENTIMENT_GROUNDED_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": query_text}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.1},
+    }
+
+    for m in candidate_models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        t0 = time.monotonic()
+        try:
+            resp = requests.post(endpoint, json=payload, timeout=55)
+        except Exception:
+            continue
+        latency_ms = int((time.monotonic() - t0) * 1000)
+
+        if resp.status_code in (404, 429, 500, 503):
+            time.sleep(1.0)
+            continue
+        if resp.status_code != 200:
+            continue
+
+        data = resp.json()
+        try:
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(_strip_json_fences(raw_text))
+        except Exception:
+            continue
+
+        chunks = (data["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks") or []
+        source_urls = [
+            (ch.get("web") or {}).get("uri", "")
+            for ch in chunks
+            if (ch.get("web") or {}).get("uri")
+        ]
+        norm = _normalise_sentiment_payload(
+            parsed,
+            data_source="gemini_grounded_fallback",
+            model_name=m,
+            fallback_urls=source_urls,
+        )
+        norm["grounding_urls"] = source_urls[:8]
+
+        usage_meta = data.get("usageMetadata") or {}
+        in_tok = int(usage_meta.get("promptTokenCount") or 0)
+        out_tok = int(usage_meta.get("candidatesTokenCount") or 0)
+        est_cost = round((in_tok / 1_000_000) * 0.15 + (out_tok / 1_000_000) * 0.60, 6)
+        norm["_usage"] = {
+            "model": m,
+            "input_tokens": in_tok,
+            "output_tokens": out_tok,
+            "total_tokens": in_tok + out_tok,
+            "estimated_cost_usd": est_cost,
+            "latency_ms": latency_ms,
+        }
+        return norm
+
+    return empty_sentiment_extraction("Grounded sentiment search returned no structured result")
+
+
+def extract_nss_grounded_gemini(
+    institution_name: str,
+    subject_area: str,
+    ukprn: str = "",
+    course_title: str = "",
+    model: str | None = None,
+) -> dict[str, Any]:
+    """
+    Grounded Discover Uni / OfS NSS fallback using Gemini Google Search Grounding
+    when no official --nss-csv row is loaded for this institution x subject.
+    """
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    empty = {
+        "survey_year": "",
+        "subject_level": "subject",
+        "overall_positivity_pct": None,
+        "teaching_pct": None,
+        "learning_opps_pct": None,
+        "assessment_feedback_pct": None,
+        "academic_support_pct": None,
+        "organisation_mgmt_pct": None,
+        "learning_resources_pct": None,
+        "student_voice_pct": None,
+        "response_rate_pct": None,
+        "respondents_count": None,
+        "benchmark_delta_pct": None,
+        "source_type": "discover_uni_grounded",
+        "source_url": "",
+        "notes": "GEMINI_API_KEY not configured",
+        "llm_model": "",
+    }
+    if not api_key or api_key == "your_gemini_api_key_here":
+        return empty
+
+    chosen_model = (model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)).strip()
+    candidate_models = [chosen_model] + [m for m in FALLBACK_MODELS if m != chosen_model]
+
+    ukprn_str = f" (UKPRN {ukprn})" if ukprn else ""
+    course_str = f" ({course_title})" if course_title else ""
+    query_text = (
+        f"Find the latest official National Student Survey (NSS) theme positivity scores on Discover Uni "
+        f"(discoveruni.gov.uk) or Office for Students for {institution_name}{ukprn_str} undergraduate "
+        f"{subject_area}{course_str}. Return the 7 NSS theme percentages and overall positivity as JSON."
+    )
+    payload = {
+        "system_instruction": {"parts": [{"text": NSS_GROUNDED_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": query_text}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.1},
+    }
+
+    for m in candidate_models:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        t0 = time.monotonic()
+        try:
+            resp = requests.post(endpoint, json=payload, timeout=50)
+        except Exception:
+            continue
+        latency_ms = int((time.monotonic() - t0) * 1000)
+
+        if resp.status_code in (404, 429, 500, 503):
+            time.sleep(1.0)
+            continue
+        if resp.status_code != 200:
+            continue
+
+        data = resp.json()
+        try:
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(_strip_json_fences(raw_text))
+        except Exception:
+            continue
+
+        chunks = (data["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks") or []
+        source_urls = [
+            (ch.get("web") or {}).get("uri", "")
+            for ch in chunks
+            if (ch.get("web") or {}).get("uri")
+        ]
+
+        theme_vals = {
+            "teaching_pct": _clamp_pct(parsed.get("teaching_pct")),
+            "learning_opps_pct": _clamp_pct(parsed.get("learning_opps_pct")),
+            "assessment_feedback_pct": _clamp_pct(parsed.get("assessment_feedback_pct")),
+            "academic_support_pct": _clamp_pct(parsed.get("academic_support_pct")),
+            "organisation_mgmt_pct": _clamp_pct(parsed.get("organisation_mgmt_pct")),
+            "learning_resources_pct": _clamp_pct(parsed.get("learning_resources_pct")),
+            "student_voice_pct": _clamp_pct(parsed.get("student_voice_pct")),
+        }
+        overall = _clamp_pct(parsed.get("overall_positivity_pct"))
+        if overall is None:
+            present = [v for v in theme_vals.values() if v is not None]
+            if present:
+                overall = round(sum(present) / len(present), 1)
+
+        try:
+            resp_cnt = int(parsed["respondents_count"]) if parsed.get("respondents_count") is not None else None
+        except (TypeError, ValueError):
+            resp_cnt = None
+        try:
+            b_delta = round(float(parsed["benchmark_delta_pct"]), 1) if parsed.get("benchmark_delta_pct") is not None else None
+        except (TypeError, ValueError):
+            b_delta = None
+
+        subj_lvl = str(parsed.get("subject_level") or "subject").strip().lower()
+        if subj_lvl not in ("subject", "institution"):
+            subj_lvl = "subject"
+
+        usage_meta = data.get("usageMetadata") or {}
+        in_tok = int(usage_meta.get("promptTokenCount") or 0)
+        out_tok = int(usage_meta.get("candidatesTokenCount") or 0)
+        est_cost = round((in_tok / 1_000_000) * 0.15 + (out_tok / 1_000_000) * 0.60, 6)
+
+        return {
+            "survey_year": str(parsed.get("survey_year") or "2025").strip(),
+            "subject_level": subj_lvl,
+            "overall_positivity_pct": overall,
+            **theme_vals,
+            "response_rate_pct": _clamp_pct(parsed.get("response_rate_pct")),
+            "respondents_count": resp_cnt,
+            "benchmark_delta_pct": b_delta,
+            "source_type": "discover_uni_grounded",
+            "source_url": source_urls[0] if source_urls else "",
+            "notes": str(parsed.get("notes") or "Grounded Discover Uni / OfS NSS lookup").strip(),
+            "llm_model": m,
+            "_usage": {
+                "model": m,
+                "input_tokens": in_tok,
+                "output_tokens": out_tok,
+                "total_tokens": in_tok + out_tok,
+                "estimated_cost_usd": est_cost,
+                "latency_ms": latency_ms,
+            },
+        }
+
+    empty["notes"] = "Grounded Discover Uni / NSS lookup returned no verifiable data"
+    return empty
+
+
+
