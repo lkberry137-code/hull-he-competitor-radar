@@ -755,6 +755,7 @@ def fetch_and_parse_assessment_profile(
     existing_snapshot: dict[str, Any] | None = None,
     force_refresh: bool = False,
     skip_llm: bool = False,
+    playwright_fallback: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """
     Build a complete Discover Uni + Assessment Methods + Accordion + Missing-Flag record
@@ -857,6 +858,32 @@ def fetch_and_parse_assessment_profile(
         elif a_status in (403, 503):
             waf_blocked = True
             http_notes.append(f"Discover Uni ASSURL returned HTTP {a_status} WAF")
+
+    # 2b. Optional standard Playwright browser pass when static HTTP was blocked or found no assessment section
+    # Never attempts to solve/bypass CAPTCHAs or bot challenges — stops immediately if waf_blocked is True.
+    if playwright_fallback and (not evidence_chunks or waf_blocked):
+        try:
+            pw_res = harvester.harvest_page_playwright(course_url, force_refresh=force_refresh)
+            pw_status = int(pw_res.get("http_status") or 0)
+            pw_waf = bool(pw_res.get("waf_blocked")) or pw_status in (403, 503)
+            if pw_waf:
+                waf_blocked = True
+                http_notes.append(f"Playwright also hit WAF/bot gate (HTTP {pw_status})")
+            elif pw_status == 200 and pw_res.get("clean_text"):
+                for at in pw_res.get("accordion_types") or []:
+                    if at not in accordion_types:
+                        accordion_types.append(at)
+                hidden_snippets_recovered += int(pw_res.get("hidden_snippets_count") or 0)
+                pw_win = _extract_relevant_assessment_window(pw_res.get("clean_text", ""))
+                if pw_win:
+                    evidence_chunks.insert(0, pw_win)
+                    assessment_source_type = "playwright_accordion"
+                    assessment_source_url = pw_res.get("resolved_url") or course_url
+                    waf_blocked = False
+                    http_notes = []
+                spec_cycle = spec_cycle or _detect_spec_cycle(pw_res.get("clean_text", ""), assessment_source_url)
+        except Exception as exc:
+            http_notes.append(f"Playwright fallback error: {str(exc)[:100]}")
 
     # 3. Fallback to previously harvested Playwright snapshot if live fetch was WAF-blocked or empty
     snap_assess = _clean_text((existing_snapshot or {}).get("assessments") or "")

@@ -707,6 +707,7 @@ def run_discover_uni_assessment_audit(config: dict[str, Any], args: argparse.Nam
             existing_snapshot=existing_snap,
             force_refresh=bool(args.force_refresh),
             skip_llm=bool(args.skip_llm),
+            playwright_fallback=bool(getattr(args, "playwright_fallback", False)),
         )
         storage.save_discover_uni_assessment(rec)
         if usage:
@@ -810,6 +811,11 @@ def main() -> None:
         "--discover-uni-assessment",
         action="store_true",
         help="Run Discover Uni Statutory Profiles & Live Assessment Methods + Universal Accordion Audit across courses",
+    )
+    parser.add_argument(
+        "--playwright-fallback",
+        action="store_true",
+        help="With --discover-uni-assessment, also try standard headless Chromium expansion when static HTTP returns no assessment text (respects WAF/bot gates)",
     )
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
