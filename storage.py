@@ -504,6 +504,9 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 content_images_count INTEGER DEFAULT 0,
                 video_embeds_count INTEGER DEFAULT 0,
                 console_errors_count INTEGER DEFAULT 0,
+                console_errors_json TEXT,
+                broken_images_json TEXT,
+                missing_du_anchors_json TEXT,
                 avg_paragraph_words REAL,
                 long_paragraphs_count INTEGER DEFAULT 0,
                 flesch_reading_ease REAL,
@@ -555,6 +558,15 @@ def init_db(db_path: Path = DB_PATH) -> None:
         out_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_graduate_outcomes)").fetchall()}
         if "completion_pct" not in out_cols:
             conn.execute("ALTER TABLE fact_graduate_outcomes ADD COLUMN completion_pct REAL")
+
+        ux_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_ux_visual_audit)").fetchall()}
+        for col_name, col_def in (
+            ("console_errors_json", "TEXT"),
+            ("broken_images_json", "TEXT"),
+            ("missing_du_anchors_json", "TEXT"),
+        ):
+            if col_name not in ux_cols:
+                conn.execute(f"ALTER TABLE fact_ux_visual_audit ADD COLUMN {col_name} {col_def}")
 
         cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_course_snapshots)").fetchall()}
         for col_name, col_def in (
@@ -1616,6 +1628,9 @@ def save_ux_visual_audit(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
         "content_images_count": int(rec.get("content_images_count") or 0),
         "video_embeds_count": int(rec.get("video_embeds_count") or 0),
         "console_errors_count": int(rec.get("console_errors_count") or 0),
+        "console_errors_json": rec.get("console_errors_json") or "[]",
+        "broken_images_json": rec.get("broken_images_json") or "[]",
+        "missing_du_anchors_json": rec.get("missing_du_anchors_json") or "[]",
         "avg_paragraph_words": rec.get("avg_paragraph_words"),
         "long_paragraphs_count": int(rec.get("long_paragraphs_count") or 0),
         "flesch_reading_ease": rec.get("flesch_reading_ease"),
@@ -1651,6 +1666,7 @@ def save_ux_visual_audit(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
                 mobile_fold_score, media_proof_score,
                 assurl_anchor_checked, assurl_anchor_broken,
                 broken_images_count, content_images_count, video_embeds_count, console_errors_count,
+                console_errors_json, broken_images_json, missing_du_anchors_json,
                 avg_paragraph_words, long_paragraphs_count, flesch_reading_ease,
                 mobile_h1_above_fold, mobile_cta_above_fold, mobile_hero_img_above_fold, floating_overlays_count,
                 rubric_modernity, rubric_above_fold, rubric_scannability, rubric_clutter, rubric_trust,
@@ -1664,6 +1680,7 @@ def save_ux_visual_audit(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
                 :mobile_fold_score, :media_proof_score,
                 :assurl_anchor_checked, :assurl_anchor_broken,
                 :broken_images_count, :content_images_count, :video_embeds_count, :console_errors_count,
+                :console_errors_json, :broken_images_json, :missing_du_anchors_json,
                 :avg_paragraph_words, :long_paragraphs_count, :flesch_reading_ease,
                 :mobile_h1_above_fold, :mobile_cta_above_fold, :mobile_hero_img_above_fold, :floating_overlays_count,
                 :rubric_modernity, :rubric_above_fold, :rubric_scannability, :rubric_clutter, :rubric_trust,

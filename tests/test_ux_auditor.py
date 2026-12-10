@@ -150,6 +150,19 @@ class TestStorageUxVisualAudit(unittest.TestCase):
                     "rubric_clutter": 4,
                     "rubric_trust": 4,
                     "visual_verdict": "Modern & Scannable Hero",
+                    "console_errors_count": 1,
+                    "console_errors_json": json.dumps(
+                        [
+                            {
+                                "text": "HTTP 404 failed resource",
+                                "url": "https://www.hull.ac.uk/study/undergraduate/courses/site-elements/fonts/signifier/signifier-regular.woff2",
+                                "status": 404,
+                                "is_first_party": True,
+                            }
+                        ]
+                    ),
+                    "broken_images_json": json.dumps([{"src": "https://www.hull.ac.uk/img/missing.jpg", "alt": "Hero"}]),
+                    "missing_du_anchors_json": json.dumps(["study", "future"]),
                     "missing_flag": 0,
                     "missing_reason": "",
                 },
@@ -164,7 +177,42 @@ class TestStorageUxVisualAudit(unittest.TestCase):
             storage.export_dashboard_json(fabric_summary=fx, output_path=dash_json, db_path=db_path)
             payload = json.loads(dash_json.read_text(encoding="utf-8"))
             self.assertEqual(len(payload["latest_ux_visual_audit"]), 1)
-            self.assertEqual(payload["latest_ux_visual_audit"][0]["overall_ux_score"], 79)
+            row = payload["latest_ux_visual_audit"][0]
+            self.assertEqual(row["overall_ux_score"], 79)
+            errs = json.loads(row["console_errors_json"])
+            self.assertEqual(len(errs), 1)
+            self.assertEqual(errs[0]["status"], 404)
+            self.assertTrue(errs[0]["is_first_party"])
+            self.assertEqual(json.loads(row["missing_du_anchors_json"]), ["study", "future"])
+            self.assertEqual(len(json.loads(row["broken_images_json"])), 1)
+
+    def test_alter_table_migration_adds_ux_diagnostic_json_columns(self) -> None:
+        import sqlite3
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = Path(tmpdir) / "legacy.db"
+            conn = sqlite3.connect(db_path)
+            conn.execute(
+                """
+                CREATE TABLE fact_ux_visual_audit (
+                    ux_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    snapshot_date TEXT NOT NULL,
+                    course_key TEXT NOT NULL,
+                    institution_id TEXT NOT NULL,
+                    subject_area TEXT NOT NULL
+                )
+                """
+            )
+            conn.commit()
+            conn.close()
+
+            storage.init_db(db_path=db_path)
+            conn = sqlite3.connect(db_path)
+            cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_ux_visual_audit)").fetchall()}
+            conn.close()
+            self.assertIn("console_errors_json", cols)
+            self.assertIn("broken_images_json", cols)
+            self.assertIn("missing_du_anchors_json", cols)
 
 
 if __name__ == "__main__":

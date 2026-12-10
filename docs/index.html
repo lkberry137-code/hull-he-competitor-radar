@@ -625,6 +625,131 @@
       gap: 10px;
     }
     .ux-lightbox-inner img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 6px; background: #000; }
+    .issue-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .issue-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .issue-kpi .ik-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .issue-kpi .ik-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; color: #f8fafc; }
+    .issue-kpi .ik-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .issue-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .issue-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .issue-list { display: flex; flex-direction: column; gap: 12px; }
+    .issue-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .issue-card.prio-high { border-left-color: var(--red); }
+    .issue-card.prio-medium { border-left-color: var(--amber); }
+    .issue-card.prio-low { border-left-color: #64748b; }
+    .issue-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .issue-title { font-size: 0.98rem; font-weight: 700; color: #f8fafc; line-height: 1.35; }
+    .issue-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 5px; }
+    .issue-chip {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #141e33;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .issue-chip.quick { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
+    .issue-chip.owner { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
+    .issue-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .linear-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      background: rgba(99, 102, 241, 0.16);
+      color: #c7d2fe;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .linear-btn:hover { background: rgba(99, 102, 241, 0.28); border-color: #818cf8; color: #fff; text-decoration: none; }
+    .linear-btn.secondary {
+      border-color: var(--border);
+      background: #141e33;
+      color: #e2e8f0;
+    }
+    .linear-btn.secondary:hover { border-color: var(--hull); background: rgba(56, 189, 248, 0.14); color: #fff; }
+    .linear-btn.copied {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .issue-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .issue-box-lbl {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .issue-code {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -691,7 +816,10 @@
     let ACTIVE_SUBJECT = "Business Management";
     let ACTIVE_COHORT = "All";
     let ACTIVE_DEVICE = "mobile";
-    let SEO_SUBVIEW = "ux"; // 'ux' (Visual UX & Screenshot Scorecard) or 'tech' (Lighthouse & CrUX)
+    let SEO_SUBVIEW = "ux"; // 'ux' | 'issues' | 'tech'
+    let ISSUES_SCOPE = "hull"; // 'hull' (University of Hull Only) or 'all' (All Peers in subject)
+    let ISSUES_CAT = "All"; // 'All' | 'Broken Assets & Console' | 'Mobile & CRO UX' | 'Speed & Accessibility' | 'Discover Uni / CMS'
+    let ISSUES_REGISTRY = {};
     let ACTIVE_COUNTRY = "India";
     let H2H_PEER_ID = "sheffield-hallam";
     let SEARCH_QUERY = "";
@@ -1227,18 +1355,768 @@
       `;
     }
 
+    function safeJsonParse(raw, fallback) {
+      if (!raw) return fallback;
+      if (typeof raw !== "string") return raw;
+      try { return JSON.parse(raw); } catch (_) { return fallback; }
+    }
+
+    function setIssuesScope(scope) {
+      ISSUES_SCOPE = scope;
+      renderSEO(filteredCourses());
+    }
+
+    function setIssuesCategory(cat) {
+      ISSUES_CAT = cat;
+      renderSEO(filteredCourses());
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          resolve();
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function formatLinearMarkdown(issue) {
+      const lines = [
+        `## Summary`,
+        issue.summary,
+        ``,
+        `## Affected Course Pages`,
+        ...issue.affected.map(a => `- **${a.instName} — ${a.courseTitle}** (${a.subject}) — ${a.url}`),
+        ``,
+        `## Live Audit Evidence`,
+        ...issue.evidenceLines.map(l => `- ${l}`),
+      ];
+      if (issue.codeSnippet) {
+        lines.push(``, `\`\`\`css`, issue.codeSnippet, `\`\`\``);
+      }
+      lines.push(
+        ``,
+        `## Recommended Fix`,
+        issue.fixSummary,
+        ``,
+        `## Acceptance Criteria`,
+        ...issue.acceptanceCriteria.map(ac => `- [ ] ${ac}`),
+        `- [ ] Re-run Hull Competitor Radar audit and confirm this issue clears automatically`,
+        ``,
+        `_Auto-detected by University of Hull HE Competitor Radar · Category: ${issue.category} · Owner: ${issue.owner} · Effort: ${issue.effort}_`
+      );
+      return lines.join("\n");
+    }
+
+    function buildLinearNewUrl(issue) {
+      const prioMap = { Urgent: 1, High: 2, Medium: 3, Low: 4 };
+      const prioNum = prioMap[issue.priority] || 3;
+      let desc = formatLinearMarkdown(issue);
+      if (desc.length > 1450) {
+        desc = desc.slice(0, 1400) + "\n\n...(truncated for URL length — click 'Copy for Linear' in dashboard for full Markdown)";
+      }
+      const params = new URLSearchParams({
+        title: issue.title,
+        description: desc,
+        priority: String(prioNum),
+      });
+      return `https://linear.new?${params.toString()}`;
+    }
+
+    function flashLinearButton(btnEl, copiedLabel) {
+      if (!btnEl) return;
+      const orig = btnEl.dataset.origLabel || btnEl.innerHTML;
+      btnEl.dataset.origLabel = orig;
+      btnEl.classList.add("copied");
+      btnEl.innerHTML = copiedLabel;
+      setTimeout(() => {
+        btnEl.classList.remove("copied");
+        btnEl.innerHTML = orig;
+      }, 1800);
+    }
+
+    function copyIssueForLinear(issueId, btnEl) {
+      const issue = ISSUES_REGISTRY[issueId];
+      if (!issue) return;
+      const md = `# ${issue.title}\n\n${formatLinearMarkdown(issue)}`;
+      copyTextToClipboard(md).then(() => flashLinearButton(btnEl, "✓ Copied for Linear"));
+    }
+
+    function copyAllIssuesForLinear(btnEl) {
+      const list = Object.values(ISSUES_REGISTRY);
+      if (!list.length) return;
+      const md = list.map((issue, idx) =>
+        `# ${idx + 1}. [${issue.priority}] ${issue.title}\n\n${formatLinearMarkdown(issue)}`
+      ).join("\n\n---\n\n");
+      copyTextToClipboard(md).then(() => flashLinearButton(btnEl, `✓ Copied ${list.length} Tickets`));
+    }
+
+    function csvEscapeCell(val) {
+      const s = String(val == null ? "" : val);
+      if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+      return s;
+    }
+
+    function exportLinearCsv() {
+      const list = Object.values(ISSUES_REGISTRY);
+      if (!list.length) return;
+      // Exact headers accepted by Linear's CSV Importer (Settings -> Import / Export -> CSV)
+      const header = ["Title", "Description", "Priority", "Labels", "Status"];
+      const rows = [header.map(csvEscapeCell).join(",")];
+      for (const issue of list) {
+        const labels = [issue.category, issue.owner, issue.quickWin ? "Quick Win" : ""].filter(Boolean).join(", ");
+        rows.push([
+          issue.title,
+          formatLinearMarkdown(issue),
+          issue.priority,
+          labels,
+          "Backlog",
+        ].map(csvEscapeCell).join(","));
+      }
+      const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `hull-radar-linear-issues-${ISSUES_SCOPE}-${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function buildActionableIssuesList(subjectCourses, scopeMode) {
+      const instMap = Object.fromEntries((DATA.institutions || []).map(i => [i.institution_id, i]));
+      const targetCourses = scopeMode === "hull"
+        ? (DATA.courses || [])
+            .map(c => ({ ...c, inst: instMap[c.institution_id] }))
+            .filter(c => c.inst && c.inst.is_hull)
+        : subjectCourses;
+
+      const uxByCourse = Object.fromEntries((DATA.latest_ux_visual_audit || []).map(r => [r.course_key, r]));
+      const duByCourse = Object.fromEntries((DATA.latest_discover_uni_assessment || []).map(r => [r.course_key, r]));
+
+      // Group courses by institution so template-wide issues roll up cleanly into 1 ticket per root cause per institution
+      const byInst = {};
+      for (const c of targetCourses) {
+        const iid = c.institution_id;
+        if (!byInst[iid]) byInst[iid] = { inst: c.inst, courses: [] };
+        byInst[iid].courses.push(c);
+      }
+
+      const issues = [];
+      const toAffected = (c, ux) => ({
+        courseKey: c.course_key,
+        instName: c.inst.name,
+        courseTitle: c.course_title,
+        subject: c.subject_area,
+        url: (ux && ux.source_url) || c.url,
+      });
+
+      for (const { inst, courses } of Object.values(byInst)) {
+        const instPrefix = scopeMode === "hull" ? "" : `[${inst.name}] `;
+
+        // 1. First-party Brand Font 404s (.woff2 / .woff / .ttf / .otf)
+        const fontAffected = [];
+        const fontUrls = new Set();
+        for (const c of courses) {
+          const ux = uxByCourse[c.course_key];
+          if (!ux || ux.ux_status !== "ok") continue;
+          const errs = safeJsonParse(ux.console_errors_json, []);
+          const fErrs = errs.filter(e =>
+            e && e.is_first_party && Number(e.status) === 404 &&
+            /\.(woff2|woff|ttf|otf)(\?|$)/i.test(e.url || "")
+          );
+          if (fErrs.length) {
+            fontAffected.push(toAffected(c, ux));
+            fErrs.forEach(e => fontUrls.add(e.url));
+          }
+        }
+        if (fontAffected.length) {
+          const urlsArr = Array.from(fontUrls);
+          const hasRelativeSubpath = urlsArr.some(u => /\/courses\/site-elements\/fonts\//i.test(u));
+          const exampleFixed = urlsArr[0] ? urlsArr[0].replace(/\/study\/undergraduate\/courses\/site-elements\//i, "/site-elements/") : "";
+          issues.push({
+            id: `${inst.institution_id}__font_404`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Medium",
+            category: "Broken Assets & Console",
+            owner: "Web / Front-End",
+            effort: "Quick Win (~30 mins)",
+            quickWin: true,
+            title: `${instPrefix}Fix ${urlsArr.length} broken brand font (.woff2) 404 requests on UG course pages`,
+            summary: `Course pages are issuing HTTP 404 requests for ${urlsArr.length} self-hosted brand font file(s) on every page load, logging console errors and causing browsers to fall back to generic system fonts instead of official brand typography.`,
+            affected: fontAffected,
+            evidenceLines: [
+              ...urlsArr.map(u => `HTTP 404: \`${u}\``),
+              ...(hasRelativeSubpath ? [`Root cause: CSS \`@font-face\` uses a relative path (\`site-elements/fonts/...\`) without a leading slash, so browsers resolve it under \`/study/undergraduate/courses/\` instead of site root (\`${exampleFixed}\`).`] : []),
+            ],
+            codeSnippet: hasRelativeSubpath
+              ? `/* Before (resolves relative to /study/undergraduate/courses/ -> 404) */\nsrc: url("site-elements/fonts/signifier/signifier-regular.woff2") format("woff2");\n\n/* After (root-relative -> HTTP 200) */\nsrc: url("/site-elements/fonts/signifier/signifier-regular.woff2") format("woff2");`
+              : "",
+            fixSummary: hasRelativeSubpath
+              ? `Update the course-page CSS bundle so all \`@font-face\` \`url(...)\` rules use root-relative paths starting with \`/site-elements/fonts/...\` (or configure the CSS bundler \`publicPath: "/"\`).`
+              : `Verify the font asset paths in the active CSS bundle and update \`@font-face\` URLs so all font files return HTTP 200.`,
+            acceptanceCriteria: [
+              `All ${urlsArr.length} brand font file(s) return HTTP 200 with zero 404 entries in Chrome DevTools Network/Console across affected course pages`,
+              `Computed font-family renders the intended brand typeface on Desktop and Mobile`,
+            ],
+          });
+        }
+
+        // 2. Other First-Party 4xx/5xx or JS Console Errors (excluding font 404s & benign 3rd-party noise)
+        const otherErrAffected = [];
+        const otherErrLines = new Set();
+        for (const c of courses) {
+          const ux = uxByCourse[c.course_key];
+          if (!ux || ux.ux_status !== "ok") continue;
+          const errs = safeJsonParse(ux.console_errors_json, []);
+          const realErrs = errs.filter(e => {
+            if (!e || !e.is_first_party) return false;
+            const u = e.url || "";
+            const t = (e.text || "").toLowerCase();
+            if (Number(e.status) === 404 && /\.(woff2|woff|ttf|otf)(\?|$)/i.test(u)) return false;
+            if (t.includes("compute-pressure") || u.includes("youtube-nocookie.com")) return false;
+            return true;
+          });
+          if (realErrs.length) {
+            otherErrAffected.push(toAffected(c, ux));
+            realErrs.slice(0, 6).forEach(e => {
+              otherErrLines.add(`${e.status ? `HTTP ${e.status}` : "JS Error"}: ${e.text}${e.url ? ` (${e.url})` : ""}`);
+            });
+          }
+        }
+        if (otherErrAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__first_party_errors`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "High",
+            category: "Broken Assets & Console",
+            owner: "Web / Front-End",
+            effort: "Quick Win",
+            quickWin: true,
+            title: `${instPrefix}Resolve first-party console / HTTP errors on UG course pages`,
+            summary: `Live headless Chromium loads detected first-party JavaScript or failed resource errors on ${otherErrAffected.length} course page(s).`,
+            affected: otherErrAffected,
+            evidenceLines: Array.from(otherErrLines).slice(0, 8),
+            codeSnippet: "",
+            fixSummary: `Inspect failing first-party requests/scripts in DevTools Console and fix broken endpoints, missing bundles, or uncaught JS exceptions.`,
+            acceptanceCriteria: [
+              `Zero first-party HTTP 4xx/5xx or uncaught console errors on affected course pages`,
+            ],
+          });
+        }
+
+        // 3. Broken Visible Images (naturalWidth === 0)
+        const brokenImgAffected = [];
+        const brokenImgLines = new Set();
+        for (const c of courses) {
+          const ux = uxByCourse[c.course_key];
+          if (!ux || ux.ux_status !== "ok" || !Number(ux.broken_images_count)) continue;
+          brokenImgAffected.push(toAffected(c, ux));
+          const imgs = safeJsonParse(ux.broken_images_json, []);
+          if (imgs.length) {
+            imgs.slice(0, 5).forEach(im => brokenImgLines.add(`Broken <img> (${c.subject_area}): \`${im.src || "(no src)"}\` alt="${im.alt || ""}"`));
+          } else {
+            brokenImgLines.add(`${ux.broken_images_count} visible broken image(s) detected on ${c.course_title}`);
+          }
+        }
+        if (brokenImgAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__broken_images`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "High",
+            category: "Broken Assets & Console",
+            owner: "Content / CMS",
+            effort: "Quick Win (~15 mins)",
+            quickWin: true,
+            title: `${instPrefix}Fix broken images failing to render on course page(s)`,
+            summary: `One or more visible \`<img>\` elements failed to load (\`naturalWidth === 0\`), leaving broken image placeholders in applicant-facing course content.`,
+            affected: brokenImgAffected,
+            evidenceLines: Array.from(brokenImgLines).slice(0, 8),
+            codeSnippet: "",
+            fixSummary: `Re-upload or relink the broken media assets in the CMS and verify HTTP 200 image delivery.`,
+            acceptanceCriteria: [
+              `All visible course-page images load cleanly with \`naturalWidth > 0\``,
+            ],
+          });
+        }
+
+        // 4. Low Mobile Lighthouse Performance (< 50)
+        const perfAffected = [];
+        const perfEvidence = [];
+        let cmsHint = "";
+        for (const c of courses) {
+          const m = (DATA.latest_seo[c.course_key] || {}).mobile || {};
+          if (m.perf_score != null && Number(m.perf_score) < 50) {
+            const ux = uxByCourse[c.course_key];
+            perfAffected.push(toAffected(c, ux));
+            if (m.cms_platform) cmsHint = m.cms_platform;
+            const lcpStr = m.lcp_ms ? `${(Number(m.lcp_ms) / 1000).toFixed(2)}s` : "n/a";
+            const clsStr = m.cls != null ? Number(m.cls).toFixed(3) : "n/a";
+            const cruxBit = m.crux_lcp_p75_ms ? ` · CrUX 28d LCP: ${(Number(m.crux_lcp_p75_ms) / 1000).toFixed(2)}s (${m.crux_scope})` : "";
+            perfEvidence.push(`${c.course_title} (${c.subject_area}): Mobile Lighthouse **${m.perf_score}/100** · LCP **${lcpStr}** · CLS ${clsStr}${cruxBit}`);
+          }
+        }
+        if (perfAffected.length) {
+          const minPerf = Math.min(...perfAffected.map(a => Number((DATA.latest_seo[a.courseKey]?.mobile || {}).perf_score ?? 99)));
+          issues.push({
+            id: `${inst.institution_id}__mobile_perf`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "High",
+            category: "Speed & Accessibility",
+            owner: "Web / Front-End",
+            effort: "Medium (1–2 days)",
+            quickWin: false,
+            title: `${instPrefix}Improve Mobile Lighthouse Performance (currently ${minPerf}/100) & LCP on UG course template`,
+            summary: `Mobile Lighthouse Performance is below 50/100 across ${perfAffected.length} course page(s)${cmsHint ? ` (${cmsHint} template)` : ""}, with multi-second Largest Contentful Paint (LCP). Slow mobile loads directly hurt prospective student conversion from mobile search & paid social campaigns.`,
+            affected: perfAffected,
+            evidenceLines: perfEvidence,
+            codeSnippet: "",
+            fixSummary: `Audit render-blocking JS/CSS, serve hero imagery in AVIF/WebP with \`fetchpriority="high"\` and explicit dimensions, defer non-critical third-party widgets (chat/analytics/video embeds) until idle or user interaction, and trim unused JavaScript bundles.`,
+            acceptanceCriteria: [
+              `Mobile Lighthouse Performance reaches ≥ 65/100 (target ≥ 75/100) on affected course pages`,
+              `Mobile LCP drops below 4.0s (target ≤ 2.5s "Good" Core Web Vitals threshold)`,
+            ],
+          });
+        }
+
+        // 5. Low Mobile Accessibility (< 85)
+        const a11yAffected = [];
+        const a11yEvidence = [];
+        for (const c of courses) {
+          const m = (DATA.latest_seo[c.course_key] || {}).mobile || {};
+          if (m.accessibility_score != null && Number(m.accessibility_score) < 85) {
+            a11yAffected.push(toAffected(c, uxByCourse[c.course_key]));
+            a11yEvidence.push(`${c.course_title}: Mobile Accessibility **${m.accessibility_score}/100**`);
+          }
+        }
+        if (a11yAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__mobile_a11y`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "High",
+            category: "Speed & Accessibility",
+            owner: "Web / Front-End",
+            effort: "Medium",
+            quickWin: false,
+            title: `${instPrefix}Remediate Mobile Accessibility score (< 85/100) for WCAG 2.1 AA compliance`,
+            summary: `Public Sector Bodies Accessibility Regulations (PSBAR) require UK university websites to meet WCAG 2.1 AA; Mobile Lighthouse Accessibility is currently below 85/100.`,
+            affected: a11yAffected,
+            evidenceLines: a11yEvidence,
+            codeSnippet: "",
+            fixSummary: `Run Lighthouse / axe DevTools on the affected course template to resolve colour contrast, ARIA labelling, heading order, and focus-visible issues.`,
+            acceptanceCriteria: [
+              `Mobile Lighthouse Accessibility score ≥ 92/100 with zero critical axe WCAG 2.1 AA violations`,
+            ],
+          });
+        }
+
+        // 6. Mobile Above-the-Fold Primary CTA Missing
+        const ctaAffected = [];
+        const ctaEvidence = [];
+        for (const c of courses) {
+          const ux = uxByCourse[c.course_key];
+          if (!ux || ux.ux_status !== "ok") continue;
+          if (Number(ux.mobile_cta_above_fold) === 0) {
+            ctaAffected.push(toAffected(c, ux));
+            ctaEvidence.push(`${c.course_title} (${c.subject_area}): iPhone 390×844 viewport — H1 visible: ${ux.mobile_h1_above_fold ? "Yes" : "No"}, Primary CTA visible above fold: **No** (Mobile Fold score ${ux.mobile_fold_score}/20)`);
+          }
+        }
+        if (ctaAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__mobile_cta_fold`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Medium",
+            category: "Mobile & CRO UX",
+            owner: "UX / CRO",
+            effort: "Medium (~0.5 day)",
+            quickWin: false,
+            title: `${instPrefix}Surface a primary Apply / Open Day CTA above the fold on Mobile (390×844)`,
+            summary: `On an iPhone viewport (390×844), prospective students cannot see a primary conversion CTA ("Apply Now", "Book an Open Day", or "Order Prospectus") without scrolling past the hero.`,
+            affected: ctaAffected,
+            evidenceLines: ctaEvidence,
+            codeSnippet: "",
+            fixSummary: `Tighten mobile hero padding or add a compact primary CTA button (or sticky bottom mobile conversion bar) directly beneath the course H1 / key-facts bar on mobile breakpoints (< 768px).`,
+            acceptanceCriteria: [
+              `Primary Apply / Open Day CTA button is cleanly visible within the initial 390×844 mobile viewport without horizontal overflow`,
+              `Mobile Fold sub-score improves from ${ctaAffected.length ? (uxByCourse[ctaAffected[0].courseKey]?.mobile_fold_score ?? "—") : "—"}/20 to 20/20`,
+            ],
+          });
+        }
+
+        // 7. Visual UX / Hero Clutter Gap (Screenshot Rubric < 70 or Overlay / Chat Obscuring Hero)
+        const visCoursesOk = courses
+          .map(c => ({ c, ux: uxByCourse[c.course_key] }))
+          .filter(x => x.ux && x.ux.ux_status === "ok" && x.ux.visual_ux_score != null);
+        const bestVis = visCoursesOk.length ? Math.max(...visCoursesOk.map(x => Number(x.ux.visual_ux_score))) : null;
+        const bestVisCourse = visCoursesOk.find(x => Number(x.ux.visual_ux_score) === bestVis);
+
+        const visFlagged = visCoursesOk.filter(({ ux }) =>
+          Number(ux.visual_ux_score) < 70 ||
+          (ux.rubric_clutter != null && Number(ux.rubric_clutter) <= 2) ||
+          Number(ux.floating_overlays_count) >= 3 ||
+          /chat|widget|overlay|obscur|overpower/i.test(ux.visual_weaknesses || "")
+        );
+        if (visFlagged.length) {
+          const visEv = visFlagged.map(({ c, ux }) =>
+            `${c.course_title} (${c.subject_area}): Visual Rubric **${ux.visual_ux_score}/100** (Mod ${ux.rubric_modernity}/5 · Fold ${ux.rubric_above_fold}/5 · Clut ${ux.rubric_clutter}/5) — "${ux.visual_weaknesses}"`
+          );
+          if (bestVisCourse && bestVis != null && visFlagged.some(x => bestVis - Number(x.ux.visual_ux_score) >= 10)) {
+            visEv.push(`Internal benchmark proof: ${bestVisCourse.c.course_title} (${bestVisCourse.c.subject_area}) scores **${bestVis}/100** on the same rubric (+${bestVis - Number(visFlagged[0].ux.visual_ux_score)} pts) with cleaner above-the-fold visual hierarchy.`);
+          }
+          issues.push({
+            id: `${inst.institution_id}__visual_ux_polish`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Medium",
+            category: "Mobile & CRO UX",
+            owner: "UX / CRO",
+            effort: "Quick Win (~1–2 hrs)",
+            quickWin: true,
+            title: `${instPrefix}Refine above-the-fold hero visual hierarchy & reduce widget/background clutter`,
+            summary: `Objective visual rubric scoring on live Desktop (1440×900) and Mobile (390×844) screenshots flagged hero visual friction or overlay clutter reducing above-the-fold clarity.`,
+            affected: visFlagged.map(({ c, ux }) => toAffected(c, ux)),
+            evidenceLines: visEv,
+            codeSnippet: "",
+            fixSummary: `Balance hero background contrast/photography weight with course title & key facts, and ensure student chat/widget prompts start collapsed to a compact corner pill (delay auto-expand by ≥10s or on scroll) so hero imagery and CTAs stay unobstructed.`,
+            acceptanceCriteria: [
+              `Desktop (1440×900) and Mobile (390×844) hero renders unobstructed photography, clear course H1, and key facts`,
+              `Visual Rubric score reaches ≥ 80/100 (matching best-in-institution benchmark)`,
+            ],
+          });
+        }
+
+        // 8. Missing Image Alt Text (>= 5 images)
+        const altAffected = [];
+        const altEvidence = [];
+        for (const c of courses) {
+          const m = (DATA.latest_seo[c.course_key] || {}).mobile || {};
+          if (Number(m.missing_alt_count) >= 5) {
+            altAffected.push(toAffected(c, uxByCourse[c.course_key]));
+            altEvidence.push(`${c.course_title} (${c.subject_area}): **${m.missing_alt_count} of ${m.total_images || "?"} images** missing \`alt\` attribute`);
+          }
+        }
+        if (altAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__missing_alt`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Medium",
+            category: "Speed & Accessibility",
+            owner: "Content / CMS",
+            effort: "Quick Win (~30 mins)",
+            quickWin: true,
+            title: `${instPrefix}Add missing \`alt\` attributes to course-page images (WCAG 2.1 AA 1.1.1)`,
+            summary: `Multiple images on the UG course template are missing \`alt\` attributes. Screen readers announce raw filenames when \`alt\` is omitted, impacting both WCAG 2.1 AA accessibility and image SEO.`,
+            affected: altAffected,
+            evidenceLines: altEvidence,
+            codeSnippet: "",
+            fixSummary: `Add descriptive \`alt\` text to meaningful course/campus photographs in the CMS, and explicitly set \`alt=""\` (empty string, not omitted) on purely decorative icons/graphics in the shared page template.`,
+            acceptanceCriteria: [
+              `Zero \`<img>\` tags omit the \`alt\` attribute (\`missing_alt_count === 0\`)`,
+              `Decorative icons use \`alt=""\` + \`aria-hidden="true"\`; informational photos carry concise descriptive \`alt\` text`,
+            ],
+          });
+        }
+
+        // 9. Missing schema.org/Course JSON-LD
+        const schemaAffected = [];
+        for (const c of courses) {
+          const m = (DATA.latest_seo[c.course_key] || {}).mobile || {};
+          if (m.audit_date && Number(m.has_course_schema) === 0) {
+            schemaAffected.push(toAffected(c, uxByCourse[c.course_key]));
+          }
+        }
+        if (schemaAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__missing_course_schema`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Medium",
+            category: "Discover Uni / CMS",
+            owner: "Web / SEO",
+            effort: "Quick Win (~1 hr)",
+            quickWin: true,
+            title: `${instPrefix}Add schema.org/Course JSON-LD structured data to UG course pages`,
+            summary: `No \`schema.org/Course\` JSON-LD block was detected on ${schemaAffected.length} course page(s), limiting Google rich-snippet eligibility for course searches.`,
+            affected: schemaAffected,
+            evidenceLines: schemaAffected.map(a => `${a.courseTitle} (${a.subject}): \`has_course_schema = 0\``),
+            codeSnippet: "",
+            fixSummary: `Inject a dynamic \`application/ld+json\` \`Course\` schema block (name, description, provider, courseCode/UCAS code, timeRequired) in the course page template head.`,
+            acceptanceCriteria: [
+              `Google Rich Results Test validates \`Course\` structured data with zero errors on affected URLs`,
+            ],
+          });
+        }
+
+        // 10. Assessment Transparency Gap (Generic Boilerplate or No Results Found)
+        const assessAffected = [];
+        const assessEvidence = [];
+        for (const c of courses) {
+          const du = duByCourse[c.course_key];
+          if (!du) continue;
+          const ev = (du.evidence_level || "").toLowerCase();
+          if (ev === "boilerplate_only" || ev === "no_results_found" || Number(du.missing_flag) === 1) {
+            assessAffected.push(toAffected(c, uxByCourse[c.course_key]));
+            assessEvidence.push(`${c.course_title} (${c.subject_area}): Evidence tier \`${ev || "missing"}\` — ${du.missing_reason || du.assessment_summary || "No course-specific assessment breakdown published"}`);
+          }
+        }
+        if (assessAffected.length) {
+          issues.push({
+            id: `${inst.institution_id}__assessment_gap`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Medium",
+            category: "Discover Uni / CMS",
+            owner: "Content / Academic",
+            effort: "Quick Win",
+            quickWin: true,
+            title: `${instPrefix}Publish clear course-level assessment methods (CMA transparency gap)`,
+            summary: `Prospective students cannot find a concrete coursework vs. exam breakdown on ${assessAffected.length} course page(s) (flagged as generic boilerplate or missing).`,
+            affected: assessAffected,
+            evidenceLines: assessEvidence,
+            codeSnippet: "",
+            fixSummary: `Add an explicit assessment methods summary (e.g. coursework / exam / practical % split or concrete assessment types per year) on the course page.`,
+            acceptanceCriteria: [
+              `Course page clearly states concrete assessment methods aligned with the current Programme Specification`,
+            ],
+          });
+        }
+
+        // 11. Low-priority Housekeeping: Missing Discover Uni Inbound Anchors (#study, #future, etc.)
+        const duAnchorAffected = [];
+        const missingFrags = new Set();
+        const duAnchorEvidence = [];
+        for (const c of courses) {
+          const ux = uxByCourse[c.course_key];
+          if (!ux || ux.ux_status !== "ok") continue;
+          let frags = safeJsonParse(ux.missing_du_anchors_json, []);
+          if (!frags.length && Number(ux.assurl_anchor_broken) === 1 && ux.assurl_anchor_checked) {
+            frags = [ux.assurl_anchor_checked];
+          }
+          if (frags.length) {
+            duAnchorAffected.push(toAffected(c, ux));
+            frags.forEach(f => missingFrags.add(f));
+            duAnchorEvidence.push(`${c.course_title} (${c.subject_area}): Missing section anchor(s): ${frags.map(f => `\`#${f}\``).join(", ")}`);
+          }
+        }
+        if (duAnchorAffected.length) {
+          const fragsList = Array.from(missingFrags);
+          issues.push({
+            id: `${inst.institution_id}__du_anchors`,
+            institutionId: inst.institution_id,
+            instName: inst.name,
+            isHull: !!inst.is_hull,
+            priority: "Low",
+            category: "Discover Uni / CMS",
+            owner: "Web / Front-End",
+            effort: "Quick Win (~15 mins)",
+            quickWin: true,
+            title: `${instPrefix}Housekeeping: Restore missing Discover Uni inbound section anchors (${fragsList.map(f => `#${f}`).join(", ")})`,
+            summary: `Inbound links from the official UK Discover Uni (OfS/HESA) course comparison site append fragment anchors (${fragsList.map(f => `\`#${f}\``).join(", ")}) that no longer match an element \`id\` in the current course template, so visitors land at the top of the page instead of auto-scrolling to that section. Low UX severity — quick template housekeeping win.`,
+            affected: duAnchorAffected,
+            evidenceLines: duAnchorEvidence,
+            codeSnippet: "",
+            fixSummary: `Add matching \`id="${fragsList[0]}"\` (and ${fragsList.slice(1).map(f => `\`id="${f}"\``).join(", ") || "related"}) attributes to the corresponding course sections ("What you'll study" / "Future prospects"), or update the submitted HESA Unistats \`ASSURL\`/\`LTURL\`/\`EMPLOYURL\` anchors in the next return.`,
+            acceptanceCriteria: [
+              `Navigating to affected course URLs with ${fragsList.map(f => `\`#${f}\``).join(" / ")} scrolls smoothly to the relevant section`,
+            ],
+          });
+        }
+      }
+
+      const prioOrder = { Urgent: 0, High: 1, Medium: 2, Low: 3 };
+      issues.sort((a, b) => {
+        if (prioOrder[a.priority] !== prioOrder[b.priority]) return prioOrder[a.priority] - prioOrder[b.priority];
+        if (a.quickWin !== b.quickWin) return a.quickWin ? -1 : 1;
+        return b.affected.length - a.affected.length;
+      });
+      return issues;
+    }
+
+    function buildActionableIssuesSection(courses) {
+      const allIssues = buildActionableIssuesList(courses, ISSUES_SCOPE);
+      const categories = ["All", "Broken Assets & Console", "Mobile & CRO UX", "Speed & Accessibility", "Discover Uni / CMS"];
+      const catCounts = Object.fromEntries(categories.map(cat => [
+        cat,
+        cat === "All" ? allIssues.length : allIssues.filter(i => i.category === cat).length,
+      ]));
+
+      const visibleIssues = ISSUES_CAT === "All"
+        ? allIssues
+        : allIssues.filter(i => i.category === ISSUES_CAT);
+
+      // Register visible issues for Copy / Open in Linear / CSV Export handlers
+      ISSUES_REGISTRY = {};
+      visibleIssues.forEach(i => { ISSUES_REGISTRY[i.id] = i; });
+
+      const highCnt = visibleIssues.filter(i => i.priority === "High" || i.priority === "Urgent").length;
+      const medCnt = visibleIssues.filter(i => i.priority === "Medium").length;
+      const quickCnt = visibleIssues.filter(i => i.quickWin).length;
+      const affectedSet = new Set();
+      visibleIssues.forEach(i => i.affected.forEach(a => affectedSet.add(a.courseKey)));
+
+      const prioBadge = (p) => {
+        if (p === "High" || p === "Urgent") return `<span class="badge bad">${esc(p)} Priority</span>`;
+        if (p === "Medium") return `<span class="badge warn">Medium Priority</span>`;
+        return `<span class="badge na">Low · Housekeeping</span>`;
+      };
+
+      const cardsHtml = visibleIssues.length ? visibleIssues.map(issue => {
+        const pCls = issue.priority === "High" || issue.priority === "Urgent" ? "prio-high" : (issue.priority === "Medium" ? "prio-medium" : "prio-low");
+        const linearUrl = buildLinearNewUrl(issue);
+        return `
+          <div class="issue-card ${pCls}">
+            <div class="issue-head">
+              <div style="flex:1;min-width:260px;">
+                <div class="issue-title">${esc(issue.title)}</div>
+                <div class="issue-meta">
+                  ${prioBadge(issue.priority)}
+                  <span class="issue-chip">${esc(issue.category)}</span>
+                  <span class="issue-chip owner">Owner: ${esc(issue.owner)}</span>
+                  <span class="issue-chip ${issue.quickWin ? 'quick' : ''}">${issue.quickWin ? '⚡ ' : ''}${esc(issue.effort)}</span>
+                  <span class="issue-chip">${issue.affected.length} Course${issue.affected.length === 1 ? '' : 's'}</span>
+                </div>
+              </div>
+              <div class="issue-actions">
+                <button class="linear-btn secondary" onclick="copyIssueForLinear('${esc(issue.id)}', this)">📋 Copy for Linear</button>
+                <a class="linear-btn" href="${esc(linearUrl)}" target="_blank" rel="noopener noreferrer">↗ Open in Linear</a>
+              </div>
+            </div>
+
+            <div style="font-size:0.83rem;color:#e2e8f0;line-height:1.5;">${esc(issue.summary)}</div>
+
+            <div class="issue-grid">
+              <div class="issue-box">
+                <div class="issue-box-lbl">Live Audit Evidence (${issue.affected.length} Affected Page${issue.affected.length === 1 ? '' : 's'})</div>
+                <ul style="margin:4px 0 6px 16px;padding:0;">
+                  ${issue.evidenceLines.map(line => `<li style="margin-bottom:3px;word-break:break-word;">${esc(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>')}</li>`).join("")}
+                </ul>
+                <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
+                  ${issue.affected.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.73rem;">${esc(a.instName)} · ${esc(a.subject)} ↗</a>`).join("")}
+                </div>
+              </div>
+
+              <div class="issue-box">
+                <div class="issue-box-lbl">Recommended Fix &amp; Acceptance Criteria</div>
+                <div>${esc(issue.fixSummary).replace(/`([^`]+)`/g, '<code>$1</code>')}</div>
+                ${issue.codeSnippet ? `<pre class="issue-code">${esc(issue.codeSnippet)}</pre>` : ""}
+                <ul style="margin:8px 0 0 16px;padding:0;color:#94a3b8;font-size:0.74rem;">
+                  ${issue.acceptanceCriteria.map(ac => `<li>☐ ${esc(ac).replace(/`([^`]+)`/g, '<code>$1</code>')}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("") : `
+        <div class="h2h-card" style="text-align:center;padding:28px;">
+          <div style="font-size:1rem;font-weight:700;color:#86efac;">✓ Zero Open Issues in This Filter</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">All monitored checks in <strong>${esc(ISSUES_CAT)}</strong> passed cleanly.</div>
+        </div>
+      `;
+
+      return `
+        <div class="exec-explainer">
+          <div class="ex-title">How the Actionable Issues &amp; Linear Queue Works (100% Live Audit-Driven)</div>
+          Every card below is generated automatically from real live Playwright, Lighthouse, and Discover Uni audit evidence — <strong>nothing is hardcoded</strong>.
+          When your web or content team deploys a fix, the ticket disappears automatically on the next audit run.
+          Shared template bugs (such as broken <code>.woff2</code> brand font URLs across Business Management &amp; Law) are auto-grouped into a single clean ticket so dev backlogs stay duplicate-free.
+          Click <strong>↗ Open in Linear</strong> to launch a pre-filled Linear ticket immediately, <strong>📋 Copy for Linear</strong> for full Markdown checklists, or <strong>⬇ Export Linear CSV</strong> to bulk-import straight into a Linear team/cycle.
+        </div>
+
+        <div class="issue-kpi-grid">
+          <div class="issue-kpi">
+            <div class="ik-lbl">High Priority</div>
+            <div class="ik-val" style="color:${highCnt ? '#f87171' : '#4ade80'};">${highCnt}</div>
+            <div class="ik-sub">Mobile speed, broken assets or WCAG</div>
+          </div>
+          <div class="issue-kpi">
+            <div class="ik-lbl">Medium Priority</div>
+            <div class="ik-val" style="color:#fbbf24;">${medCnt}</div>
+            <div class="ik-sub">Font 404s, Mobile CTA, Alt text &amp; UX</div>
+          </div>
+          <div class="issue-kpi">
+            <div class="ik-lbl">Quick Wins</div>
+            <div class="ik-val" style="color:#86efac;">${quickCnt}</div>
+            <div class="ik-sub">Under ~1–2 hrs dev or CMS fix</div>
+          </div>
+          <div class="issue-kpi">
+            <div class="ik-lbl">Affected Courses</div>
+            <div class="ik-val" style="color:var(--hull);">${affectedSet.size}</div>
+            <div class="ik-sub">${ISSUES_SCOPE === 'hull' ? 'Across Hull BM + Law templates' : `In ${esc(ACTIVE_SUBJECT)} peer cohort`}</div>
+          </div>
+        </div>
+
+        <div class="issue-toolbar">
+          <div class="issue-filter-group">
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Scope:</span>
+            <button class="cohort-btn ${ISSUES_SCOPE === 'hull' ? 'active' : ''}" onclick="setIssuesScope('hull')">University of Hull Only (All Subjects)</button>
+            <button class="cohort-btn ${ISSUES_SCOPE === 'all' ? 'active' : ''}" onclick="setIssuesScope('all')">All Peers (${esc(ACTIVE_SUBJECT)})</button>
+          </div>
+          <div class="issue-actions">
+            <button class="linear-btn secondary" onclick="copyAllIssuesForLinear(this)" ${visibleIssues.length ? '' : 'disabled'}>📋 Copy All (${visibleIssues.length}) as Linear Markdown</button>
+            <button class="linear-btn" onclick="exportLinearCsv()" ${visibleIssues.length ? '' : 'disabled'}>⬇ Export Linear CSV</button>
+          </div>
+        </div>
+
+        <div class="issue-filter-group" style="margin-bottom:14px;">
+          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Category:</span>
+          ${categories.map(cat => `
+            <button class="cohort-btn ${ISSUES_CAT === cat ? 'active' : ''}" onclick="setIssuesCategory('${esc(cat)}')">${esc(cat)} (${catCounts[cat] || 0})</button>
+          `).join("")}
+        </div>
+
+        <div class="issue-list">${cardsHtml}</div>
+      `;
+    }
+
     function renderSEO(courses) {
       const el = document.getElementById("panel-seo");
+      const hullIssueCount = buildActionableIssuesList(courses, "hull").length;
       const subToggle = `
         <div class="device-toggle" style="margin-bottom:14px;">
           <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Tab 3 View:</span>
           <button class="cohort-btn ${SEO_SUBVIEW === 'ux' ? 'active' : ''}" onclick="setSeoSubview('ux')">★ Visual UX &amp; Screenshot Scorecard (BETA)</button>
+          <button class="cohort-btn ${SEO_SUBVIEW === 'issues' ? 'active' : ''}" onclick="setSeoSubview('issues')">🛠 Actionable Issues &amp; Linear Queue (${hullIssueCount})</button>
           <button class="cohort-btn ${SEO_SUBVIEW === 'tech' ? 'active' : ''}" onclick="setSeoSubview('tech')">Technical SEO, Lighthouse &amp; CrUX</button>
         </div>
       `;
 
       if (SEO_SUBVIEW === "ux") {
         el.innerHTML = subToggle + buildVisualUxSection(courses);
+        return;
+      }
+      if (SEO_SUBVIEW === "issues") {
+        el.innerHTML = subToggle + buildActionableIssuesSection(courses);
         return;
       }
 

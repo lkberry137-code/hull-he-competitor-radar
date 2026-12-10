@@ -326,16 +326,44 @@ def capture_page_ux_and_screenshots(
     course_key: str,
     url: str,
     assurl: str = "",
+    extra_du_urls: list[str] | None = None,
 ) -> dict[str, Any]:
     """
     Launch standard headless Chromium for Desktop (1440x900) and Mobile (390x844),
-    collect objective Layer A DOM UX telemetry, and capture lightweight JPEG screenshots.
+    collect objective Layer A DOM UX telemetry + verbatim error/asset diagnostics,
+    and capture lightweight JPEG screenshots.
     Respects WAF/bot gates and HTTP 503 maintenance pages immediately without bypassing.
     """
     from playwright.sync_api import sync_playwright
 
     ass_fragment = urlparse(assurl).fragment.strip() if assurl else ""
-    console_errors: list[str] = []
+    all_du_fragments: list[str] = []
+    for u in [assurl, *(extra_du_urls or [])]:
+        frag = urlparse(u or "").fragment.strip()
+        if frag and frag not in all_du_fragments:
+            all_du_fragments.append(frag)
+
+    page_host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    console_errors_detail: list[dict[str, Any]] = []
+    seen_err_keys: set[str] = set()
+
+    def _record_error(text: str, err_url: str = "", status: int | None = None) -> None:
+        clean_t = _clean_text(text)[:240]
+        clean_u = (err_url or "").strip()[:320]
+        key = f"{status or ''}|{clean_u}|{clean_t[:80]}"
+        if key in seen_err_keys:
+            return
+        seen_err_keys.add(key)
+        host = (urlparse(clean_u).hostname or "").lower().removeprefix("www.") if clean_u else ""
+        is_first_party = bool(not host or (page_host and (host == page_host or host.endswith("." + page_host))))
+        console_errors_detail.append(
+            {
+                "text": clean_t,
+                "url": clean_u,
+                "status": status,
+                "is_first_party": is_first_party,
+            }
+        )
 
     result: dict[str, Any] = {
         "ux_status": "ok",
@@ -351,6 +379,9 @@ def capture_page_ux_and_screenshots(
         "content_images_count": 0,
         "video_embeds_count": 0,
         "console_errors_count": 0,
+        "console_errors_json": "[]",
+        "broken_images_json": "[]",
+        "missing_du_anchors_json": "[]",
         "avg_paragraph_words": 0.0,
         "long_paragraphs_count": 0,
         "heading_count": 0,
@@ -373,7 +404,23 @@ def capture_page_ux_and_screenshots(
                 locale="en-GB",
             )
             d_page = d_ctx.new_page()
-            d_page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+
+            def _on_console(msg: Any) -> None:
+                if msg.type != "error":
+                    return
+                loc = msg.location or {}
+                _record_error(msg.text, loc.get("url") or "")
+
+            def _on_response(r: Any) -> None:
+                try:
+                    st = int(r.status)
+                    if st >= 400 and r.url and not r.url.startswith("data:"):
+                        _record_error(f"HTTP {st} failed resource", r.url, status=st)
+                except Exception:
+                    pass
+
+            d_page.on("console", _on_console)
+            d_page.on("response", _on_response)
 
             resp = d_page.goto(url, wait_until="domcontentloaded", timeout=32000)
             http_status = resp.status if resp else 0
@@ -414,7 +461,7 @@ def capture_page_ux_and_screenshots(
             _dismiss_cookie_banners(d_page)
 
             dom_stats = d_page.evaluate(
-                """(assFrag) => {
+                """(cfg) => {
                     const main = document.querySelector('main') || document.body;
                     const paras = Array.from(main.querySelectorAll('p'))
                         .map(el => (el.innerText || '').trim())
@@ -425,12 +472,16 @@ def capture_page_ux_and_screenshots(
                     const headings = main.querySelectorAll('h1, h2, h3').length;
 
                     let brokenImgs = 0;
+                    const brokenImgList = [];
                     let contentImgs = 0;
                     for (const img of Array.from(document.querySelectorAll('img'))) {
                         const rect = img.getBoundingClientRect();
                         if (rect.width === 0 && rect.height === 0) continue;
                         if (img.complete && img.naturalWidth === 0) {
                             brokenImgs++;
+                            if (brokenImgList.length < 15) {
+                                brokenImgList.push({ src: (img.currentSrc || img.src || '').slice(0, 260), alt: (img.alt || '').slice(0, 100) });
+                            }
                         } else if (img.complete && img.naturalWidth >= 200 && rect.width >= 150) {
                             contentImgs++;
                         }
@@ -440,9 +491,14 @@ def capture_page_ux_and_screenshots(
                     const videoEmbeds = document.querySelectorAll(videoSelectors).length;
 
                     let anchorBroken = 0;
-                    if (assFrag) {
-                        const el = document.getElementById(assFrag) || document.querySelector(`[name="${assFrag}"]`);
+                    if (cfg.assFrag) {
+                        const el = document.getElementById(cfg.assFrag) || document.querySelector(`[name="${cfg.assFrag}"]`);
                         if (!el) anchorBroken = 1;
+                    }
+                    const missingAnchors = [];
+                    for (const f of (cfg.allFrags || [])) {
+                        const el = document.getElementById(f) || document.querySelector(`[name="${f}"]`);
+                        if (!el) missingAnchors.push(f);
                     }
 
                     return {
@@ -450,13 +506,15 @@ def capture_page_ux_and_screenshots(
                         long_paragraphs_count: longP,
                         heading_count: headings,
                         broken_images_count: brokenImgs,
+                        broken_images_list: brokenImgList,
                         content_images_count: contentImgs,
                         video_embeds_count: videoEmbeds,
                         assurl_anchor_broken: anchorBroken,
+                        missing_du_anchors: missingAnchors,
                         prose_sample: paras.slice(0, 35).join(' ').slice(0, 8000)
                     };
                 }""",
-                ass_fragment,
+                {"assFrag": ass_fragment, "allFrags": all_du_fragments},
             )
 
             desktop_raw = d_page.screenshot(type="png", full_page=False)
@@ -564,6 +622,13 @@ def capture_page_ux_and_screenshots(
             )
             m_ctx.close()
 
+            # Prefer explicit HTTP status entries over duplicate generic "Failed to load resource" lines
+            urls_with_status = {e["url"] for e in console_errors_detail if e.get("status") and e.get("url")}
+            deduped_errors = [
+                e for e in console_errors_detail
+                if not (e.get("status") is None and e.get("url") in urls_with_status and "failed to load resource" in (e.get("text") or "").lower())
+            ][:25]
+
             result.update(
                 {
                     "desktop_screenshot_rel": d_rel,
@@ -574,7 +639,10 @@ def capture_page_ux_and_screenshots(
                     "broken_images_count": int(dom_stats.get("broken_images_count") or 0),
                     "content_images_count": int(dom_stats.get("content_images_count") or 0),
                     "video_embeds_count": int(dom_stats.get("video_embeds_count") or 0),
-                    "console_errors_count": len(console_errors),
+                    "console_errors_count": len(deduped_errors),
+                    "console_errors_json": json.dumps(deduped_errors, ensure_ascii=False),
+                    "broken_images_json": json.dumps(dom_stats.get("broken_images_list") or [], ensure_ascii=False),
+                    "missing_du_anchors_json": json.dumps(dom_stats.get("missing_du_anchors") or [], ensure_ascii=False),
                     "avg_paragraph_words": float(dom_stats.get("avg_paragraph_words") or 0.0),
                     "long_paragraphs_count": int(dom_stats.get("long_paragraphs_count") or 0),
                     "heading_count": int(dom_stats.get("heading_count") or 0),
@@ -730,9 +798,13 @@ def audit_course_ux(
     ck = course["course_key"]
     url = (course.get("url") or "").strip()
     assurl = (du_record or {}).get("assurl") or ""
+    extra_du_urls = [
+        (du_record or {}).get("lturl") or "",
+        (du_record or {}).get("employurl") or "",
+    ]
 
     try:
-        cap = capture_page_ux_and_screenshots(ck, url, assurl=assurl)
+        cap = capture_page_ux_and_screenshots(ck, url, assurl=assurl, extra_du_urls=extra_du_urls)
     except Exception as exc:
         cap = {
             "ux_status": "error",
@@ -767,6 +839,9 @@ def audit_course_ux(
             "content_images_count": 0,
             "video_embeds_count": 0,
             "console_errors_count": 0,
+            "console_errors_json": "[]",
+            "broken_images_json": "[]",
+            "missing_du_anchors_json": "[]",
             "avg_paragraph_words": None,
             "long_paragraphs_count": 0,
             "flesch_reading_ease": None,
@@ -834,6 +909,9 @@ def audit_course_ux(
         "content_images_count": int(cap.get("content_images_count") or 0),
         "video_embeds_count": int(cap.get("video_embeds_count") or 0),
         "console_errors_count": int(cap.get("console_errors_count") or 0),
+        "console_errors_json": cap.get("console_errors_json") or "[]",
+        "broken_images_json": cap.get("broken_images_json") or "[]",
+        "missing_du_anchors_json": cap.get("missing_du_anchors_json") or "[]",
         "avg_paragraph_words": cap.get("avg_paragraph_words"),
         "long_paragraphs_count": int(cap.get("long_paragraphs_count") or 0),
         "flesch_reading_ease": cap.get("flesch_reading_ease"),
