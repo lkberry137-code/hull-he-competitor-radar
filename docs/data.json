@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T13:51:10Z",
+  "generated_at": "2026-12-10T13:59:37Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -15,7 +15,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Kingston upon Hull",
       "ons_area_code": "E06000010",
       "ror_id": "https://ror.org/04nkhwh30",
@@ -43,7 +43,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Leeds",
       "ons_area_code": "E08000035",
       "ror_id": "https://ror.org/02xsh5r57",
@@ -70,7 +70,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "York",
       "ons_area_code": "E06000014",
       "ror_id": "https://ror.org/00z5fkj61",
@@ -97,7 +97,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Lincoln",
       "ons_area_code": "E07000138",
       "ror_id": "https://ror.org/03yeq9x20",
@@ -125,7 +125,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
       "ror_id": "https://ror.org/019wt1929",
@@ -153,7 +153,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Bradford",
       "ons_area_code": "E08000032",
       "ror_id": "https://ror.org/00vs8d940",
@@ -181,7 +181,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Newcastle upon Tyne",
       "ons_area_code": "E08000021",
       "ror_id": "https://ror.org/049e6bc10",
@@ -208,7 +208,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Middlesbrough",
       "ons_area_code": "E06000002",
       "ror_id": "https://ror.org/03z28gk75",
@@ -235,7 +235,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "York",
       "ons_area_code": "E06000014",
       "ror_id": "https://ror.org/04m01e293",
@@ -264,7 +264,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Leeds",
       "ons_area_code": "E08000035",
       "ror_id": "https://ror.org/024mrxd33",
@@ -293,7 +293,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
       "ror_id": "https://ror.org/05krs5044",
@@ -322,7 +322,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Nottingham",
       "ons_area_code": "E06000018",
       "ror_id": "https://ror.org/04xyxjd90",
@@ -349,7 +349,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Portsmouth",
       "ons_area_code": "E06000044",
       "ror_id": "https://ror.org/03ykbk197",
@@ -377,7 +377,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Coventry",
       "ons_area_code": "E08000026",
       "ror_id": "https://ror.org/01tgmhj36",
@@ -404,7 +404,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Leicester",
       "ons_area_code": "E06000016",
       "ror_id": "https://ror.org/0312pnr83",
@@ -431,7 +431,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "city": "Salford",
       "ons_area_code": "E08000006",
       "ror_id": "https://ror.org/01tmqtf75",
@@ -458,7 +458,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -474,7 +474,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -490,7 +490,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -506,7 +506,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -523,7 +523,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -540,7 +540,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -557,7 +557,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -573,7 +573,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": []
     },
     {
@@ -587,7 +587,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": []
     },
     {
@@ -601,7 +601,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": []
     },
     {
@@ -615,7 +615,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -631,7 +631,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -647,7 +647,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -664,7 +664,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -681,7 +681,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -698,7 +698,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -714,7 +714,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -730,7 +730,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -746,7 +746,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": []
     },
     {
@@ -760,7 +760,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": []
     },
     {
@@ -774,7 +774,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": []
     },
     {
@@ -788,7 +788,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -805,7 +805,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -822,7 +822,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -839,7 +839,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -856,7 +856,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T12:04:06Z",
+      "updated_at": "2026-12-10T13:58:51Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -15653,6 +15653,94 @@
   ],
   "latest_ux_visual_audit": [
     {
+      "ux_id": 55,
+      "snapshot_date": "2026-12-10T13:59:36Z",
+      "course_key": "hull-law-ug",
+      "institution_id": "hull",
+      "subject_area": "Law",
+      "source_url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
+      "ux_status": "ok",
+      "http_status": 200,
+      "desktop_screenshot_rel": "screenshots/hull-law-ug_desktop.jpg",
+      "mobile_screenshot_rel": "screenshots/hull-law-ug_mobile.jpg",
+      "deterministic_ux_score": 78,
+      "visual_ux_score": 88,
+      "overall_ux_score": 78,
+      "cma_completeness_score": 20.5,
+      "tech_hygiene_score": 10.5,
+      "scannability_score": 18.5,
+      "mobile_fold_score": 14.0,
+      "media_proof_score": 14.0,
+      "assurl_anchor_checked": "study",
+      "assurl_anchor_broken": 1,
+      "broken_images_count": 0,
+      "content_images_count": 3,
+      "video_embeds_count": 2,
+      "console_errors_count": 3,
+      "avg_paragraph_words": 25.5,
+      "long_paragraphs_count": 1,
+      "flesch_reading_ease": 57.4,
+      "mobile_h1_above_fold": 1,
+      "mobile_cta_above_fold": 0,
+      "mobile_hero_img_above_fold": 1,
+      "floating_overlays_count": 0,
+      "rubric_modernity": 4,
+      "rubric_above_fold": 5,
+      "rubric_scannability": 4,
+      "rubric_clutter": 5,
+      "rubric_trust": 4,
+      "visual_strengths": "Clean blue branding with prominent key facts, clear selectors, and a strong visual hero featuring student imagery.",
+      "visual_weaknesses": "Dropdown elements for course options and start dates lack inline prominence on mobile viewports.",
+      "visual_verdict": "Modern, High-Trust Hero",
+      "llm_model": "gemini-flash-lite-latest",
+      "missing_flag": 0,
+      "missing_reason": ""
+    },
+    {
+      "ux_id": 54,
+      "snapshot_date": "2026-12-10T13:59:10Z",
+      "course_key": "hull-bm-ug",
+      "institution_id": "hull",
+      "subject_area": "Business Management",
+      "source_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
+      "ux_status": "ok",
+      "http_status": 200,
+      "desktop_screenshot_rel": "screenshots/hull-bm-ug_desktop.jpg",
+      "mobile_screenshot_rel": "screenshots/hull-bm-ug_mobile.jpg",
+      "deterministic_ux_score": 78,
+      "visual_ux_score": 68,
+      "overall_ux_score": 71,
+      "cma_completeness_score": 20.5,
+      "tech_hygiene_score": 9.0,
+      "scannability_score": 17.0,
+      "mobile_fold_score": 14.0,
+      "media_proof_score": 17.0,
+      "assurl_anchor_checked": "study",
+      "assurl_anchor_broken": 1,
+      "broken_images_count": 0,
+      "content_images_count": 4,
+      "video_embeds_count": 1,
+      "console_errors_count": 4,
+      "avg_paragraph_words": 25.6,
+      "long_paragraphs_count": 1,
+      "flesch_reading_ease": 43.3,
+      "mobile_h1_above_fold": 1,
+      "mobile_cta_above_fold": 0,
+      "mobile_hero_img_above_fold": 1,
+      "floating_overlays_count": 0,
+      "rubric_modernity": 3,
+      "rubric_above_fold": 4,
+      "rubric_scannability": 3,
+      "rubric_clutter": 3,
+      "rubric_trust": 4,
+      "visual_strengths": "Clear key facts display and an interactive 'Chat to our students' widget effectively build trust above the fold.",
+      "visual_weaknesses": "The overlapping student chat widget partially obscures key imagery on desktop, and typography hierarchy feels slightly disjointed.",
+      "visual_verdict": "Bold Color Scheme, Clear Facts",
+      "llm_model": "gemini-flash-lite-latest",
+      "missing_flag": 0,
+      "missing_reason": ""
+    },
+    {
       "ux_id": 53,
       "snapshot_date": "2026-12-10T12:04:59Z",
       "course_key": "teesside-law-ug",
@@ -15692,94 +15780,6 @@
       "visual_strengths": "Clear primary CTAs and prominent course titles provide an immediate path for prospective applicants above the fold.",
       "visual_weaknesses": "Monochromatic gold and white palette feels dated, and key facts are split across disjointed blocks.",
       "visual_verdict": "Clear but dated course page",
-      "llm_model": "gemini-flash-lite-latest",
-      "missing_flag": 0,
-      "missing_reason": ""
-    },
-    {
-      "ux_id": 52,
-      "snapshot_date": "2026-12-10T12:04:43Z",
-      "course_key": "hull-law-ug",
-      "institution_id": "hull",
-      "subject_area": "Law",
-      "source_url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
-      "ux_status": "ok",
-      "http_status": 200,
-      "desktop_screenshot_rel": "screenshots/hull-law-ug_desktop.jpg",
-      "mobile_screenshot_rel": "screenshots/hull-law-ug_mobile.jpg",
-      "deterministic_ux_score": 78,
-      "visual_ux_score": 60,
-      "overall_ux_score": 68,
-      "cma_completeness_score": 20.5,
-      "tech_hygiene_score": 10.5,
-      "scannability_score": 18.5,
-      "mobile_fold_score": 14.0,
-      "media_proof_score": 14.0,
-      "assurl_anchor_checked": "study",
-      "assurl_anchor_broken": 1,
-      "broken_images_count": 0,
-      "content_images_count": 3,
-      "video_embeds_count": 2,
-      "console_errors_count": 3,
-      "avg_paragraph_words": 25.5,
-      "long_paragraphs_count": 1,
-      "flesch_reading_ease": 57.4,
-      "mobile_h1_above_fold": 1,
-      "mobile_cta_above_fold": 0,
-      "mobile_hero_img_above_fold": 1,
-      "floating_overlays_count": 0,
-      "rubric_modernity": 3,
-      "rubric_above_fold": 4,
-      "rubric_scannability": 3,
-      "rubric_clutter": 2,
-      "rubric_trust": 3,
-      "visual_strengths": "Clear course title typography and easily digestible key facts cards visible on mobile layout.",
-      "visual_weaknesses": "Obtrusive cookie consent modal blocks the desktop hero section entirely on initial page load.",
-      "visual_verdict": "Blocked Hero Conversion Barrier",
-      "llm_model": "gemini-flash-lite-latest",
-      "missing_flag": 0,
-      "missing_reason": ""
-    },
-    {
-      "ux_id": 51,
-      "snapshot_date": "2026-12-10T12:04:25Z",
-      "course_key": "hull-bm-ug",
-      "institution_id": "hull",
-      "subject_area": "Business Management",
-      "source_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
-      "ux_status": "ok",
-      "http_status": 200,
-      "desktop_screenshot_rel": "screenshots/hull-bm-ug_desktop.jpg",
-      "mobile_screenshot_rel": "screenshots/hull-bm-ug_mobile.jpg",
-      "deterministic_ux_score": 79,
-      "visual_ux_score": 68,
-      "overall_ux_score": 72,
-      "cma_completeness_score": 20.5,
-      "tech_hygiene_score": 10.5,
-      "scannability_score": 17.0,
-      "mobile_fold_score": 14.0,
-      "media_proof_score": 17.0,
-      "assurl_anchor_checked": "study",
-      "assurl_anchor_broken": 1,
-      "broken_images_count": 0,
-      "content_images_count": 4,
-      "video_embeds_count": 1,
-      "console_errors_count": 3,
-      "avg_paragraph_words": 25.6,
-      "long_paragraphs_count": 1,
-      "flesch_reading_ease": 43.3,
-      "mobile_h1_above_fold": 1,
-      "mobile_cta_above_fold": 0,
-      "mobile_hero_img_above_fold": 1,
-      "floating_overlays_count": 0,
-      "rubric_modernity": 3,
-      "rubric_above_fold": 4,
-      "rubric_scannability": 3,
-      "rubric_clutter": 3,
-      "rubric_trust": 4,
-      "visual_strengths": "Clear key facts block with UCAS code and duration displayed prominently against a strong blue brand color.",
-      "visual_weaknesses": "Overlapping chat widget partially obscures student photography and creates clutter in the bottom left viewport.",
-      "visual_verdict": "Bold, student-focused hero section",
       "llm_model": "gemini-flash-lite-latest",
       "missing_flag": 0,
       "missing_reason": ""
@@ -16798,7 +16798,7 @@
     }
   ],
   "fabric_export": {
-    "exported_at": "2026-12-10T13:51:10Z",
+    "exported_at": "2026-12-10T13:59:37Z",
     "export_dir": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric",
     "format": "parquet",
     "tables": [
@@ -16908,29 +16908,55 @@
         "table": "fact_ux_visual_audit",
         "rows": 26,
         "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_ux_visual_audit.parquet",
-        "size_bytes": 35261
+        "size_bytes": 35321
       },
       {
         "table": "fact_api_usage",
-        "rows": 149,
+        "rows": 151,
         "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_api_usage.parquet",
-        "size_bytes": 13006
+        "size_bytes": 13032
       }
     ]
   },
   "api_usage": {
-    "gemini_total_calls": 149,
-    "gemini_calls_today": 100,
+    "gemini_total_calls": 151,
+    "gemini_calls_today": 102,
     "gemini_cache_hits": 0,
-    "gemini_input_tokens": 267208,
-    "gemini_output_tokens": 77659,
-    "gemini_total_tokens": 344867,
-    "estimated_cost_usd": 0.06842,
-    "estimated_cost_gbp": 0.05405,
+    "gemini_input_tokens": 272549,
+    "gemini_output_tokens": 77928,
+    "gemini_total_tokens": 350477,
+    "estimated_cost_usd": 0.0689,
+    "estimated_cost_gbp": 0.05443,
     "pagespeed_total_calls": 0,
     "pagespeed_calls_today": 0,
     "pagespeed_daily_quota": 25000,
     "recent_calls": [
+      {
+        "usage_id": 151,
+        "called_at": "2026-12-10T13:59:36Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
+        "course_key": "hull-law-ug",
+        "status": "ok",
+        "input_tokens": 2670,
+        "output_tokens": 132,
+        "total_tokens": 2802,
+        "estimated_cost_usd": 0.00024,
+        "latency_ms": 8462
+      },
+      {
+        "usage_id": 150,
+        "called_at": "2026-12-10T13:59:10Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
+        "course_key": "hull-bm-ug",
+        "status": "ok",
+        "input_tokens": 2671,
+        "output_tokens": 137,
+        "total_tokens": 2808,
+        "estimated_cost_usd": 0.000241,
+        "latency_ms": 2353
+      },
       {
         "usage_id": 149,
         "called_at": "2026-12-10T12:04:59Z",
@@ -17684,32 +17710,6 @@
         "total_tokens": 579,
         "estimated_cost_usd": 7.1e-05,
         "latency_ms": 711
-      },
-      {
-        "usage_id": 91,
-        "called_at": "2026-12-10T09:26:46Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "sheffield-law-ug",
-        "status": "ok",
-        "input_tokens": 2006,
-        "output_tokens": 118,
-        "total_tokens": 2124,
-        "estimated_cost_usd": 0.000186,
-        "latency_ms": 679
-      },
-      {
-        "usage_id": 90,
-        "called_at": "2026-12-10T09:26:44Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "leeds-law-ug",
-        "status": "ok",
-        "input_tokens": 427,
-        "output_tokens": 110,
-        "total_tokens": 537,
-        "estimated_cost_usd": 6.5e-05,
-        "latency_ms": 626
       }
     ]
   }

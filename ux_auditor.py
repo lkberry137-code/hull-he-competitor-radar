@@ -389,9 +389,9 @@ def capture_page_ux_and_screenshots(
                 result["error_note"] = "Live page returned HTTP 403 WAF"
                 return result
 
-            d_page.wait_for_timeout(2000)
+            d_page.wait_for_timeout(2800)
             _dismiss_cookie_banners(d_page)
-            d_page.wait_for_timeout(600)
+            d_page.wait_for_timeout(700)
 
             body_text = d_page.evaluate("() => (document.body && document.body.innerText) ? document.body.innerText : ''") or ""
             page_title = d_page.title() or ""
@@ -410,6 +410,8 @@ def capture_page_ux_and_screenshots(
             d_page.wait_for_timeout(450)
             d_page.evaluate("() => window.scrollTo(0, 0)")
             d_page.wait_for_timeout(450)
+            # Second quick check in case Cookiebot / OneTrust popped in late
+            _dismiss_cookie_banners(d_page)
 
             dom_stats = d_page.evaluate(
                 """(assFrag) => {
