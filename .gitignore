@@ -6,3 +6,4 @@ exports/
 cache/
 tunnel_url.txt
 dashboard/data.json
+dashboard/screenshots/

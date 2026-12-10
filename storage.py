@@ -478,6 +478,56 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_du_assess_course_date
                 ON fact_discover_uni_assessment (course_key, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_ux_visual_audit (
+                ux_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                course_key TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                subject_area TEXT NOT NULL,
+                source_url TEXT,
+                ux_status TEXT NOT NULL DEFAULT 'ok',
+                http_status INTEGER DEFAULT 0,
+                desktop_screenshot_rel TEXT,
+                mobile_screenshot_rel TEXT,
+                deterministic_ux_score INTEGER,
+                visual_ux_score INTEGER,
+                overall_ux_score INTEGER,
+                cma_completeness_score REAL,
+                tech_hygiene_score REAL,
+                scannability_score REAL,
+                mobile_fold_score REAL,
+                media_proof_score REAL,
+                assurl_anchor_checked TEXT,
+                assurl_anchor_broken INTEGER DEFAULT 0,
+                broken_images_count INTEGER DEFAULT 0,
+                content_images_count INTEGER DEFAULT 0,
+                video_embeds_count INTEGER DEFAULT 0,
+                console_errors_count INTEGER DEFAULT 0,
+                avg_paragraph_words REAL,
+                long_paragraphs_count INTEGER DEFAULT 0,
+                flesch_reading_ease REAL,
+                mobile_h1_above_fold INTEGER DEFAULT 0,
+                mobile_cta_above_fold INTEGER DEFAULT 0,
+                mobile_hero_img_above_fold INTEGER DEFAULT 0,
+                floating_overlays_count INTEGER DEFAULT 0,
+                rubric_modernity INTEGER,
+                rubric_above_fold INTEGER,
+                rubric_scannability INTEGER,
+                rubric_clutter INTEGER,
+                rubric_trust INTEGER,
+                visual_strengths TEXT,
+                visual_weaknesses TEXT,
+                visual_verdict TEXT,
+                llm_model TEXT,
+                missing_flag INTEGER NOT NULL DEFAULT 0,
+                missing_reason TEXT,
+                FOREIGN KEY (course_key) REFERENCES dim_courses(course_key),
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_ux_visual_course_date
+                ON fact_ux_visual_audit (course_key, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -1540,13 +1590,102 @@ def patch_snapshot_assessments(
         conn.close()
 
 
+def save_ux_visual_audit(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
+    """Persist a Layer A (deterministic) + Layer B (visual rubric) UX audit record per course."""
+    payload = {
+        "snapshot_date": rec.get("snapshot_date") or utc_now_iso(),
+        "course_key": rec["course_key"],
+        "institution_id": rec["institution_id"],
+        "subject_area": rec.get("subject_area") or "",
+        "source_url": rec.get("source_url") or "",
+        "ux_status": rec.get("ux_status") or "ok",
+        "http_status": int(rec.get("http_status") or 0),
+        "desktop_screenshot_rel": rec.get("desktop_screenshot_rel") or "",
+        "mobile_screenshot_rel": rec.get("mobile_screenshot_rel") or "",
+        "deterministic_ux_score": rec.get("deterministic_ux_score"),
+        "visual_ux_score": rec.get("visual_ux_score"),
+        "overall_ux_score": rec.get("overall_ux_score"),
+        "cma_completeness_score": rec.get("cma_completeness_score"),
+        "tech_hygiene_score": rec.get("tech_hygiene_score"),
+        "scannability_score": rec.get("scannability_score"),
+        "mobile_fold_score": rec.get("mobile_fold_score"),
+        "media_proof_score": rec.get("media_proof_score"),
+        "assurl_anchor_checked": rec.get("assurl_anchor_checked") or "",
+        "assurl_anchor_broken": int(rec.get("assurl_anchor_broken") or 0),
+        "broken_images_count": int(rec.get("broken_images_count") or 0),
+        "content_images_count": int(rec.get("content_images_count") or 0),
+        "video_embeds_count": int(rec.get("video_embeds_count") or 0),
+        "console_errors_count": int(rec.get("console_errors_count") or 0),
+        "avg_paragraph_words": rec.get("avg_paragraph_words"),
+        "long_paragraphs_count": int(rec.get("long_paragraphs_count") or 0),
+        "flesch_reading_ease": rec.get("flesch_reading_ease"),
+        "mobile_h1_above_fold": int(rec.get("mobile_h1_above_fold") or 0),
+        "mobile_cta_above_fold": int(rec.get("mobile_cta_above_fold") or 0),
+        "mobile_hero_img_above_fold": int(rec.get("mobile_hero_img_above_fold") or 0),
+        "floating_overlays_count": int(rec.get("floating_overlays_count") or 0),
+        "rubric_modernity": rec.get("rubric_modernity"),
+        "rubric_above_fold": rec.get("rubric_above_fold"),
+        "rubric_scannability": rec.get("rubric_scannability"),
+        "rubric_clutter": rec.get("rubric_clutter"),
+        "rubric_trust": rec.get("rubric_trust"),
+        "visual_strengths": rec.get("visual_strengths") or "",
+        "visual_weaknesses": rec.get("visual_weaknesses") or "",
+        "visual_verdict": rec.get("visual_verdict") or "",
+        "llm_model": rec.get("llm_model") or "",
+        "missing_flag": int(rec.get("missing_flag") or 0),
+        "missing_reason": rec.get("missing_reason") or "",
+    }
+    conn = get_conn(db_path)
+    try:
+        conn.execute(
+            "DELETE FROM fact_ux_visual_audit WHERE course_key = ?",
+            (payload["course_key"],),
+        )
+        cur = conn.execute(
+            """
+            INSERT INTO fact_ux_visual_audit (
+                snapshot_date, course_key, institution_id, subject_area, source_url,
+                ux_status, http_status, desktop_screenshot_rel, mobile_screenshot_rel,
+                deterministic_ux_score, visual_ux_score, overall_ux_score,
+                cma_completeness_score, tech_hygiene_score, scannability_score,
+                mobile_fold_score, media_proof_score,
+                assurl_anchor_checked, assurl_anchor_broken,
+                broken_images_count, content_images_count, video_embeds_count, console_errors_count,
+                avg_paragraph_words, long_paragraphs_count, flesch_reading_ease,
+                mobile_h1_above_fold, mobile_cta_above_fold, mobile_hero_img_above_fold, floating_overlays_count,
+                rubric_modernity, rubric_above_fold, rubric_scannability, rubric_clutter, rubric_trust,
+                visual_strengths, visual_weaknesses, visual_verdict, llm_model,
+                missing_flag, missing_reason
+            ) VALUES (
+                :snapshot_date, :course_key, :institution_id, :subject_area, :source_url,
+                :ux_status, :http_status, :desktop_screenshot_rel, :mobile_screenshot_rel,
+                :deterministic_ux_score, :visual_ux_score, :overall_ux_score,
+                :cma_completeness_score, :tech_hygiene_score, :scannability_score,
+                :mobile_fold_score, :media_proof_score,
+                :assurl_anchor_checked, :assurl_anchor_broken,
+                :broken_images_count, :content_images_count, :video_embeds_count, :console_errors_count,
+                :avg_paragraph_words, :long_paragraphs_count, :flesch_reading_ease,
+                :mobile_h1_above_fold, :mobile_cta_above_fold, :mobile_hero_img_above_fold, :floating_overlays_count,
+                :rubric_modernity, :rubric_above_fold, :rubric_scannability, :rubric_clutter, :rubric_trust,
+                :visual_strengths, :visual_weaknesses, :visual_verdict, :llm_model,
+                :missing_flag, :missing_reason
+            )
+            """,
+            payload,
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
     """
     Export all star-schema dimension, bridge, and fact tables (including Layer 2 Intl,
-    Layer 3 Sentiment & NSS, Phase 2 Open Data, and Discover Uni Assessment tables) to
-    Apache Parquet (.parquet) for MS Fabric Lakehouse (plus CSV fallback if pyarrow is unavailable).
+    Layer 3 Sentiment & NSS, Phase 2 Open Data, Discover Uni Assessment, and Visual UX Audit tables)
+    to Apache Parquet (.parquet) for MS Fabric Lakehouse (plus CSV fallback if pyarrow is unavailable).
     """
     custom_env_dir = os.getenv("FABRIC_EXPORT_DIR", "").strip()
     out_dir = Path(custom_env_dir) if (export_dir is None and custom_env_dir) else (export_dir or DEFAULT_FABRIC_DIR)
@@ -1570,6 +1709,7 @@ def export_fabric_star_schema(
         "fact_city_affordability",
         "fact_research_metrics",
         "fact_discover_uni_assessment",
+        "fact_ux_visual_audit",
         "fact_api_usage",
     ]
 
@@ -1912,6 +2052,24 @@ def export_dashboard_json(
                 du_seen.add(ck_du)
                 latest_discover_uni_assessment.append(dr)
 
+        # Visual UX & Screenshot Scorecard per course
+        ux_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_ux_visual_audit
+                ORDER BY ux_id DESC
+                """
+            ).fetchall()
+        ]
+        ux_seen: set[str] = set()
+        latest_ux_visual_audit: list[dict[str, Any]] = []
+        for ur in ux_all:
+            ck_u = ur["course_key"]
+            if ck_u not in ux_seen:
+                ux_seen.add(ck_u)
+                latest_ux_visual_audit.append(ur)
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -1948,6 +2106,8 @@ def export_dashboard_json(
             latest_research_metrics = existing_payload["latest_research_metrics"]
         if not latest_discover_uni_assessment and existing_payload.get("latest_discover_uni_assessment"):
             latest_discover_uni_assessment = existing_payload["latest_discover_uni_assessment"]
+        if not latest_ux_visual_audit and existing_payload.get("latest_ux_visual_audit"):
+            latest_ux_visual_audit = existing_payload["latest_ux_visual_audit"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -1981,6 +2141,7 @@ def export_dashboard_json(
             "latest_city_affordability": latest_city_affordability,
             "latest_research_metrics": latest_research_metrics,
             "latest_discover_uni_assessment": latest_discover_uni_assessment,
+            "latest_ux_visual_audit": latest_ux_visual_audit,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }

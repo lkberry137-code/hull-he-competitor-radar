@@ -21,6 +21,7 @@ import open_data_ingester
 import sentiment_harvester
 import seo_auditor
 import storage
+import ux_auditor
 
 
 def load_dotenv_simple(env_path: Path) -> None:
@@ -753,6 +754,89 @@ def run_discover_uni_assessment_audit(config: dict[str, Any], args: argparse.Nam
             print(f"    - {f['course_key']:24} ({f['subject_area']}): {f['missing_reason']}")
 
 
+def run_ux_visual_audit(config: dict[str, Any], args: argparse.Namespace) -> None:
+    """
+    Run Layer A (Deterministic DOM/CMA/Scannability/Broken-Anchor/Mobile-Fold) +
+    Layer B (Playwright Desktop+Mobile Screenshots + Anchored Gemini Vision Rubric)
+    across configured courses. Respects WAF/maintenance gates and flags them loudly.
+    """
+    inst_map = {i["institution_id"]: i for i in config["institutions"]}
+    only_set = {x.strip().lower() for x in (args.only or "").split(",") if x.strip()}
+    subject_filter = (args.subject or "").strip().lower()
+
+    docs_payload: dict[str, Any] = {}
+    docs_json_path = BASE_DIR / "docs" / "data.json"
+    if docs_json_path.exists():
+        try:
+            docs_payload = json.loads(docs_json_path.read_text(encoding="utf-8"))
+        except Exception:
+            docs_payload = {}
+
+    docs_snapshots = docs_payload.get("latest_snapshots") or {}
+    docs_du_map = {r["course_key"]: r for r in (docs_payload.get("latest_discover_uni_assessment") or [])}
+    docs_seo_map = docs_payload.get("latest_seo") or {}
+
+    print("\n=== Visual UX, Scannability & Screenshot Scorecard Audit (Layer A + Layer B) ===")
+    flagged: list[dict[str, Any]] = []
+    processed = 0
+
+    for course in config.get("courses", []):
+        iid = course["institution_id"]
+        if only_set and iid.lower() not in only_set:
+            continue
+        if subject_filter and course.get("subject_area", "").strip().lower() != subject_filter:
+            continue
+
+        ck = course["course_key"]
+        inst = inst_map[iid]
+        snap = storage.get_latest_snapshot(ck, is_wayback=False) or docs_snapshots.get(ck)
+        du_rec = docs_du_map.get(ck)
+        seo_mob = (docs_seo_map.get(ck) or {}).get("mobile")
+
+        rec, usage = ux_auditor.audit_course_ux(
+            course=course,
+            institution=inst,
+            existing_snapshot=snap,
+            du_record=du_rec,
+            seo_mobile=seo_mob,
+            skip_llm=bool(args.skip_llm),
+        )
+        storage.save_ux_visual_audit(rec)
+        if usage:
+            storage.log_api_usage(
+                provider="gemini",
+                model_or_endpoint=f"{usage.get('model', '')} (ux-vision)",
+                course_key=ck,
+                status="ok",
+                input_tokens=usage.get("input_tokens", 0),
+                output_tokens=usage.get("output_tokens", 0),
+                total_tokens=usage.get("total_tokens", 0),
+                estimated_cost_usd=usage.get("estimated_cost_usd", 0.0),
+                latency_ms=usage.get("latency_ms", 0),
+            )
+
+        if rec.get("ux_status") == "ok":
+            anchor_bit = " | ⚠ BROKEN ASSURL ANCHOR" if rec.get("assurl_anchor_broken") else ""
+            print(
+                f"  [UX] {ck:24} | Overall={rec['overall_ux_score']:>3} | "
+                f"Det(A)={rec['deterministic_ux_score']:>3} | Vis(B)={str(rec['visual_ux_score']):>4} | "
+                f"Verdict={rec.get('visual_verdict', '')[:34]}{anchor_bit}"
+            )
+        else:
+            flagged.append(rec)
+            print(f"  [UX] {ck:24} | STATUS={rec['ux_status']}")
+            print(f"    ⚠️ [FLAG: NO RESULTS FOUND / BLOCKED] {ck}: {rec['missing_reason']}")
+
+        processed += 1
+        time.sleep(0.3)
+
+    print(f"\n  [UX Summary] Processed {processed} course(s); {len(flagged)} blocked/offline.")
+    if flagged:
+        print("  === FLAGGED UX AUDITS (BLOCKED / MAINTENANCE / NO RESULTS FOUND) ===")
+        for f in flagged:
+            print(f"    - {f['course_key']:24} ({f['subject_area']}): {f['missing_reason']}")
+
+
 def _export_and_maybe_serve(args: argparse.Namespace) -> None:
     print("\n=== Exporting MS Fabric Star Schema & Local Dashboard ===")
     fabric_summary = storage.export_fabric_star_schema()
@@ -817,6 +901,11 @@ def main() -> None:
         action="store_true",
         help="With --discover-uni-assessment, also try standard headless Chromium expansion when static HTTP returns no assessment text (respects WAF/bot gates)",
     )
+    parser.add_argument(
+        "--ux-audit",
+        action="store_true",
+        help="Run Layer A (Deterministic UX/Scannability/Mobile-Fold) + Layer B (Playwright Desktop/Mobile Screenshots + Gemini Vision Rubric) audit",
+    )
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
     parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default 8765)")
@@ -850,6 +939,11 @@ def main() -> None:
 
     if args.discover_uni_assessment:
         run_discover_uni_assessment_audit(config, args)
+        _export_and_maybe_serve(args)
+        return
+
+    if args.ux_audit:
+        run_ux_visual_audit(config, args)
         _export_and_maybe_serve(args)
         return
 

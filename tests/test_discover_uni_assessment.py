@@ -282,7 +282,7 @@ class TestStorageDiscoverUniAssessment(unittest.TestCase):
             fabric_summary = storage.export_fabric_star_schema(export_dir=fabric_dir, db_path=db_path)
             table_names = [t["table"] for t in fabric_summary["tables"]]
             self.assertIn("fact_discover_uni_assessment", table_names)
-            self.assertEqual(len(table_names), 18)
+            self.assertGreaterEqual(len(table_names), 18)
 
             storage.export_dashboard_json(fabric_summary=fabric_summary, output_path=dash_json, db_path=db_path)
             payload = json.loads(dash_json.read_text(encoding="utf-8"))

@@ -564,6 +564,67 @@
     .cwv-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
     .cwv-bad { background: rgba(239, 68, 68, 0.16); color: #f87171; }
     .cwv-na { background: rgba(148, 163, 184, 0.12); color: #94a3b8; }
+    .ux-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .ux-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ux-card.is-hull {
+      border-color: var(--hull);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--card));
+    }
+    .ux-shots {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .ux-shot-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .ux-shot-box:hover { border-color: var(--hull); transform: translateY(-1px); }
+    .ux-shot-box img { display: block; width: 100%; height: 155px; object-fit: cover; object-position: top center; }
+    .ux-shot-lbl { font-size: 0.68rem; color: var(--muted); padding: 4px 8px; background: rgba(15, 23, 42, 0.9); text-align: center; }
+    .ux-rubric-mini { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.72rem; }
+    .ux-rubric-chip { background: #141e33; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; color: #cbd5e1; }
+    .ux-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .ux-lightbox.open { display: flex; }
+    .ux-lightbox-inner {
+      max-width: 1080px;
+      max-height: 92vh;
+      background: var(--card);
+      border: 1px solid var(--hull);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ux-lightbox-inner img { max-width: 100%; max-height: 78vh; object-fit: contain; border-radius: 6px; background: #000; }
   </style>
 </head>
 <body>
@@ -589,7 +650,7 @@
       <button class="tab-btn" data-tab="drivers">🏆 Key Drivers Ranking <span class="beta-pill">BETA</span></button>
       <button class="tab-btn" data-tab="matrix">1. Course Audit Matrix</button>
       <button class="tab-btn" data-tab="changes">2. What Changed (Diffs)</button>
-      <button class="tab-btn" data-tab="seo">3. Web, Accessibility &amp; SEO</button>
+      <button class="tab-btn" data-tab="seo">3. Web, UX &amp; SEO <span class="beta-pill">UX</span></button>
       <button class="tab-btn" data-tab="fabric">4. MS Fabric Export</button>
       <button class="tab-btn" data-tab="usage">5. API Usage &amp; Cost</button>
       <button class="tab-btn" data-tab="intl">6. Intl Markets (Layer 2)</button>
@@ -615,11 +676,22 @@
     <section class="panel" id="panel-sentiment"></section>
   </main>
 
+  <div class="ux-lightbox" id="uxLightbox" onclick="if (event.target === this) closeUxLightbox()">
+    <div class="ux-lightbox-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <strong id="uxLightboxTitle" style="font-size:0.95rem;">Screenshot Preview</strong>
+        <button class="chip-btn" onclick="closeUxLightbox()">✕ Close</button>
+      </div>
+      <img id="uxLightboxImg" src="" alt="Screenshot preview" />
+    </div>
+  </div>
+
   <script>
     let DATA = null;
     let ACTIVE_SUBJECT = "Business Management";
     let ACTIVE_COHORT = "All";
     let ACTIVE_DEVICE = "mobile";
+    let SEO_SUBVIEW = "ux"; // 'ux' (Visual UX & Screenshot Scorecard) or 'tech' (Lighthouse & CrUX)
     let ACTIVE_COUNTRY = "India";
     let H2H_PEER_ID = "sheffield-hallam";
     let SEARCH_QUERY = "";
@@ -923,8 +995,254 @@
       return `<span class="cwv-pill cwv-na">${esc(val)}</span>`;
     }
 
+    function openUxLightbox(src, title) {
+      const box = document.getElementById("uxLightbox");
+      const img = document.getElementById("uxLightboxImg");
+      const lbl = document.getElementById("uxLightboxTitle");
+      if (!box || !img || !lbl) return;
+      img.src = src;
+      lbl.textContent = title || "Screenshot Preview";
+      box.classList.add("open");
+    }
+
+    function closeUxLightbox() {
+      const box = document.getElementById("uxLightbox");
+      if (box) box.classList.remove("open");
+    }
+
+    function setSeoSubview(mode) {
+      SEO_SUBVIEW = mode;
+      renderSEO(filteredCourses());
+    }
+
+    function buildVisualUxSection(courses) {
+      const uxList = DATA.latest_ux_visual_audit || [];
+      const uxByCourse = Object.fromEntries(uxList.map(r => [r.course_key, r]));
+
+      const items = courses.map(c => ({ course: c, ux: uxByCourse[c.course_key] || null }));
+      const scored = items
+        .filter(x => x.ux && x.ux.ux_status === "ok" && x.ux.overall_ux_score != null)
+        .sort((a, b) => Number(b.ux.overall_ux_score) - Number(a.ux.overall_ux_score));
+      const blocked = items.filter(x => x.ux && x.ux.ux_status !== "ok");
+      const missing = items.filter(x => !x.ux);
+
+      const rankMap = {};
+      scored.forEach((x, i) => { rankMap[x.course.course_key] = i + 1; });
+
+      const uxScorePill = (val) => {
+        if (val == null) return `<span class="badge na">—</span>`;
+        const n = Math.round(Number(val));
+        const cls = n >= 75 ? "good" : (n >= 55 ? "warn" : "bad");
+        return `<span class="badge ${cls}" style="font-size:0.84rem;padding:3px 9px;">${n}/100</span>`;
+      };
+
+      const flagBanner = blocked.length ? `
+        <div style="background:rgba(239,68,68,0.09);border:1px solid rgba(239,68,68,0.42);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
+          <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:800;color:#fca5a5;margin-bottom:4px;">
+            ⚠ Blocked / Maintenance Sites Excluded from UX Ranking (${blocked.length} of ${courses.length} ${esc(ACTIVE_SUBJECT)} courses)
+          </div>
+          <ul style="margin:6px 0 0 18px;padding:0;font-size:0.8rem;color:#fee2e2;line-height:1.5;">
+            ${blocked.map(({ course, ux }) => `
+              <li><strong>${esc(course.inst.name)}</strong> (<code>${esc(ux.ux_status)}</code>): ${esc(ux.missing_reason || "No Results Found")}</li>
+            `).join("")}
+          </ul>
+        </div>
+      ` : "";
+
+      const tableRows = [...scored, ...blocked, ...missing].map(({ course, ux }) => {
+        const isHull = course.inst.is_hull;
+        if (!ux) {
+          return `
+            <tr class="${isHull ? 'hull-col' : ''}">
+              <td>—</td>
+              <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(course.inst.name)}</strong></td>
+              <td colspan="5" style="color:var(--muted);font-size:0.8rem;">Run <code>python3 run_audit.py --ux-audit</code> to capture Desktop/Mobile screenshots &amp; UX scores.</td>
+            </tr>
+          `;
+        }
+        if (ux.ux_status !== "ok") {
+          return `
+            <tr class="${isHull ? 'hull-col' : ''}">
+              <td>—</td>
+              <td class="${isHull ? 'hull-col' : ''}">
+                <strong>${esc(course.inst.name)}</strong>
+                ${isHull ? ' <span class="badge hull">Hull</span>' : ""}
+              </td>
+              <td><span class="badge bad">No Results</span></td>
+              <td colspan="4" style="font-size:0.79rem;color:#fca5a5;">⚠ ${esc(ux.missing_reason || ux.ux_status)}</td>
+            </tr>
+          `;
+        }
+
+        const rk = rankMap[course.course_key];
+        const rkCls = rk === 1 ? "r1" : (rk === 2 ? "r2" : (rk === 3 ? "r3" : ""));
+        const detBits = [
+          `CMA ${ux.cma_completeness_score ?? '—'}/25`,
+          `Hygiene ${ux.tech_hygiene_score ?? '—'}/15`,
+          `Scan ${ux.scannability_score ?? '—'}/20`,
+          `Mob Fold ${ux.mobile_fold_score ?? '—'}/20`,
+          `Media ${ux.media_proof_score ?? '—'}/20`,
+        ];
+        const redFlags = [];
+        if (Number(ux.assurl_anchor_broken) === 1) redFlags.push(`<span class="badge bad">⚠ Dead Discover Uni #${esc(ux.assurl_anchor_checked)} anchor</span>`);
+        if (Number(ux.floating_overlays_count) >= 3) redFlags.push(`<span class="badge warn">⚠ ${ux.floating_overlays_count} Mobile Overlays</span>`);
+        if (Number(ux.video_embeds_count) === 0 && !(DATA.latest_snapshots[course.course_key]?.talking_heads_count > 0)) redFlags.push(`<span class="badge na">0 Videos</span>`);
+        if (Number(ux.broken_images_count) > 0) redFlags.push(`<span class="badge bad">⚠ ${ux.broken_images_count} Broken Img</span>`);
+
+        const rubricBits = ux.rubric_modernity != null ? `
+          <div class="ux-rubric-mini" style="margin-top:5px;">
+            <span class="ux-rubric-chip">Mod <strong>${ux.rubric_modernity}/5</strong></span>
+            <span class="ux-rubric-chip">Fold <strong>${ux.rubric_above_fold}/5</strong></span>
+            <span class="ux-rubric-chip">Scan <strong>${ux.rubric_scannability}/5</strong></span>
+            <span class="ux-rubric-chip">Clut <strong>${ux.rubric_clutter}/5</strong></span>
+            <span class="ux-rubric-chip">Trust <strong>${ux.rubric_trust}/5</strong></span>
+          </div>
+        ` : "";
+
+        return `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td style="text-align:center;"><span class="rank-medal ${rkCls}">#${rk}</span></td>
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:170px;">
+              <strong>${esc(course.inst.name)}</strong>
+              ${isHull ? ' <span class="badge hull">Hull</span>' : ""}
+              <div style="font-size:0.75rem;color:#93c5fd;margin-top:3px;font-weight:600;">${esc(ux.visual_verdict || "—")}</div>
+              <div style="font-size:0.71rem;color:var(--muted);margin-top:2px;">Flesch: ${ux.flesch_reading_ease ?? '—'} · Avg Para: ${ux.avg_paragraph_words ?? '—'}w · Imgs: ${ux.content_images_count ?? 0}</div>
+            </td>
+            <td style="text-align:center;">${uxScorePill(ux.overall_ux_score)}</td>
+            <td style="min-width:210px;">
+              <div>${uxScorePill(ux.deterministic_ux_score)}</div>
+              <div style="font-size:0.71rem;color:var(--muted);margin-top:4px;line-height:1.45;">${detBits.join(" · ")}</div>
+              ${redFlags.length ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${redFlags.join("")}</div>` : ""}
+            </td>
+            <td style="min-width:210px;">
+              <div>${uxScorePill(ux.visual_ux_score)}</div>
+              ${rubricBits}
+            </td>
+            <td style="min-width:240px;max-width:340px;font-size:0.77rem;line-height:1.45;">
+              ${ux.visual_strengths ? `<div style="color:#bbf7d0;"><strong>✓</strong> ${esc(ux.visual_strengths)}</div>` : ""}
+              ${ux.visual_weaknesses ? `<div style="color:#fecaca;margin-top:4px;"><strong>✗</strong> ${esc(ux.visual_weaknesses)}</div>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      // Gallery ordered with Hull first, then by Overall UX rank
+      const galleryItems = [...scored].sort((a, b) => {
+        if (a.course.inst.is_hull !== b.course.inst.is_hull) return a.course.inst.is_hull ? -1 : 1;
+        return Number(b.ux.overall_ux_score) - Number(a.ux.overall_ux_score);
+      });
+
+      const galleryHtml = galleryItems.length ? `
+        <div class="h2h-card" style="margin-top:16px;">
+          <div class="h2h-header" style="margin-bottom:4px;">
+            <div>
+              <strong style="font-size:0.98rem;">Side-by-Side Live Screenshot Proof (Desktop 1440×900 &amp; iPhone 390×844)</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Click any screenshot to zoom full-size — University of Hull pinned first for instant visual comparison</div>
+            </div>
+            <span class="badge hull">${galleryItems.length} Live Captures</span>
+          </div>
+          <div class="ux-gallery">
+            ${galleryItems.map(({ course, ux }) => {
+              const isHull = course.inst.is_hull;
+              const rk = rankMap[course.course_key];
+              const dSrc = esc(ux.desktop_screenshot_rel);
+              const mSrc = esc(ux.mobile_screenshot_rel);
+              const dTitle = esc(`${course.inst.name} — Desktop 1440×900 (Overall ${ux.overall_ux_score}/100)`);
+              const mTitle = esc(`${course.inst.name} — Mobile 390×844 (Overall ${ux.overall_ux_score}/100)`);
+              return `
+                <div class="ux-card ${isHull ? 'is-hull' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <strong style="font-size:0.93rem;${isHull ? 'color:var(--hull);' : ''}">#${rk} ${esc(course.inst.name)}</strong>
+                      ${isHull ? ' <span class="badge hull">Hull</span>' : ""}
+                      <div style="font-size:0.74rem;color:#93c5fd;margin-top:2px;">${esc(ux.visual_verdict || '')}</div>
+                    </div>
+                    <div style="text-align:right;">
+                      ${uxScorePill(ux.overall_ux_score)}
+                      <div style="font-size:0.69rem;color:var(--muted);margin-top:3px;">Det ${ux.deterministic_ux_score} · Vis ${ux.visual_ux_score ?? '—'}</div>
+                    </div>
+                  </div>
+                  <div class="ux-shots">
+                    <div class="ux-shot-box" onclick="openUxLightbox('${dSrc}', '${dTitle}')">
+                      <img src="${dSrc}" alt="${dTitle}" loading="lazy" />
+                      <div class="ux-shot-lbl">Desktop 1440×900 (zoom ⤢)</div>
+                    </div>
+                    <div class="ux-shot-box" onclick="openUxLightbox('${mSrc}', '${mTitle}')">
+                      <img src="${mSrc}" alt="${mTitle}" loading="lazy" />
+                      <div class="ux-shot-lbl">Mobile 390×844 ⤢</div>
+                    </div>
+                  </div>
+                  <div style="font-size:0.75rem;line-height:1.45;">
+                    ${ux.visual_strengths ? `<div style="color:#bbf7d0;"><strong>✓</strong> ${esc(ux.visual_strengths)}</div>` : ""}
+                    ${ux.visual_weaknesses ? `<div style="color:#fecaca;margin-top:3px;"><strong>✗</strong> ${esc(ux.visual_weaknesses)}</div>` : ""}
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.71rem;color:var(--muted);border-top:1px solid var(--border);padding-top:6px;">
+                    <span>CMA ${ux.cma_completeness_score}/25 · Mob Fold ${ux.mobile_fold_score}/20 · Media ${ux.media_proof_score}/20</span>
+                    <a href="${esc(ux.source_url || course.url)}" target="_blank">Live Page ↗</a>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <div class="exec-explainer">
+          <div class="ex-title">How We Score Page UX Objectively (Plain-English Guide for Leadership)</div>
+          Google Lighthouse alone can score a bare, dated wall-of-text template at 93/100 because it only measures code speed.
+          To benchmark real <strong>Applicant Page Experience (0–100)</strong> objectively, we combine two strictly separated layers:
+          <strong>Layer A — 100% Deterministic DOM Hygiene (45%)</strong> (CMA/OfS completeness including assessment transparency, dead Discover Uni <code>#</code> anchors, Flesch readability &amp; paragraph length, mobile above-the-fold H1/CTA/hero checks, overlay clutter, and photo/video proof),
+          <strong>Layer B — Anchored 5-Criterion Visual Rubric (35%)</strong> (Gemini Vision scoring real live Desktop &amp; Mobile screenshots on Modernity, Above-the-Fold Clarity, Scannability, Clutter, and Trust), plus
+          <strong>Core Web Vitals &amp; Accessibility (20%)</strong>. Every score is backed by the live screenshot below so leadership can verify it in 2 seconds.
+        </div>
+
+        ${flagBanner}
+
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:1.0rem;">Objective Page UX &amp; Visual Polish Leaderboard (${esc(ACTIVE_SUBJECT)})</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Ranked highest to lowest Overall Applicant Page Experience (Layer A Deterministic + Layer B Visual Rubric + Lighthouse)</div>
+            </div>
+            <span class="badge hull">${scored.length} Scored · ${blocked.length} Blocked</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="text-align:center;">Rank</th>
+                  <th>Institution &amp; Verdict</th>
+                  <th style="text-align:center;">Overall UX</th>
+                  <th>Layer A: Deterministic DOM (0–100)</th>
+                  <th>Layer B: Visual Rubric (0–100)</th>
+                  <th>Screenshot-Grounded Critique</th>
+                </tr>
+              </thead>
+              <tbody>${tableRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        ${galleryHtml}
+      `;
+    }
+
     function renderSEO(courses) {
       const el = document.getElementById("panel-seo");
+      const subToggle = `
+        <div class="device-toggle" style="margin-bottom:14px;">
+          <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Tab 3 View:</span>
+          <button class="cohort-btn ${SEO_SUBVIEW === 'ux' ? 'active' : ''}" onclick="setSeoSubview('ux')">★ Visual UX &amp; Screenshot Scorecard (BETA)</button>
+          <button class="cohort-btn ${SEO_SUBVIEW === 'tech' ? 'active' : ''}" onclick="setSeoSubview('tech')">Technical SEO, Lighthouse &amp; CrUX</button>
+        </div>
+      `;
+
+      if (SEO_SUBVIEW === "ux") {
+        el.innerHTML = subToggle + buildVisualUxSection(courses);
+        return;
+      }
+
       const rows = courses.map(c => {
         const m = (DATA.latest_seo[c.course_key] || {})[ACTIVE_DEVICE] || {};
         const isHull = c.inst.is_hull;
@@ -966,6 +1284,7 @@
       }).join("");
 
       el.innerHTML = `
+        ${subToggle}
         <div class="exec-explainer">
           <div class="ex-title">How to Read Lab vs. Real-User Speed (Plain-English Guide)</div>
           <strong>Lighthouse (Lab)</strong> runs a single simulated test from a Google server — ideal for spotting code regressions before launch.
