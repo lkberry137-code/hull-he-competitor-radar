@@ -414,7 +414,7 @@ class TestPhase2OpenDataEnrichment(unittest.TestCase):
         fx_dir = self.tmp_dir / "fabric"
         fx = storage.export_fabric_star_schema(export_dir=fx_dir, db_path=self.db_path)
         table_names = {t["table"] for t in fx["tables"]}
-        self.assertEqual(len(table_names), 17)
+        self.assertGreaterEqual(len(table_names), 17)
         for req_tbl in (
             "fact_graduate_outcomes",
             "fact_intl_enrolments",

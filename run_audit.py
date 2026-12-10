@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+import discover_uni_ingester
 import extractor
 import harvester
 import open_data_ingester
@@ -666,6 +667,91 @@ def run_open_data_enrichment(config: dict[str, Any], args: argparse.Namespace) -
         print(f"  [OpenAlex] Saved {saved_res} research momentum record(s).")
 
 
+def run_discover_uni_assessment_audit(config: dict[str, Any], args: argparse.Namespace) -> None:
+    """
+    Fetch official Discover Uni course profiles (statutory ASSURL, NSS Assessment,
+    Entry Qualification Mix, Continuation, Graduate Perceptions, 15m/3yr/5yr Earnings)
+    plus live Assessment Methods & Universal Accordion Audit across all configured courses.
+    Explicitly flags every 'No Results Found' and WAF-blocked result.
+    """
+    inst_map = {i["institution_id"]: i for i in config["institutions"]}
+    only_set = {x.strip().lower() for x in (args.only or "").split(",") if x.strip()}
+    subject_filter = (args.subject or "").strip().lower()
+
+    print("\n=== Discover Uni Statutory Profiles & Live Assessment Methods Audit ===")
+    docs_snapshots: dict[str, Any] = {}
+    docs_json_path = BASE_DIR / "docs" / "data.json"
+    if docs_json_path.exists():
+        try:
+            docs_snapshots = json.loads(docs_json_path.read_text(encoding="utf-8")).get("latest_snapshots") or {}
+        except Exception:
+            docs_snapshots = {}
+
+    flagged: list[dict[str, Any]] = []
+    processed = 0
+
+    for course in config.get("courses", []):
+        iid = course["institution_id"]
+        if only_set and iid.lower() not in only_set:
+            continue
+        if subject_filter and course.get("subject_area", "").strip().lower() != subject_filter:
+            continue
+
+        ck = course["course_key"]
+        inst = inst_map[iid]
+        existing_snap = storage.get_latest_snapshot(ck, is_wayback=False) or docs_snapshots.get(ck)
+
+        rec, usage = discover_uni_ingester.fetch_and_parse_assessment_profile(
+            course=course,
+            institution=inst,
+            existing_snapshot=existing_snap,
+            force_refresh=bool(args.force_refresh),
+            skip_llm=bool(args.skip_llm),
+        )
+        storage.save_discover_uni_assessment(rec)
+        if usage:
+            storage.log_api_usage(
+                provider="gemini",
+                model_or_endpoint=f"{usage.get('model', '')} (du-assessment)",
+                course_key=ck,
+                status="ok",
+                input_tokens=usage.get("input_tokens", 0),
+                output_tokens=usage.get("output_tokens", 0),
+                total_tokens=usage.get("total_tokens", 0),
+                estimated_cost_usd=usage.get("estimated_cost_usd", 0.0),
+                latency_ms=usage.get("latency_ms", 0),
+            )
+
+        # Upgrade any snapshot that previously showed "Not stated on page" for assessments
+        if rec.get("evidence_level") != "No Results Found" and rec.get("assessment_summary"):
+            patched = storage.patch_snapshot_assessments(ck, rec["assessment_summary"])
+            if patched:
+                print(f"  [Snapshot Upgraded] {ck}: replaced 'Not stated on page' with recovered assessment text.")
+
+        pct_str = (
+            f"CW {rec['coursework_pct']}% / Ex {rec['exam_pct']}% / Pr {rec['practical_pct']}%"
+            if rec.get("coursework_pct") is not None
+            else rec["evidence_level"]
+        )
+        print(
+            f"  [DU+Assess] {ck:24} | DU={rec['discover_uni_status']:9} | "
+            f"Style={rec['assessment_style']:32} | {pct_str:24} | "
+            f"Acc=[{rec['accordion_types']}] (hidden={rec['hidden_snippets_recovered']})"
+        )
+        if rec.get("missing_flag"):
+            flagged.append(rec)
+            print(f"    ⚠️ [FLAG: NO RESULTS FOUND / MISSING DATA] {ck}: {rec['missing_reason']}")
+
+        processed += 1
+        time.sleep(0.25)
+
+    print(f"\n  [Summary] Processed {processed} course(s); {len(flagged)} course(s) flagged with missing/blocked results.")
+    if flagged:
+        print("  === FLAGGED COURSES (NO RESULTS FOUND / WAF / MISSING DATA) ===")
+        for f in flagged:
+            print(f"    - {f['course_key']:24} ({f['subject_area']}): {f['missing_reason']}")
+
+
 def _export_and_maybe_serve(args: argparse.Namespace) -> None:
     print("\n=== Exporting MS Fabric Star Schema & Local Dashboard ===")
     fabric_summary = storage.export_fabric_star_schema()
@@ -720,6 +806,11 @@ def main() -> None:
     parser.add_argument("--ukvi-csv", type=str, default="", help="Path to Home Office UKVI quarterly student visas CSV")
     parser.add_argument("--ons-csv", type=str, default="", help="Path to ONS Private Rental Market / PIPR CSV or XLSX")
     parser.add_argument("--research-pulse", action="store_true", help="Run OpenAlex 3-year Research Momentum benchmark standalone")
+    parser.add_argument(
+        "--discover-uni-assessment",
+        action="store_true",
+        help="Run Discover Uni Statutory Profiles & Live Assessment Methods + Universal Accordion Audit across courses",
+    )
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
     parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default 8765)")
@@ -748,6 +839,11 @@ def main() -> None:
     if args.nss_csv:
         subj_list = [args.subject.strip()] if args.subject.strip() else None
         ingest_nss_csv(args.nss_csv, config, subjects=subj_list)
+        _export_and_maybe_serve(args)
+        return
+
+    if args.discover_uni_assessment:
+        run_discover_uni_assessment_audit(config, args)
         _export_and_maybe_serve(args)
         return
 

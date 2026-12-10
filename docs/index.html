@@ -1568,6 +1568,228 @@
       `;
     }
 
+    function buildDiscoverUniAssessmentSection(courses) {
+      const duRows = DATA.latest_discover_uni_assessment || [];
+      const duByCourse = Object.fromEntries(duRows.map(r => [r.course_key, r]));
+      const ordered = [...courses].sort((a, b) => {
+        if (a.inst.is_hull !== b.inst.is_hull) return a.inst.is_hull ? -1 : 1;
+        return a.inst.name.localeCompare(b.inst.name);
+      });
+
+      const records = ordered.map(c => ({ course: c, du: duByCourse[c.course_key] || null }));
+      const hasAny = records.some(x => x.du);
+      const flagged = records.filter(x => x.du && Number(x.du.missing_flag) === 1);
+
+      // Summarize accordion frameworks encountered across the visible cohort
+      const accCounts = {};
+      records.forEach(({ du }) => {
+        if (!du || !du.accordion_types) return;
+        String(du.accordion_types).split(",").map(s => s.trim()).filter(Boolean).forEach(tag => {
+          accCounts[tag] = (accCounts[tag] || 0) + 1;
+        });
+      });
+      const accPills = Object.entries(accCounts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, cnt]) => {
+          const cls = k.includes("WAF") ? "bad" : (k.includes("Radix") || k.includes("Remix") ? "hull" : "na");
+          return `<span class="badge ${cls}" style="margin-right:4px;margin-bottom:4px;">${esc(k)} (${cnt})</span>`;
+        }).join("");
+
+      const flagBannerHtml = flagged.length ? `
+        <div style="background:rgba(239,68,68,0.09);border:1px solid rgba(239,68,68,0.45);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
+          <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;font-weight:800;color:#fca5a5;margin-bottom:6px;">
+            ⚠ Explicit Missing-Data &amp; Blocked-Page Flags (${flagged.length} of ${courses.length} ${esc(ACTIVE_SUBJECT)} courses)
+          </div>
+          <div style="font-size:0.81rem;color:#fecaca;line-height:1.5;">
+            Every <strong>No Results Found</strong> or WAF-blocked source is flagged transparently below — nothing is guessed or fabricated:
+          </div>
+          <ul style="margin:8px 0 0 18px;padding:0;font-size:0.8rem;color:#fee2e2;line-height:1.55;">
+            ${flagged.map(({ course, du }) => `
+              <li><strong>${esc(course.inst.name)}</strong> (<code>${esc(course.course_key)}</code>): ${esc(du.missing_reason || "No Results Found")}</li>
+            `).join("")}
+          </ul>
+        </div>
+      ` : (hasAny ? `
+        <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.35);border-left:4px solid var(--green);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:0.81rem;color:#bbf7d0;">
+          ✓ All ${courses.length} ${esc(ACTIVE_SUBJECT)} courses returned verified Discover Uni records and assessment evidence with zero missing/blocked flags.
+        </div>
+      ` : "");
+
+      const styleBadge = (style) => {
+        const s = String(style || "No Results Found");
+        if (s.includes("Exam-Free")) return `<span class="badge good">${esc(s)}</span>`;
+        if (s.includes("Coursework-Led")) return `<span class="badge hull">${esc(s)}</span>`;
+        if (s.includes("Balanced")) return `<span class="badge warn">${esc(s)}</span>`;
+        if (s.includes("Exam-Heavy")) return `<span class="badge bad">${esc(s)}</span>`;
+        return `<span class="badge bad">⚠ No Results Found</span>`;
+      };
+
+      const evBadge = (ev) => {
+        const e = String(ev || "No Results Found");
+        if (e === "Verified % Split") return `<span class="badge good">✓ Verified % Split</span>`;
+        if (e === "Qualitative Only") return `<span class="badge na">Qualitative Only (no % published)</span>`;
+        return `<span class="badge bad">⚠ No Results Found</span>`;
+      };
+
+      const srcLabel = (src) => {
+        const map = {
+          programme_spec_pdf: "Programme Spec PDF",
+          course_page_accordion: "Accordion Decoded",
+          course_page_html: "Live Course HTML",
+          existing_snapshot_waf_fallback: "Playwright Cache (WAF fallback)",
+          existing_snapshot: "Cached Snapshot",
+          not_found: "No Results Found",
+        };
+        return map[src] || src || "—";
+      };
+
+      const fmtMoney = (v) => (v != null && Number(v) > 0) ? `£${Number(v).toLocaleString()}` : "—";
+
+      const tbodyHtml = records.map(({ course, du }) => {
+        const isHull = course.inst.is_hull;
+        if (!du) {
+          return `
+            <tr class="${isHull ? 'hull-col' : ''}">
+              <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(course.inst.name)}</strong></td>
+              <td colspan="7" style="color:var(--muted);font-size:0.8rem;">Run <code>--discover-uni-assessment</code> to ingest statutory Discover Uni &amp; assessment profiles.</td>
+            </tr>
+          `;
+        }
+
+        let pctHtml = `<span style="color:var(--muted);font-size:0.77rem;">Not published<br/>(Qualitative only)</span>`;
+        if (du.evidence_level === "No Results Found") {
+          pctHtml = `<span class="badge bad">No Results Found</span>`;
+        } else if (du.coursework_pct != null) {
+          const cw = Number(du.coursework_pct || 0);
+          const ex = Number(du.exam_pct || 0);
+          const pr = Number(du.practical_pct || 0);
+          pctHtml = `
+            <div style="font-size:0.75rem;font-weight:700;margin-bottom:4px;white-space:nowrap;">
+              <span style="color:#4ade80;">CW ${cw}%</span> ·
+              <span style="color:#f87171;">Ex ${ex}%</span>
+              ${pr > 0 ? ` · <span style="color:#38bdf8;">Pr ${pr}%</span>` : ""}
+            </div>
+            <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:#0f172a;min-width:110px;">
+              <div style="width:${cw}%;background:#22c55e;" title="Coursework ${cw}%"></div>
+              <div style="width:${pr}%;background:#38bdf8;" title="Practical ${pr}%"></div>
+              <div style="width:${ex}%;background:#ef4444;" title="Exams ${ex}%"></div>
+            </div>
+          `;
+        }
+
+        const nssHtml = du.discover_uni_status === "ok"
+          ? `<div><strong>${du.nss_assessment_pct != null ? Math.round(du.nss_assessment_pct) + '%' : '—'}</strong> <span style="font-size:0.72rem;color:var(--muted);">Assess</span></div>
+             <div style="font-size:0.74rem;color:var(--muted);">${du.nss_teaching_pct != null ? Math.round(du.nss_teaching_pct) + '% Teach' : '—'}</div>`
+          : `<span class="badge bad">DU Not Found</span>`;
+
+        const entryBits = [];
+        if (du.entry_alevel_pct != null) entryBits.push(`A-Lvl/BTEC: <strong>${Math.round(du.entry_alevel_pct)}%</strong>`);
+        if (du.entry_other_he_pct != null && Number(du.entry_other_he_pct) >= 5) entryBits.push(`Other HE/Top-up: <strong>${Math.round(du.entry_other_he_pct)}%</strong>`);
+        if (du.continuation_pct != null) entryBits.push(`1yr Cont: <strong>${Math.round(du.continuation_pct)}%</strong>`);
+        const entryHtml = entryBits.length
+          ? `<div style="font-size:0.75rem;line-height:1.45;">${entryBits.join("<br/>")}</div>`
+          : `<span style="color:var(--muted);font-size:0.76rem;">—</span>`;
+
+        const gvBits = [];
+        if (du.go_useful_pct != null) gvBits.push(`Useful ${Math.round(du.go_useful_pct)}%`);
+        if (du.go_meaningful_pct != null) gvBits.push(`Mean. ${Math.round(du.go_meaningful_pct)}%`);
+        if (du.go_future_pct != null) gvBits.push(`Future ${Math.round(du.go_future_pct)}%`);
+        const leoStr = (du.salary_3yr_gbp || du.salary_5yr_gbp)
+          ? `3yr ${fmtMoney(du.salary_3yr_gbp)} → 5yr ${fmtMoney(du.salary_5yr_gbp)}`
+          : (du.salary_15m_gbp ? `15m ${fmtMoney(du.salary_15m_gbp)}` : "—");
+        const gvHtml = `
+          <div style="font-size:0.75rem;font-weight:600;color:#e2e8f0;">${leoStr}</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${gvBits.length ? gvBits.join(" · ") : "Grad Voice: n/a"}</div>
+        `;
+
+        const hiddenNote = Number(du.hidden_snippets_recovered) > 0
+          ? `<div style="font-size:0.71rem;color:#4ade80;margin-top:3px;">✓ ${du.hidden_snippets_recovered} hidden snippet(s) decoded</div>`
+          : "";
+
+        return `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:175px;">
+              <strong>${esc(course.inst.name)}</strong>
+              ${isHull ? ' <span class="badge hull">Hull</span>' : ""}
+              ${Number(du.missing_flag) === 1 ? ' <span class="badge bad" title="' + esc(du.missing_reason) + '">⚠ Flagged</span>' : ""}
+              <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc(du.course_title_official || course.course_title)}</div>
+              <div style="font-size:0.72rem;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;">
+                ${du.discover_uni_url ? `<a href="${esc(du.discover_uni_url)}" target="_blank">Discover Uni ↗</a>` : `<span style="color:#fca5a5;">No DU Page</span>`}
+                ${du.assessment_source_url ? `<a href="${esc(du.assessment_source_url)}" target="_blank">Spec / Source ↗</a>` : ""}
+              </div>
+            </td>
+            <td style="min-width:155px;">
+              <div>${styleBadge(du.assessment_style)}</div>
+              <div style="margin-top:4px;">${evBadge(du.evidence_level)}</div>
+              ${du.spec_cycle ? `<div style="font-size:0.71rem;color:var(--muted);margin-top:3px;">Cycle: <strong>${esc(du.spec_cycle)}</strong></div>` : ""}
+            </td>
+            <td style="min-width:130px;">${pctHtml}</td>
+            <td style="min-width:240px;max-width:340px;">
+              <div style="font-size:0.79rem;color:#e2e8f0;line-height:1.45;">${esc(du.assessment_summary || "No Results Found")}</div>
+              ${du.assessment_formats ? `<div style="font-size:0.72rem;color:#93c5fd;margin-top:4px;"><strong>Methods:</strong> ${esc(du.assessment_formats)}</div>` : ""}
+              <div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">Source: ${esc(srcLabel(du.assessment_source_type))}${du.accreditations_statutory ? ` · DU Accred: ${esc(du.accreditations_statutory)}` : ""}</div>
+            </td>
+            <td style="text-align:center;white-space:nowrap;">${nssHtml}</td>
+            <td style="min-width:125px;">${entryHtml}</td>
+            <td style="min-width:155px;">${gvHtml}</td>
+            <td style="min-width:135px;font-size:0.74rem;color:#cbd5e1;">
+              ${esc(du.accordion_types || "—")}
+              ${hiddenNote}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:1.02rem;">Official Discover Uni Profiles &amp; Competitor Assessment Methods Benchmark (${esc(ACTIVE_SUBJECT)})</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">
+                Statutory course-level data from Discover Uni + Universal Accordion &amp; Programme Spec PDF decoder (Radix UI, Remix Streams, Bootstrap, &lt;details&gt;, ARIA)
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="badge good">Discover Uni Live</span>
+              ${flagged.length ? `<span class="badge bad">⚠ ${flagged.length} Flagged</span>` : `<span class="badge good">0 Flags</span>`}
+            </div>
+          </div>
+
+          <div class="exec-explainer">
+            <div class="ex-title">How to Read This Benchmark (Plain-English Guide for Academic Teams)</div>
+            UK universities hide assessment details inside very different website designs — collapsed JavaScript accordions (like Hull’s Radix UI panels), downloadable Programme Specification PDFs (Sheffield, Bradford), or year-specific module tables (Sheffield Hallam). This radar automatically decodes every accordion framework, parses official <strong>Discover Uni</strong> statutory records (NSS Assessment &amp; Feedback, entrant qualification mix, 1-year continuation, Graduate Voice, and 3→5yr LEO salaries), and <strong>never guesses numeric % coursework/exam splits</strong>: a percentage bar is shown <em>only</em> when explicitly published, otherwise it is transparently labelled <em>Qualitative Only</em> or flagged as <em>No Results Found</em>.
+          </div>
+
+          ${flagBannerHtml}
+
+          ${accPills ? `
+            <div style="margin-bottom:12px;font-size:0.76rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+              <span style="margin-right:4px;font-weight:700;color:#cbd5e1;">Accordion Frameworks Encountered:</span>
+              ${accPills}
+            </div>
+          ` : ""}
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>University &amp; Official Links</th>
+                  <th>Assessment Style &amp; Evidence</th>
+                  <th>Published % Split</th>
+                  <th>Assessment Summary &amp; Methods</th>
+                  <th style="text-align:center;">DU NSS</th>
+                  <th>Entrants &amp; 1yr Cont.</th>
+                  <th>3→5yr LEO &amp; Grad Voice</th>
+                  <th>Accordion Tech</th>
+                </tr>
+              </thead>
+              <tbody>${tbodyHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAcademic(courses) {
       const el = document.getElementById("panel-academic");
       if (!courses.length) { el.innerHTML = `<div class="empty">No courses loaded for this subject.</div>`; return; }
@@ -1817,6 +2039,8 @@
             </table>
           </div>
         </div>
+
+        ${buildDiscoverUniAssessmentSection(courses)}
 
         <div class="h2h-card">
           <div class="h2h-header">

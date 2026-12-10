@@ -427,6 +427,57 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_research_inst_subj
                 ON fact_research_metrics (institution_id, subject_area, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_discover_uni_assessment (
+                assessment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                course_key TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                ukprn TEXT,
+                subject_area TEXT NOT NULL,
+                discover_uni_url TEXT,
+                discover_uni_status TEXT NOT NULL DEFAULT 'ok',
+                course_title_official TEXT,
+                assurl TEXT,
+                lturl TEXT,
+                employurl TEXT,
+                accreditations_statutory TEXT,
+                nss_assessment_pct REAL,
+                nss_teaching_pct REAL,
+                entry_alevel_pct REAL,
+                entry_other_he_pct REAL,
+                entry_access_pct REAL,
+                entry_foundation_pct REAL,
+                entry_other_pct REAL,
+                continuation_pct REAL,
+                go_in_work_study_pct REAL,
+                go_highly_skilled_pct REAL,
+                go_useful_pct REAL,
+                go_meaningful_pct REAL,
+                go_future_pct REAL,
+                salary_15m_gbp INTEGER,
+                salary_3yr_gbp INTEGER,
+                salary_5yr_gbp INTEGER,
+                accordion_types TEXT,
+                hidden_snippets_recovered INTEGER DEFAULT 0,
+                assessment_style TEXT,
+                evidence_level TEXT,
+                coursework_pct INTEGER,
+                exam_pct INTEGER,
+                practical_pct INTEGER,
+                assessment_formats TEXT,
+                assessment_summary TEXT,
+                spec_cycle TEXT,
+                assessment_source_type TEXT,
+                assessment_source_url TEXT,
+                missing_flag INTEGER NOT NULL DEFAULT 0,
+                missing_reason TEXT,
+                FOREIGN KEY (course_key) REFERENCES dim_courses(course_key),
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_du_assess_course_date
+                ON fact_discover_uni_assessment (course_key, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -1361,13 +1412,141 @@ def save_research_metric(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
         conn.close()
 
 
+def save_discover_uni_assessment(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
+    """Persist a Discover Uni statutory profile & assessment methods record per course."""
+    payload = {
+        "snapshot_date": rec.get("snapshot_date") or utc_now_iso(),
+        "course_key": rec["course_key"],
+        "institution_id": rec["institution_id"],
+        "ukprn": rec.get("ukprn") or "",
+        "subject_area": rec.get("subject_area") or "",
+        "discover_uni_url": rec.get("discover_uni_url") or "",
+        "discover_uni_status": rec.get("discover_uni_status") or "ok",
+        "course_title_official": rec.get("course_title_official") or "",
+        "assurl": rec.get("assurl") or "",
+        "lturl": rec.get("lturl") or "",
+        "employurl": rec.get("employurl") or "",
+        "accreditations_statutory": rec.get("accreditations_statutory") or "",
+        "nss_assessment_pct": rec.get("nss_assessment_pct"),
+        "nss_teaching_pct": rec.get("nss_teaching_pct"),
+        "entry_alevel_pct": rec.get("entry_alevel_pct"),
+        "entry_other_he_pct": rec.get("entry_other_he_pct"),
+        "entry_access_pct": rec.get("entry_access_pct"),
+        "entry_foundation_pct": rec.get("entry_foundation_pct"),
+        "entry_other_pct": rec.get("entry_other_pct"),
+        "continuation_pct": rec.get("continuation_pct"),
+        "go_in_work_study_pct": rec.get("go_in_work_study_pct"),
+        "go_highly_skilled_pct": rec.get("go_highly_skilled_pct"),
+        "go_useful_pct": rec.get("go_useful_pct"),
+        "go_meaningful_pct": rec.get("go_meaningful_pct"),
+        "go_future_pct": rec.get("go_future_pct"),
+        "salary_15m_gbp": rec.get("salary_15m_gbp"),
+        "salary_3yr_gbp": rec.get("salary_3yr_gbp"),
+        "salary_5yr_gbp": rec.get("salary_5yr_gbp"),
+        "accordion_types": rec.get("accordion_types") or "",
+        "hidden_snippets_recovered": int(rec.get("hidden_snippets_recovered") or 0),
+        "assessment_style": rec.get("assessment_style") or "No Results Found",
+        "evidence_level": rec.get("evidence_level") or "No Results Found",
+        "coursework_pct": rec.get("coursework_pct"),
+        "exam_pct": rec.get("exam_pct"),
+        "practical_pct": rec.get("practical_pct"),
+        "assessment_formats": rec.get("assessment_formats") or "",
+        "assessment_summary": rec.get("assessment_summary") or "",
+        "spec_cycle": rec.get("spec_cycle") or "",
+        "assessment_source_type": rec.get("assessment_source_type") or "not_found",
+        "assessment_source_url": rec.get("assessment_source_url") or "",
+        "missing_flag": int(rec.get("missing_flag") or 0),
+        "missing_reason": rec.get("missing_reason") or "",
+    }
+    conn = get_conn(db_path)
+    try:
+        conn.execute(
+            "DELETE FROM fact_discover_uni_assessment WHERE course_key = ?",
+            (payload["course_key"],),
+        )
+        cur = conn.execute(
+            """
+            INSERT INTO fact_discover_uni_assessment (
+                snapshot_date, course_key, institution_id, ukprn, subject_area,
+                discover_uni_url, discover_uni_status, course_title_official,
+                assurl, lturl, employurl, accreditations_statutory,
+                nss_assessment_pct, nss_teaching_pct,
+                entry_alevel_pct, entry_other_he_pct, entry_access_pct, entry_foundation_pct, entry_other_pct,
+                continuation_pct, go_in_work_study_pct, go_highly_skilled_pct,
+                go_useful_pct, go_meaningful_pct, go_future_pct,
+                salary_15m_gbp, salary_3yr_gbp, salary_5yr_gbp,
+                accordion_types, hidden_snippets_recovered,
+                assessment_style, evidence_level,
+                coursework_pct, exam_pct, practical_pct,
+                assessment_formats, assessment_summary, spec_cycle,
+                assessment_source_type, assessment_source_url,
+                missing_flag, missing_reason
+            ) VALUES (
+                :snapshot_date, :course_key, :institution_id, :ukprn, :subject_area,
+                :discover_uni_url, :discover_uni_status, :course_title_official,
+                :assurl, :lturl, :employurl, :accreditations_statutory,
+                :nss_assessment_pct, :nss_teaching_pct,
+                :entry_alevel_pct, :entry_other_he_pct, :entry_access_pct, :entry_foundation_pct, :entry_other_pct,
+                :continuation_pct, :go_in_work_study_pct, :go_highly_skilled_pct,
+                :go_useful_pct, :go_meaningful_pct, :go_future_pct,
+                :salary_15m_gbp, :salary_3yr_gbp, :salary_5yr_gbp,
+                :accordion_types, :hidden_snippets_recovered,
+                :assessment_style, :evidence_level,
+                :coursework_pct, :exam_pct, :practical_pct,
+                :assessment_formats, :assessment_summary, :spec_cycle,
+                :assessment_source_type, :assessment_source_url,
+                :missing_flag, :missing_reason
+            )
+            """,
+            payload,
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
+def patch_snapshot_assessments(
+    course_key: str, assessments_text: str, db_path: Path = DB_PATH
+) -> bool:
+    """
+    If the latest live snapshot for course_key has missing/blank assessments
+    ('Not stated on page'), upgrade it with newly decoded accordion/ASSURL assessment copy.
+    """
+    if not assessments_text or assessments_text.strip().lower() in ("no results found", "not stated on page"):
+        return False
+    conn = get_conn(db_path)
+    try:
+        row = conn.execute(
+            """
+            SELECT snapshot_id, assessments FROM fact_course_snapshots
+            WHERE course_key = ? AND is_wayback_baseline = 0
+            ORDER BY snapshot_id DESC LIMIT 1
+            """,
+            (course_key,),
+        ).fetchone()
+        if not row:
+            return False
+        cur_val = (row["assessments"] or "").strip().lower()
+        if not cur_val or cur_val.startswith("not stated") or cur_val.startswith("skipped"):
+            conn.execute(
+                "UPDATE fact_course_snapshots SET assessments = ? WHERE snapshot_id = ?",
+                (assessments_text.strip(), row["snapshot_id"]),
+            )
+            conn.commit()
+            return True
+        return False
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
     """
     Export all star-schema dimension, bridge, and fact tables (including Layer 2 Intl,
-    Layer 3 Sentiment & NSS, and Phase 2 Open Data tables) to Apache Parquet (.parquet)
-    for MS Fabric Lakehouse (plus CSV fallback if pyarrow is unavailable).
+    Layer 3 Sentiment & NSS, Phase 2 Open Data, and Discover Uni Assessment tables) to
+    Apache Parquet (.parquet) for MS Fabric Lakehouse (plus CSV fallback if pyarrow is unavailable).
     """
     custom_env_dir = os.getenv("FABRIC_EXPORT_DIR", "").strip()
     out_dir = Path(custom_env_dir) if (export_dir is None and custom_env_dir) else (export_dir or DEFAULT_FABRIC_DIR)
@@ -1390,6 +1569,7 @@ def export_fabric_star_schema(
         "fact_ukvi_visa_trends",
         "fact_city_affordability",
         "fact_research_metrics",
+        "fact_discover_uni_assessment",
         "fact_api_usage",
     ]
 
@@ -1714,6 +1894,24 @@ def export_dashboard_json(
                 res_seen.add(pair)
                 latest_research_metrics.append(rr)
 
+        # Discover Uni Statutory Profile & Assessment Methods per course
+        du_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_discover_uni_assessment
+                ORDER BY assessment_id DESC
+                """
+            ).fetchall()
+        ]
+        du_seen: set[str] = set()
+        latest_discover_uni_assessment: list[dict[str, Any]] = []
+        for dr in du_all:
+            ck_du = dr["course_key"]
+            if ck_du not in du_seen:
+                du_seen.add(ck_du)
+                latest_discover_uni_assessment.append(dr)
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -1748,6 +1946,23 @@ def export_dashboard_json(
             latest_city_affordability = existing_payload["latest_city_affordability"]
         if not latest_research_metrics and existing_payload.get("latest_research_metrics"):
             latest_research_metrics = existing_payload["latest_research_metrics"]
+        if not latest_discover_uni_assessment and existing_payload.get("latest_discover_uni_assessment"):
+            latest_discover_uni_assessment = existing_payload["latest_discover_uni_assessment"]
+
+        # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
+        for du_row in latest_discover_uni_assessment:
+            ck_du = du_row.get("course_key")
+            summ = (du_row.get("assessment_summary") or "").strip()
+            if (
+                ck_du
+                and ck_du in latest_snapshots
+                and du_row.get("evidence_level") != "No Results Found"
+                and summ
+                and summ.lower() != "no results found"
+            ):
+                cur_a = (latest_snapshots[ck_du].get("assessments") or "").strip().lower()
+                if not cur_a or cur_a.startswith("not stated") or cur_a.startswith("skipped"):
+                    latest_snapshots[ck_du]["assessments"] = summ
 
         payload = {
             "generated_at": utc_now_iso(),
@@ -1765,17 +1980,19 @@ def export_dashboard_json(
             "latest_ukvi_visa_trends": latest_ukvi_visas,
             "latest_city_affordability": latest_city_affordability,
             "latest_research_metrics": latest_research_metrics,
+            "latest_discover_uni_assessment": latest_discover_uni_assessment,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }
         json_text = json.dumps(payload, indent=2, ensure_ascii=False)
         output_path.write_text(json_text, encoding="utf-8")
-        # Also mirror into docs/ for GitHub Pages publishing
-        docs_dir.mkdir(parents=True, exist_ok=True)
-        (docs_dir / "data.json").write_text(json_text, encoding="utf-8")
-        dash_html = BASE_DIR / "dashboard" / "index.html"
-        if dash_html.exists():
-            (docs_dir / "index.html").write_text(dash_html.read_text(encoding="utf-8"), encoding="utf-8")
+        # Also mirror into docs/ for GitHub Pages publishing when writing to default path
+        if output_path.resolve() == DASHBOARD_DATA_PATH.resolve():
+            docs_dir.mkdir(parents=True, exist_ok=True)
+            (docs_dir / "data.json").write_text(json_text, encoding="utf-8")
+            dash_html = BASE_DIR / "dashboard" / "index.html"
+            if dash_html.exists():
+                (docs_dir / "index.html").write_text(dash_html.read_text(encoding="utf-8"), encoding="utf-8")
         return output_path
     finally:
         conn.close()

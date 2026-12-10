@@ -430,7 +430,8 @@
       "cohorts": [
         "Baseline"
       ],
-      "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons"
+      "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007149/UGBUSMXFU01/FullTime/"
     },
     {
       "course_key": "leeds-beckett-bm-ug",
@@ -443,6 +444,7 @@
         "Tariff / Clearing-Risk"
       ],
       "url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10003861/BHBMT_A264/Full-time/",
       "ucas_fallback_modules": {
         "modules_yr1": "Entrepreneurial Strategy (Core), Global Business Environment (Core), Marketing & the Digital Customer Experience (Core), Accounting & Finance for Managers (Core), Data Decisions & Understanding AI (Core), Managing Organisations & People (Core)",
         "modules_yr2": "Managerial Decision Making (Core), Future Focused Management for Sustainability (Core), Business Finance (Core), Developing Professional & Employability Skills (Core), Operations & Supply Chain Management (Core), Managing a Small & Sustainable Business (Core)",
@@ -460,7 +462,8 @@
       "cohorts": [
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/"
+      "url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007713/U1BABSMNS/FullTime/"
     },
     {
       "course_key": "lincoln-bm-ug",
@@ -473,7 +476,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.lincoln.ac.uk/course/bmgtbsub/"
+      "url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007151/BMGTBSUB/FullTime/"
     },
     {
       "course_key": "sheffield-hallam-bm-ug",
@@ -486,7 +490,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time"
+      "url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10005790/13955/FullTime/"
     },
     {
       "course_key": "bradford-bm-ug",
@@ -499,7 +504,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc"
+      "url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007785/UBAM4UFJ-D003/FullTime/"
     },
     {
       "course_key": "northumbria-bm-ug",
@@ -511,7 +517,8 @@
       "cohorts": [
         "Subject League Table Peers"
       ],
-      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/"
+      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10001282/21SBNB-N-BNB1/FullTime/"
     },
     {
       "course_key": "york-bm-ug",
@@ -521,7 +528,8 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N200",
       "cohorts": [],
-      "url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/"
+      "url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007167/UMANMAN~UMANMAN~UBMGMSBMG3/Full-time/"
     },
     {
       "course_key": "leeds-bm-ug",
@@ -531,7 +539,8 @@
       "degree_type": "BA",
       "ucas_code": "N200",
       "cohorts": [],
-      "url": "https://courses.leeds.ac.uk/i475/business-management-ba"
+      "url": "https://courses.leeds.ac.uk/i475/business-management-ba",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007795/N200/Full-time/"
     },
     {
       "course_key": "sheffield-bm-ug",
@@ -541,7 +550,8 @@
       "degree_type": "BA",
       "ucas_code": "N200",
       "cohorts": [],
-      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba"
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007157/N200/Full-time/"
     },
     {
       "course_key": "hull-law-ug",
@@ -553,7 +563,8 @@
       "cohorts": [
         "Baseline"
       ],
-      "url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons"
+      "url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007149/UGLAWXXFU01/FullTime/"
     },
     {
       "course_key": "leeds-beckett-law-ug",
@@ -565,7 +576,8 @@
       "cohorts": [
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.leedsbeckett.ac.uk/courses/law-llb/"
+      "url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10003861/LLBLW_A742/FullTime/"
     },
     {
       "course_key": "york-st-john-law-ug",
@@ -578,7 +590,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/"
+      "url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007713/U1LLBLAWS/FullTime/"
     },
     {
       "course_key": "lincoln-law-ug",
@@ -591,7 +604,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.lincoln.ac.uk/course/lawlawub/"
+      "url": "https://www.lincoln.ac.uk/course/lawlawub/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007151/LAWLAWUB/FullTime/"
     },
     {
       "course_key": "sheffield-hallam-law-ug",
@@ -604,7 +618,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time"
+      "url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10005790/12180/FullTime/"
     },
     {
       "course_key": "bradford-law-ug",
@@ -616,7 +631,8 @@
       "cohorts": [
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.bradford.ac.uk/courses/ug/law-llb"
+      "url": "https://www.bradford.ac.uk/courses/ug/law-llb",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007785/ULAW3UFI-D001/FullTime/"
     },
     {
       "course_key": "northumbria-law-ug",
@@ -628,7 +644,8 @@
       "cohorts": [
         "Subject League Table Peers"
       ],
-      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/"
+      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10001282/21SLYW-N-LYW1/FullTime/"
     },
     {
       "course_key": "teesside-law-ug",
@@ -640,7 +657,8 @@
       "cohorts": [
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm"
+      "url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007161/LWSNG_FT/FullTime/"
     },
     {
       "course_key": "york-law-ug",
@@ -650,7 +668,8 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "cohorts": [],
-      "url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/"
+      "url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007167/ULAWLAW~ULAWLAW~UBLAWSLAW3/Full-time/"
     },
     {
       "course_key": "leeds-law-ug",
@@ -660,7 +679,8 @@
       "degree_type": "LLB",
       "ucas_code": "M100",
       "cohorts": [],
-      "url": "https://courses.leeds.ac.uk/3010/law-llb"
+      "url": "https://courses.leeds.ac.uk/3010/law-llb",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007795/M100/Full-time/"
     },
     {
       "course_key": "sheffield-law-ug",
@@ -670,7 +690,8 @@
       "degree_type": "LLB",
       "ucas_code": "M100",
       "cohorts": [],
-      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb"
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007157/M100/FullTime/"
     },
     {
       "course_key": "ntu-bm-ug",
@@ -683,7 +704,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing"
+      "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10004797/BUSI116_1/FullTime/"
     },
     {
       "course_key": "portsmouth-bm-ug",
@@ -696,7 +718,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management"
+      "url": "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007155/U2439PYC/FullTime/"
     },
     {
       "course_key": "coventry-bm-ug",
@@ -709,7 +732,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/"
+      "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10001726/266/FullTime/"
     },
     {
       "course_key": "dmu-law-ug",
@@ -722,7 +746,9 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx"
+      "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+      "discover_uni_url": "",
+      "discover_uni_note": "DMU page embeds broken Discover Uni widget 10001883/M100DM/FullTime ('Provider to check data'); no active Discover Uni record found."
     },
     {
       "course_key": "salford-law-ug",
@@ -735,7 +761,8 @@
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ],
-      "url": "https://www.salford.ac.uk/courses/undergraduate/law"
+      "url": "https://www.salford.ac.uk/courses/undergraduate/law",
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007156/LB_L_F/FullTime/"
     }
   ]
 }

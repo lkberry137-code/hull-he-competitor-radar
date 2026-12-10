@@ -107,6 +107,133 @@ def _make_soup(html: str) -> BeautifulSoup:
         return BeautifulSoup(html, "html.parser")
 
 
+def detect_accordion_types(html: str) -> list[str]:
+    """Detect accordion, tab, and JS-hydration frameworks used on a UK HE course page."""
+    low = (html or "").lower()
+    found: list[str] = []
+    if "data-radix" in low or ('data-state="closed"' in low and "hidden=" in low):
+        found.append("Radix UI")
+    if "enqueue(" in low and ("__reactrouter" in low or "studyhours" in low or "turbo-stream" in low):
+        found.append("Remix/React-Router Stream")
+    if "__next_data__" in low:
+        found.append("Next.js (__NEXT_DATA__)")
+    if "__nuxt" in low:
+        found.append("Nuxt (__NUXT__)")
+    if (
+        'data-bs-toggle="collapse"' in low
+        or 'data-toggle="collapse"' in low
+        or "accordion-button" in low
+    ):
+        found.append("Bootstrap Collapse")
+    if "<details" in low:
+        found.append("HTML <details>")
+    if "aria-expanded=" in low:
+        found.append("ARIA Accordion")
+    if (not found and "accordion" in low) or 'class="accordion' in low or "accordion-item" in low:
+        found.append("Custom Accordion")
+    return found
+
+
+_HYDRATION_SIGNAL_RE = re.compile(
+    r"\b(assess\w*|coursework|written\s+exam|examinations?|practical\s+assess|"
+    r"scheduled\s+(?:study|learning|teaching)\s+hours?|independent\s+study|"
+    r"contact\s+hours?|study\s+hours?|authentic\s+business\s+learning|"
+    r"no\s+exams|don['’]t\s+do\s+exams|mock\s+trials?|mooting|"
+    r"programme\s+specification|credit\s+module|1,200\s+hours)\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_html_fragment(raw: str) -> str:
+    if "<" in raw and ">" in raw:
+        txt = _make_soup(raw).get_text(" ", strip=True)
+    else:
+        txt = raw
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def extract_hidden_hydration_snippets(html: str, visible_text: str = "") -> list[dict[str, str]]:
+    """
+    Recover assessment, teaching, and study-hours copy hidden inside collapsed
+    Radix/Bootstrap/ARIA accordions or SSR hydration payloads (Remix turbo-stream,
+    Next.js __NEXT_DATA__) that plain text extraction misses.
+    """
+    vis_low = re.sub(r"\s+", " ", (visible_text or "").lower())
+    recovered: list[dict[str, str]] = []
+    seen_sigs: set[str] = set()
+
+    def _maybe_add(source: str, raw_val: str) -> None:
+        cleaned = _strip_html_fragment(raw_val)
+        if len(cleaned) < 45 or len(cleaned) > 3500:
+            return
+        if not _HYDRATION_SIGNAL_RE.search(cleaned):
+            return
+        # Skip raw JS/CSS blobs
+        if cleaned.count("{") > 4 or "function(" in cleaned or "className" in cleaned:
+            return
+        probe = cleaned[:90].lower()
+        if probe and probe in vis_low:
+            return
+        sig = hashlib.md5(cleaned[:160].lower().encode("utf-8", errors="ignore")).hexdigest()
+        if sig in seen_sigs:
+            return
+        seen_sigs.add(sig)
+        recovered.append({"source": source, "text": cleaned})
+
+    # 1. React Router / Remix turbo-stream enqueue("...") payloads (e.g. Hull Contensis/React)
+    for m in re.finditer(r"enqueue\((\"(?:\\.|[^\"\\])*\")\)", html or "", re.S):
+        try:
+            decoded_str = json.loads(m.group(1))
+            arr = json.loads(decoded_str)
+        except Exception:
+            continue
+        if isinstance(arr, list):
+            for item in arr:
+                if isinstance(item, str) and len(item) >= 45:
+                    _maybe_add("Remix/React-Router Hydration", item)
+
+    # 2. Next.js <script id="__NEXT_DATA__"> JSON payload
+    nd_match = re.search(
+        r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>',
+        html or "",
+        re.S | re.I,
+    )
+    if nd_match:
+        try:
+            nd_obj = json.loads(nd_match.group(1))
+            stack = [nd_obj]
+            while stack:
+                cur = stack.pop()
+                if isinstance(cur, dict):
+                    for k, v in cur.items():
+                        if isinstance(v, str) and len(v) >= 45:
+                            if any(
+                                kw in str(k).lower()
+                                for kw in ("assess", "study", "teach", "learn", "module", "body", "copy", "text", "desc")
+                            ):
+                                _maybe_add("Next.js __NEXT_DATA__", v)
+                        elif isinstance(v, (dict, list)):
+                            stack.append(v)
+                elif isinstance(cur, list):
+                    stack.extend(cur[:200])
+        except Exception:
+            pass
+
+    # 3. Collapsed DOM panels present in HTML ([hidden], .collapse, data-state="closed", <template>)
+    try:
+        dom_soup = _make_soup(html or "")
+        for panel in dom_soup.select(
+            "[hidden], [aria-hidden='true'], .collapse:not(.show), [data-state='closed'], details:not([open]), template"
+        ):
+            txt = panel.get_text(" ", strip=True)
+            if len(txt) >= 45:
+                _maybe_add("Collapsed DOM Accordion", txt)
+    except Exception:
+        pass
+
+    return recovered[:20]
+
+
 def parse_html_signals(html: str, url: str) -> dict[str, Any]:
     """Extract clean text, Talking Heads, accreditations badges, SEO, Schema, UX & MarTech."""
     soup = _make_soup(html)
@@ -224,6 +351,16 @@ def parse_html_signals(html: str, url: str) -> dict[str, Any]:
     main_el = text_soup.find("main") or text_soup.find(attrs={"role": "main"}) or text_soup.body or text_soup
     raw_lines = [line.strip() for line in main_el.get_text("\n").splitlines() if line.strip()]
     clean_text = "\n".join(raw_lines)
+
+    # 6b. Universal Accordion & SSR Hydration Decoder (Radix, Remix, Next.js, Bootstrap, ARIA, <details>)
+    accordion_types = detect_accordion_types(html)
+    hidden_snippets = extract_hidden_hydration_snippets(html, visible_text=clean_text)
+    if hidden_snippets:
+        hidden_block = "\n\n--- HIDDEN ACCORDION / HYDRATION CONTENT ---\n" + "\n\n".join(
+            f"[{s['source']}]: {s['text']}" for s in hidden_snippets
+        )
+        clean_text = clean_text + hidden_block
+
     word_count = len(clean_text.split())
     content_hash = compute_content_hash(clean_text)
 
@@ -243,6 +380,8 @@ def parse_html_signals(html: str, url: str) -> dict[str, Any]:
         "talking_heads_summary": talking_heads_summary,
         "accreditation_badges": accreditation_badges,
         "detected_ucas_url": detected_ucas_url,
+        "accordion_types": accordion_types,
+        "hidden_snippets_count": len(hidden_snippets),
         "seo": {
             "title_tag": title_tag[:300],
             "title_len": len(title_tag),
@@ -477,14 +616,25 @@ def harvest_page_playwright(
 
             # 2) Multi-state tab & accordion capture (skipping comboboxes already handled above)
             tab_pattern = re.compile(
-                r"(year\s*[1-4]|final\s*year|stage\s*[1-4]|level\s*[4-6]|module|what\s+you('ll|’ll|\s+will)\s+study|course\s+(content|structure)|core\s+modules|optional\s+modules|fees|tuition|funding|international|english\s+language|ielts|entry\s+requirements?|foundation|undergraduate)",
+                r"(year\s*[1-4]|final\s*year|stage\s*[1-4]|level\s*[4-6]|module|"
+                r"what\s+you('ll|’ll|\s+will)\s+study|course\s+(content|structure|overview)|"
+                r"core\s+modules|optional\s+modules|assess\w*|teaching|learning|"
+                r"study\s*hours|contact\s*hours|how\s+you('ll|’ll|\s+will)\s+(be\s+assessed|learn|study)|"
+                r"workload|exam|coursework|delivery|accreditation|employability|career|placement|"
+                r"specification|fees|tuition|funding|international|english\s+language|ielts|"
+                r"entry\s+requirements?|foundation|undergraduate)",
                 re.IGNORECASE,
             )
-            controls = page.locator("button:not([role='combobox']), [role='tab'], a[href^='#'], summary")
-            ctrl_count = min(controls.count(), 180)
+            controls = page.locator(
+                "button:not([role='combobox']), [role='tab'], [data-radix-collection-item], "
+                "[aria-expanded='false'], [data-bs-toggle='collapse'], [data-toggle='collapse'], "
+                ".accordion-button, .accordion-trigger, .accordion__trigger, [data-accordion-trigger], "
+                "a[href^='#'], summary"
+            )
+            ctrl_count = min(controls.count(), 220)
             clicked = 0
             for idx in range(ctrl_count):
-                if clicked >= 30:
+                if clicked >= 45:
                     break
                 el = controls.nth(idx)
                 try:
