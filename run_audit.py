@@ -816,11 +816,10 @@ def run_ux_visual_audit(config: dict[str, Any], args: argparse.Namespace) -> Non
             )
 
         if rec.get("ux_status") == "ok":
-            anchor_bit = " | ⚠ BROKEN ASSURL ANCHOR" if rec.get("assurl_anchor_broken") else ""
             print(
                 f"  [UX] {ck:24} | Overall={rec['overall_ux_score']:>3} | "
                 f"Det(A)={rec['deterministic_ux_score']:>3} | Vis(B)={str(rec['visual_ux_score']):>4} | "
-                f"Verdict={rec.get('visual_verdict', '')[:34]}{anchor_bit}"
+                f"Verdict={rec.get('visual_verdict', '')[:34]}"
             )
         else:
             flagged.append(rec)

@@ -1084,7 +1084,6 @@
           `Media ${ux.media_proof_score ?? '—'}/20`,
         ];
         const redFlags = [];
-        if (Number(ux.assurl_anchor_broken) === 1) redFlags.push(`<span class="badge bad">⚠ Dead Discover Uni #${esc(ux.assurl_anchor_checked)} anchor</span>`);
         if (Number(ux.floating_overlays_count) >= 3) redFlags.push(`<span class="badge warn">⚠ ${ux.floating_overlays_count} Mobile Overlays</span>`);
         if (Number(ux.video_embeds_count) === 0 && !(DATA.latest_snapshots[course.course_key]?.talking_heads_count > 0)) redFlags.push(`<span class="badge na">0 Videos</span>`);
         if (Number(ux.broken_images_count) > 0) redFlags.push(`<span class="badge bad">⚠ ${ux.broken_images_count} Broken Img</span>`);
@@ -1192,7 +1191,7 @@
           <div class="ex-title">How We Score Page UX Objectively (Plain-English Guide for Leadership)</div>
           Google Lighthouse alone can score a bare, dated wall-of-text template at 93/100 because it only measures code speed.
           To benchmark real <strong>Applicant Page Experience (0–100)</strong> objectively, we combine two strictly separated layers:
-          <strong>Layer A — 100% Deterministic DOM Hygiene (45%)</strong> (CMA/OfS completeness including assessment transparency, dead Discover Uni <code>#</code> anchors, Flesch readability &amp; paragraph length, mobile above-the-fold H1/CTA/hero checks, overlay clutter, and photo/video proof),
+          <strong>Layer A — 100% Deterministic DOM Hygiene (45%)</strong> (CMA/OfS completeness including assessment transparency, broken images &amp; JS errors, Flesch readability &amp; paragraph length, mobile above-the-fold H1/CTA/hero checks, overlay clutter, and photo/video proof),
           <strong>Layer B — Anchored 5-Criterion Visual Rubric (35%)</strong> (Gemini Vision scoring real live Desktop &amp; Mobile screenshots on Modernity, Above-the-Fold Clarity, Scannability, Clutter, and Trust), plus
           <strong>Core Web Vitals &amp; Accessibility (20%)</strong>. Every score is backed by the live screenshot below so leadership can verify it in 2 seconds.
         </div>

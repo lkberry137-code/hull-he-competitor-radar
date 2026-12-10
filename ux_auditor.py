@@ -142,14 +142,12 @@ def compute_deterministic_ux_score(
         cma_pts += 3.0
     cma_score = round(min(25.0, cma_pts), 1)
 
-    # 2. Technical Hygiene & Broken Elements (0-15)
+    # 2. Technical Hygiene & Broken On-Page Elements (0-15)
     hyg = 15.0
-    if dom_metrics.get("assurl_anchor_broken"):
-        hyg -= 5.0
     broken_imgs = int(dom_metrics.get("broken_images_count") or 0)
-    hyg -= min(6.0, broken_imgs * 2.0)
+    hyg -= min(9.0, broken_imgs * 3.0)
     console_errs = int(dom_metrics.get("console_errors_count") or 0)
-    hyg -= min(4.0, console_errs * 1.0)
+    hyg -= min(6.0, console_errs * 1.5)
     hyg_score = round(max(0.0, hyg), 1)
 
     # 3. Scannability & Wall-of-Text Index (0-20)
