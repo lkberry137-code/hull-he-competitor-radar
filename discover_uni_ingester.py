@@ -749,6 +749,60 @@ def _summarize_assessment_with_gemini(
     return None
 
 
+GENERIC_BOILERPLATE_PATTERNS: list[str] = [
+    r"\bdepending\s+on\s+your\s+course\s+subject\b",
+    r"\bsome\s+(?:of\s+our\s+)?courses\s+(?:may|will)\b",
+    r"\bmany\s+of\s+our\s+courses\s+(?:encourage|use|offer)\b",
+    r"\bthis\s+might\s+(?:look\s+like|include)\b",
+    r"\bthese\s+could\s+include\b",
+    r"\bassessments?\s+will\s+depend\s+on\s+the\s+modules\s+(?:that\s+)?you\s+(?:take|choose)\b",
+    r"\bvaries?\s+depending\s+on\s+the\s+modules\s+you\s+(?:choose|select|take)\b",
+    r"\bstudy\s+hours\s+and\s+assessment\s*\(general\)\b",
+    r"\bnon[- ]committal\s+university[- ]wide\s+template\b",
+]
+
+
+def is_generic_boilerplate_assessment(evidence_text: str, summary: str = "") -> tuple[bool, list[str]]:
+    """
+    Detect non-committal, university-wide boilerplate assessment copy (e.g. 'some of our courses may...',
+    'depending on your course subject', 'this might include...') that makes no concrete promise
+    specific to the course being audited.
+    Returns (is_boilerplate, matched_phrases).
+    """
+    blob = f"{evidence_text or ''}\n{summary or ''}"
+    if not blob.strip():
+        return False, []
+
+    hits: list[str] = []
+    for pat in GENERIC_BOILERPLATE_PATTERNS:
+        m = re.search(pat, blob, re.I)
+        if m:
+            phrase = _clean_text(m.group(0))
+            if phrase not in hits:
+                hits.append(phrase)
+
+    if not hits:
+        return False, []
+
+    # If the page ALSO makes concrete course-specific commitments (e.g. Hull BM's Authentic Business
+    # Learning / exam-free promise, Hull Law's mock trials/mooting/Legal Advice Centre, or explicit
+    # programme-spec assessment details), do NOT downgrade it to boilerplate!
+    has_course_specific_commitment = bool(
+        re.search(
+            r"(?i)(authentic\s+business\s+learning|don['’]t\s+do\s+exams|exam[- ]free|no\s+(?:formal\s+|written\s+)?exams?|"
+            r"mock\s+trials?|mooting|legal\s+advice\s+centre|law\s+clinic|client\s+interviewing|"
+            r"programme\s+specification|sqe|solicitors\s+qualifying|bar\s+standards)",
+            blob,
+        )
+    )
+    # Require >= 2 boilerplate hedging phrases (or explicit general-template marker) if no specific commitment
+    if has_course_specific_commitment and len(hits) < 3:
+        return False, hits
+    if len(hits) >= 2 or any("general" in h.lower() or "non-committal" in h.lower() for h in hits):
+        return True, hits
+    return False, hits
+
+
 def fetch_and_parse_assessment_profile(
     course: dict[str, Any],
     institution: dict[str, Any],
@@ -775,15 +829,19 @@ def fetch_and_parse_assessment_profile(
     assessment_source_type = "not_found"
     assessment_source_url = assurl or course_url
     waf_blocked = False
+    site_maintenance = False
     http_notes: list[str] = []
     spec_cycle = ""
 
     # 1. Fetch primary course page with Universal Accordion & Hydration Decoder
     c_fetch = _fetch_url_cached(course_url, force_refresh=force_refresh)
     c_status = int(c_fetch.get("http_status") or 0)
-    if c_status in (403, 503):
+    if c_status == 503:
+        site_maintenance = True
+        http_notes.append("Live course page returned HTTP 503 (site maintenance / temporarily unavailable)")
+    elif c_status == 403:
         waf_blocked = True
-        http_notes.append(f"Live course page returned HTTP {c_status} WAF")
+        http_notes.append("Live course page returned HTTP 403 WAF")
     elif c_status == 200 and c_fetch.get("content"):
         if c_fetch.get("is_pdf"):
             pdf_txt = _extract_pdf_text(c_fetch["content"])
@@ -855,18 +913,24 @@ def fetch_and_parse_assessment_profile(
                         )
                         assessment_source_url = a_fetch["resolved_url"]
                 spec_cycle = spec_cycle or _detect_spec_cycle(a_sig.get("clean_text", ""), a_fetch["resolved_url"])
-        elif a_status in (403, 503):
+        elif a_status == 503:
+            site_maintenance = True
+            http_notes.append("Discover Uni ASSURL returned HTTP 503 (site maintenance)")
+        elif a_status == 403:
             waf_blocked = True
-            http_notes.append(f"Discover Uni ASSURL returned HTTP {a_status} WAF")
+            http_notes.append("Discover Uni ASSURL returned HTTP 403 WAF")
 
     # 2b. Optional standard Playwright browser pass when static HTTP was blocked or found no assessment section
     # Never attempts to solve/bypass CAPTCHAs or bot challenges — stops immediately if waf_blocked is True.
-    if playwright_fallback and (not evidence_chunks or waf_blocked):
+    if playwright_fallback and (not evidence_chunks or waf_blocked or site_maintenance):
         try:
             pw_res = harvester.harvest_page_playwright(course_url, force_refresh=force_refresh)
             pw_status = int(pw_res.get("http_status") or 0)
             pw_waf = bool(pw_res.get("waf_blocked")) or pw_status in (403, 503)
-            if pw_waf:
+            if pw_status == 503:
+                site_maintenance = True
+                http_notes.append("Playwright also saw HTTP 503 (site maintenance)")
+            elif pw_waf:
                 waf_blocked = True
                 http_notes.append(f"Playwright also hit WAF/bot gate (HTTP {pw_status})")
             elif pw_status == 200 and pw_res.get("clean_text"):
@@ -880,6 +944,7 @@ def fetch_and_parse_assessment_profile(
                     assessment_source_type = "playwright_accordion"
                     assessment_source_url = pw_res.get("resolved_url") or course_url
                     waf_blocked = False
+                    site_maintenance = False
                     http_notes = []
                 spec_cycle = spec_cycle or _detect_spec_cycle(pw_res.get("clean_text", ""), assessment_source_url)
         except Exception as exc:
@@ -923,6 +988,7 @@ def fetch_and_parse_assessment_profile(
                 "Coursework-Led",
                 "Balanced",
                 "Exam-Heavy",
+                "Non-Committal / Generic",
                 "No Results Found",
             }
             if llm_style in valid_styles:
@@ -961,9 +1027,30 @@ def fetch_and_parse_assessment_profile(
         assessment_source_type = "existing_snapshot_waf_fallback" if waf_blocked else "existing_snapshot"
         assessment_source_url = (existing_snapshot or {}).get("source_url") or course_url
 
+    # 4b. Auditable Manual Browser Audit override from config.json (used when live automated fetch
+    # is WAF-blocked or returned No Results Found, e.g. Portsmouth vertical-tabbed course page)
+    manual_ov = course.get("manual_assessment_override") or {}
+    manual_used = False
+    if manual_ov and (style == "No Results Found" or not combined_evidence):
+        manual_used = True
+        style = manual_ov.get("assessment_style") or "Non-Committal / Generic"
+        summary = manual_ov.get("assessment_summary") or ""
+        ov_fmts = manual_ov.get("assessment_formats") or ""
+        formats = [x.strip() for x in ov_fmts.split(",") if x.strip()] if ov_fmts else []
+        spec_cycle = manual_ov.get("spec_cycle") or spec_cycle
+        if manual_ov.get("coursework_pct") is not None:
+            cw_pct = _safe_int(manual_ov.get("coursework_pct"))
+            ex_pct = _safe_int(manual_ov.get("exam_pct")) or 0
+            pr_pct = _safe_int(manual_ov.get("practical_pct")) or 0
+        assessment_source_type = "manual_browser_audit"
+        assessment_source_url = manual_ov.get("source_url") or course_url
+        combined_evidence = summary
+        if manual_ov.get("accordion_types"):
+            accordion_types = [manual_ov["accordion_types"]]
+
     # Deterministic Exam-Free guard: if verbatim text explicitly states exam-free / no exams
     # or verified module weightings show 0% exams, keep "Exam-Free / Coursework & Applied"
-    if style != "No Results Found" and (
+    if style not in ("No Results Found", "Non-Committal / Generic") and (
         (ex_pct == 0 and cw_pct is not None)
         or re.search(
             r"(?i)(you don['’]t do exams at work|no\s+(?:formal\s+|written\s+)?exams?|exam[- ]free|zero\s+exams?|100\s*%\s*coursework)",
@@ -974,35 +1061,62 @@ def fetch_and_parse_assessment_profile(
 
     if not summary:
         if combined_evidence and style != "No Results Found":
-            # Build clean deterministic summary from first relevant sentence
             sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", combined_evidence) if len(s.strip()) > 25]
             summary = " ".join(sents[:2])[:280] if sents else combined_evidence[:260]
         else:
             summary = "No Results Found"
 
+    # 4-Tier Assessment Evidence & Specificity Ladder:
+    #   1. Verified % Split
+    #   2. Course-Specific Qualitative
+    #   3. Generic / Boilerplate Only
+    #   4. No Results Found
     has_pct = any(v is not None for v in (cw_pct, ex_pct, pr_pct))
-    if style == "No Results Found" or not combined_evidence:
+    is_boilerplate, bp_hits = is_generic_boilerplate_assessment(combined_evidence, summary)
+    if manual_used and manual_ov.get("evidence_level"):
+        evidence_level = manual_ov["evidence_level"]
+    elif style == "No Results Found" or not combined_evidence:
         evidence_level = "No Results Found"
         assessment_source_type = "not_found"
     elif has_pct:
         evidence_level = "Verified % Split"
+    elif is_boilerplate:
+        evidence_level = "Generic / Boilerplate Only"
+        style = "Non-Committal / Generic"
     else:
-        evidence_level = "Qualitative Only"
+        evidence_level = "Course-Specific Qualitative"
 
-    # 5. Explicit Missing-Data / No-Results-Found Flags (ALWAYS transparent!)
+    # 5. Explicit Missing-Data / Boilerplate / Maintenance / WAF Flags (ALWAYS transparent!)
     missing_reasons: list[str] = []
     if du["discover_uni_status"] != "ok":
         note = course.get("discover_uni_note") or "No live Discover Uni course record found"
         missing_reasons.append(f"Discover Uni: No Results Found ({note})")
     if evidence_level == "No Results Found":
         missing_reasons.append("Assessment Methods: No Results Found on course page or Discover Uni ASSURL")
-    if waf_blocked:
-        missing_reasons.append("; ".join(http_notes) or "Live course site WAF-blocked (403/503)")
+    elif evidence_level == "Generic / Boilerplate Only":
+        bp_note = f" ({'; '.join(bp_hits[:3])})" if bp_hits else ""
+        ver_bit = f" [Manual browser audit {manual_ov.get('verified_date')}]" if manual_used and manual_ov.get("verified_date") else ""
+        missing_reasons.append(
+            f"Assessment Copy: Generic / Boilerplate Only — non-committal institutional template with no course-specific assessment promise{bp_note}{ver_bit}"
+        )
+    if site_maintenance:
+        missing_reasons.append("; ".join(http_notes) or "Live site offline for maintenance (HTTP 503)")
+    elif waf_blocked:
+        missing_reasons.append("; ".join(http_notes) or "Live course site WAF-blocked (HTTP 403)")
     elif http_notes and evidence_level == "No Results Found":
         missing_reasons.extend(http_notes)
 
     missing_flag = 1 if missing_reasons else 0
     missing_reason = " | ".join(missing_reasons)
+
+    if accordion_types:
+        acc_str = ", ".join(accordion_types)
+    elif site_maintenance:
+        acc_str = "Site Maintenance (HTTP 503)"
+    elif waf_blocked:
+        acc_str = "WAF Blocked (HTTP 403)"
+    else:
+        acc_str = "None Detected"
 
     record = {
         "snapshot_date": _utc_now_iso(),
@@ -1033,7 +1147,7 @@ def fetch_and_parse_assessment_profile(
         "salary_15m_gbp": du["salary_15m_gbp"],
         "salary_3yr_gbp": du["salary_3yr_gbp"],
         "salary_5yr_gbp": du["salary_5yr_gbp"],
-        "accordion_types": ", ".join(accordion_types) if accordion_types else ("WAF Blocked" if waf_blocked else "None Detected"),
+        "accordion_types": acc_str,
         "hidden_snippets_recovered": hidden_snippets_recovered,
         "assessment_style": style,
         "evidence_level": evidence_level,

@@ -163,6 +163,24 @@ class TestDiscoverUniParser(unittest.TestCase):
         cw2, ex2, pr2, _ = discover_uni_ingester._extract_verified_numeric_pcts(explicit_split)
         self.assertEqual((cw2, ex2, pr2), (70, 30, 0))
 
+    def test_generic_boilerplate_detector(self) -> None:
+        portsmouth_copy = (
+            "Some courses may require specific assessment types, but in general the assessments "
+            "will depend on the modules that you take on your course. Many of our courses encourage "
+            "inclusive assessments. These could include quizzes and presentations. Some of our courses "
+            "offer traditional assessment methods depending on your course subject. This might look like exams."
+        )
+        is_bp, hits = discover_uni_ingester.is_generic_boilerplate_assessment(portsmouth_copy)
+        self.assertTrue(is_bp)
+        self.assertGreaterEqual(len(hits), 2)
+
+        hull_bm_copy = (
+            "You don't do exams at work, so why do them at university? As the birthplace of "
+            "Authentic Business Learning, assessments use live projects with real businesses."
+        )
+        is_bp2, _ = discover_uni_ingester.is_generic_boilerplate_assessment(hull_bm_copy)
+        self.assertFalse(is_bp2)
+
 
 class TestStorageDiscoverUniAssessment(unittest.TestCase):
     def test_save_patch_and_export_discover_uni_assessment(self) -> None:

@@ -1620,6 +1620,7 @@
         if (s.includes("Exam-Free")) return `<span class="badge good">${esc(s)}</span>`;
         if (s.includes("Coursework-Led")) return `<span class="badge hull">${esc(s)}</span>`;
         if (s.includes("Balanced")) return `<span class="badge warn">${esc(s)}</span>`;
+        if (s.includes("Non-Committal") || s.includes("Generic")) return `<span class="badge warn">⚠ ${esc(s)}</span>`;
         if (s.includes("Exam-Heavy")) return `<span class="badge bad">${esc(s)}</span>`;
         return `<span class="badge bad">⚠ No Results Found</span>`;
       };
@@ -1627,7 +1628,8 @@
       const evBadge = (ev) => {
         const e = String(ev || "No Results Found");
         if (e === "Verified % Split") return `<span class="badge good">✓ Verified % Split</span>`;
-        if (e === "Qualitative Only") return `<span class="badge na">Qualitative Only (no % published)</span>`;
+        if (e === "Course-Specific Qualitative" || e === "Qualitative Only") return `<span class="badge hull">Course-Specific Qualitative</span>`;
+        if (e === "Generic / Boilerplate Only") return `<span class="badge warn">⚠ Generic / Boilerplate Only</span>`;
         return `<span class="badge bad">⚠ No Results Found</span>`;
       };
 
@@ -1636,6 +1638,8 @@
           programme_spec_pdf: "Programme Spec PDF",
           course_page_accordion: "Accordion Decoded",
           course_page_html: "Live Course HTML",
+          playwright_accordion: "Playwright Accordion",
+          manual_browser_audit: "Manual Browser Audit (Verified)",
           existing_snapshot_waf_fallback: "Playwright Cache (WAF fallback)",
           existing_snapshot: "Cached Snapshot",
           not_found: "No Results Found",
@@ -1656,9 +1660,11 @@
           `;
         }
 
-        let pctHtml = `<span style="color:var(--muted);font-size:0.77rem;">Not published<br/>(Qualitative only)</span>`;
+        let pctHtml = `<span style="color:var(--muted);font-size:0.77rem;">Not published<br/>(Course-specific qualitative)</span>`;
         if (du.evidence_level === "No Results Found") {
           pctHtml = `<span class="badge bad">No Results Found</span>`;
+        } else if (du.evidence_level === "Generic / Boilerplate Only") {
+          pctHtml = `<span class="badge warn">⚠ Generic Template</span><div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">No course-specific split</div>`;
         } else if (du.coursework_pct != null) {
           const cw = Number(du.coursework_pct || 0);
           const ex = Number(du.exam_pct || 0);
@@ -1711,7 +1717,7 @@
             <td class="${isHull ? 'hull-col' : ''}" style="min-width:175px;">
               <strong>${esc(course.inst.name)}</strong>
               ${isHull ? ' <span class="badge hull">Hull</span>' : ""}
-              ${Number(du.missing_flag) === 1 ? ' <span class="badge bad" title="' + esc(du.missing_reason) + '">⚠ Flagged</span>' : ""}
+              ${Number(du.missing_flag) === 1 ? ' <span class="badge ' + (du.evidence_level === 'Generic / Boilerplate Only' ? 'warn' : 'bad') + '" title="' + esc(du.missing_reason) + '">⚠ Flagged</span>' : ""}
               <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc(du.course_title_official || course.course_title)}</div>
               <div style="font-size:0.72rem;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;">
                 ${du.discover_uni_url ? `<a href="${esc(du.discover_uni_url)}" target="_blank">Discover Uni ↗</a>` : `<span style="color:#fca5a5;">No DU Page</span>`}
@@ -1756,8 +1762,13 @@
           </div>
 
           <div class="exec-explainer">
-            <div class="ex-title">How to Read This Benchmark (Plain-English Guide for Academic Teams)</div>
-            UK universities hide assessment details inside very different website designs — collapsed JavaScript accordions (like Hull’s Radix UI panels), downloadable Programme Specification PDFs (Sheffield, Bradford), or year-specific module tables (Sheffield Hallam). This radar automatically decodes every accordion framework, parses official <strong>Discover Uni</strong> statutory records (NSS Assessment &amp; Feedback, entrant qualification mix, 1-year continuation, Graduate Voice, and 3→5yr LEO salaries), and <strong>never guesses numeric % coursework/exam splits</strong>: a percentage bar is shown <em>only</em> when explicitly published, otherwise it is transparently labelled <em>Qualitative Only</em> or flagged as <em>No Results Found</em>.
+            <div class="ex-title">How to Read This Benchmark — 4-Tier Assessment Transparency Ladder</div>
+            Every competitor is graded honestly on how clearly it tells prospective students how they will be assessed (never guessing numeric splits):
+            <span class="badge good" style="margin:0 3px;">1. ✓ Verified % Split</span> (explicit module/course weightings) ·
+            <span class="badge hull" style="margin:0 3px;">2. Course-Specific Qualitative</span> (concrete course promise, no % published) ·
+            <span class="badge warn" style="margin:0 3px;">3. ⚠ Generic / Boilerplate Only</span> (vague university-wide template copy like <em>“some courses may…”</em>) ·
+            <span class="badge bad" style="margin:0 3px;">4. ⚠ No Results Found</span> (omitted, maintenance, or WAF-blocked).
+            Paired with official <strong>Discover Uni</strong> statutory metrics (NSS Assessment &amp; Feedback, entrant mix, 1-year continuation, Graduate Voice, and 3→5yr LEO salaries).
           </div>
 
           ${flagBannerHtml}

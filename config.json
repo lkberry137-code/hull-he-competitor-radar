@@ -719,7 +719,16 @@
         "Tariff / Clearing-Risk"
       ],
       "url": "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007155/U2439PYC/FullTime/"
+      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007155/U2439PYC/FullTime/",
+      "manual_assessment_override": {
+        "verified_date": "2026-12-10",
+        "spec_cycle": "2027/28",
+        "assessment_style": "Non-Committal / Generic",
+        "evidence_level": "Generic / Boilerplate Only",
+        "assessment_formats": "In-seminar quizzes, Group presentations, Mini-projects, Role plays, Exams & tests, Dissertations, Portfolios, Reflective compositions (generic institutional list)",
+        "assessment_summary": "Non-committal university-wide template under the 'Teaching' tab ('some courses may...', 'depending on your course subject', 'this might include...'); lists continuous, traditional (exams/lab-work) and alternative methods with no course-specific commitment for BA Business & Management.",
+        "accordion_types": "Vertical Tabbed Page (WAF Blocked on automated HTTP)"
+      }
     },
     {
       "course_key": "coventry-bm-ug",
