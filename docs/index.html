@@ -817,7 +817,6 @@
     let ACTIVE_COHORT = "All";
     let ACTIVE_DEVICE = "mobile";
     let SEO_SUBVIEW = "ux"; // 'ux' | 'issues' | 'tech'
-    let ISSUES_SCOPE = "hull"; // 'hull' (University of Hull Only) or 'all' (All Peers in subject)
     let ISSUES_CAT = "All"; // 'All' | 'Broken Assets & Console' | 'Mobile & CRO UX' | 'Speed & Accessibility' | 'Discover Uni / CMS'
     let ISSUES_REGISTRY = {};
     let ACTIVE_COUNTRY = "India";
@@ -1361,11 +1360,6 @@
       try { return JSON.parse(raw); } catch (_) { return fallback; }
     }
 
-    function setIssuesScope(scope) {
-      ISSUES_SCOPE = scope;
-      renderSEO(filteredCourses());
-    }
-
     function setIssuesCategory(cat) {
       ISSUES_CAT = cat;
       renderSEO(filteredCourses());
@@ -1490,25 +1484,23 @@
       const a = document.createElement("a");
       const today = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `hull-radar-linear-issues-${ISSUES_SCOPE}-${today}.csv`;
+      a.download = `hull-linear-issues-${today}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function buildActionableIssuesList(subjectCourses, scopeMode) {
+    function buildActionableIssuesList() {
       const instMap = Object.fromEntries((DATA.institutions || []).map(i => [i.institution_id, i]));
-      const targetCourses = scopeMode === "hull"
-        ? (DATA.courses || [])
-            .map(c => ({ ...c, inst: instMap[c.institution_id] }))
-            .filter(c => c.inst && c.inst.is_hull)
-        : subjectCourses;
+      const targetCourses = (DATA.courses || [])
+        .map(c => ({ ...c, inst: instMap[c.institution_id] }))
+        .filter(c => c.inst && c.inst.is_hull);
 
       const uxByCourse = Object.fromEntries((DATA.latest_ux_visual_audit || []).map(r => [r.course_key, r]));
       const duByCourse = Object.fromEntries((DATA.latest_discover_uni_assessment || []).map(r => [r.course_key, r]));
 
-      // Group courses by institution so template-wide issues roll up cleanly into 1 ticket per root cause per institution
+      // Group Hull courses together so shared template issues roll up cleanly into 1 ticket per root cause
       const byInst = {};
       for (const c of targetCourses) {
         const iid = c.institution_id;
@@ -1526,7 +1518,7 @@
       });
 
       for (const { inst, courses } of Object.values(byInst)) {
-        const instPrefix = scopeMode === "hull" ? "" : `[${inst.name}] `;
+        const instPrefix = "";
 
         // 1. First-party Brand Font 404s (.woff2 / .woff / .ttf / .otf)
         const fontAffected = [];
@@ -1963,8 +1955,8 @@
       return issues;
     }
 
-    function buildActionableIssuesSection(courses) {
-      const allIssues = buildActionableIssuesList(courses, ISSUES_SCOPE);
+    function buildActionableIssuesSection() {
+      const allIssues = buildActionableIssuesList();
       const categories = ["All", "Broken Assets & Console", "Mobile & CRO UX", "Speed & Accessibility", "Discover Uni / CMS"];
       const catCounts = Object.fromEntries(categories.map(cat => [
         cat,
@@ -2017,12 +2009,12 @@
 
             <div class="issue-grid">
               <div class="issue-box">
-                <div class="issue-box-lbl">Live Audit Evidence (${issue.affected.length} Affected Page${issue.affected.length === 1 ? '' : 's'})</div>
+                <div class="issue-box-lbl">Live Audit Evidence (${issue.affected.length} Affected Hull Page${issue.affected.length === 1 ? '' : 's'})</div>
                 <ul style="margin:4px 0 6px 16px;padding:0;">
                   ${issue.evidenceLines.map(line => `<li style="margin-bottom:3px;word-break:break-word;">${esc(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>')}</li>`).join("")}
                 </ul>
                 <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
-                  ${issue.affected.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.73rem;">${esc(a.instName)} · ${esc(a.subject)} ↗</a>`).join("")}
+                  ${issue.affected.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.73rem;">${esc(a.courseTitle)} (${esc(a.subject)}) ↗</a>`).join("")}
                 </div>
               </div>
 
@@ -2039,18 +2031,18 @@
         `;
       }).join("") : `
         <div class="h2h-card" style="text-align:center;padding:28px;">
-          <div style="font-size:1rem;font-weight:700;color:#86efac;">✓ Zero Open Issues in This Filter</div>
+          <div style="font-size:1rem;font-weight:700;color:#86efac;">✓ Zero Open University of Hull Issues in This Category</div>
           <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">All monitored checks in <strong>${esc(ISSUES_CAT)}</strong> passed cleanly.</div>
         </div>
       `;
 
       return `
         <div class="exec-explainer">
-          <div class="ex-title">How the Actionable Issues &amp; Linear Queue Works (100% Live Audit-Driven)</div>
-          Every card below is generated automatically from real live Playwright, Lighthouse, and Discover Uni audit evidence — <strong>nothing is hardcoded</strong>.
+          <div class="ex-title">University of Hull — Actionable Issues &amp; Linear Queue (100% Live Audit-Driven)</div>
+          Every ticket below is scoped strictly to <strong>University of Hull</strong> course pages and generated automatically from live Playwright, Lighthouse, and Discover Uni audits — <strong>nothing is hardcoded</strong>.
           When your web or content team deploys a fix, the ticket disappears automatically on the next audit run.
-          Shared template bugs (such as broken <code>.woff2</code> brand font URLs across Business Management &amp; Law) are auto-grouped into a single clean ticket so dev backlogs stay duplicate-free.
-          Click <strong>↗ Open in Linear</strong> to launch a pre-filled Linear ticket immediately, <strong>📋 Copy for Linear</strong> for full Markdown checklists, or <strong>⬇ Export Linear CSV</strong> to bulk-import straight into a Linear team/cycle.
+          Shared template bugs (such as broken <code>.woff2</code> brand font URLs across Business Management &amp; Law) are auto-grouped into a single clean ticket so Linear stays duplicate-free.
+          Use <strong>↗ Open in Linear</strong> to create a pre-filled ticket immediately, <strong>📋 Copy for Linear</strong> for full Markdown checklists, or <strong>⬇ Export Linear CSV</strong> to bulk-import straight into a Linear team or cycle.
         </div>
 
         <div class="issue-kpi-grid">
@@ -2070,29 +2062,23 @@
             <div class="ik-sub">Under ~1–2 hrs dev or CMS fix</div>
           </div>
           <div class="issue-kpi">
-            <div class="ik-lbl">Affected Courses</div>
+            <div class="ik-lbl">Affected Hull Courses</div>
             <div class="ik-val" style="color:var(--hull);">${affectedSet.size}</div>
-            <div class="ik-sub">${ISSUES_SCOPE === 'hull' ? 'Across Hull BM + Law templates' : `In ${esc(ACTIVE_SUBJECT)} peer cohort`}</div>
+            <div class="ik-sub">Across monitored Hull UG templates</div>
           </div>
         </div>
 
         <div class="issue-toolbar">
           <div class="issue-filter-group">
-            <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Scope:</span>
-            <button class="cohort-btn ${ISSUES_SCOPE === 'hull' ? 'active' : ''}" onclick="setIssuesScope('hull')">University of Hull Only (All Subjects)</button>
-            <button class="cohort-btn ${ISSUES_SCOPE === 'all' ? 'active' : ''}" onclick="setIssuesScope('all')">All Peers (${esc(ACTIVE_SUBJECT)})</button>
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Category:</span>
+            ${categories.map(cat => `
+              <button class="cohort-btn ${ISSUES_CAT === cat ? 'active' : ''}" onclick="setIssuesCategory('${esc(cat)}')">${esc(cat)} (${catCounts[cat] || 0})</button>
+            `).join("")}
           </div>
           <div class="issue-actions">
             <button class="linear-btn secondary" onclick="copyAllIssuesForLinear(this)" ${visibleIssues.length ? '' : 'disabled'}>📋 Copy All (${visibleIssues.length}) as Linear Markdown</button>
             <button class="linear-btn" onclick="exportLinearCsv()" ${visibleIssues.length ? '' : 'disabled'}>⬇ Export Linear CSV</button>
           </div>
-        </div>
-
-        <div class="issue-filter-group" style="margin-bottom:14px;">
-          <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Category:</span>
-          ${categories.map(cat => `
-            <button class="cohort-btn ${ISSUES_CAT === cat ? 'active' : ''}" onclick="setIssuesCategory('${esc(cat)}')">${esc(cat)} (${catCounts[cat] || 0})</button>
-          `).join("")}
         </div>
 
         <div class="issue-list">${cardsHtml}</div>
@@ -2101,12 +2087,12 @@
 
     function renderSEO(courses) {
       const el = document.getElementById("panel-seo");
-      const hullIssueCount = buildActionableIssuesList(courses, "hull").length;
+      const hullIssueCount = buildActionableIssuesList().length;
       const subToggle = `
         <div class="device-toggle" style="margin-bottom:14px;">
           <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Tab 3 View:</span>
           <button class="cohort-btn ${SEO_SUBVIEW === 'ux' ? 'active' : ''}" onclick="setSeoSubview('ux')">★ Visual UX &amp; Screenshot Scorecard (BETA)</button>
-          <button class="cohort-btn ${SEO_SUBVIEW === 'issues' ? 'active' : ''}" onclick="setSeoSubview('issues')">🛠 Actionable Issues &amp; Linear Queue (${hullIssueCount})</button>
+          <button class="cohort-btn ${SEO_SUBVIEW === 'issues' ? 'active' : ''}" onclick="setSeoSubview('issues')">🛠 Hull Actionable Issues &amp; Linear Queue (${hullIssueCount})</button>
           <button class="cohort-btn ${SEO_SUBVIEW === 'tech' ? 'active' : ''}" onclick="setSeoSubview('tech')">Technical SEO, Lighthouse &amp; CrUX</button>
         </div>
       `;
@@ -2116,7 +2102,7 @@
         return;
       }
       if (SEO_SUBVIEW === "issues") {
-        el.innerHTML = subToggle + buildActionableIssuesSection(courses);
+        el.innerHTML = subToggle + buildActionableIssuesSection();
         return;
       }
 
