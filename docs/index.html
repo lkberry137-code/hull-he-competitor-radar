@@ -1131,6 +1131,118 @@
     </div>
   </div>
 
+  <div class="subj-modal" id="scoringModal" onclick="if (event.target === this) closeScoringModal()">
+    <div class="subj-dialog" role="dialog" aria-label="Key Drivers Scoring Scheme" style="max-width:780px;max-height:84vh;">
+      <div class="subj-dialog-head" style="justify-content:space-between;">
+        <div>
+          <strong style="font-size:1rem;">📘 Key Drivers Scoring Scheme (Faculty Liaison 2-Pillar / 10-Element Model)</strong>
+          <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">100% deterministic in-browser scoring from captured course-page evidence + official OfS / LEO / Discover Uni data</div>
+        </div>
+        <button class="chip-btn" onclick="closeScoringModal()">✕ Close</button>
+      </div>
+      <div class="subj-list" style="padding:16px 18px 20px;gap:14px;font-size:0.82rem;line-height:1.5;">
+        <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.35);border-radius:8px;padding:10px 12px;color:#e2e8f0;">
+          <strong>How the Weighted Score (/100) works:</strong> Each of the 10 elements below is scored <strong>0–100</strong> purely from factual signals (zero opaque AI grading). The 10 scores are then combined using the active slider weights (auto-normalised to 100%). This measures <em>course-page visibility &amp; statutory proof</em> — not teaching quality itself. Click <strong>Inspect Evidence ▼</strong> on any university row to audit its exact score.
+        </div>
+
+        <div>
+          <div class="subj-fac-title" style="color:var(--hull);font-size:0.75rem;">Pillar 1 · Quality of Teaching (6 Elements)</div>
+          <div class="ev-grid">
+            <div class="ev-item">
+              <strong>1. Curriculum (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+42 pts (+14/yr):</strong> Yr 1, Yr 2 &amp; Yr 3 modules on page <em>(+5/yr if UCAS fallback only)</em></li>
+                <li><strong>+20 pts:</strong> Facilities / equipment stated</li>
+                <li><strong>+20 pts:</strong> Optionality / flexibility wording (electives, pathways, tailor)</li>
+                <li><strong>+18 pts:</strong> Stand-out USPs stated</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>2. Expert Staff (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>Up to 50 pts:</strong> Official OfS <strong>NSS Teaching %</strong> scaled (&times; 50)</li>
+                <li><strong>+25 pts:</strong> 1+ embedded video on page</li>
+                <li><strong>+25 pts:</strong> Staff expertise / research-led / practitioner copy</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>3. Delivery (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+35 pts:</strong> Assessment breakdown stated on page</li>
+                <li><strong>Up to 35 pts:</strong> Discover Uni split (+35 if &ge;70% coursework/practical, +25 if &ge;50%, +15 if exam-heavy; +20 qualitative)</li>
+                <li><strong>+30 pts:</strong> Interactive methods (workshops, simulations, field trips, mooting, clinics, live briefs)</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>4. Real-World Relevance (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+35 pts:</strong> Applied learning / projects stated</li>
+                <li><strong>+15 pts:</strong> Explicit placement / sandwich / clinic / consultancy / live brief</li>
+                <li><strong>+30 pts:</strong> Professional accreditation (PSRB) stated</li>
+                <li><strong>+20 pts:</strong> Study abroad / global options stated</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>5. Personalised Support (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>Up to 50 pts:</strong> Official <strong>NSS Academic Support %</strong> scaled (&times; 50)</li>
+                <li><strong>Up to 25 pts:</strong> Official <strong>NSS Student Voice %</strong> scaled (&times; 25)</li>
+                <li><strong>+25 pts:</strong> Personal tutor / supervision / community / societies copy on page</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>6. Reputation &amp; Credibility (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+30 pts:</strong> PSRB accreditation stated</li>
+                <li><strong>+25 pts:</strong> Subject ranking claim on page</li>
+                <li><strong>+20 / +12 / +6 pts:</strong> Institutional TEF (Gold / Silver / Bronze)</li>
+                <li><strong>Up to 15 pts:</strong> Official <strong>NSS Overall %</strong> scaled (&times; 15)</li>
+                <li><strong>+10 pts:</strong> Positive organic student sentiment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="subj-fac-title" style="color:#a5b4fc;font-size:0.75rem;">Pillar 2 · Graduate Prospects (4 Elements)</div>
+          <div class="ev-grid">
+            <div class="ev-item">
+              <strong>7. Career Routes &amp; Support (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+50 pts:</strong> Career pathways / outcomes stated on page</li>
+                <li><strong>+25 pts:</strong> Detailed graduate roles (&gt;80 chars)</li>
+                <li><strong>+25 pts:</strong> Explicit careers support (careers service, CV, interviews, employers)</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>8. Skills &amp; Transferability (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+50 pts:</strong> Subject-specific / technical skills explicit (analytical, data, digital, legal research, advocacy, etc.)</li>
+                <li><strong>+50 pts:</strong> Transferable / soft skills explicit (communication, leadership, teamwork, problem-solving, etc.)</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>9. HESA / OfS Outcomes (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>Up to 35 pts:</strong> OfS B3 <strong>Highly Skilled %</strong> scaled (&times; 35)</li>
+                <li><strong>Up to 25 pts:</strong> DfE/HMRC LEO <strong>In Work / Study %</strong> scaled (&times; 25)</li>
+                <li><strong>Up to 20 pts:</strong> OfS B3 <strong>Continuation %</strong> scaled (&times; 20)</li>
+                <li><strong>Up to 20 pts:</strong> LEO <strong>1-Year Median Salary</strong> scaled vs. &pound;30k</li>
+              </ul>
+            </div>
+            <div class="ev-item">
+              <strong>10. Authentic Grad Voices (0–100)</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;color:#cbd5e1;">
+                <li><strong>+55 / +35 pts:</strong> Talking-head videos on page (2+ videos = 55, 1 video = 35)</li>
+                <li><strong>+45 pts:</strong> Alumni / graduate case studies or student stories on page</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="ux-lightbox" id="uxLightbox" onclick="if (event.target === this) closeUxLightbox()">
     <div class="ux-lightbox-inner">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -4288,8 +4400,9 @@
                   : `Aligned to <strong>6 UK HE Sector Decision Drivers</strong> (UCAS, HEPI, QS, Pickle Jar &amp; Net Natives) — includes Digital/WCAG &amp; Entry/Fee Transparency.`}
               </div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <span class="badge hull">Home UG · 2 Pillars / 10 Elements</span>
+              <button class="cohort-btn" onclick="openScoringModal()">📘 Full Scoring Scheme</button>
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;">
@@ -5610,12 +5723,23 @@
       `).join("");
     }
 
+    function openScoringModal() {
+      const m = document.getElementById("scoringModal");
+      if (m) m.classList.add("open");
+    }
+
+    function closeScoringModal() {
+      const m = document.getElementById("scoringModal");
+      if (m) m.classList.remove("open");
+    }
+
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         openSubjectPicker();
       } else if (e.key === "Escape") {
         closeSubjectPicker();
+        closeScoringModal();
       }
     });
 
