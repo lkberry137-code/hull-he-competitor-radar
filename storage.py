@@ -581,6 +581,15 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 london_rail_time TEXT,
                 part_time_work_support TEXT,
                 city_life_summary TEXT,
+                tef_student_experience TEXT,
+                tef_student_outcomes TEXT,
+                hesa_total_students INTEGER,
+                hesa_intl_pct REAL,
+                student_staff_ratio REAL,
+                green_league_class TEXT,
+                wusca_highlight TEXT,
+                nss_wellbeing_pct REAL,
+                safety_context TEXT,
                 evidence_quote TEXT,
                 llm_model TEXT,
                 status TEXT NOT NULL DEFAULT 'ok',
@@ -589,6 +598,45 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_inst_profile_date
                 ON fact_institution_profile (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_institution_bursaries (
+                bursary_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                content_hash TEXT,
+                means_tested_bursary TEXT,
+                income_threshold TEXT,
+                merit_scholarship TEXT,
+                cost_of_living_perks TEXT,
+                open_day_travel_bursary TEXT,
+                evidence_quote TEXT,
+                llm_model TEXT,
+                status TEXT NOT NULL DEFAULT 'ok',
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_inst_bursaries_date
+                ON fact_institution_bursaries (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_institution_open_days (
+                openday_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                content_hash TEXT,
+                upcoming_dates_json TEXT,
+                dates_summary TEXT,
+                travel_incentives TEXT,
+                virtual_open_days TEXT,
+                evidence_quote TEXT,
+                llm_model TEXT,
+                status TEXT NOT NULL DEFAULT 'ok',
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_inst_opendays_date
+                ON fact_institution_open_days (institution_id, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -610,6 +658,20 @@ def init_db(db_path: Path = DB_PATH) -> None:
         ):
             if col_name not in accom_cols:
                 conn.execute(f"ALTER TABLE fact_institution_accommodation ADD COLUMN {col_name} {col_def}")
+        prof_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_institution_profile)").fetchall()}
+        for col_name, col_def in (
+            ("tef_student_experience", "TEXT"),
+            ("tef_student_outcomes", "TEXT"),
+            ("hesa_total_students", "INTEGER"),
+            ("hesa_intl_pct", "REAL"),
+            ("student_staff_ratio", "REAL"),
+            ("green_league_class", "TEXT"),
+            ("wusca_highlight", "TEXT"),
+            ("nss_wellbeing_pct", "REAL"),
+            ("safety_context", "TEXT"),
+        ):
+            if col_name not in prof_cols:
+                conn.execute(f"ALTER TABLE fact_institution_profile ADD COLUMN {col_name} {col_def}")
 
         seo_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_web_seo_metrics)").fetchall()}
         for col_name, col_def in (
@@ -1918,6 +1980,128 @@ def save_institution_profile(
         conn.close()
 
 
+def save_institution_bursaries(
+    institution_id: str,
+    source_url: str,
+    data: dict[str, Any],
+    content_hash: str = "",
+    llm_model: str = "",
+    status: str = "ok",
+    db_path: Path = DB_PATH,
+) -> int:
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_institution_bursaries (
+                snapshot_date, institution_id, source_url, content_hash,
+                means_tested_bursary, income_threshold, merit_scholarship,
+                cost_of_living_perks, open_day_travel_bursary,
+                evidence_quote, llm_model, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                utc_now_iso()[:10],
+                institution_id,
+                source_url,
+                content_hash,
+                str(data.get("means_tested_bursary") or "Not stated"),
+                str(data.get("income_threshold") or "Not stated"),
+                str(data.get("merit_scholarship") or "Not stated"),
+                str(data.get("cost_of_living_perks") or "Not stated"),
+                str(data.get("open_day_travel_bursary") or "Not stated"),
+                str(data.get("evidence_quote") or ""),
+                llm_model,
+                status,
+            ),
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
+def save_institution_open_days(
+    institution_id: str,
+    source_url: str,
+    data: dict[str, Any],
+    content_hash: str = "",
+    llm_model: str = "",
+    status: str = "ok",
+    db_path: Path = DB_PATH,
+) -> int:
+    dates = data.get("upcoming_dates") or []
+    if not isinstance(dates, list):
+        dates = []
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_institution_open_days (
+                snapshot_date, institution_id, source_url, content_hash,
+                upcoming_dates_json, dates_summary, travel_incentives,
+                virtual_open_days, evidence_quote, llm_model, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                utc_now_iso()[:10],
+                institution_id,
+                source_url,
+                content_hash,
+                json.dumps(dates),
+                str(data.get("dates_summary") or "Not stated"),
+                str(data.get("travel_incentives") or "Not stated"),
+                str(data.get("virtual_open_days") or "Not stated"),
+                str(data.get("evidence_quote") or ""),
+                llm_model,
+                status,
+            ),
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
+def update_institution_profile_benchmarks(
+    institution_id: str,
+    fields: dict[str, Any],
+    db_path: Path = DB_PATH,
+) -> None:
+    conn = get_conn(db_path)
+    try:
+        row = conn.execute(
+            "SELECT profile_id FROM fact_institution_profile WHERE institution_id=? ORDER BY snapshot_date DESC, profile_id DESC LIMIT 1",
+            (institution_id,),
+        ).fetchone()
+        if not row:
+            return
+        conn.execute(
+            """
+            UPDATE fact_institution_profile
+            SET tef_student_experience=?, tef_student_outcomes=?,
+                hesa_total_students=?, hesa_intl_pct=?, student_staff_ratio=?,
+                green_league_class=?, wusca_highlight=?, nss_wellbeing_pct=?, safety_context=?
+            WHERE profile_id=?
+            """,
+            (
+                fields.get("tef_student_experience"),
+                fields.get("tef_student_outcomes"),
+                fields.get("hesa_total_students"),
+                fields.get("hesa_intl_pct"),
+                fields.get("student_staff_ratio"),
+                fields.get("green_league_class"),
+                fields.get("wusca_highlight"),
+                fields.get("nss_wellbeing_pct"),
+                fields.get("safety_context"),
+                row["profile_id"],
+            ),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
@@ -1951,6 +2135,8 @@ def export_fabric_star_schema(
         "fact_ux_visual_audit",
         "fact_institution_accommodation",
         "fact_institution_profile",
+        "fact_institution_bursaries",
+        "fact_institution_open_days",
         "fact_api_usage",
     ]
 
@@ -2345,6 +2531,38 @@ def export_dashboard_json(
                 prof_seen.add(iid)
                 latest_institution_profiles.append(pr)
 
+        burs_all = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM fact_institution_bursaries ORDER BY snapshot_date DESC, bursary_id DESC"
+            ).fetchall()
+        ]
+        burs_seen: set[str] = set()
+        latest_bursaries: list[dict[str, Any]] = []
+        for br in burs_all:
+            iid = br["institution_id"]
+            if iid not in burs_seen:
+                burs_seen.add(iid)
+                latest_bursaries.append(br)
+
+        od_all = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM fact_institution_open_days ORDER BY snapshot_date DESC, openday_id DESC"
+            ).fetchall()
+        ]
+        od_seen: set[str] = set()
+        latest_open_days: list[dict[str, Any]] = []
+        for odr in od_all:
+            iid = odr["institution_id"]
+            if iid not in od_seen:
+                od_seen.add(iid)
+                try:
+                    odr["upcoming_dates"] = json.loads(odr.get("upcoming_dates_json") or "[]")
+                except Exception:
+                    odr["upcoming_dates"] = []
+                latest_open_days.append(odr)
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -2387,6 +2605,10 @@ def export_dashboard_json(
             latest_accommodation = existing_payload["latest_accommodation"]
         if not latest_institution_profiles and existing_payload.get("latest_institution_profiles"):
             latest_institution_profiles = existing_payload["latest_institution_profiles"]
+        if not latest_bursaries and existing_payload.get("latest_bursaries"):
+            latest_bursaries = existing_payload["latest_bursaries"]
+        if not latest_open_days and existing_payload.get("latest_open_days"):
+            latest_open_days = existing_payload["latest_open_days"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -2423,6 +2645,8 @@ def export_dashboard_json(
             "latest_ux_visual_audit": latest_ux_visual_audit,
             "latest_accommodation": latest_accommodation,
             "latest_institution_profiles": latest_institution_profiles,
+            "latest_bursaries": latest_bursaries,
+            "latest_open_days": latest_open_days,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }

@@ -915,6 +915,11 @@ def main() -> None:
         action="store_true",
         help="Run Whole-Institution Profile audit (Campus, Student Community & Living/Working) across all configured institutions",
     )
+    parser.add_argument(
+        "--institution-extras",
+        action="store_true",
+        help="Run Area 2 Extras audit: TEF 3-way split, HESA scale, Green League, UG Bursaries & Open Day Clash Radar",
+    )
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
     parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default 8765)")
@@ -975,6 +980,16 @@ def main() -> None:
             only=args.only or None,
             force_refresh=args.force_refresh,
             force_llm=args.force_llm,
+        )
+        _export_and_maybe_serve(args)
+        return
+
+    if args.institution_extras:
+        import institution_extras_harvester
+        institution_extras_harvester.run_institution_extras_audit(
+            config,
+            only=args.only or None,
+            force_refresh=args.force_refresh,
         )
         _export_and_maybe_serve(args)
         return

@@ -1101,6 +1101,8 @@
 
     <!-- Area 2: Institution Comparison -->
     <section class="panel" id="panel-inst-overview"></section>
+    <section class="panel" id="panel-inst-bursaries"></section>
+    <section class="panel" id="panel-inst-opendays"></section>
     <section class="panel" id="panel-inst-sentiment"></section>
     <section class="panel" id="panel-inst-living"></section>
 
@@ -1289,10 +1291,12 @@
       },
       inst: {
         title: "Area 2: Institution Comparison",
-        subtitle: () => `Area 2: Institution Comparison · Whole-University, Student Voice & Living Costs`,
+        subtitle: () => `Area 2: Institution Comparison · Whole-University, Bursaries, Open Days, Student Voice & Living Costs`,
         showSubject: false,
         tabs: [
           { id: "inst-overview", label: "Campus, Community & Overview" },
+          { id: "inst-bursaries", label: "Bursaries & Cash Support" },
+          { id: "inst-opendays", label: "Open Day Clash Radar" },
           { id: "inst-sentiment", label: "Organic Student Voice", badge: "BETA" },
           { id: "inst-living", label: "Cost of Living & Accommodation" }
         ]
@@ -5412,15 +5416,32 @@
           ? `<span class="badge hull">£${Number(ac.private_student_avg_weekly_gbp).toFixed(0)}/wk</span>`
           : `<span style="color:var(--muted);">—</span>`;
         const tourBadge = pr.virtual_tour_live === "Yes" ? `<span class="badge good" style="margin-top:3px;">360° Tour</span>` : "";
+        const tefBadge = (val, lbl) => {
+          const v = String(val || "—");
+          const c = v.toLowerCase().includes("gold") ? "good" : (v.toLowerCase().includes("silver") ? "warn" : (v.toLowerCase().includes("bronze") ? "bad" : "na"));
+          return `<span class="badge ${c}" style="font-size:0.68rem;">${lbl ? lbl + ': ' : ''}${esc(v)}</span>`;
+        };
+        const greenCls = String(pr.green_league_class || "").includes("First") ? "good" : "na";
+        const scaleHtml = pr.hesa_total_students
+          ? `<div style="font-size:0.75rem;color:#cbd5e1;margin-top:3px;">👥 <strong>${Number(pr.hesa_total_students).toLocaleString()}</strong> students (${pr.hesa_intl_pct ?? '—'}% Intl) · SSR <strong>${pr.student_staff_ratio ?? '—'}:1</strong></div>`
+          : "";
         return `
           <tr class="${isHull ? 'hull-col' : ''}">
-            <td class="${isHull ? 'hull-col' : ''}" style="min-width:190px;">
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:210px;">
               <strong>${esc(inst.name)}</strong>
-              <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">
-                <span class="badge ${tefCls}">${esc(inst.tef_rating || '—')}</span>
-                T:${inst.times_rank ?? '—'} · G:${inst.guardian_rank ?? '—'} · CUG:${inst.cug_rank ?? '—'}
+              <div style="margin-top:3px;">
+                ${tefBadge(inst.tef_rating, 'TEF')}
+                ${pr.tef_student_experience ? tefBadge(pr.tef_student_experience, 'Exp') : ''}
+                ${pr.tef_student_outcomes ? tefBadge(pr.tef_student_outcomes, 'Out') : ''}
               </div>
-              <div style="margin-top:3px;">${cohorts}</div>
+              <div style="font-size:0.73rem;color:var(--muted);margin-top:2px;">
+                Times: ${inst.times_rank ?? '—'} · Guardian: ${inst.guardian_rank ?? '—'} · CUG: ${inst.cug_rank ?? '—'}
+              </div>
+              ${scaleHtml}
+              <div style="margin-top:3px;">
+                ${pr.green_league_class ? `<span class="badge ${greenCls}" style="font-size:0.68rem;">🌱 Green: ${esc(pr.green_league_class)}</span>` : ''}
+                ${cohorts}
+              </div>
             </td>
             <td style="min-width:200px;font-size:0.79rem;">
               <strong>${esc(pr.campus_type || '—')}</strong>
@@ -5430,10 +5451,12 @@
             <td style="min-width:170px;font-size:0.79rem;">
               <strong>${esc(pr.clubs_societies_count && pr.clubs_societies_count !== 'Not stated' ? pr.clubs_societies_count : '—')}</strong>
               ${pr.su_highlights && pr.su_highlights !== 'Not stated' ? `<div style="color:var(--muted);margin-top:2px;">${esc(pr.su_highlights.slice(0, 110))}</div>` : ""}
+              ${pr.wusca_highlight ? `<div style="color:#a5b4fc;font-size:0.73rem;margin-top:3px;">★ ${esc(pr.wusca_highlight)}</div>` : ""}
             </td>
-            <td style="min-width:185px;font-size:0.79rem;">
+            <td style="min-width:195px;font-size:0.79rem;">
               <div><strong>${esc(inst.city || '—')}</strong> · ${esc(pr.campus_to_city_distance || '—')}</div>
               ${pr.london_rail_time && pr.london_rail_time !== 'Not stated' ? `<div style="color:var(--muted);margin-top:2px;">🚆 ${esc(pr.london_rail_time)}</div>` : ""}
+              ${pr.safety_context ? `<div style="color:#cbd5e1;font-size:0.73rem;margin-top:2px;">🛡 ${esc(pr.safety_context)}</div>` : ""}
               ${pr.part_time_work_support && pr.part_time_work_support !== 'Not stated' ? `<div style="color:#86efac;margin-top:2px;">💼 ${esc(pr.part_time_work_support.slice(0, 75))}</div>` : ""}
             </td>
             <td style="text-align:center;white-space:nowrap;">
@@ -5506,6 +5529,146 @@
               <tbody>${rows}</tbody>
             </table>
           </div>
+        </div>
+      `;
+    }
+
+    function renderInstBursaries() {
+      const el = document.getElementById("panel-inst-bursaries");
+      if (!el) return;
+      const bursByInst = Object.fromEntries((DATA.latest_bursaries || []).map(b => [b.institution_id, b]));
+      const visibleInsts = DATA.institutions
+        .filter(i => i.is_hull || ACTIVE_COHORT === "All" || (i.cohorts || []).includes(ACTIVE_COHORT))
+        .sort((a, b) => (b.is_hull ? 1 : 0) - (a.is_hull ? 1 : 0) || a.name.localeCompare(b.name));
+
+      const rows = visibleInsts.map(inst => {
+        const b = bursByInst[inst.institution_id];
+        const isHull = inst.is_hull;
+        if (!b || b.status !== "ok") {
+          return `
+            <tr class="${isHull ? 'hull-col' : ''}">
+              <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong>${b?.source_url ? `<div style="font-size:0.74rem;"><a href="${esc(b.source_url)}" target="_blank">Finance Hub ↗</a></div>` : ''}</td>
+              <td colspan="5" style="color:var(--muted);font-size:0.79rem;">${esc(b?.evidence_quote || 'Run .\\run.ps1 --institution-extras to capture UG bursaries & scholarships')}</td>
+            </tr>
+          `;
+        }
+        const qHtml = b.evidence_quote ? `<span class="quote">“${esc(b.evidence_quote)}”</span>` : "";
+        return `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:185px;">
+              <strong>${esc(inst.name)}</strong>
+              <div style="font-size:0.74rem;margin-top:2px;"><a href="${esc(b.source_url)}" target="_blank">Official Bursaries Page ↗</a></div>
+            </td>
+            <td style="min-width:170px;"><strong>${esc(b.means_tested_bursary || 'Not stated')}</strong></td>
+            <td style="min-width:140px;font-size:0.8rem;">${esc(b.income_threshold || 'Not stated')}</td>
+            <td style="min-width:165px;font-size:0.8rem;">${esc(b.merit_scholarship || 'Not stated')}</td>
+            <td style="min-width:180px;font-size:0.8rem;">${esc(b.cost_of_living_perks || 'Not stated')}</td>
+            <td style="min-width:180px;font-size:0.79rem;">${esc(b.open_day_travel_bursary || 'Not stated')}${qHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="h2h-card" style="border-left:4px solid var(--green);">
+          <div class="h2h-header" style="margin-bottom:4px;">
+            <div>
+              <strong style="font-size:1.05rem;">Undergraduate Bursaries, Scholarships &amp; Cost-of-Living Cash Support</strong>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
+                Direct comparison of Home UG means-tested bursaries, household income thresholds, merit scholarships, and non-repayable perks across all ${visibleInsts.length} universities.
+              </div>
+            </div>
+            <span class="badge good">${(DATA.latest_bursaries || []).filter(b => b.status === 'ok').length} Pages Captured</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Institution</th>
+                <th>Means-Tested Bursary</th>
+                <th>Income Threshold</th>
+                <th>Merit / Tariff Scholarship</th>
+                <th>Cost-of-Living &amp; WP Perks</th>
+                <th>Open Day Travel &amp; Evidence</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderInstOpenDays() {
+      const el = document.getElementById("panel-inst-opendays");
+      if (!el) return;
+      const odByInst = Object.fromEntries((DATA.latest_open_days || []).map(o => [o.institution_id, o]));
+      const hullOd = odByInst["hull"] || null;
+      const hullDates = new Set(hullOd?.upcoming_dates || []);
+
+      const visibleInsts = DATA.institutions
+        .filter(i => i.is_hull || ACTIVE_COHORT === "All" || (i.cohorts || []).includes(ACTIVE_COHORT))
+        .sort((a, b) => (b.is_hull ? 1 : 0) - (a.is_hull ? 1 : 0) || a.name.localeCompare(b.name));
+
+      let totalClashes = 0;
+      const rows = visibleInsts.map(inst => {
+        const o = odByInst[inst.institution_id];
+        const isHull = inst.is_hull;
+        if (!o || o.status !== "ok") {
+          return `
+            <tr class="${isHull ? 'hull-col' : ''}">
+              <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong>${o?.source_url ? `<div style="font-size:0.74rem;"><a href="${esc(o.source_url)}" target="_blank">Open Days Page ↗</a></div>` : ''}</td>
+              <td colspan="4" style="color:var(--muted);font-size:0.79rem;">${esc(o?.dates_summary || 'Run .\\run.ps1 --institution-extras to capture upcoming Open Days')}</td>
+            </tr>
+          `;
+        }
+        const dates = o.upcoming_dates || [];
+        const clashes = isHull ? [] : dates.filter(d => hullDates.has(d));
+        totalClashes += clashes.length;
+        const clashHtml = isHull
+          ? `<span class="badge hull">Hull Baseline Calendar</span>`
+          : (clashes.length
+              ? `<span class="badge bad">⚠ CLASH WITH HULL (${esc(clashes.join(', '))})</span>`
+              : (dates.length ? `<span class="badge good">No Date Clash</span>` : `<span class="badge">Dates TBA</span>`));
+        const qHtml = o.evidence_quote ? `<span class="quote">“${esc(o.evidence_quote)}”</span>` : "";
+        return `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:190px;">
+              <strong>${esc(inst.name)}</strong>
+              <div style="font-size:0.74rem;margin-top:2px;"><a href="${esc(o.source_url)}" target="_blank">Official Open Days ↗</a></div>
+            </td>
+            <td style="min-width:185px;">${clashHtml}</td>
+            <td style="min-width:210px;"><strong>${esc(o.dates_summary || 'Not stated')}</strong></td>
+            <td style="min-width:185px;font-size:0.8rem;">${esc(o.travel_incentives || 'Not stated')}</td>
+            <td style="min-width:185px;font-size:0.79rem;">${esc(o.virtual_open_days || 'Not stated')}${qHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="h2h-card" style="border-left:4px solid ${totalClashes > 0 ? 'var(--red)' : 'var(--hull)'};">
+          <div class="h2h-header" style="margin-bottom:4px;">
+            <div>
+              <strong style="font-size:1.05rem;">Competitor Open Day Calendar &amp; Clash Radar</strong>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
+                Automatically compares upcoming competitor UG Open Day dates against Hull’s published calendar to flag exact Saturday clashes and monitor visitor travel reimbursement / free coach incentives.
+              </div>
+            </div>
+            <span class="badge ${totalClashes > 0 ? 'bad' : 'good'}">${totalClashes > 0 ? totalClashes + ' Date Clash(es) Detected' : '0 Exact Clashes Detected'}</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Institution</th>
+                <th>Hull Clash Status</th>
+                <th>Upcoming UG Open Day Dates</th>
+                <th>Travel Bursaries / Free Coach</th>
+                <th>Virtual / On-Demand &amp; Evidence</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
         </div>
       `;
     }
@@ -5702,8 +5865,10 @@
             <div class="hub-tile-foot">
               <div class="hub-quick-links">
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-overview')">Overview</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-bursaries')">Bursaries</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-opendays')">Open Days</button>
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-sentiment')">Student Voice</button>
-                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-living')">Living &amp; Halls</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-living')">Halls &amp; HMO</button>
               </div>
               <span class="hub-open-cta">Open Area →</span>
             </div>
@@ -6008,6 +6173,8 @@
       renderIntl();
       renderSentiment(courses);
       renderInstOverview(courses);
+      renderInstBursaries();
+      renderInstOpenDays();
       renderIntlPG(courses);
       renderResearch(courses);
     }
