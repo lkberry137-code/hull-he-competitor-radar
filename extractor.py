@@ -456,6 +456,56 @@ Return ONLY a valid JSON object with EXACTLY this structure:
 }
 """
 
+INSTITUTION_SENTIMENT_PROMPT = """You are a UK Higher Education student-insight analyst working for the University of Hull Marketing & Recruitment team.
+Analyse the provided real student and applicant Reddit posts/comments (from r/UniUK and university/city subreddits) for the specified UK university as a WHOLE INSTITUTION (not a single course).
+
+STRICT RULES:
+1. Base EVERY score, theme, question, and quote STRICTLY on the provided posts/comments. NEVER fabricate quotes or invent opinions not present in the source text.
+2. Score EACH of the EXACT 6 institutional aspects below:
+   - `accommodation` (Campus & Halls Experience: halls quality, en-suite/catered, private student housing, campus feel & facilities)
+   - `city_and_student_life` (City, Nightlife & Safety: student social life, societies, SU, nightlife, city vibe, safety, transport)
+   - `value_and_cost_of_living` (Cost of Living & Value: rent affordability, bills, food/drinks, bursaries, perceived value for money)
+   - `support_and_admin` (Support, Admin & Clearing: admissions/clearing comms, student wellbeing, mental health, timetabling, university admin)
+   - `employability_and_reputation` (Reputation & Graduate Vibe: overall perception, pride, graduate prospects, employer links, "is it a good uni?")
+   - `teaching_and_course` (Overall Academic Rep: general perception of teaching quality, lecturers, contact hours, academic standards)
+3. For each aspect:
+   - `sentiment_score`: float from -1.0 (strongly negative) to +1.0 (strongly positive), or null if NOT discussed in the provided mentions.
+   - `sentiment_label`: strictly one of "Positive", "Mixed", "Negative", or "Not Discussed".
+   - `mention_count`: integer count of provided posts/comments touching this aspect (0 if not discussed).
+   - `verbatim_quote`: exact short verbatim quote (max 30 words) copied word-for-word from the provided posts/comments, or "" if not discussed.
+   - `quote_source_url`: the exact URL of the post that `verbatim_quote` came from, or "".
+4. Provide 3-4 crisp `top_applicant_questions` capturing the real recurring questions, doubts, or myths prospective students are asking about this university (actionable for Open Days, Unibuddy, and web FAQs).
+5. Also provide `per_mention_sentiments` mapping each provided `external_id` to its concise sentiment (`sentiment_score`, `sentiment_label`, `primary_aspect`).
+
+Return ONLY a valid JSON object with EXACTLY this structure:
+{
+  "overall_sentiment_score": float (-1.0 to 1.0) or null,
+  "overall_label": "Positive | Mixed | Negative | Insufficient Data",
+  "executive_summary": "2-sentence plain-English institutional synthesis for HE Marketing & Recruitment",
+  "top_applicant_questions": ["question 1", "question 2", "question 3"],
+  "aspects": [
+    {
+      "aspect_key": "accommodation",
+      "sentiment_score": float or null,
+      "sentiment_label": "Positive | Mixed | Negative | Not Discussed",
+      "mention_count": integer,
+      "key_themes": "concise 1-sentence theme summary or 'Not discussed in sampled posts'",
+      "praise_points": "short semicolon-separated positives or ''",
+      "friction_points": "short semicolon-separated concerns or ''",
+      "verbatim_quote": "short exact quote from provided posts or ''",
+      "quote_source_url": "exact URL from provided posts or ''"
+    }
+  ],
+  "per_mention_sentiments": {
+    "external_id_here": {
+      "sentiment_score": float,
+      "sentiment_label": "Positive | Mixed | Negative",
+      "primary_aspect": "one of the 6 aspect_key values"
+    }
+  }
+}
+"""
+
 SENTIMENT_GROUNDED_PROMPT = """You are a UK Higher Education student-insight analyst working for the University of Hull.
 Live forum scraping returned few or no direct posts for this university/subject.
 Use Google Search to inspect recent public UK student & applicant discussions (Reddit r/UniUK, The Student Room, Whatuni, StudentCrowd, Discover Uni) for the specified university and undergraduate subject area.
@@ -699,24 +749,32 @@ def extract_sentiment_aspects_gemini(
     chosen_model = (model or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)).strip()
     candidate_models = [chosen_model] + [m for m in FALLBACK_MODELS if m != chosen_model]
 
+    is_whole_inst = subject_area.strip().lower() == "institution"
+    max_mentions_in_prompt = 22 if is_whole_inst else 14
     blocks: list[str] = []
-    for idx, m in enumerate(mentions[:14], start=1):
+    for idx, m in enumerate(mentions[:max_mentions_in_prompt], start=1):
         blocks.append(
             f"[Mention {idx}] external_id={m.get('external_id')} | platform={m.get('source_platform')} | "
             f"scope={m.get('query_scope')} | upvotes={m.get('upvotes', 0)} | date={m.get('published_at', '')}\n"
             f"URL: {m.get('url', '')}\n"
-            f"{str(m.get('full_text') or m.get('excerpt') or '')[:3000]}"
+            f"{str(m.get('full_text') or m.get('excerpt') or '')[:2600]}"
         )
-    corpus = "\n\n---\n\n".join(blocks)[:90000]
+    corpus = "\n\n---\n\n".join(blocks)[:110000]
 
+    scope_line = (
+        "Scope: Whole Institution (Campus, Halls, City Life, Cost of Living, Support/Clearing, Overall Reputation)"
+        if is_whole_inst
+        else f"Subject Area: {subject_area}"
+    )
     user_prompt = (
         f"Institution: {institution_name}\n"
-        f"Subject Area: {subject_area}\n"
+        f"{scope_line}\n"
         f"Sampled Mentions Count: {len(mentions)}\n\n"
         f"--- FORUM MENTIONS START ---\n{corpus}\n--- FORUM MENTIONS END ---"
     )
+    sys_prompt = INSTITUTION_SENTIMENT_PROMPT if is_whole_inst else SENTIMENT_LIVE_PROMPT
     payload = {
-        "system_instruction": {"parts": [{"text": SENTIMENT_LIVE_PROMPT}]},
+        "system_instruction": {"parts": [{"text": sys_prompt}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
         "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
     }

@@ -1566,7 +1566,8 @@
 
       if (ACTIVE_AREA === "inst") {
         const hullAff = (DATA.latest_city_affordability || []).find(r => r.institution_id === "hull");
-        const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT && r.overall_sentiment_score != null);
+        const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === "Institution" && r.overall_sentiment_score != null)
+          || (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.overall_sentiment_score != null);
         kpiEl.innerHTML = `
           <div class="card"><div class="k">Universities Tracked</div><div class="v">${(DATA.institutions || []).length}</div></div>
           <div class="card"><div class="k">Hull City Rent Rank</div><div class="v">${hullAff?.affordability_rank_in_cohort ? '#' + hullAff.affordability_rank_in_cohort : '—'}</div></div>
@@ -4480,13 +4481,21 @@
     }
 
     const SENTIMENT_ASPECT_DEFS = [
-      { key: "teaching_and_course", short: "Teaching & Course", label: "Teaching & Course Quality" },
-      { key: "accommodation", short: "Accommodation", label: "Accommodation & Campus" },
-      { key: "city_and_student_life", short: "City & Life", label: "City & Student Life" },
-      { key: "value_and_cost_of_living", short: "Value & Cost", label: "Value & Cost of Living" },
-      { key: "employability_and_reputation", short: "Employability", label: "Employability & Reputation" },
-      { key: "support_and_admin", short: "Support & Admin", label: "Support & Admin" }
+      { key: "accommodation", short: "Campus & Halls", label: "Campus & Halls Experience" },
+      { key: "city_and_student_life", short: "City & Life", label: "City, Nightlife & Safety" },
+      { key: "value_and_cost_of_living", short: "Cost & Value", label: "Cost of Living & Value" },
+      { key: "support_and_admin", short: "Support & Admin", label: "Support, Admin & Clearing" },
+      { key: "employability_and_reputation", short: "Rep & Vibe", label: "Reputation & Graduate Vibe" },
+      { key: "teaching_and_course", short: "Academic Rep", label: "Overall Academic Reputation" }
     ];
+
+    function sampleConfidenceBadge(n) {
+      const cnt = Number(n || 0);
+      if (cnt >= 15) return `<span class="badge good" title="Strong sample (${cnt} unique Reddit threads in last 24m)">High (${cnt})</span>`;
+      if (cnt >= 8) return `<span class="badge warn" title="Moderate sample (${cnt} unique Reddit threads in last 24m)">Med (${cnt})</span>`;
+      if (cnt > 0) return `<span class="badge" style="color:#fca5a5;border-color:#7f1d1d;" title="Thin sample (${cnt} threads) — treat score as directional">Low (${cnt})</span>`;
+      return `<span class="badge na">0</span>`;
+    }
 
     function toggleSentimentGuide() {
       SENTIMENT_GUIDE_OPEN = !SENTIMENT_GUIDE_OPEN;
@@ -4546,27 +4555,34 @@
       const sentEl = document.getElementById("panel-inst-sentiment");
       const livingEl = document.getElementById("panel-inst-living");
       const statEl = document.getElementById("panel-ug-statutory");
-      // Area 2 Organic Student Voice is Whole-University (deduplicated across subjects)
-      const allAspectsWhole = (() => {
+
+      // Area 2 Organic Student Voice is strictly Whole-Institution (prefer subject_area === 'Institution')
+      const rawAspects = DATA.latest_sentiment_aspects || [];
+      const hasWholeAspects = rawAspects.some(r => r.subject_area === "Institution");
+      const allAspects = (() => {
+        const src = hasWholeAspects ? rawAspects.filter(r => r.subject_area === "Institution") : rawAspects;
         const seen = new Set();
         const out = [];
-        (DATA.latest_sentiment_aspects || []).forEach(r => {
-          const k = `${r.institution_id}::${r.aspect}`;
+        src.forEach(r => {
+          const k = `${r.institution_id}::${r.aspect_key}`;
           if (!seen.has(k)) { seen.add(k); out.push(r); }
         });
         return out;
       })();
-      const allMentionsWhole = (() => {
+
+      const rawMentions = DATA.latest_sentiment_mentions || [];
+      const hasWholeMentions = rawMentions.some(m => m.subject_area === "Institution");
+      const allMentions = (() => {
+        const src = hasWholeMentions ? rawMentions.filter(m => m.subject_area === "Institution") : rawMentions;
         const seen = new Set();
         const out = [];
-        (DATA.latest_sentiment_mentions || []).forEach(m => {
-          const k = m.url || `${m.institution_id}::${m.title}`;
+        src.forEach(m => {
+          const k = `${m.institution_id}::${m.url || m.external_id || m.title}`;
           if (!seen.has(k)) { seen.add(k); out.push(m); }
         });
         return out;
       })();
-      const allAspects = allAspectsWhole;
-      const allMentions = allMentionsWhole;
+
       const allNss = (DATA.latest_nss_metrics || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allOutcomes = (DATA.latest_graduate_outcomes || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allAffordability = DATA.latest_city_affordability || [];
@@ -4588,17 +4604,15 @@
         ? `${fmtMonthYear(validDates[0])} – ${fmtMonthYear(validDates[validDates.length - 1])}`
         : "No dated posts";
       const windowPillHtml = `<span class="badge good" title="Strict rolling 24-month cutoff enforced by sentiment_harvester.py (--sentiment-max-age-months 24)">Window: Last 24 months (${esc(dateRangeLabel)})</span>`;
-      const sourceStatusPillHtml = tsrCount > 0
-        ? `<span class="badge good">Active live sources: Reddit r/UniUK (${redditCount} posts) · The Student Room (${tsrCount} posts)</span>`
-        : `<span class="badge warn" title="The Student Room does not provide a public API and blocks automated requests behind Cloudflare WAF, so it is skipped cleanly without error">Active live source: Reddit r/UniUK (${redditCount} posts) · The Student Room: Skipped (Cloudflare WAF)</span>`;
+      const sourceStatusPillHtml = `<span class="badge good" title="Multi-subreddit harvest across r/UniUK + dedicated university &amp; city subreddits (The Student Room skipped cleanly due to Cloudflare WAF)">Live sources: Reddit r/UniUK + Uni/City Subreddits (${redditCount} unique threads) · TSR: Skipped (Cloudflare WAF)</span>`;
 
       const guideHtml = `
         <div class="guide-card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
-              <strong style="font-size:1.02rem;">How This Tab Works — Applicant Sentiment &amp; NSS Pulse <span class="beta-pill">BETA</span></strong>
+              <strong style="font-size:1.02rem;">Whole-Institution Organic Student Voice <span class="beta-pill">AREA 2</span></strong>
               <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
-                A plain-English guide to reading online student chatter alongside official National Student Survey (NSS) results for <strong>${esc(ACTIVE_SUBJECT)}</strong>.
+                Unfiltered applicant &amp; student sentiment across all <strong>${(DATA.institutions || []).length} tracked universities</strong> — independent of subject, built for brand, open-day &amp; accommodation positioning.
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center;">
                 ${windowPillHtml}
@@ -4612,38 +4626,35 @@
           ${SENTIMENT_GUIDE_OPEN ? `
             <div class="guide-grid">
               <div class="guide-step">
-                <strong>1. What applicants say online (6 practical themes · 24-month window)</strong>
-                We enforce a strict rolling <strong>24-month cutoff</strong> (configurable via <code>--sentiment-max-age-months</code>) so legacy threads cannot skew current perception. Public student and applicant threads are gathered from Reddit (<code>r/UniUK</code> + top comments); The Student Room is checked opportunistically and skipped cleanly when Cloudflare WAF blocks access (TSR has no public API). Each university is scored from <strong>-100 (negative)</strong> to <strong>+100 (positive)</strong> across 6 areas: Teaching, Accommodation, City &amp; Life, Value/Cost, Employability, and Support.
+                <strong>1. Multi-subreddit whole-university sampling (24-month window)</strong>
+                We harvest real student &amp; applicant threads + top comments from <code>r/UniUK</code> alongside each university’s dedicated and city subreddits (strictly filtered to student/campus context), excluding league-table spam lists and enforcing a rolling <strong>24-month cutoff</strong>.
               </div>
               <div class="guide-step">
-                <strong>2. Official NSS fact-check (Office for Students)</strong>
-                Online forums can skew towards vocal opinions. To keep things balanced, we pair forum sentiment with official <strong>National Student Survey (NSS)</strong> positivity scores — either loaded directly from an official OfS/Discover Uni CSV (joined by each university’s verified UKPRN) or fetched via Discover Uni Search Grounding when no CSV is uploaded.
+                <strong>2. Sample Confidence &amp; 6 Institutional Themes</strong>
+                Every university shows its exact thread count and a <strong>Sample Confidence</strong> badge (<strong>High</strong> 15+, <strong>Med</strong> 8–14, <strong>Low</strong> &lt;8) so nobody over-interprets thin samples. Scores run <strong>-100 to +100</strong> across Campus &amp; Halls, City &amp; Life, Cost &amp; Value, Support/Clearing, Reputation, and Academic Rep.
               </div>
               <div class="guide-step">
-                <strong>3. How Marketing &amp; Faculties can use it</strong>
-                Click <em>Inspect Quotes &amp; Themes</em> on any university to read exact verbatim quotes and source links (nothing is hidden behind a black box). Look for <strong>Perception vs. Reality gaps</strong>: where Hull’s official NSS score is strong but online chatter is quiet or cautious, that’s a clear cue for student stories, open-day talking points, and web copy.
+                <strong>3. Actionable for Marketing &amp; Recruitment</strong>
+                Use the <strong>Top Applicant Questions</strong> and <strong>Cross-Shopping Radar</strong> below to brief Open Day ambassadors, shape Unibuddy FAQs, and spot which competitors applicants actively weigh Hull against. Click <em>Inspect Quotes</em> on any row for verbatim evidence + Reddit links.
               </div>
             </div>
             <div style="margin-top:10px;font-size:0.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <span><strong>Refresh data:</strong> <code>.\\run.ps1 --sentiment-pulse</code> (runs both Law &amp; Business Management · 24-month cutoff) or add <code>--nss-csv path\\to\\ofs_nss.csv</code> for official OfS figures.</span>
+              <span><strong>Refresh whole-institution pulse:</strong> <code>.\\run.ps1 --sentiment-pulse</code> (runs all 16 universities once · 24-month cutoff).</span>
             </div>
           ` : ""}
         </div>
       `;
 
       if (!courses.length) {
-        el.innerHTML = guideHtml + `<div class="empty">No courses loaded for ${esc(ACTIVE_SUBJECT)}.</div>`;
-        return;
+        if (statEl) statEl.innerHTML = `<div class="empty">No courses loaded for ${esc(ACTIVE_SUBJECT)}.</div>`;
       }
 
       if (!allAspects.length && !allNss.length && !allOutcomes.length && !allAffordability.length) {
         const emptyHtml = guideHtml + `
           <div class="empty">
-            <strong style="color:var(--text);font-size:0.98rem;">No Layer 3 Applicant Sentiment or NSS data captured for ${esc(ACTIVE_SUBJECT)} yet.</strong>
+            <strong style="color:var(--text);font-size:0.98rem;">No Whole-Institution Organic Student Voice data captured yet.</strong>
             <p style="margin:10px auto 0;max-width:640px;font-size:0.84rem;">
-              Run <code>python run_audit.py --sentiment-pulse</code> (or <code>.\\run.ps1 --sentiment-pulse</code>) to harvest <code>r/UniUK</code> discussions + top comments, run hash-gated 6-aspect Gemini sentiment extraction, and populate Discover Uni / OfS NSS benchmarks for both <strong>Business Management</strong> and <strong>Law</strong>.
-              <br/><br/>
-              Have an official OfS / Discover Uni NSS CSV? Pass <code>--nss-csv path/to/nss.csv</code> to join directly on verified UKPRNs.
+              Run <code>python run_audit.py --sentiment-pulse</code> to harvest <code>r/UniUK</code> + university/city subreddits and score all 16 universities across 6 institutional themes.
             </p>
           </div>
         `;
@@ -4653,7 +4664,7 @@
         return;
       }
 
-      // Deduplicate visible institutions (keeping Hull pinned first)
+      // Subject-filtered institutions (for Area 1 Statutory NSS/Outcomes)
       const visibleInsts = [];
       const seenInstIds = new Set();
       courses.forEach(c => {
@@ -4661,6 +4672,10 @@
         seenInstIds.add(c.institution_id);
         visibleInsts.push(c.inst);
       });
+
+      // Whole-Institution list for Area 2 (all 16 institutions, filtered only by ACTIVE_COHORT)
+      const wholeInsts = (DATA.institutions || [])
+        .filter(i => i.is_hull || ACTIVE_COHORT === "All" || (i.cohorts || []).includes(ACTIVE_COHORT));
 
       // Group aspects by institution_id -> { aspect_key: row }
       const aspectByInst = {};
@@ -4674,14 +4689,23 @@
         mentionCountByInst[m.institution_id] = (mentionCountByInst[m.institution_id] || 0) + 1;
       });
 
-      const hullInst = visibleInsts.find(i => i.is_hull);
+      // Sort Area 2 institutions: Hull pinned first, then by overall sentiment score descending
+      const sortedWholeInsts = [...wholeInsts].sort((a, b) => {
+        if (a.is_hull !== b.is_hull) return a.is_hull ? -1 : 1;
+        const sa = Object.values(aspectByInst[a.institution_id] || {})[0]?.overall_sentiment_score;
+        const sb = Object.values(aspectByInst[b.institution_id] || {})[0]?.overall_sentiment_score;
+        const na = sa != null ? Number(sa) : -999;
+        const nb = sb != null ? Number(sb) : -999;
+        return nb - na || a.name.localeCompare(b.name);
+      });
+
+      const hullInst = wholeInsts.find(i => i.is_hull);
       const hullAspects = hullInst ? (aspectByInst[hullInst.institution_id] || {}) : {};
       const hullFirstRow = Object.values(hullAspects)[0] || null;
       const hullOverall = hullFirstRow && hullFirstRow.overall_sentiment_score != null ? Number(hullFirstRow.overall_sentiment_score) : null;
-      const hullNss = hullInst ? (nssByInst[hullInst.institution_id] || null) : null;
 
-      // Rank institutions by overall sentiment score
-      const rankedSentiment = visibleInsts
+      // Rank all wholeInsts by overall sentiment score
+      const rankedSentiment = wholeInsts
         .map(inst => {
           const rows = Object.values(aspectByInst[inst.institution_id] || {});
           const first = rows[0] || null;
@@ -4691,6 +4715,10 @@
         .filter(x => x.score !== null)
         .sort((a, b) => b.score - a.score);
       const hullSentRank = hullInst ? rankedSentiment.findIndex(x => x.inst.institution_id === hullInst.institution_id) + 1 : 0;
+      const cohortLeader = rankedSentiment[0] || null;
+      const cohortMedian = rankedSentiment.length
+        ? rankedSentiment[Math.floor(rankedSentiment.length / 2)].score
+        : null;
 
       // Hull strongest & weakest aspects
       const hullScoredAspects = SENTIMENT_ASPECT_DEFS
@@ -4700,43 +4728,57 @@
       const hullBest = hullScoredAspects[0] || null;
       const hullWatch = hullScoredAspects.length > 1 ? hullScoredAspects[hullScoredAspects.length - 1] : null;
 
-      // Peer NSS average
-      const peerNssVals = visibleInsts
-        .filter(i => !i.is_hull)
-        .map(i => nssByInst[i.institution_id]?.overall_positivity_pct)
-        .filter(v => typeof v === "number");
-      const peerAvgNss = peerNssVals.length
-        ? (peerNssVals.reduce((a, b) => a + b, 0) / peerNssVals.length).toFixed(1)
-        : null;
-
-      // Perception vs Reality signal
-      let pvrHeadline = "Awaiting paired Sentiment & NSS data";
-      let pvrBody = "Run both sentiment harvesting and NSS loading to compare official student satisfaction against online applicant sentiment.";
-      let pvrCls = "";
-      if (hullNss && hullNss.teaching_pct != null && hullAspects.teaching_and_course && hullAspects.teaching_and_course.sentiment_score != null) {
-        const nssTeach = Number(hullNss.teaching_pct);
-        const forumTeach = Math.round(Number(hullAspects.teaching_and_course.sentiment_score) * 100);
-        if (nssTeach >= 80 && forumTeach < 25) {
-          pvrCls = "warn";
-          pvrHeadline = "Untold Strength: Strong NSS vs. Cautious Forum Tone";
-          pvrBody = `Hull’s official NSS Teaching score is <strong>${nssTeach.toFixed(1)}%</strong>, yet online applicant sentiment on Teaching sits at <strong>${forumTeach > 0 ? '+' : ''}${forumTeach}/100</strong>. Amplifying real student voices on course pages &amp; Unibuddy can close this perception gap.`;
-        } else if (nssTeach >= 80 && forumTeach >= 25) {
-          pvrCls = "lead";
-          pvrHeadline = "Aligned Advocacy: Strong NSS &amp; Positive Buzz";
-          pvrBody = `Hull’s official NSS Teaching score (<strong>${nssTeach.toFixed(1)}%</strong>) is reinforced by positive online applicant sentiment (<strong>+${forumTeach}/100</strong>) — a compelling proof point for recruitment campaigns.`;
-        } else {
-          pvrCls = "risk";
-          pvrHeadline = "Watchpoint: NSS &amp; Online Sentiment Signals";
-          pvrBody = `Official NSS Teaching is <strong>${nssTeach.toFixed(1)}%</strong> alongside online Teaching sentiment of <strong>${forumTeach > 0 ? '+' : ''}${forumTeach}/100</strong>. Review verbatim quotes below to pinpoint specific module or support themes.`;
+      // Cross-Shopping / Co-Mention Radar for Hull ("Who are applicants comparing Hull against?")
+      const crossShopRivals = [
+        ...((DATA.institutions || []).filter(i => !i.is_hull).map(i => ({
+          id: i.institution_id,
+          name: i.name.replace(/^University of /, "").replace(/ University$/, ""),
+          patterns: [
+            i.name.toLowerCase(),
+            ...(i.search_aliases || []).map(a => a.toLowerCase())
+          ].filter(p => p.length >= 3)
+        }))),
+        { id: "huddersfield", name: "Huddersfield", patterns: ["huddersfield"] },
+        { id: "lancaster", name: "Lancaster", patterns: ["lancaster"] },
+        { id: "liverpool", name: "Liverpool", patterns: ["liverpool"] },
+        { id: "newcastle", name: "Newcastle", patterns: ["newcastle"] },
+        { id: "derby", name: "Derby", patterns: ["derby"] },
+        { id: "west-london", name: "West London (UWL)", patterns: ["west london", "uwl"] }
+      ];
+      const hullCrossThreads = [];
+      const seenCrossUrls = new Set();
+      const rivalCounts = {};
+      allMentions.forEach(m => {
+        const txt = `${m.title || ""} ${m.excerpt || ""}`.toLowerCase();
+        const isAboutHull = m.institution_id === "hull" || /\bhull\b/.test(txt);
+        if (!isAboutHull) return;
+        const matchedRivals = [];
+        crossShopRivals.forEach(r => {
+          const hit = r.patterns.some(p => {
+            if (p === "york" && /\byork\s+st\.?\s*john\b/.test(txt) && !/\buniversity of york\b/.test(txt)) return false;
+            if (p === "leeds" && /\bleeds\s+beckett\b/.test(txt) && !/\buniversity of leeds\b/.test(txt)) return false;
+            if (p === "sheffield" && /\bsheffield\s+hallam\b/.test(txt) && !/\buniversity of sheffield\b/.test(txt)) return false;
+            return new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(txt);
+          });
+          if (hit) matchedRivals.push(r.name);
+        });
+        if (matchedRivals.length) {
+          const uKey = m.url || m.title;
+          if (!seenCrossUrls.has(uKey)) {
+            seenCrossUrls.add(uKey);
+            hullCrossThreads.push({ mention: m, rivals: matchedRivals });
+            matchedRivals.forEach(rn => { rivalCounts[rn] = (rivalCounts[rn] || 0) + 1; });
+          }
         }
-      }
+      });
+      const topRivals = Object.entries(rivalCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
-      // 1. Build 6-Aspect Sentiment Table Rows
+      // 1. Build 6-Aspect Sentiment Table Rows (All 16 institutions)
       const aspectHeaders = SENTIMENT_ASPECT_DEFS.map(d =>
         `<th style="text-align:center;min-width:96px;" title="${esc(d.label)}">${esc(d.short)}</th>`
       ).join("");
 
-      const sentimentRows = visibleInsts.map(inst => {
+      const sentimentRows = sortedWholeInsts.map(inst => {
         const isHull = inst.is_hull;
         const aMap = aspectByInst[inst.institution_id] || {};
         const first = Object.values(aMap)[0] || null;
@@ -4771,7 +4813,7 @@
                 </div>
               ` : ""}
             </td>
-            <td style="text-align:center;font-weight:700;">${mCount > 0 ? mCount : (first ? '<span style="color:var(--muted);font-weight:500;">Grounded</span>' : '0')}</td>
+            <td style="text-align:center;">${sampleConfidenceBadge(mCount)}</td>
             ${aspectCells}
           </tr>
         `;
@@ -4855,25 +4897,30 @@
         `;
       }).join("");
 
-      // 3. Filterable Live Mentions Feed
-      const visibleInstIds = new Set(visibleInsts.map(i => i.institution_id));
-      const instNameMap = Object.fromEntries(visibleInsts.map(i => [i.institution_id, i.name]));
+      // 3. Filterable Live Mentions Feed (All 16 institutions)
+      const wholeInstIds = new Set(sortedWholeInsts.map(i => i.institution_id));
+      const instNameMap = Object.fromEntries(sortedWholeInsts.map(i => [i.institution_id, i.name]));
       const filteredMentions = allMentions.filter(m => {
-        if (!visibleInstIds.has(m.institution_id)) return false;
+        if (!wholeInstIds.has(m.institution_id)) return false;
         if (SENTIMENT_INST_FILTER !== "ALL" && m.institution_id !== SENTIMENT_INST_FILTER) return false;
         if (SENTIMENT_ASPECT_FILTER !== "ALL" && m.primary_aspect !== SENTIMENT_ASPECT_FILTER) return false;
         return true;
       });
 
-      const instFilterOpts = `<option value="ALL">All visible universities (${visibleInsts.length})</option>` +
-        visibleInsts.map(i => `<option value="${esc(i.institution_id)}" ${SENTIMENT_INST_FILTER === i.institution_id ? 'selected' : ''}>${esc(i.name)}</option>`).join("");
+      const instFilterOpts = `<option value="ALL">All tracked universities (${sortedWholeInsts.length})</option>` +
+        sortedWholeInsts.map(i => `<option value="${esc(i.institution_id)}" ${SENTIMENT_INST_FILTER === i.institution_id ? 'selected' : ''}>${esc(i.name)} (${mentionCountByInst[i.institution_id] || 0})</option>`).join("");
       const aspectFilterOpts = `<option value="ALL">All 6 aspects</option>` +
         SENTIMENT_ASPECT_DEFS.map(d => `<option value="${esc(d.key)}" ${SENTIMENT_ASPECT_FILTER === d.key ? 'selected' : ''}>${esc(d.label)}</option>`).join("");
 
-      const mentionCardsHtml = filteredMentions.slice(0, 18).map(m => {
+      const mentionCardsHtml = filteredMentions.slice(0, 24).map(m => {
         const isHull = m.institution_id === "hull";
-        const platLabel = m.source_platform === "reddit" ? "r/UniUK" : (m.source_platform === "tsr" ? "The Student Room" : m.source_platform);
-        const scopeLabel = m.query_scope === "subject_specific" ? `${ACTIVE_SUBJECT}` : "General Uni";
+        const rawScope = String(m.query_scope || "");
+        const subMatch = rawScope.match(/r\/[A-Za-z0-9_]+/);
+        const platLabel = subMatch ? subMatch[0] : (m.source_platform === "reddit" ? "r/UniUK" : m.source_platform);
+        const scopeLabel = rawScope.includes("comparison") ? "Comparison"
+          : rawScope.includes("uni_subreddit") ? "Uni Subreddit"
+          : rawScope.includes("city_subreddit") ? "City Subreddit"
+          : "Whole Uni";
         const dateStr = (m.published_at || "").slice(0, 10);
         return `
           <div class="mention-card ${isHull ? 'is-hull' : ''}">
@@ -4882,7 +4929,7 @@
                 <strong style="${isHull ? 'color:var(--hull);' : ''}">${esc(instNameMap[m.institution_id] || m.institution_id)}</strong>
                 <div style="margin-top:2px;">
                   <span class="badge">${esc(platLabel)}</span>
-                  <span class="badge">${esc(scopeLabel)}</span>
+                  <span class="badge ${scopeLabel === 'Comparison' ? 'hull' : ''}">${esc(scopeLabel)}</span>
                   ${m.primary_aspect ? `<span class="badge">${esc(m.primary_aspect.replace(/_/g, ' '))}</span>` : ""}
                 </div>
               </div>
@@ -5326,16 +5373,70 @@
       }
 
       if (sentEl) {
+        const hullQuestionsList = String(hullFirstRow?.top_applicant_questions || "")
+          .split(/\s*;\s*/).map(s => s.trim()).filter(Boolean);
+        const questionsCardHtml = `
+          <div class="h2h-card" style="margin-bottom:14px;">
+            <div class="h2h-header" style="margin-bottom:10px;">
+              <div>
+                <strong style="font-size:0.98rem;">💬 What Applicants Are Asking About Hull Right Now</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">Real recurring questions &amp; myths extracted from recent Reddit threads — ready for Open Day briefings, Unibuddy &amp; FAQ copy</div>
+              </div>
+            </div>
+            ${hullFirstRow?.executive_summary ? `<div style="font-size:0.84rem;color:#e2e8f0;margin-bottom:10px;padding:10px 12px;background:rgba(56,189,248,0.08);border-left:3px solid var(--hull);border-radius:6px;"><strong>Hull Synthesis:</strong> ${esc(hullFirstRow.executive_summary)}</div>` : ""}
+            ${hullQuestionsList.length ? `
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+                ${hullQuestionsList.map((q, idx) => `
+                  <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:0.82rem;color:#f1f5f9;">
+                    <span style="color:var(--hull);font-weight:700;margin-right:6px;">Q${idx + 1}.</span>${esc(q)}
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<div style="color:var(--muted);font-size:0.82rem;">Run <code>--sentiment-pulse</code> to extract Hull’s top applicant questions.</div>`}
+          </div>
+        `;
+
+        const crossShopHtml = `
+          <div class="h2h-card" style="margin-bottom:14px;">
+            <div class="h2h-header" style="margin-bottom:10px;">
+              <div>
+                <strong style="font-size:0.98rem;">🔀 Cross-Shopping &amp; Comparison Radar — Who Are Applicants Comparing Hull Against?</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">Threads where prospective students actively weigh University of Hull alongside another UK university (${hullCrossThreads.length} thread${hullCrossThreads.length === 1 ? '' : 's'} detected)</div>
+              </div>
+            </div>
+            ${topRivals.length ? `
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                ${topRivals.map(([name, cnt]) => `<span class="badge hull" style="font-size:0.78rem;padding:4px 10px;">Hull vs ${esc(name)} · <strong>${cnt}</strong></span>`).join("")}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;">
+                ${hullCrossThreads.slice(0, 6).map(({ mention: m, rivals }) => `
+                  <div class="mention-card is-hull" style="padding:10px 12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+                      <div>${rivals.map(rn => `<span class="badge hull">vs ${esc(rn)}</span>`).join(" ")}</div>
+                      <div>${sentimentScorePill(m.sentiment_score, m.sentiment_label)}</div>
+                    </div>
+                    <div style="font-weight:600;font-size:0.84rem;margin-bottom:4px;">
+                      ${m.url ? `<a href="${esc(m.url)}" target="_blank">${esc(m.title || 'View thread')} ↗</a>` : esc(m.title || '')}
+                    </div>
+                    <div style="font-size:0.77rem;color:#cbd5e1;">${esc((m.excerpt || '').slice(0, 180))}${(m.excerpt || '').length > 180 ? '…' : ''}</div>
+                    <div style="margin-top:5px;font-size:0.71rem;color:var(--muted);">▲ ${m.upvotes ?? 0} · 💬 ${m.comment_count ?? 0} · ${(m.published_at || '').slice(0, 10)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<div style="color:var(--muted);font-size:0.82rem;">No direct “Hull vs Peer” comparison threads detected in the current 24-month sample yet.</div>`}
+          </div>
+        `;
+
         sentEl.innerHTML = `
           ${guideHtml}
 
           <div class="exec-grid">
             <div class="insight-card ${hullSentRank === 1 ? 'lead' : ''}">
-              <div class="tag">Hull Applicant Sentiment (Whole University)</div>
+              <div class="tag">Hull Whole-Institution Pulse</div>
               <h3>${hullOverall !== null ? `${hullOverall > 0 ? '+' : ''}${Math.round(hullOverall * 100)}/100 (${esc(hullFirstRow.overall_label)})` : "Not yet captured"}</h3>
               <p>
-                ${hullSentRank ? `Ranked <strong>#${hullSentRank} of ${rankedSentiment.length}</strong> scored peers in this view. ` : ""}
-                ${hullFirstRow ? `${sourceProvenanceBadge(hullFirstRow.data_source)} · ${mentionCountByInst["hull"] || 0} live thread(s) sampled.` : "Run <code>--sentiment-pulse</code> to populate."}
+                ${hullSentRank ? `Ranked <strong>#${hullSentRank} of ${rankedSentiment.length}</strong> universities. ` : ""}
+                Sample: ${sampleConfidenceBadge(mentionCountByInst["hull"] || 0)}
               </p>
             </div>
             <div class="insight-card lead">
@@ -5347,26 +5448,32 @@
               </p>
             </div>
             <div class="insight-card">
-              <div class="tag">Official NSS Positivity Benchmark</div>
-              <h3>${hullNss && hullNss.overall_positivity_pct != null ? `Hull: ${Number(hullNss.overall_positivity_pct).toFixed(1)}%` : "NSS Pending"}</h3>
+              <div class="tag">Cohort Benchmark (All ${wholeInsts.length} Unis)</div>
+              <h3>${cohortLeader ? `Leader: ${esc(cohortLeader.inst.name.replace(/^University of /, ""))} (${Math.round(cohortLeader.score * 100) > 0 ? '+' : ''}${Math.round(cohortLeader.score * 100)})` : "Pending"}</h3>
               <p>
-                ${hullNss
-                  ? `Teaching: <strong>${hullNss.teaching_pct != null ? Number(hullNss.teaching_pct).toFixed(1) + '%' : '—'}</strong> · Peer avg overall: <strong>${peerAvgNss ? peerAvgNss + '%' : '—'}</strong>.<br/>Source: ${hullNss.source_type === 'ofs_csv' ? '<strong>Official OfS CSV</strong>' : 'Discover Uni (Grounded)'} (${esc(hullNss.survey_year || '')}).`
-                  : "Upload an OfS NSS CSV via <code>--nss-csv</code> or run <code>--sentiment-pulse</code> for Discover Uni lookup."}
+                Cohort median pulse: <strong>${cohortMedian != null ? `${Math.round(cohortMedian * 100) > 0 ? '+' : ''}${Math.round(cohortMedian * 100)}/100` : '—'}</strong>.<br/>
+                Total verified threads sampled: <strong>${allMentions.length}</strong> across ${rankedSentiment.length} universities.
               </p>
             </div>
-            <div class="insight-card ${pvrCls}">
-              <div class="tag">Perception vs. Reality Signal</div>
-              <h3>${pvrHeadline}</h3>
-              <p>${pvrBody}</p>
+            <div class="insight-card ${hullCrossThreads.length ? 'lead' : ''}">
+              <div class="tag">Cross-Shopping Signal</div>
+              <h3>${topRivals.length ? `Top Co-Mention: ${esc(topRivals[0][0])}` : "Monitoring Comparisons"}</h3>
+              <p>
+                ${hullCrossThreads.length
+                  ? `<strong>${hullCrossThreads.length}</strong> active thread${hullCrossThreads.length === 1 ? '' : 's'} comparing Hull with ${topRivals.slice(0, 3).map(([n]) => esc(n)).join(", ")}.`
+                  : "No direct competitor comparison threads found in this window."}
+              </p>
             </div>
           </div>
+
+          ${questionsCardHtml}
+          ${crossShopHtml}
 
           <div class="h2h-card">
             <div class="h2h-header">
               <div>
-                <strong style="font-size:1rem;">6-Aspect Organic Student Sentiment Matrix — Whole University</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Scores scaled -100 to +100 · Hover any cell for themes, or click <em>Inspect Quotes</em> to read verbatim student evidence &amp; source links</div>
+                <strong style="font-size:1rem;">6-Aspect Organic Student Sentiment Matrix — All ${sortedWholeInsts.length} Universities</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">Scores scaled -100 to +100 · Hull pinned first, peers ranked by overall pulse · Click <em>Inspect Quotes</em> for verbatim student evidence &amp; Reddit links</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -5375,7 +5482,7 @@
                   <tr>
                     <th>Institution &amp; Provenance</th>
                     <th>Overall Pulse</th>
-                    <th style="text-align:center;">Posts</th>
+                    <th style="text-align:center;">Sample Confidence</th>
                     ${aspectHeaders}
                   </tr>
                 </thead>
@@ -5387,8 +5494,8 @@
           <div class="h2h-card">
             <div class="h2h-header">
               <div>
-                <strong style="font-size:1rem;">Sampled Forum Discussions &amp; Mentions (${filteredMentions.length})</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Verified public forum threads captured for ${esc(ACTIVE_SUBJECT)} within the rolling 24-month window</div>
+                <strong style="font-size:1rem;">Sampled Reddit Discussions &amp; Top Comments (${filteredMentions.length})</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">Verified whole-institution threads from r/UniUK &amp; university/city subreddits (rolling 24-month window)</div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center;">
                   ${windowPillHtml}
                   ${sourceStatusPillHtml}
@@ -5401,7 +5508,7 @@
             </div>
             ${mentionCardsHtml
               ? `<div class="mention-list">${mentionCardsHtml}</div>`
-              : `<div style="color:var(--muted);font-size:0.84rem;padding:12px 0;">No live forum mentions match this filter (universities with &lt;2 live posts use Search Grounding — expand <em>Inspect Quotes</em> in the matrix above).</div>`}
+              : `<div style="color:var(--muted);font-size:0.84rem;padding:12px 0;">No live Reddit threads match this filter.</div>`}
           </div>
         `;
       }
@@ -5439,7 +5546,10 @@
       const profByInst = Object.fromEntries((DATA.latest_institution_profiles || []).map(p => [p.institution_id, p]));
       const hullAccom = accomByInst["hull"] || null;
       const hullProf = profByInst["hull"] || null;
-      const allAspects = (DATA.latest_sentiment_aspects || []);
+      const rawInstAspects = (DATA.latest_sentiment_aspects || []);
+      const allAspects = rawInstAspects.some(a => a.subject_area === "Institution")
+        ? rawInstAspects.filter(a => a.subject_area === "Institution")
+        : rawInstAspects;
       const overallSentByInst = {};
       allAspects.forEach(a => {
         if (!overallSentByInst[a.institution_id] && a.overall_sentiment_score != null) {
@@ -6038,7 +6148,8 @@
       const hullMob = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.mobile || {}) : {};
       const hullNss = (DATA.latest_nss_metrics || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT);
       const hullAff = (DATA.latest_city_affordability || []).find(r => r.institution_id === "hull");
-      const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT && r.overall_sentiment_score != null);
+      const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === "Institution" && r.overall_sentiment_score != null)
+        || (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.overall_sentiment_score != null);
       const intlMarkets = [...new Set((DATA.latest_intl_reqs || []).map(r => r.country).filter(Boolean))].length || 6;
       const fxTables = (DATA.fabric_export?.tables || []).length;
       const usage = DATA.api_usage || {};

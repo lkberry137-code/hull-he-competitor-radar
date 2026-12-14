@@ -314,14 +314,118 @@ def ingest_nss_csv(
 
 def run_sentiment_pulse_audit(config: dict[str, Any], args: argparse.Namespace) -> None:
     """
-    Layer 3 (Beta): HE Applicant Sentiment & NSS Pulse across Law & Business Management
-    (or filtered via --subject / --only).
+    Whole-Institution Organic Student Voice (Area 2) across all configured institutions
+    by default, or subject-specific when --subject is explicitly passed.
     """
     inst_map = {i["institution_id"]: i for i in config.get("institutions", [])}
     only_set = {x.strip().lower() for x in args.only.split(",") if x.strip()}
     subject_filter = (args.subject or "").strip().lower()
 
-    # Discover all configured subjects in stable order (e.g. Business Management, Law)
+    # 1. Optional official OfS/Discover Uni NSS CSV ingest first
+    if args.nss_csv:
+        all_subjects_for_nss = []
+        for c in config.get("courses", []):
+            s = c.get("subject_area", "").strip()
+            if s and s not in all_subjects_for_nss:
+                all_subjects_for_nss.append(s)
+        try:
+            ingest_nss_csv(args.nss_csv, config, subjects=all_subjects_for_nss)
+        except Exception as exc:
+            print(f"  [NSS CSV ERROR] {exc}")
+
+    # Whole-Institution mode by default (no --subject specified)
+    if not subject_filter or subject_filter == "institution":
+        target_insts = [
+            i for i in config.get("institutions", [])
+            if not only_set or i["institution_id"].lower() in only_set
+        ]
+        max_age_months = getattr(
+            args, "sentiment_max_age_months", sentiment_harvester.DEFAULT_MAX_AGE_MONTHS
+        )
+        print(f"\n=== Area 2: Whole-Institution Organic Student Voice ({len(target_insts)} institutions · last {max_age_months}m) ===")
+        subj = "Institution"
+        for inst in target_insts:
+            inst_id = inst["institution_id"]
+            usage_key = f"{inst_id}-institution-pulse"
+            print(f"\n>>> [{inst['name']} · Whole Institution]")
+            harvested = sentiment_harvester.harvest_institution_sentiment(
+                inst, subj, force_refresh=args.force_refresh, max_age_months=max_age_months
+            )
+            mentions = harvested["mentions"]
+            corpus_hash = harvested["content_hash"]
+            cache_tag = " [24h cache]" if harvested["reddit_from_cache"] else ""
+            print(
+                f"    [Harvest] Reddit={harvested['reddit_status']} "
+                f"({len(mentions)} unique threads){cache_tag} | {harvested.get('reddit_note', '')}"
+            )
+
+            if args.skip_llm:
+                storage.save_sentiment_mentions(inst_id, subj, mentions, content_hash=corpus_hash)
+                print("    [Sentiment LLM] Skipped (--skip-llm).")
+                continue
+
+            if not mentions:
+                print("    [Sentiment LLM] No live Reddit threads found — skipping Gemini call.")
+                continue
+
+            cached_aspects = (
+                None
+                if args.force_llm
+                else storage.get_cached_sentiment_by_hash(inst_id, subj, corpus_hash)
+            )
+            if cached_aspects:
+                print(f"    [Sentiment cache hit] Corpus hash unchanged ({corpus_hash[:10]}) — skipping Gemini call.")
+                storage.log_api_usage(
+                    provider="gemini",
+                    model_or_endpoint=f"{cached_aspects[0].get('llm_model') or 'cache'} (sentiment-inst)",
+                    course_key=usage_key,
+                    status="cache_hit",
+                )
+                storage.save_sentiment_mentions(inst_id, subj, mentions, content_hash=corpus_hash)
+                continue
+
+            try:
+                print(f"    [Gemini] Extracting 6-aspect whole-institution pulse from {len(mentions)} thread(s)...")
+                res = extractor.extract_sentiment_aspects_gemini(
+                    institution_name=inst["name"],
+                    subject_area=subj,
+                    mentions=mentions,
+                    data_source=harvested["data_source"],
+                )
+            except Exception as exc:
+                print(f"    [Sentiment LLM ERROR] {exc}")
+                res = extractor.empty_sentiment_extraction(f"LLM error: {str(exc)[:100]}")
+
+            usage = res.get("_usage") or {}
+            if usage:
+                storage.log_api_usage(
+                    provider="gemini",
+                    model_or_endpoint=f"{usage.get('model', '')} (sentiment-inst)",
+                    course_key=usage_key,
+                    status="ok",
+                    input_tokens=usage.get("input_tokens", 0),
+                    output_tokens=usage.get("output_tokens", 0),
+                    total_tokens=usage.get("total_tokens", 0),
+                    estimated_cost_usd=usage.get("estimated_cost_usd", 0.0),
+                    latency_ms=usage.get("latency_ms", 0),
+                )
+
+            storage.save_sentiment_mentions(
+                inst_id,
+                subj,
+                mentions,
+                per_mention_sentiments=res.get("per_mention_sentiments"),
+                content_hash=corpus_hash,
+            )
+            if res.get("llm_model"):
+                storage.save_sentiment_aspects(inst_id, subj, res, content_hash=corpus_hash)
+                print(
+                    f"      ↳ Overall: {res.get('overall_label')} ({res.get('overall_sentiment_score')}) | "
+                    f"Questions: {len(res.get('top_applicant_questions') or [])}"
+                )
+        return
+
+    # Legacy per-subject mode when --subject is explicitly passed
     all_subjects: list[str] = []
     for c in config.get("courses", []):
         s = c.get("subject_area", "").strip()
@@ -329,18 +433,11 @@ def run_sentiment_pulse_audit(config: dict[str, Any], args: argparse.Namespace) 
             all_subjects.append(s)
 
     target_subjects = [
-        s for s in all_subjects if not subject_filter or s.lower() == subject_filter
+        s for s in all_subjects if s.lower() == subject_filter
     ]
     if not target_subjects:
         print(f"  [ERROR] No configured courses match --subject '{args.subject}'. Available: {', '.join(all_subjects)}")
         return
-
-    # 1. Optional official OfS/Discover Uni NSS CSV ingest first
-    if args.nss_csv:
-        try:
-            ingest_nss_csv(args.nss_csv, config, subjects=target_subjects)
-        except Exception as exc:
-            print(f"  [NSS CSV ERROR] {exc}")
 
     print(f"\n=== Layer 3 (Beta): Applicant Sentiment & NSS Pulse ({', '.join(target_subjects)}) ===")
 

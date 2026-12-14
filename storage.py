@@ -2419,8 +2419,9 @@ def export_dashboard_json(
             for r in conn.execute(
                 """
                 SELECT * FROM fact_sentiment_mentions
-                ORDER BY upvotes DESC, harvested_at DESC
-                LIMIT 400
+                ORDER BY CASE WHEN subject_area = 'Institution' THEN 0 ELSE 1 END,
+                         upvotes DESC, harvested_at DESC
+                LIMIT 500
                 """
             ).fetchall()
         ]

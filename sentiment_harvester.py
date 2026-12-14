@@ -100,6 +100,39 @@ TSR_WAF_PATTERNS = [
 
 DEFAULT_MAX_AGE_MONTHS = 24
 
+# Whole-Institution subreddit mapping: (dedicated uni subreddits, city subreddits)
+# City subreddits are strictly filtered by BOTH institution alias AND student/uni context keywords.
+INSTITUTION_SUBREDDITS: dict[str, dict[str, list[str]]] = {
+    "hull": {"uni": ["UniversityOfHull"], "city": ["Hull"]},
+    "york": {"uni": ["UniversityOfYork"], "city": ["york"]},
+    "york-st-john": {"uni": [], "city": ["york"]},
+    "leeds": {"uni": ["UniversityOfLeeds"], "city": ["Leeds"]},
+    "leeds-beckett": {"uni": [], "city": ["Leeds"]},
+    "sheffield": {"uni": ["UniversityOfSheffield"], "city": ["sheffield"]},
+    "sheffield-hallam": {"uni": [], "city": ["sheffield"]},
+    "lincoln": {"uni": ["UniversityOfLincoln"], "city": ["lincoln"]},
+    "bradford": {"uni": [], "city": ["bradford"]},
+    "teesside": {"uni": [], "city": ["Teesside"]},
+    "northumbria": {"uni": [], "city": ["NewcastleUponTyne"]},
+    "ntu": {"uni": [], "city": ["nottingham"]},
+    "salford": {"uni": [], "city": ["manchester"]},
+    "coventry": {"uni": [], "city": ["coventry"]},
+    "dmu": {"uni": [], "city": ["leicester"]},
+    "portsmouth": {"uni": [], "city": ["Portsmouth"]},
+}
+
+STUDENT_CONTEXT_RE = re.compile(
+    r"\b(uni|university|student|students|halls|accommodation|campus|freshers|clearing|"
+    r"undergrad|undergraduate|postgrad|degree|lecturer|lecturers|tuition|ucas|offer|firm|"
+    r"insurance|graduate|societies|students['’]?\s*union)\b",
+    re.IGNORECASE,
+)
+
+COMPARISON_RE = re.compile(
+    r"\b(vs\.?|versus|compare|comparing|choose between|choosing between|firm|insurance|or\s+uni)\b",
+    re.IGNORECASE,
+)
+
 
 def _utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -459,7 +492,7 @@ def _fetch_pullpush_comments(
     try:
         resp = requests.get(
             "https://api.pullpush.io/reddit/search/comment/",
-            params={"link_id": post_id, "size": 20, "sort": "desc", "sort_type": "score"},
+            params={"link_id": post_id, "size": 15, "sort": "desc", "sort_type": "created_utc"},
             headers={"User-Agent": REDDIT_USER_AGENT},
             timeout=timeout,
         )
@@ -749,6 +782,459 @@ def harvest_tsr_mentions(
     return res
 
 
+# Short, high-signal title search terms for r/UniUK (avoiding false positives like "York" matching "York St John")
+INSTITUTION_TITLE_TERMS: dict[str, list[str]] = {
+    "hull": ["Hull"],
+    "york": ["University of York", "York"],
+    "york-st-john": ["York St John", "YSJ"],
+    "leeds": ["University of Leeds", "Leeds"],
+    "leeds-beckett": ["Leeds Beckett", "Beckett"],
+    "sheffield": ["University of Sheffield", "Sheffield"],
+    "sheffield-hallam": ["Sheffield Hallam", "Hallam", "SHU"],
+    "lincoln": ["Lincoln"],
+    "bradford": ["Bradford"],
+    "teesside": ["Teesside"],
+    "northumbria": ["Northumbria"],
+    "ntu": ["Nottingham Trent", "NTU"],
+    "salford": ["Salford"],
+    "coventry": ["Coventry"],
+    "dmu": ["De Montfort", "DMU"],
+    "portsmouth": ["Portsmouth"],
+}
+
+# Exclusions so "York" doesn't capture "York St John", "Leeds" doesn't capture "Leeds Beckett", "Sheffield" doesn't capture "Sheffield Hallam"
+INSTITUTION_EXCLUDE_PATTERNS: dict[str, list[str]] = {
+    "york": [r"\byork\s+st\.?\s*john\b", r"\bnew\s+york\b"],
+    "leeds": [r"\bleeds\s+beckett\b", r"\bleeds\s+trinity\b", r"\bleeds\s+arts\b"],
+    "sheffield": [r"\bsheffield\s+hallam\b"],
+    "hull": [r"\bhull\s+city\s+afc\b"],
+}
+
+SPAM_LIST_RE = re.compile(
+    r"(qs\s+world\s+university\s+rankings|times\s+higher\s+education\s+world|league\s+table\s+202\d)",
+    re.IGNORECASE,
+)
+
+
+def _matches_institution_strict(inst_id: str, aliases: list[str], text: str) -> bool:
+    """Match institution aliases while excluding sibling-city universities (e.g. York vs York St John)."""
+    low = text.lower()
+    # Strip excluded phrases before checking alias match so "University of York vs York St John" still matches York,
+    # while a post ONLY about "York St John" does NOT falsely match York.
+    cleaned = low
+    for pat in INSTITUTION_EXCLUDE_PATTERNS.get(inst_id, []):
+        cleaned = re.sub(pat, " ", cleaned)
+    short_terms = INSTITUTION_TITLE_TERMS.get(inst_id, [])
+    check_aliases = list(dict.fromkeys(list(aliases) + short_terms))
+    return _alias_matches_text(check_aliases, cleaned)
+
+
+def _harvest_reddit_pullpush_whole(
+    institution: dict[str, Any],
+    max_posts: int = 18,
+    top_comments_per_post: int = 4,
+    force_refresh: bool = False,
+    timeout: int = 10,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
+) -> dict[str, Any]:
+    """
+    Whole-institution Pullpush Reddit harvester covering:
+      1. r/UniUK title-targeted searches (high relevance: threads actually ABOUT the university)
+      2. r/UniUK full-name body search (filtering out league-table mega-lists)
+      3. Dedicated university subreddits (sort_type=created_utc for fast Pullpush lookup)
+      4. City subreddits filtered to student/university context
+    """
+    inst_id = institution["institution_id"]
+    aliases = institution.get("search_aliases") or [institution["name"]]
+    title_terms = INSTITUTION_TITLE_TERMS.get(inst_id) or [aliases[0]]
+    sub_cfg = INSTITUTION_SUBREDDITS.get(inst_id, {})
+    uni_subs = sub_cfg.get("uni") or []
+    city_subs = sub_cfg.get("city") or []
+
+    after_epoch = (
+        int(_cutoff_datetime(max_age_months).timestamp())
+        if (max_age_months and max_age_months > 0)
+        else None
+    )
+
+    # Fast Pullpush queries (sort_type=created_utc is indexed & responds in <1s; score often times out)
+    plan: list[tuple[str, str, dict[str, Any], bool, bool]] = []
+    for term in title_terms[:2]:
+        plan.append(("UniUK", "uniuk_title", {"title": term, "size": 40, "sort": "desc", "sort_type": "created_utc"}, True, False))
+    plan.append(("UniUK", "uniuk_body", {"q": aliases[0], "size": 30, "sort": "desc", "sort_type": "created_utc"}, True, False))
+    for usub in uni_subs:
+        plan.append((usub, "uni_subreddit", {"size": 15, "sort": "desc", "sort_type": "created_utc"}, False, False))
+    for csub in city_subs:
+        plan.append((csub, "city_subreddit", {"q": "university", "size": 15, "sort": "desc", "sort_type": "created_utc"}, True, True))
+
+    candidates: dict[str, dict[str, Any]] = {}
+    subreddits_hit: set[str] = set()
+    skipped_stale = 0
+
+    for sub, scope, extra, req_alias, req_stu in plan:
+        params: dict[str, Any] = {"subreddit": sub, **extra}
+        if after_epoch is not None:
+            params["after"] = after_epoch
+        try:
+            resp = requests.get(
+                "https://api.pullpush.io/reddit/search/submission/",
+                params=params,
+                headers={"User-Agent": REDDIT_USER_AGENT},
+                timeout=timeout,
+            )
+            if resp.status_code != 200:
+                continue
+            rows = resp.json().get("data") or []
+        except Exception:
+            continue
+
+        for post in rows:
+            pid = str(post.get("id") or "").strip()
+            if not pid or pid in candidates:
+                continue
+            title = re.sub(r"\s+", " ", str(post.get("title") or "")).strip()
+            selftext = re.sub(r"\s+", " ", str(post.get("selftext") or "")).strip()
+            if selftext.lower() in ("[deleted]", "[removed]"):
+                selftext = ""
+            combined = f"{title} {selftext}"
+            if len(combined) < 20:
+                continue
+            if SPAM_LIST_RE.search(title):
+                continue
+            if req_alias and not _matches_institution_strict(inst_id, aliases, combined):
+                continue
+            if req_stu and not STUDENT_CONTEXT_RE.search(combined):
+                continue
+
+            created_utc = post.get("created_utc")
+            published_at = ""
+            if created_utc:
+                try:
+                    published_at = datetime.fromtimestamp(float(created_utc), tz=timezone.utc).strftime(
+                        "%Y-%m-%dT%H:%M:%SZ"
+                    )
+                except Exception:
+                    published_at = ""
+            if not is_within_cutoff(published_at, max_age_months=max_age_months):
+                skipped_stale += 1
+                continue
+
+            upvotes = int(post.get("score") or 0)
+            num_comments = int(post.get("num_comments") or 0)
+            title_boost = 25 if _matches_institution_strict(inst_id, aliases, title) else 0
+            comp_boost = 15 if COMPARISON_RE.search(title) else 0
+            uni_sub_boost = 10 if scope == "uni_subreddit" else 0
+            rank_score = upvotes + (num_comments * 2) + title_boost + comp_boost + uni_sub_boost
+
+            permalink = str(post.get("permalink") or f"/r/{sub}/comments/{pid}/")
+            post_url = f"https://www.reddit.com{permalink}"
+            actual_scope = "comparison" if COMPARISON_RE.search(title) else scope
+
+            candidates[pid] = {
+                "pid": pid,
+                "sub": sub,
+                "scope": actual_scope,
+                "title": title,
+                "selftext": selftext,
+                "url": post_url,
+                "published_at": published_at,
+                "upvotes": upvotes,
+                "comment_count": num_comments,
+                "rank_score": rank_score,
+            }
+            subreddits_hit.add(f"r/{sub}")
+
+        time.sleep(0.25)
+
+    # Ensure balanced mix: cap uni_subreddit at 6 so r/UniUK stays primary
+    ranked_all = sorted(candidates.values(), key=lambda x: (x["rank_score"], x["published_at"]), reverse=True)
+    selected: list[dict[str, Any]] = []
+    uni_sub_taken = 0
+    for item in ranked_all:
+        if len(selected) >= max_posts:
+            break
+        if item["scope"] == "uni_subreddit":
+            if uni_sub_taken >= 6:
+                continue
+            uni_sub_taken += 1
+        selected.append(item)
+
+    mentions: list[dict[str, Any]] = []
+    for idx, item in enumerate(selected):
+        # Fetch top comments for the top 8 most-engaged threads (fast & rich; rest use full title+post body)
+        top_comments = (
+            _fetch_pullpush_comments(
+                item["pid"], limit=top_comments_per_post, force_refresh=force_refresh, timeout=6
+            )
+            if idx < 8
+            else []
+        )
+        comments_blob = " | ".join(
+            f"[Comment +{c['score']}]: {c['body']}" for c in top_comments
+        )
+        full_text = f"Subreddit: r/{item['sub']}\nTitle: {item['title']}\nPost: {item['selftext'][:1200]}"
+        if comments_blob:
+            full_text += f"\nTop Comments: {comments_blob[:2200]}"
+        excerpt_src = item["selftext"] or (top_comments[0]["body"] if top_comments else item["title"])
+        mentions.append(
+            {
+                "source_platform": "reddit",
+                "external_id": item["pid"],
+                "query_scope": f"r/{item['sub']} · {item['scope']}",
+                "title": item["title"][:260],
+                "excerpt": excerpt_src[:420],
+                "full_text": full_text[:4000],
+                "top_comments": top_comments,
+                "url": item["url"],
+                "published_at": item["published_at"],
+                "upvotes": item["upvotes"],
+                "comment_count": max(item["comment_count"], len(top_comments)),
+            }
+        )
+        time.sleep(0.15)
+
+    return {
+        "status": "ok_pullpush" if mentions else "blocked",
+        "note": f"Sources: {', '.join(sorted(subreddits_hit))} ({len(mentions)} threads via Pullpush)",
+        "mentions": mentions,
+        "from_cache": False,
+        "max_age_months": max_age_months,
+        "skipped_stale": skipped_stale,
+    }
+
+
+def harvest_reddit_institution_whole(
+    institution: dict[str, Any],
+    max_posts: int = 20,
+    top_comments_per_post: int = 4,
+    force_refresh: bool = False,
+    timeout: int = 15,
+    max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
+) -> dict[str, Any]:
+    """
+    Whole-institution Reddit harvester for Area 2 (Organic Student Voice).
+    Combines:
+      1. r/UniUK targeted queries (general/reputation, halls/campus/city, clearing/offers/comparisons)
+      2. Dedicated university subreddits (e.g. r/UniversityOfHull, r/UniversityOfYork)
+      3. City subreddits (e.g. r/Hull, r/Leeds) strictly filtered to student/university threads
+    Enforces rolling 24-month cutoff, ranks by engagement, and caches 24h.
+    """
+    inst_id = institution["institution_id"]
+    aliases = institution.get("search_aliases") or [institution["name"]]
+    cache_key = f"reddit_whole_inst::{inst_id}::{max_posts}::{max_age_months}m"
+
+    if not force_refresh:
+        cached = _load_fresh_cache(cache_key, max_age_hours=24.0)
+        if cached is not None:
+            return {**cached, "from_cache": True}
+
+    primary_aliases = aliases[:3]
+    alias_clause = " OR ".join(f'"{a}"' for a in primary_aliases)
+    tf = "year" if (max_age_months and max_age_months <= 12) else "all"
+
+    sub_cfg = INSTITUTION_SUBREDDITS.get(inst_id, {})
+    uni_subs = sub_cfg.get("uni") or []
+    city_subs = sub_cfg.get("city") or []
+
+    # (subreddit, scope_label, query, sort, limit, require_alias, require_student_ctx)
+    search_plan: list[tuple[str, str, str, str, int, bool, bool]] = [
+        ("UniUK", "uniuk_general", f"({alias_clause})", "relevance", 25, True, False),
+        (
+            "UniUK",
+            "uniuk_halls_life",
+            f"({alias_clause}) (accommodation OR halls OR campus OR nightlife OR city OR living)",
+            "relevance",
+            15,
+            True,
+            False,
+        ),
+        (
+            "UniUK",
+            "uniuk_offers_vs",
+            f"({alias_clause}) (clearing OR offer OR vs OR worth OR support OR firm)",
+            "relevance",
+            15,
+            True,
+            False,
+        ),
+    ]
+    for usub in uni_subs:
+        search_plan.append((usub, "uni_subreddit", "accommodation OR halls OR campus OR freshers OR offer OR clearing OR life OR student", "top", 12, False, False))
+    for csub in city_subs:
+        search_plan.append((csub, "city_subreddit", f"({alias_clause}) (uni OR university OR student OR halls OR campus)", "relevance", 12, True, True))
+
+    headers = {"User-Agent": REDDIT_USER_AGENT, "Accept": "application/json"}
+    candidates: dict[str, dict[str, Any]] = {}
+    status = "ok"
+    note_parts: list[str] = []
+    skipped_stale = 0
+    subreddits_hit: set[str] = set()
+
+    for sub, scope, q, sort_mode, lim, req_alias, req_stu in search_plan:
+        try:
+            resp = requests.get(
+                f"https://www.reddit.com/r/{sub}/search.json",
+                params={
+                    "q": q,
+                    "restrict_sr": "on",
+                    "sort": sort_mode,
+                    "t": tf,
+                    "limit": lim,
+                },
+                headers=headers,
+                timeout=timeout,
+            )
+        except Exception as exc:
+            note_parts.append(f"r/{sub}: {str(exc)[:60]}")
+            continue
+
+        if resp.status_code == 429:
+            status = "rate_limited"
+            note_parts.append(f"r/{sub} HTTP 429")
+            time.sleep(2.0)
+            continue
+        if resp.status_code in (403, 401):
+            if sub == "UniUK":
+                status = "blocked"
+                note_parts.append(f"r/{sub} HTTP {resp.status_code}")
+                break
+            note_parts.append(f"r/{sub} HTTP {resp.status_code}")
+            continue
+        if resp.status_code != 200:
+            continue
+
+        try:
+            children = (resp.json().get("data") or {}).get("children") or []
+        except Exception:
+            continue
+
+        for ch in children:
+            post = ch.get("data") or {}
+            pid = str(post.get("id") or "").strip()
+            if not pid or pid in candidates:
+                continue
+            title = re.sub(r"\s+", " ", str(post.get("title") or "")).strip()
+            selftext = re.sub(r"\s+", " ", str(post.get("selftext") or "")).strip()
+            combined = f"{title} {selftext}"
+            if len(combined) < 20:
+                continue
+            if req_alias and not _alias_matches_text(aliases, combined):
+                continue
+            if req_stu and not STUDENT_CONTEXT_RE.search(combined):
+                continue
+
+            created_utc = post.get("created_utc")
+            published_at = ""
+            if created_utc:
+                try:
+                    published_at = datetime.fromtimestamp(float(created_utc), tz=timezone.utc).strftime(
+                        "%Y-%m-%dT%H:%M:%SZ"
+                    )
+                except Exception:
+                    published_at = ""
+
+            if not is_within_cutoff(published_at, max_age_months=max_age_months):
+                skipped_stale += 1
+                continue
+
+            upvotes = int(post.get("score") or 0)
+            num_comments = int(post.get("num_comments") or 0)
+            engagement = upvotes + (num_comments * 2)
+            permalink = str(post.get("permalink") or "")
+            post_url = f"https://www.reddit.com{permalink}" if permalink else str(post.get("url") or "")
+
+            actual_scope = scope
+            if COMPARISON_RE.search(title):
+                actual_scope = "comparison"
+
+            candidates[pid] = {
+                "pid": pid,
+                "sub": sub,
+                "scope": actual_scope,
+                "title": title,
+                "selftext": selftext,
+                "permalink": permalink,
+                "url": post_url,
+                "published_at": published_at,
+                "upvotes": upvotes,
+                "comment_count": num_comments,
+                "engagement": engagement,
+            }
+            subreddits_hit.add(f"r/{sub}")
+
+        time.sleep(0.55)
+
+    # Sort by engagement (favouring active, discussed threads) and take top max_posts
+    ranked = sorted(candidates.values(), key=lambda x: (x["engagement"], x["published_at"]), reverse=True)[:max_posts]
+
+    mentions: list[dict[str, Any]] = []
+    for item in ranked:
+        top_comments: list[dict[str, Any]] = []
+        if item["comment_count"] > 0 and item["permalink"]:
+            top_comments = _fetch_reddit_top_comments(
+                item["permalink"],
+                limit=top_comments_per_post,
+                force_refresh=force_refresh,
+                timeout=timeout,
+            )
+            time.sleep(0.35)
+
+        comments_blob = " | ".join(
+            f"[Comment +{c['score']}]: {c['body']}" for c in top_comments
+        )
+        full_text = f"Subreddit: r/{item['sub']}\nTitle: {item['title']}\nPost: {item['selftext'][:1200]}"
+        if comments_blob:
+            full_text += f"\nTop Comments: {comments_blob[:2200]}"
+
+        excerpt_src = item["selftext"] or (top_comments[0]["body"] if top_comments else item["title"])
+        mentions.append(
+            {
+                "source_platform": "reddit",
+                "external_id": item["pid"],
+                "query_scope": f"r/{item['sub']} · {item['scope']}",
+                "title": item["title"][:260],
+                "excerpt": excerpt_src[:420],
+                "full_text": full_text[:4000],
+                "top_comments": top_comments,
+                "url": item["url"],
+                "published_at": item["published_at"],
+                "upvotes": item["upvotes"],
+                "comment_count": item["comment_count"],
+            }
+        )
+
+    if not mentions and status in ("blocked", "rate_limited"):
+        pp_res = _harvest_reddit_pullpush_whole(
+            institution=institution,
+            max_posts=min(max_posts, 18),
+            top_comments_per_post=top_comments_per_post,
+            force_refresh=force_refresh,
+            timeout=min(timeout, 10),
+            max_age_months=max_age_months,
+        )
+        if pp_res.get("mentions"):
+            _save_cache(cache_key, pp_res)
+            return pp_res
+
+    final_status = "ok" if mentions else status
+    note = (
+        f"Sources: {', '.join(sorted(subreddits_hit))} ({len(mentions)} threads)"
+        if subreddits_hit
+        else "; ".join(note_parts)
+    )
+    result = {
+        "status": final_status,
+        "note": note,
+        "mentions": mentions,
+        "from_cache": False,
+        "max_age_months": max_age_months,
+        "skipped_stale": skipped_stale,
+    }
+    if final_status == "ok":
+        _save_cache(cache_key, result)
+    return result
+
+
 def harvest_institution_sentiment(
     institution: dict[str, Any],
     subject_area: str,
@@ -756,16 +1242,28 @@ def harvest_institution_sentiment(
     max_age_months: int = DEFAULT_MAX_AGE_MONTHS,
 ) -> dict[str, Any]:
     """
-    Harvest all available live applicant discussion sources (Reddit r/UniUK + TSR)
-    for one institution x subject pair within the rolling max_age_months window,
-    returning deduplicated mentions and a corpus hash.
+    Harvest all available live applicant discussion sources (Reddit r/UniUK + uni/city subs + TSR)
+    within the rolling max_age_months window, returning deduplicated mentions and a corpus hash.
+    When subject_area == 'Institution', runs the dedicated Whole-Institution multi-subreddit harvester.
     """
-    reddit_res = harvest_reddit_uniuk(
-        institution, subject_area, force_refresh=force_refresh, max_age_months=max_age_months
-    )
-    tsr_res = harvest_tsr_mentions(
-        institution, subject_area, force_refresh=force_refresh, max_age_months=max_age_months
-    )
+    is_whole = subject_area.strip().lower() == "institution"
+    if is_whole:
+        reddit_res = harvest_reddit_institution_whole(
+            institution, max_posts=20, force_refresh=force_refresh, max_age_months=max_age_months
+        )
+        tsr_res = {
+            "status": "waf_skipped",
+            "waf_blocked": True,
+            "note": "TSR skipped (Cloudflare WAF)",
+            "mentions": [],
+        }
+    else:
+        reddit_res = harvest_reddit_uniuk(
+            institution, subject_area, force_refresh=force_refresh, max_age_months=max_age_months
+        )
+        tsr_res = harvest_tsr_mentions(
+            institution, subject_area, force_refresh=force_refresh, max_age_months=max_age_months
+        )
 
     mentions = list(reddit_res.get("mentions") or []) + list(tsr_res.get("mentions") or [])
     inst_id = institution["institution_id"]
