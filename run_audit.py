@@ -905,6 +905,11 @@ def main() -> None:
         action="store_true",
         help="Run Layer A (Deterministic UX/Scannability/Mobile-Fold) + Layer B (Playwright Desktop/Mobile Screenshots + Gemini Vision Rubric) audit",
     )
+    parser.add_argument(
+        "--accommodation",
+        action="store_true",
+        help="Run Official University Halls & Student Accommodation weekly rent benchmark across all configured institutions",
+    )
     parser.add_argument("--export-only", action="store_true", help="Regenerate Fabric Parquet exports & dashboard JSON only")
     parser.add_argument("--serve", action="store_true", help="Serve the local HTML dashboard after running")
     parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default 8765)")
@@ -943,6 +948,18 @@ def main() -> None:
 
     if args.ux_audit:
         run_ux_visual_audit(config, args)
+        _export_and_maybe_serve(args)
+        return
+
+    if args.accommodation:
+        import accommodation_harvester
+        accommodation_harvester.run_accommodation_audit(
+            config,
+            only=args.only or None,
+            force_refresh=args.force_refresh,
+            force_llm=args.force_llm,
+            skip_llm=args.skip_llm,
+        )
         _export_and_maybe_serve(args)
         return
 

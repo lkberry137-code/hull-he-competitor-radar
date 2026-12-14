@@ -1,11 +1,9 @@
 {
-  "generated_at": "2026-12-10T14:19:52Z",
+  "generated_at": "2026-12-14T10:51:59Z",
   "institutions": [
     {
       "institution_id": "hull",
       "name": "University of Hull",
-      "ukprn": "10007149",
-      "search_aliases_json": "[\"University of Hull\", \"Uni of Hull\", \"Hull Uni\", \"Hull University\"]",
       "is_hull": 1,
       "tef_rating": "Gold",
       "times_rank": 64,
@@ -14,11 +12,13 @@
       "subject_rank_times": 57,
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Contensis",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007149",
       "city": "Kingston upon Hull",
       "ons_area_code": "E06000010",
       "ror_id": "https://ror.org/04nkhwh30",
+      "search_aliases_json": "[\"University of Hull\", \"Uni of Hull\", \"Hull Uni\", \"Hull University\"]",
       "cohorts": [
         "Baseline"
       ],
@@ -32,8 +32,6 @@
     {
       "institution_id": "leeds-beckett",
       "name": "Leeds Beckett University",
-      "ukprn": "10003861",
-      "search_aliases_json": "[\"Leeds Beckett\", \"Leeds Beckett University\", \"LBU\"]",
       "is_hull": 0,
       "tef_rating": "Silver",
       "times_rank": 116,
@@ -42,11 +40,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Squiz Matrix / Funnelback",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10003861",
       "city": "Leeds",
       "ons_area_code": "E08000035",
       "ror_id": "https://ror.org/02xsh5r57",
+      "search_aliases_json": "[\"Leeds Beckett\", \"Leeds Beckett University\", \"LBU\"]",
       "cohorts": [
         "Local"
       ],
@@ -59,8 +59,6 @@
     {
       "institution_id": "york-st-john",
       "name": "York St John University",
-      "ukprn": "10007713",
-      "search_aliases_json": "[\"York St John\", \"York St John University\", \"YSJ\"]",
       "is_hull": 0,
       "tef_rating": "Silver",
       "times_rank": 100,
@@ -69,11 +67,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Squiz Matrix / Funnelback",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007713",
       "city": "York",
       "ons_area_code": "E06000014",
       "ror_id": "https://ror.org/00z5fkj61",
+      "search_aliases_json": "[\"York St John\", \"York St John University\", \"YSJ\"]",
       "cohorts": [
         "Local"
       ],
@@ -86,8 +86,6 @@
     {
       "institution_id": "lincoln",
       "name": "University of Lincoln",
-      "ukprn": "10007151",
-      "search_aliases_json": "[\"University of Lincoln\", \"Uni of Lincoln\", \"Lincoln Uni\", \"Lincoln University\"]",
       "is_hull": 0,
       "tef_rating": "Gold",
       "times_rank": 59,
@@ -96,11 +94,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Drupal",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007151",
       "city": "Lincoln",
       "ons_area_code": "E07000138",
       "ror_id": "https://ror.org/03yeq9x20",
+      "search_aliases_json": "[\"University of Lincoln\", \"Uni of Lincoln\", \"Lincoln Uni\", \"Lincoln University\"]",
       "cohorts": [
         "Local"
       ],
@@ -114,8 +114,6 @@
     {
       "institution_id": "sheffield-hallam",
       "name": "Sheffield Hallam University",
-      "ukprn": "10005790",
-      "search_aliases_json": "[\"Sheffield Hallam\", \"Sheffield Hallam University\", \"Hallam\", \"SHU\"]",
       "is_hull": 0,
       "tef_rating": "Gold",
       "times_rank": 87,
@@ -124,11 +122,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Sitecore",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10005790",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
       "ror_id": "https://ror.org/019wt1929",
+      "search_aliases_json": "[\"Sheffield Hallam\", \"Sheffield Hallam University\", \"Hallam\", \"SHU\"]",
       "cohorts": [
         "Local"
       ],
@@ -140,92 +140,8 @@
       ]
     },
     {
-      "institution_id": "bradford",
-      "name": "University of Bradford",
-      "ukprn": "10007785",
-      "search_aliases_json": "[\"University of Bradford\", \"Uni of Bradford\", \"Bradford Uni\", \"Bradford University\"]",
-      "is_hull": 0,
-      "tef_rating": "Silver",
-      "times_rank": 96,
-      "guardian_rank": 98,
-      "cug_rank": 99,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "city": "Bradford",
-      "ons_area_code": "E08000032",
-      "ror_id": "https://ror.org/00vs8d940",
-      "cohorts": [
-        "Local"
-      ],
-      "search_aliases": [
-        "University of Bradford",
-        "Uni of Bradford",
-        "Bradford Uni",
-        "Bradford University"
-      ]
-    },
-    {
-      "institution_id": "northumbria",
-      "name": "Northumbria University",
-      "ukprn": "10001282",
-      "search_aliases_json": "[\"Northumbria University\", \"Northumbria Uni\", \"Uni of Northumbria\"]",
-      "is_hull": 0,
-      "tef_rating": "Silver",
-      "times_rank": 46,
-      "guardian_rank": 52,
-      "cug_rank": 38,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "city": "Newcastle upon Tyne",
-      "ons_area_code": "E08000021",
-      "ror_id": "https://ror.org/049e6bc10",
-      "cohorts": [
-        "Local"
-      ],
-      "search_aliases": [
-        "Northumbria University",
-        "Northumbria Uni",
-        "Uni of Northumbria"
-      ]
-    },
-    {
-      "institution_id": "teesside",
-      "name": "Teesside University",
-      "ukprn": "10007161",
-      "search_aliases_json": "[\"Teesside University\", \"Teesside Uni\", \"Uni of Teesside\"]",
-      "is_hull": 0,
-      "tef_rating": "Gold",
-      "times_rank": 92,
-      "guardian_rank": 89,
-      "cug_rank": 95,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "city": "Middlesbrough",
-      "ons_area_code": "E06000002",
-      "ror_id": "https://ror.org/03z28gk75",
-      "cohorts": [
-        "Local"
-      ],
-      "search_aliases": [
-        "Teesside University",
-        "Teesside Uni",
-        "Uni of Teesside"
-      ]
-    },
-    {
       "institution_id": "york",
       "name": "University of York",
-      "ukprn": "10007167",
-      "search_aliases_json": "[\"University of York\", \"Uni of York\", \"York Uni\", \"UoY\"]",
       "is_hull": 0,
       "tef_rating": "Gold",
       "times_rank": 17,
@@ -234,11 +150,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "WordPress",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007167",
       "city": "York",
       "ons_area_code": "E06000014",
       "ror_id": "https://ror.org/04m01e293",
+      "search_aliases_json": "[\"University of York\", \"Uni of York\", \"York Uni\", \"UoY\"]",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -253,8 +171,6 @@
     {
       "institution_id": "leeds",
       "name": "University of Leeds",
-      "ukprn": "10007795",
-      "search_aliases_json": "[\"University of Leeds\", \"Uni of Leeds\", \"Leeds Uni\", \"UoL\"]",
       "is_hull": 0,
       "tef_rating": "Silver",
       "times_rank": 23,
@@ -263,11 +179,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Unknown",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007795",
       "city": "Leeds",
       "ons_area_code": "E08000035",
       "ror_id": "https://ror.org/024mrxd33",
+      "search_aliases_json": "[\"University of Leeds\", \"Uni of Leeds\", \"Leeds Uni\", \"UoL\"]",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -280,10 +198,90 @@
       ]
     },
     {
+      "institution_id": "bradford",
+      "name": "University of Bradford",
+      "is_hull": 0,
+      "tef_rating": "Silver",
+      "times_rank": 96,
+      "guardian_rank": 98,
+      "cug_rank": 99,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Squiz Matrix / Funnelback",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007785",
+      "city": "Bradford",
+      "ons_area_code": "E08000032",
+      "ror_id": "https://ror.org/00vs8d940",
+      "search_aliases_json": "[\"University of Bradford\", \"Uni of Bradford\", \"Bradford Uni\", \"Bradford University\"]",
+      "cohorts": [
+        "Local"
+      ],
+      "search_aliases": [
+        "University of Bradford",
+        "Uni of Bradford",
+        "Bradford Uni",
+        "Bradford University"
+      ]
+    },
+    {
+      "institution_id": "northumbria",
+      "name": "Northumbria University",
+      "is_hull": 0,
+      "tef_rating": "Silver",
+      "times_rank": 46,
+      "guardian_rank": 52,
+      "cug_rank": 38,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Sitecore",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10001282",
+      "city": "Newcastle upon Tyne",
+      "ons_area_code": "E08000021",
+      "ror_id": "https://ror.org/049e6bc10",
+      "search_aliases_json": "[\"Northumbria University\", \"Northumbria Uni\", \"Uni of Northumbria\"]",
+      "cohorts": [
+        "Local"
+      ],
+      "search_aliases": [
+        "Northumbria University",
+        "Northumbria Uni",
+        "Uni of Northumbria"
+      ]
+    },
+    {
+      "institution_id": "teesside",
+      "name": "Teesside University",
+      "is_hull": 0,
+      "tef_rating": "Gold",
+      "times_rank": 92,
+      "guardian_rank": 89,
+      "cug_rank": 95,
+      "subject_rank_times": null,
+      "subject_rank_guardian": null,
+      "subject_rank_cug": null,
+      "cms_platform": "Drupal",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007161",
+      "city": "Middlesbrough",
+      "ons_area_code": "E06000002",
+      "ror_id": "https://ror.org/03z28gk75",
+      "search_aliases_json": "[\"Teesside University\", \"Teesside Uni\", \"Uni of Teesside\"]",
+      "cohorts": [
+        "Local"
+      ],
+      "search_aliases": [
+        "Teesside University",
+        "Teesside Uni",
+        "Uni of Teesside"
+      ]
+    },
+    {
       "institution_id": "sheffield",
       "name": "University of Sheffield",
-      "ukprn": "10007157",
-      "search_aliases_json": "[\"University of Sheffield\", \"Uni of Sheffield\", \"Sheffield Uni\", \"UoS Sheffield\"]",
       "is_hull": 0,
       "tef_rating": "Silver",
       "times_rank": 14,
@@ -292,11 +290,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Drupal",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007157",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
       "ror_id": "https://ror.org/05krs5044",
+      "search_aliases_json": "[\"University of Sheffield\", \"Uni of Sheffield\", \"Sheffield Uni\", \"UoS Sheffield\"]",
       "cohorts": [
         "Local",
         "Aspirational / Russell Group"
@@ -311,8 +311,6 @@
     {
       "institution_id": "ntu",
       "name": "Nottingham Trent University",
-      "ukprn": "10004797",
-      "search_aliases_json": "[\"Nottingham Trent\", \"Nottingham Trent University\", \"NTU\"]",
       "is_hull": 0,
       "tef_rating": "Gold",
       "times_rank": 49,
@@ -321,11 +319,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Squiz Matrix / Funnelback",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10004797",
       "city": "Nottingham",
       "ons_area_code": "E06000018",
       "ror_id": "https://ror.org/04xyxjd90",
+      "search_aliases_json": "[\"Nottingham Trent\", \"Nottingham Trent University\", \"NTU\"]",
       "cohorts": [
         "National"
       ],
@@ -338,8 +338,6 @@
     {
       "institution_id": "portsmouth",
       "name": "University of Portsmouth",
-      "ukprn": "10007155",
-      "search_aliases_json": "[\"University of Portsmouth\", \"Uni of Portsmouth\", \"Portsmouth Uni\", \"UoP\"]",
       "is_hull": 0,
       "tef_rating": "Gold",
       "times_rank": 56,
@@ -349,10 +347,12 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007155",
       "city": "Portsmouth",
       "ons_area_code": "E06000044",
       "ror_id": "https://ror.org/03ykbk197",
+      "search_aliases_json": "[\"University of Portsmouth\", \"Uni of Portsmouth\", \"Portsmouth Uni\", \"UoP\"]",
       "cohorts": [
         "National"
       ],
@@ -366,8 +366,6 @@
     {
       "institution_id": "coventry",
       "name": "Coventry University",
-      "ukprn": "10001726",
-      "search_aliases_json": "[\"Coventry University\", \"Coventry Uni\", \"Uni of Coventry\"]",
       "is_hull": 0,
       "tef_rating": "Gold",
       "times_rank": 61,
@@ -376,11 +374,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Unknown",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10001726",
       "city": "Coventry",
       "ons_area_code": "E08000026",
       "ror_id": "https://ror.org/01tgmhj36",
+      "search_aliases_json": "[\"Coventry University\", \"Coventry Uni\", \"Uni of Coventry\"]",
       "cohorts": [
         "National"
       ],
@@ -393,8 +393,6 @@
     {
       "institution_id": "dmu",
       "name": "De Montfort University",
-      "ukprn": "10001883",
-      "search_aliases_json": "[\"De Montfort\", \"De Montfort University\", \"DMU\"]",
       "is_hull": 0,
       "tef_rating": "Silver",
       "times_rank": 108,
@@ -403,11 +401,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Contensis",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10001883",
       "city": "Leicester",
       "ons_area_code": "E06000016",
       "ror_id": "https://ror.org/0312pnr83",
+      "search_aliases_json": "[\"De Montfort\", \"De Montfort University\", \"DMU\"]",
       "cohorts": [
         "National"
       ],
@@ -420,8 +420,6 @@
     {
       "institution_id": "salford",
       "name": "University of Salford",
-      "ukprn": "10007156",
-      "search_aliases_json": "[\"University of Salford\", \"Uni of Salford\", \"Salford Uni\", \"Salford University\"]",
       "is_hull": 0,
       "tef_rating": "Silver",
       "times_rank": 94,
@@ -430,11 +428,13 @@
       "subject_rank_times": null,
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
-      "cms_platform": null,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "cms_platform": "Drupal",
+      "updated_at": "2026-12-14T10:48:32Z",
+      "ukprn": "10007156",
       "city": "Salford",
       "ons_area_code": "E08000006",
       "ror_id": "https://ror.org/01tmqtf75",
+      "search_aliases_json": "[\"University of Salford\", \"Uni of Salford\", \"Salford Uni\", \"Salford University\"]",
       "cohorts": [
         "National"
       ],
@@ -455,10 +455,10 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N200",
       "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -471,10 +471,10 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "NND2",
       "url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -487,10 +487,10 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N202",
       "url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -503,10 +503,10 @@
       "degree_type": "BSc (Hons)",
       "ucas_code": "NN15",
       "url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -520,46 +520,13 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N201",
       "url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
-      ]
-    },
-    {
-      "course_key": "bradford-bm-ug",
-      "institution_id": "bradford",
-      "subject_area": "Business Management",
-      "course_title": "BSc (Hons) Business and Management",
-      "degree_type": "BSc (Hons)",
-      "ucas_code": "N200",
-      "url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
-      "resolved_url": null,
-      "http_status": null,
-      "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "course_cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ]
-    },
-    {
-      "course_key": "northumbria-bm-ug",
-      "institution_id": "northumbria",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N200",
-      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
-      "resolved_url": null,
-      "http_status": null,
-      "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "course_cohorts": [
-        "Subject League Table Peers"
       ]
     },
     {
@@ -570,10 +537,10 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N200",
       "url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": []
     },
     {
@@ -584,24 +551,10 @@
       "degree_type": "BA",
       "ucas_code": "N200",
       "url": "https://courses.leeds.ac.uk/i475/business-management-ba",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://courses.leeds.ac.uk/i475/business-management-ba",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "course_cohorts": []
-    },
-    {
-      "course_key": "sheffield-bm-ug",
-      "institution_id": "sheffield",
-      "subject_area": "Business Management",
-      "course_title": "BA Business Management",
-      "degree_type": "BA",
-      "ucas_code": "N200",
-      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
-      "resolved_url": null,
-      "http_status": null,
-      "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": []
     },
     {
@@ -612,10 +565,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -628,10 +581,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -644,10 +597,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -661,10 +614,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.lincoln.ac.uk/course/lawlawub/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.lincoln.ac.uk/course/lawlawub/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -678,14 +631,89 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
       ]
+    },
+    {
+      "course_key": "york-law-ug",
+      "institution_id": "york",
+      "subject_area": "Law",
+      "course_title": "LLB (Hons) Law",
+      "degree_type": "LLB (Hons)",
+      "ucas_code": "M100",
+      "url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
+      "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-14T10:48:32Z",
+      "course_cohorts": []
+    },
+    {
+      "course_key": "leeds-law-ug",
+      "institution_id": "leeds",
+      "subject_area": "Law",
+      "course_title": "LLB Law",
+      "degree_type": "LLB",
+      "ucas_code": "M100",
+      "url": "https://courses.leeds.ac.uk/3010/law-llb",
+      "resolved_url": "https://courses.leeds.ac.uk/3010/law-llb",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-14T10:48:32Z",
+      "course_cohorts": []
+    },
+    {
+      "course_key": "bradford-bm-ug",
+      "institution_id": "bradford",
+      "subject_area": "Business Management",
+      "course_title": "BSc (Hons) Business and Management",
+      "degree_type": "BSc (Hons)",
+      "ucas_code": "N200",
+      "url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
+      "resolved_url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-14T10:48:32Z",
+      "course_cohorts": [
+        "Subject League Table Peers",
+        "Tariff / Clearing-Risk"
+      ]
+    },
+    {
+      "course_key": "northumbria-bm-ug",
+      "institution_id": "northumbria",
+      "subject_area": "Business Management",
+      "course_title": "BA (Hons) Business Management",
+      "degree_type": "BA (Hons)",
+      "ucas_code": "N200",
+      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
+      "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-14T10:48:32Z",
+      "course_cohorts": [
+        "Subject League Table Peers"
+      ]
+    },
+    {
+      "course_key": "sheffield-bm-ug",
+      "institution_id": "sheffield",
+      "subject_area": "Business Management",
+      "course_title": "BA Business Management",
+      "degree_type": "BA",
+      "ucas_code": "N200",
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
+      "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
+      "http_status": 200,
+      "is_active": 1,
+      "updated_at": "2026-12-14T10:48:32Z",
+      "course_cohorts": []
     },
     {
       "course_key": "bradford-law-ug",
@@ -695,10 +723,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.bradford.ac.uk/courses/ug/law-llb",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.bradford.ac.uk/courses/ug/law-llb",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -711,10 +739,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -727,41 +755,13 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
-    },
-    {
-      "course_key": "york-law-ug",
-      "institution_id": "york",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
-      "resolved_url": null,
-      "http_status": null,
-      "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "course_cohorts": []
-    },
-    {
-      "course_key": "leeds-law-ug",
-      "institution_id": "leeds",
-      "subject_area": "Law",
-      "course_title": "LLB Law",
-      "degree_type": "LLB",
-      "ucas_code": "M100",
-      "url": "https://courses.leeds.ac.uk/3010/law-llb",
-      "resolved_url": null,
-      "http_status": null,
-      "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
-      "course_cohorts": []
     },
     {
       "course_key": "sheffield-law-ug",
@@ -771,10 +771,10 @@
       "degree_type": "LLB",
       "ucas_code": "M100",
       "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": []
     },
     {
@@ -785,10 +785,10 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N2N5",
       "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -805,7 +805,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -819,10 +819,10 @@
       "degree_type": "BA (Hons)",
       "ucas_code": "N200",
       "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -836,10 +836,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -853,10 +853,10 @@
       "degree_type": "LLB (Hons)",
       "ucas_code": "M100",
       "url": "https://www.salford.ac.uk/courses/undergraduate/law",
-      "resolved_url": null,
-      "http_status": null,
+      "resolved_url": "https://www.salford.ac.uk/courses/undergraduate/law",
+      "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-10T14:19:12Z",
+      "updated_at": "2026-12-14T10:48:32Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -880,7 +880,7 @@
       "modules_yr1": "Accounting and Finance, Developing Self and Others, Business Ecosystems and Environmental Analysis, Marketing, Operations, Supply Chains and Business Practices, World Economy",
       "modules_yr2": "Procurement and Supply Management, Responsible Business in Society, Organisational Management, Managing and Innovating in Industry 5.0, The Organisational and Environmental Context of HRM, Understanding Entrepreneurship, Consumer Behaviour and Insights, Disruptive and Emerging Technologies, Sustainable Business and Innovation",
       "modules_yr3": "Business Strategies, Research and Consultancy Skills, International Business, Individual Research Project, Consultancy Project, Systems Thinking for Future Leaders, Employee Relations and Engagement, Assessing Entrepreneurial Opportunities, Supply Chain Analytics",
-      "assessments": "The programme uses an Authentic Business Learning (ABL) approach, assessing students through live projects with real organizations, marketing proposals, written assignments, and presentations to business leaders.",
+      "assessments": "The course uses an authentic business learning approach with no formal exams. Assessments are based on live projects with real businesses, assignments, coursework, and presentations.",
       "usps": "Dual AMBA and AACSB accreditation held by fewer than 2% of global business schools; Unique Authentic Business Learning (ABL) approach with business projects every year; Ranked 2nd in the North of England for access to subject-specific resources (NSS 2026); Ranked 4th in the North of England for developing knowledge and skills for the future (NSS 2026)",
       "equipment_facilities": "Business Lounge, Executive Education Suite, Allam Lecture Theatre, Brynmor Jones Library",
       "authentic_learning": "Authentic Business Learning (ABL) projects each year with real businesses; Placements with Centrica, Siemens Gamesa, Enterprise Rent-A-Car, and H&M; Working with local entrepreneurial firms",
@@ -5176,7 +5176,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, LinkedIn Insight, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 96,
@@ -5209,7 +5213,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, LinkedIn Insight, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "leeds-beckett-bm-ug": {
@@ -5244,7 +5252,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Hotjar, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 98,
@@ -5277,7 +5289,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Hotjar, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "york-st-john-bm-ug": {
@@ -5312,7 +5328,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 100,
@@ -5345,7 +5365,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "lincoln-bm-ug": {
@@ -5380,7 +5404,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 102,
@@ -5413,7 +5441,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "sheffield-hallam-bm-ug": {
@@ -5448,7 +5480,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 104,
@@ -5481,7 +5517,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "york-bm-ug": {
@@ -5516,7 +5556,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "WordPress",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 106,
@@ -5549,7 +5593,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "WordPress",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "leeds-bm-ug": {
@@ -5584,7 +5632,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 108,
@@ -5617,7 +5669,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "hull-law-ug": {
@@ -5652,7 +5708,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, LinkedIn Insight, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 126,
@@ -5685,7 +5745,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, LinkedIn Insight, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "leeds-beckett-law-ug": {
@@ -5720,7 +5784,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Hotjar, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 128,
@@ -5753,7 +5821,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Hotjar, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "york-st-john-law-ug": {
@@ -5788,7 +5860,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 130,
@@ -5821,7 +5897,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "lincoln-law-ug": {
@@ -5856,7 +5936,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 132,
@@ -5889,7 +5973,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "sheffield-hallam-law-ug": {
@@ -5924,7 +6012,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 134,
@@ -5957,7 +6049,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Cookiebot / OneTrust",
-        "psi_status": "error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read "
+        "psi_status": "error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read ",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "york-law-ug": {
@@ -5992,7 +6088,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "WordPress",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 136,
@@ -6025,7 +6125,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "WordPress",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "leeds-law-ug": {
@@ -6060,7 +6164,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 138,
@@ -6093,7 +6201,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "bradford-bm-ug": {
@@ -6128,7 +6240,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 140,
@@ -6161,7 +6277,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "northumbria-bm-ug": {
@@ -6196,7 +6316,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, Microsoft Clarity",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 142,
@@ -6229,7 +6353,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, Microsoft Clarity",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "sheffield-bm-ug": {
@@ -6264,7 +6392,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 144,
@@ -6297,7 +6429,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "bradford-law-ug": {
@@ -6332,7 +6468,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 146,
@@ -6365,7 +6505,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Snapchat Pixel, Cookiebot / OneTrust",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "northumbria-law-ug": {
@@ -6400,7 +6544,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, Microsoft Clarity",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 148,
@@ -6433,7 +6581,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Sitecore",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, Microsoft Clarity",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "teesside-law-ug": {
@@ -6468,7 +6620,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Ads (UET)",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 150,
@@ -6501,7 +6657,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Ads (UET)",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "sheffield-law-ug": {
@@ -6536,7 +6696,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 152,
@@ -6569,7 +6733,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "ntu-bm-ug": {
@@ -6604,7 +6772,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 154,
@@ -6637,7 +6809,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Squiz Matrix / Funnelback",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET), Snapchat Pixel",
-        "psi_status": "error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read "
+        "psi_status": "error: HTTPSConnectionPool(host='www.googleapis.com', port=443): Read timed out. (read ",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "portsmouth-bm-ug": {},
@@ -6673,7 +6849,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 156,
@@ -6706,7 +6886,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Unknown",
         "martech_pixels": "GA4 / gtag, Google Tag Manager",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "dmu-law-ug": {
@@ -6741,7 +6925,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Microsoft Ads (UET), Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 158,
@@ -6774,7 +6962,11 @@
         "sticky_cta_detected": 1,
         "cms_platform": "Contensis",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, Microsoft Ads (UET), Snapchat Pixel",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     },
     "salford-law-ug": {
@@ -6809,7 +7001,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET)",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       },
       "desktop": {
         "audit_id": 160,
@@ -6842,7 +7038,11 @@
         "sticky_cta_detected": 0,
         "cms_platform": "Drupal",
         "martech_pixels": "GA4 / gtag, Google Tag Manager, Meta Pixel, TikTok Pixel, LinkedIn Insight, Microsoft Clarity, Microsoft Ads (UET)",
-        "psi_status": "ok"
+        "psi_status": "ok",
+        "crux_lcp_p75_ms": null,
+        "crux_inp_p75_ms": null,
+        "crux_cls_p75": null,
+        "crux_scope": null
       }
     }
   },
@@ -16875,919 +17075,1343 @@
       "missing_du_anchors_json": null
     }
   ],
+  "latest_accommodation": [
+    {
+      "accom_id": 48,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "salford",
+      "source_url": "https://www.salford.ac.uk/accommodation/im-a-new-student",
+      "price_page_url": "https://www.salford.ac.uk/undergraduate/fees-and-funding",
+      "content_hash": "ef9c317c35c64d8b699f6a487335d8a43546fb1a3ec01dde999dca49f1af5b47",
+      "academic_year": "2027/28",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "42 or 51 weeks",
+      "bills_included": "Yes",
+      "catered_options": "Self-catered only",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "All utility bills, Wi-Fi, free gym, contents insurance (not stated directly on page but standard for CLV; explicitly utility bills and Wi-Fi)",
+      "evidence_quote": "The prices of each room vary depending on the room type, you can find out more information on the CLV website.",
+      "llm_model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 47,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "dmu",
+      "source_url": "https://www.dmu.ac.uk/Study/accommodation/index.aspx",
+      "price_page_url": "https://www.dmu.ac.uk/study/fees-funding/index.aspx",
+      "content_hash": "abb177bbc5db263571a6e27ffe7e1fd506bb2b85dbd06dd1867a4862a02d189e",
+      "academic_year": "2026/27",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Yes",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "At DMU, we guarantee accommodation for first-year students.",
+      "perks_summary": "All utility bills, on site and on call staff 24/7, gyms, study and social spaces, cinemas",
+      "evidence_quote": "At DMU, we guarantee accommodation for first-year students, making your transition to uni life that much easier.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 46,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "coventry",
+      "source_url": "https://www.coventry.ac.uk/life-on-campus/accommodation/",
+      "price_page_url": "https://www.coventry.ac.uk/study-at-coventry/parent-hub/",
+      "content_hash": "cfdbb36c341e81bf565eff0ffb8a8fc54d7d8f4e8ec55cbe6d90afd13cf6e7ed",
+      "academic_year": "Not stated",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "39 or 43 weeks for undergraduate, 50 weeks for postgraduate",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "We offer a guaranteed place in either University or privately-owned accommodation for all Coventry University and CU Coventry applicants accepted through UCAS Clearing.",
+      "perks_summary": "Not stated",
+      "evidence_quote": "We offer a guaranteed place in either University or privately-owned accommodation for all Coventry University and CU Coventry applicants accepted through UCAS Clearing.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 45,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "portsmouth",
+      "source_url": "https://www.port.ac.uk/student-life/student-accommodation",
+      "price_page_url": "https://www.port.ac.uk/student-life/student-accommodation",
+      "content_hash": "",
+      "academic_year": "",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "",
+      "llm_model": "",
+      "status": "waf_blocked",
+      "notes": "WAF / anti-bot challenge detected (skipped cleanly)"
+    },
+    {
+      "accom_id": 44,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "ntu",
+      "source_url": "https://www.ntu.ac.uk/student-life/housing/accommodation",
+      "price_page_url": "https://www.ntu.ac.uk/student-life/housing/accommodation",
+      "content_hash": "5f340b57b2dcfe9104499b88bc673dfa8d4381ac12e12f8db834f19abc7ba2e7",
+      "academic_year": "Not stated",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "Find out what it's like to live and study here, including the cost of living in Nottingham, our international food guide and much more.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 43,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "sheffield",
+      "source_url": "https://sheffield.ac.uk/accommodation/explore-your-living-options",
+      "price_page_url": "https://sheffield.ac.uk/undergraduate/fees-funding",
+      "content_hash": "1f5b0d37a64841df276fa9475cce720666a1b3b1e3aad0c997ae98c586d4ceee",
+      "academic_year": "2027/28",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Yes",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "utility bills (gas, water, electric), contents insurance up to £5,000 (or £7,500 for families)",
+      "evidence_quote": "In all of our accommodation your rent will cover the cost of utility bills (gas, water, electric), and contents insurance up to £5,000",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 42,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "leeds",
+      "source_url": "https://accommodation.leeds.ac.uk/residences/",
+      "price_page_url": "https://accommodation.leeds.ac.uk/residence/14/henry-price-residences",
+      "content_hash": "dbd078df7da086b1eda1afe4805e2e2a936ff6cee29d485508b0134e19d270ce",
+      "academic_year": "2027/28",
+      "overall_weekly_min_gbp": 175.0,
+      "overall_weekly_max_gbp": 215.0,
+      "standard_weekly_min_gbp": 175.0,
+      "standard_weekly_max_gbp": 192.0,
+      "ensuite_weekly_min_gbp": 202.0,
+      "ensuite_weekly_max_gbp": 215.0,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "42 weeks",
+      "bills_included": "Yes",
+      "catered_options": "Self-catered only",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Electricity, gas and water, High-speed Wi-Fi, Premium sports and gym membership, Basic contents insurance cover",
+      "evidence_quote": "Rents below are for academic year 2027/28. Self catered en suite £202 - £215 per week. Self catered shared bathroom £175 - £192 per week.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 41,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "york",
+      "source_url": "https://www.york.ac.uk/study/accommodation/rooms-prices/",
+      "price_page_url": "https://www.york.ac.uk/study/accommodation/rooms-prices/",
+      "content_hash": "e7065ad9e9d7285667dcd071ec217dcc85d3e95291b695ea79affc50c9255918",
+      "academic_year": "2026/27",
+      "overall_weekly_min_gbp": 149.0,
+      "overall_weekly_max_gbp": 269.0,
+      "standard_weekly_min_gbp": 149.0,
+      "standard_weekly_max_gbp": 246.0,
+      "ensuite_weekly_min_gbp": 206.0,
+      "ensuite_weekly_max_gbp": 269.0,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "38–51 weeks",
+      "bills_included": "Not stated",
+      "catered_options": "Catered & Self-catered",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "The prices and room availability shown below are for the 2026/27 academic year only.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 40,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "teesside",
+      "source_url": "https://www.tees.ac.uk/sections/accommodation/",
+      "price_page_url": "https://www.tees.ac.uk/sections/accommodation/",
+      "content_hash": "b422211a2a4d66962c0907dcb1f5d7149a1cdd865e38d4d7c237662cc0238cae",
+      "academic_year": "Not stated",
+      "overall_weekly_min_gbp": 85.0,
+      "overall_weekly_max_gbp": 175.0,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "40, 45 or 50 weeks",
+      "bills_included": "Yes",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "All utility bills, Wi-Fi (up to 1GB), contents insurance, 24-hour support, laundry facilities",
+      "evidence_quote": "Cornell Quarter - £175 a week... Parkside Halls - £85 a week. All bills are included in your rent",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 39,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "northumbria",
+      "source_url": "https://www.northumbria.ac.uk/study-at-northumbria/accommodation/",
+      "price_page_url": "https://www.northumbria.ac.uk/study-at-northumbria/accommodation/",
+      "content_hash": "17ff0e33baf47e26d3bb8999affa1ad9387c630f75337dee2f6a9bb12b84f794",
+      "academic_year": "2027/28",
+      "overall_weekly_min_gbp": 127.05,
+      "overall_weekly_max_gbp": 203.0,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "Winn From £179.48 per week New Bridge From £183.68 per week Trinity Square From £170.10 per week Glenamara From £127.05 per week Stephenson From £137.59 per week",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 38,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "bradford",
+      "source_url": "https://www.bradford.ac.uk/accommodation/",
+      "price_page_url": "https://www.bradford.ac.uk/accommodation",
+      "content_hash": "5e790959beb79c08347aa809a815ea893d65dbbaf70506d7bde0ec5b8131bd51",
+      "academic_year": "Not stated",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "The University of Bradford does not own or operate its own student accommodation.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 37,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "sheffield-hallam",
+      "source_url": "https://www.shu.ac.uk/study-here/accommodation/find-accommodation",
+      "price_page_url": "https://www.shu.ac.uk/study-here/higher-and-degree-apprenticeships",
+      "content_hash": "b8059649a57f825a6bfd01496ce561ba1e64bdf8c82a5fce5c3a4a8f52abcb01",
+      "academic_year": "Not stated",
+      "overall_weekly_min_gbp": null,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "We have 10 halls of residence you can choose from. You will never be more than a 30 minute walk from campus and each offer varying room sizes, facilities and prices.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 36,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "lincoln",
+      "source_url": "https://www.lincoln.ac.uk/home/studywithus/accommodation/",
+      "price_page_url": "https://www.lincoln.ac.uk/",
+      "content_hash": "b4ad75dc8fc9d9051a9e849b05207b65ea6b3d0120c91edba6aede148fbbe810",
+      "academic_year": "2027/28",
+      "overall_weekly_min_gbp": 129.0,
+      "overall_weekly_max_gbp": null,
+      "standard_weekly_min_gbp": null,
+      "standard_weekly_max_gbp": null,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "Not stated",
+      "bills_included": "Yes",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "All utility bills, gym membership",
+      "evidence_quote": "Award-winning accommodation from £129 a week. Where extras aren’t extra.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 35,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "york-st-john",
+      "source_url": "https://www.yorksj.ac.uk/accommodation/",
+      "price_page_url": "https://www.yorksj.ac.uk/study/accommodation/",
+      "content_hash": "fcb88be21051b2a7726f099d6f4d5a330d54a30972349d7a41b05d2510d7bb69",
+      "academic_year": "2027/28",
+      "overall_weekly_min_gbp": 137.0,
+      "overall_weekly_max_gbp": 198.0,
+      "standard_weekly_min_gbp": 137.0,
+      "standard_weekly_max_gbp": 198.0,
+      "ensuite_weekly_min_gbp": null,
+      "ensuite_weekly_max_gbp": null,
+      "studio_weekly_min_gbp": 187.0,
+      "studio_weekly_max_gbp": 187.0,
+      "contract_weeks": "37–45 weeks",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "We guarantee accommodation for all UK, EU and international students in their first year of undergraduate study, as long as you meet our application deadlines.",
+      "perks_summary": "Free contents insurance",
+      "evidence_quote": "We guarantee accommodation for all UK, EU and international students in their first year of undergraduate study, as long as you meet our application deadlines.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 34,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "leeds-beckett",
+      "source_url": "https://www.leedsbeckett.ac.uk/student-experience/accommodation-map/",
+      "price_page_url": "https://www.leedsbeckett.ac.uk/student-experience/accommodation-map/",
+      "content_hash": "a003ec47fafcc01fffc4ba5fd9d6d4c2179ac419c4fc7518d620abee65f34a6d",
+      "academic_year": "2026/27",
+      "overall_weekly_min_gbp": 143.0,
+      "overall_weekly_max_gbp": 251.0,
+      "standard_weekly_min_gbp": 143.0,
+      "standard_weekly_max_gbp": 165.0,
+      "ensuite_weekly_min_gbp": 179.0,
+      "ensuite_weekly_max_gbp": 230.0,
+      "studio_weekly_min_gbp": 245.0,
+      "studio_weekly_max_gbp": 251.0,
+      "contract_weeks": "43–45 weeks",
+      "bills_included": "Not stated",
+      "catered_options": "Not stated",
+      "first_year_guarantee": "Not stated",
+      "perks_summary": "Not stated",
+      "evidence_quote": "Bronze iQ Leeds 44 weeks £143.00 per week / £6,292.00 total (2026/27)",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    },
+    {
+      "accom_id": 33,
+      "snapshot_date": "2026-12-14",
+      "institution_id": "hull",
+      "source_url": "https://www.hull.ac.uk/life-at-hull/accommodation",
+      "price_page_url": "https://www.hull.ac.uk/life-at-hull/accommodation",
+      "content_hash": "545515b9f2fe05a8ac22864e3ab6f27babaa24c020a4598d7194df49ce28face",
+      "academic_year": "Not stated",
+      "overall_weekly_min_gbp": 146.0,
+      "overall_weekly_max_gbp": 290.0,
+      "standard_weekly_min_gbp": 146.0,
+      "standard_weekly_max_gbp": 156.0,
+      "ensuite_weekly_min_gbp": 146.0,
+      "ensuite_weekly_max_gbp": 151.0,
+      "studio_weekly_min_gbp": null,
+      "studio_weekly_max_gbp": null,
+      "contract_weeks": "43 or 51 weeks",
+      "bills_included": "Not stated",
+      "catered_options": "Self-catered only",
+      "first_year_guarantee": "If you’re a new full-time undergraduate, you’re guaranteed a room in university-owned, managed, or directed accommodation if you apply by 31 July in your year of entry.",
+      "perks_summary": "Not stated",
+      "evidence_quote": "The closing date to guarantee a single-person room within our University-owned, managed or directed accommodation is 31 July in your year of entry.",
+      "llm_model": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "notes": ""
+    }
+  ],
   "fabric_export": {
-    "exported_at": "2026-12-10T14:19:52Z",
-    "export_dir": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric",
-    "format": "parquet",
+    "exported_at": "2026-12-14T10:51:59Z",
+    "export_dir": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric",
+    "format": "csv",
     "tables": [
       {
         "table": "dim_institutions",
         "rows": 16,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/dim_institutions.parquet",
-        "size_bytes": 12300
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\dim_institutions.csv",
+        "size_bytes": 3683
       },
       {
         "table": "bridge_institution_cohorts",
         "rows": 19,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/bridge_institution_cohorts.parquet",
-        "size_bytes": 2059
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\bridge_institution_cohorts.csv",
+        "size_bytes": 413
       },
       {
         "table": "bridge_course_cohorts",
         "rows": 31,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/bridge_course_cohorts.parquet",
-        "size_bytes": 2126
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\bridge_course_cohorts.csv",
+        "size_bytes": 1302
       },
       {
         "table": "dim_courses",
         "rows": 26,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/dim_courses.parquet",
-        "size_bytes": 8279
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\dim_courses.csv",
+        "size_bytes": 6269
       },
       {
         "table": "fact_course_snapshots",
-        "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_course_snapshots.parquet",
-        "size_bytes": 19151
+        "rows": 84,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_snapshots.csv",
+        "size_bytes": 266463
       },
       {
         "table": "fact_course_changes",
-        "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_course_changes.parquet",
-        "size_bytes": 5030
+        "rows": 253,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_changes.csv",
+        "size_bytes": 103008
       },
       {
         "table": "fact_web_seo_metrics",
-        "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_web_seo_metrics.parquet",
-        "size_bytes": 15948
+        "rows": 160,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_web_seo_metrics.csv",
+        "size_bytes": 96399
       },
       {
         "table": "fact_intl_country_reqs",
-        "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_intl_country_reqs.parquet",
-        "size_bytes": 7692
+        "rows": 51,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_intl_country_reqs.csv",
+        "size_bytes": 29302
       },
       {
         "table": "fact_sentiment_mentions",
-        "rows": 98,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_sentiment_mentions.parquet",
-        "size_bytes": 26994
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_sentiment_mentions.csv",
+        "size_bytes": 206
       },
       {
         "table": "fact_sentiment_aspects",
-        "rows": 294,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_sentiment_aspects.parquet",
-        "size_bytes": 66426
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_sentiment_aspects.csv",
+        "size_bytes": 315
       },
       {
         "table": "fact_nss_metrics",
-        "rows": 32,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_nss_metrics.parquet",
-        "size_bytes": 16881
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_nss_metrics.csv",
+        "size_bytes": 339
       },
       {
         "table": "fact_graduate_outcomes",
-        "rows": 32,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_graduate_outcomes.parquet",
-        "size_bytes": 10540
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_graduate_outcomes.csv",
+        "size_bytes": 205
       },
       {
         "table": "fact_intl_enrolments",
         "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_intl_enrolments.parquet",
-        "size_bytes": 5046
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_intl_enrolments.csv",
+        "size_bytes": 128
       },
       {
         "table": "fact_ukvi_visa_trends",
         "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_ukvi_visa_trends.parquet",
-        "size_bytes": 3705
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_ukvi_visa_trends.csv",
+        "size_bytes": 88
       },
       {
         "table": "fact_city_affordability",
-        "rows": 16,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_city_affordability.parquet",
-        "size_bytes": 8109
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_city_affordability.csv",
+        "size_bytes": 178
       },
       {
         "table": "fact_research_metrics",
         "rows": 0,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_research_metrics.parquet",
-        "size_bytes": 5717
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_research_metrics.csv",
+        "size_bytes": 171
       },
       {
         "table": "fact_discover_uni_assessment",
-        "rows": 26,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_discover_uni_assessment.parquet",
-        "size_bytes": 39109
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_discover_uni_assessment.csv",
+        "size_bytes": 692
       },
       {
         "table": "fact_ux_visual_audit",
-        "rows": 26,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_ux_visual_audit.parquet",
-        "size_bytes": 39809
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_ux_visual_audit.csv",
+        "size_bytes": 805
+      },
+      {
+        "table": "fact_institution_accommodation",
+        "rows": 48,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_accommodation.csv",
+        "size_bytes": 20273
       },
       {
         "table": "fact_api_usage",
-        "rows": 153,
-        "file": "/home/antigravity/lkberry137-code/hull-he-competitor-radar/exports/fabric/fact_api_usage.parquet",
-        "size_bytes": 13119
+        "rows": 266,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_api_usage.csv",
+        "size_bytes": 26951
       }
     ]
   },
   "api_usage": {
-    "gemini_total_calls": 153,
-    "gemini_calls_today": 104,
-    "gemini_cache_hits": 0,
-    "gemini_input_tokens": 277890,
-    "gemini_output_tokens": 78198,
-    "gemini_total_tokens": 356088,
-    "estimated_cost_usd": 0.06938,
-    "estimated_cost_gbp": 0.05481,
-    "pagespeed_total_calls": 0,
+    "gemini_total_calls": 160,
+    "gemini_calls_today": 52,
+    "gemini_cache_hits": 28,
+    "gemini_input_tokens": 670913,
+    "gemini_output_tokens": 70086,
+    "gemini_total_tokens": 740999,
+    "estimated_cost_usd": 0.13437,
+    "estimated_cost_gbp": 0.10615,
+    "pagespeed_total_calls": 78,
     "pagespeed_calls_today": 0,
     "pagespeed_daily_quota": 25000,
     "recent_calls": [
       {
-        "usage_id": 153,
-        "called_at": "2026-12-10T14:19:51Z",
+        "usage_id": 266,
+        "called_at": "2026-12-14T10:51:58Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-law-ug",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "salford__accommodation",
         "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 133,
-        "total_tokens": 2803,
-        "estimated_cost_usd": 0.00024,
-        "latency_ms": 2176
+        "input_tokens": 6250,
+        "output_tokens": 264,
+        "total_tokens": 6514,
+        "estimated_cost_usd": 0.0007306000000000001,
+        "latency_ms": 1038
       },
       {
-        "usage_id": 152,
-        "called_at": "2026-12-10T14:19:31Z",
+        "usage_id": 265,
+        "called_at": "2026-12-14T10:51:57Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-bm-ug",
-        "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 137,
-        "total_tokens": 2808,
-        "estimated_cost_usd": 0.000241,
-        "latency_ms": 1844
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "salford__accommodation",
+        "status": "http_503",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 419
       },
       {
-        "usage_id": 151,
-        "called_at": "2026-12-10T13:59:36Z",
+        "usage_id": 264,
+        "called_at": "2026-12-14T10:51:47Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-law-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "dmu__accommodation",
         "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 132,
-        "total_tokens": 2802,
-        "estimated_cost_usd": 0.00024,
-        "latency_ms": 8462
+        "input_tokens": 1540,
+        "output_tokens": 256,
+        "total_tokens": 1796,
+        "estimated_cost_usd": 0.0002564,
+        "latency_ms": 3195
       },
       {
-        "usage_id": 150,
-        "called_at": "2026-12-10T13:59:10Z",
+        "usage_id": 263,
+        "called_at": "2026-12-14T10:51:28Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-bm-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "coventry__accommodation",
         "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 137,
-        "total_tokens": 2808,
-        "estimated_cost_usd": 0.000241,
-        "latency_ms": 2353
+        "input_tokens": 2788,
+        "output_tokens": 262,
+        "total_tokens": 3050,
+        "estimated_cost_usd": 0.0003836,
+        "latency_ms": 4308
       },
       {
-        "usage_id": 149,
-        "called_at": "2026-12-10T12:04:59Z",
+        "usage_id": 262,
+        "called_at": "2026-12-14T10:50:59Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "teesside-law-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "ntu__accommodation",
         "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 133,
-        "total_tokens": 2804,
-        "estimated_cost_usd": 0.00024,
-        "latency_ms": 1546
+        "input_tokens": 2118,
+        "output_tokens": 226,
+        "total_tokens": 2344,
+        "estimated_cost_usd": 0.00030220000000000003,
+        "latency_ms": 2015
       },
       {
-        "usage_id": 148,
-        "called_at": "2026-12-10T12:04:43Z",
+        "usage_id": 261,
+        "called_at": "2026-12-14T10:50:56Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-law-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield__accommodation",
         "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 125,
-        "total_tokens": 2795,
-        "estimated_cost_usd": 0.000238,
-        "latency_ms": 1618
+        "input_tokens": 2824,
+        "output_tokens": 261,
+        "total_tokens": 3085,
+        "estimated_cost_usd": 0.0003868,
+        "latency_ms": 2050
       },
       {
-        "usage_id": 147,
-        "called_at": "2026-12-10T12:04:25Z",
+        "usage_id": 260,
+        "called_at": "2026-12-14T10:50:45Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-bm-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds__accommodation",
         "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 133,
-        "total_tokens": 2804,
-        "estimated_cost_usd": 0.00024,
-        "latency_ms": 2162
+        "input_tokens": 2797,
+        "output_tokens": 305,
+        "total_tokens": 3102,
+        "estimated_cost_usd": 0.0004017,
+        "latency_ms": 5623
       },
       {
-        "usage_id": 146,
-        "called_at": "2026-12-10T12:03:28Z",
+        "usage_id": 259,
+        "called_at": "2026-12-14T10:50:24Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "teesside-law-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york__accommodation",
         "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 134,
-        "total_tokens": 2805,
-        "estimated_cost_usd": 0.000241,
-        "latency_ms": 2846
+        "input_tokens": 4786,
+        "output_tokens": 265,
+        "total_tokens": 5051,
+        "estimated_cost_usd": 0.0005846,
+        "latency_ms": 2188
       },
       {
-        "usage_id": 145,
-        "called_at": "2026-12-10T12:03:11Z",
+        "usage_id": 258,
+        "called_at": "2026-12-14T10:50:11Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-law-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "teesside__accommodation",
         "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 139,
-        "total_tokens": 2809,
-        "estimated_cost_usd": 0.000242,
-        "latency_ms": 3205
+        "input_tokens": 1531,
+        "output_tokens": 266,
+        "total_tokens": 1797,
+        "estimated_cost_usd": 0.0002595,
+        "latency_ms": 2241
       },
       {
-        "usage_id": 144,
-        "called_at": "2026-12-10T12:02:51Z",
+        "usage_id": 257,
+        "called_at": "2026-12-14T10:49:59Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-bm-ug",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "northumbria__accommodation",
         "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 128,
-        "total_tokens": 2799,
-        "estimated_cost_usd": 0.000239,
-        "latency_ms": 7104
+        "input_tokens": 21623,
+        "output_tokens": 275,
+        "total_tokens": 21898,
+        "estimated_cost_usd": 0.0022723,
+        "latency_ms": 2642
       },
       {
-        "usage_id": 143,
-        "called_at": "2026-12-10T12:02:00Z",
+        "usage_id": 256,
+        "called_at": "2026-12-14T10:49:38Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "bradford__accommodation",
+        "status": "ok",
+        "input_tokens": 1112,
+        "output_tokens": 211,
+        "total_tokens": 1323,
+        "estimated_cost_usd": 0.00019559999999999998,
+        "latency_ms": 1736
+      },
+      {
+        "usage_id": 255,
+        "called_at": "2026-12-14T10:49:35Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield-hallam__accommodation",
+        "status": "ok",
+        "input_tokens": 14768,
+        "output_tokens": 236,
+        "total_tokens": 15004,
+        "estimated_cost_usd": 0.0015712,
+        "latency_ms": 2303
+      },
+      {
+        "usage_id": 254,
+        "called_at": "2026-12-14T10:49:15Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "lincoln__accommodation",
+        "status": "ok",
+        "input_tokens": 1720,
+        "output_tokens": 229,
+        "total_tokens": 1949,
+        "estimated_cost_usd": 0.0002636,
+        "latency_ms": 1622
+      },
+      {
+        "usage_id": 253,
+        "called_at": "2026-12-14T10:49:12Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york-st-john__accommodation",
+        "status": "ok",
+        "input_tokens": 1943,
+        "output_tokens": 290,
+        "total_tokens": 2233,
+        "estimated_cost_usd": 0.0003103,
+        "latency_ms": 2787
+      },
+      {
+        "usage_id": 252,
+        "called_at": "2026-12-14T10:49:09Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds-beckett__accommodation",
+        "status": "ok",
+        "input_tokens": 2326,
+        "output_tokens": 283,
+        "total_tokens": 2609,
+        "estimated_cost_usd": 0.0003458,
+        "latency_ms": 2200
+      },
+      {
+        "usage_id": 251,
+        "called_at": "2026-12-14T10:48:47Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "hull__accommodation",
+        "status": "ok",
+        "input_tokens": 2863,
+        "output_tokens": 305,
+        "total_tokens": 3168,
+        "estimated_cost_usd": 0.0004083,
+        "latency_ms": 1316
+      },
+      {
+        "usage_id": 250,
+        "called_at": "2026-12-14T10:42:59Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "salford__accommodation",
+        "status": "ok",
+        "input_tokens": 3748,
+        "output_tokens": 223,
+        "total_tokens": 3971,
+        "estimated_cost_usd": 0.000464,
+        "latency_ms": 1311
+      },
+      {
+        "usage_id": 249,
+        "called_at": "2026-12-14T10:42:22Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "ntu__accommodation",
+        "status": "ok",
+        "input_tokens": 2118,
+        "output_tokens": 226,
+        "total_tokens": 2344,
+        "estimated_cost_usd": 0.00030220000000000003,
+        "latency_ms": 1017
+      },
+      {
+        "usage_id": 248,
+        "called_at": "2026-12-14T10:41:41Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "lincoln__accommodation",
+        "status": "ok",
+        "input_tokens": 1720,
+        "output_tokens": 229,
+        "total_tokens": 1949,
+        "estimated_cost_usd": 0.0002636,
+        "latency_ms": 1167
+      },
+      {
+        "usage_id": 247,
+        "called_at": "2026-12-14T10:41:39Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york-st-john__accommodation",
+        "status": "ok",
+        "input_tokens": 1943,
+        "output_tokens": 290,
+        "total_tokens": 2233,
+        "estimated_cost_usd": 0.0003103,
+        "latency_ms": 3574
+      },
+      {
+        "usage_id": 246,
+        "called_at": "2026-12-14T10:39:25Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "salford__accommodation",
+        "status": "ok",
+        "input_tokens": 1019,
+        "output_tokens": 223,
+        "total_tokens": 1242,
+        "estimated_cost_usd": 0.00019109999999999998,
+        "latency_ms": 2772
+      },
+      {
+        "usage_id": 245,
+        "called_at": "2026-12-14T10:39:13Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "dmu__accommodation",
+        "status": "ok",
+        "input_tokens": 928,
+        "output_tokens": 205,
+        "total_tokens": 1133,
+        "estimated_cost_usd": 0.00017480000000000002,
+        "latency_ms": 1928
+      },
+      {
+        "usage_id": 244,
+        "called_at": "2026-12-14T10:39:04Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "coventry__accommodation",
+        "status": "ok",
+        "input_tokens": 1148,
+        "output_tokens": 210,
+        "total_tokens": 1358,
+        "estimated_cost_usd": 0.0001988,
+        "latency_ms": 1305
+      },
+      {
+        "usage_id": 243,
+        "called_at": "2026-12-14T10:39:01Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "portsmouth__accommodation",
+        "status": "ok",
+        "input_tokens": 916,
+        "output_tokens": 211,
+        "total_tokens": 1127,
+        "estimated_cost_usd": 0.000176,
+        "latency_ms": 3531
+      },
+      {
+        "usage_id": 242,
+        "called_at": "2026-12-14T10:38:50Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "ntu__accommodation",
+        "status": "ok",
+        "input_tokens": 2118,
+        "output_tokens": 226,
+        "total_tokens": 2344,
+        "estimated_cost_usd": 0.00030220000000000003,
+        "latency_ms": 1219
+      },
+      {
+        "usage_id": 241,
+        "called_at": "2026-12-14T10:38:48Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield__accommodation",
+        "status": "ok",
+        "input_tokens": 1089,
+        "output_tokens": 265,
+        "total_tokens": 1354,
+        "estimated_cost_usd": 0.0002149,
+        "latency_ms": 3190
+      },
+      {
+        "usage_id": 240,
+        "called_at": "2026-12-14T10:38:44Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds__accommodation",
+        "status": "ok",
+        "input_tokens": 1209,
+        "output_tokens": 220,
+        "total_tokens": 1429,
+        "estimated_cost_usd": 0.00020890000000000004,
+        "latency_ms": 1091
+      },
+      {
+        "usage_id": 239,
+        "called_at": "2026-12-14T10:38:42Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york__accommodation",
+        "status": "ok",
+        "input_tokens": 902,
+        "output_tokens": 203,
+        "total_tokens": 1105,
+        "estimated_cost_usd": 0.00017140000000000002,
+        "latency_ms": 4357
+      },
+      {
+        "usage_id": 238,
+        "called_at": "2026-12-14T10:38:30Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "teesside__accommodation",
+        "status": "ok",
+        "input_tokens": 976,
+        "output_tokens": 206,
+        "total_tokens": 1182,
+        "estimated_cost_usd": 0.00017999999999999998,
+        "latency_ms": 2752
+      },
+      {
+        "usage_id": 237,
+        "called_at": "2026-12-14T10:38:20Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "northumbria__accommodation",
+        "status": "ok",
+        "input_tokens": 1156,
+        "output_tokens": 225,
+        "total_tokens": 1381,
+        "estimated_cost_usd": 0.0002056,
+        "latency_ms": 1980
+      },
+      {
+        "usage_id": 236,
+        "called_at": "2026-12-14T10:38:17Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "bradford__accommodation",
+        "status": "ok",
+        "input_tokens": 1113,
+        "output_tokens": 211,
+        "total_tokens": 1324,
+        "estimated_cost_usd": 0.0001957,
+        "latency_ms": 2878
+      },
+      {
+        "usage_id": 235,
+        "called_at": "2026-12-14T10:38:13Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield-hallam__accommodation",
+        "status": "ok",
+        "input_tokens": 1001,
+        "output_tokens": 206,
+        "total_tokens": 1207,
+        "estimated_cost_usd": 0.0001825,
+        "latency_ms": 1954
+      },
+      {
+        "usage_id": 234,
+        "called_at": "2026-12-14T10:38:03Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "lincoln__accommodation",
+        "status": "ok",
+        "input_tokens": 1728,
+        "output_tokens": 223,
+        "total_tokens": 1951,
+        "estimated_cost_usd": 0.00026199999999999997,
+        "latency_ms": 2512
+      },
+      {
+        "usage_id": 233,
+        "called_at": "2026-12-14T10:37:59Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york-st-john__accommodation",
+        "status": "ok",
+        "input_tokens": 1941,
+        "output_tokens": 270,
+        "total_tokens": 2211,
+        "estimated_cost_usd": 0.0003021,
+        "latency_ms": 3138
+      },
+      {
+        "usage_id": 232,
+        "called_at": "2026-12-14T10:37:55Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds-beckett__accommodation",
+        "status": "ok",
+        "input_tokens": 916,
+        "output_tokens": 205,
+        "total_tokens": 1121,
+        "estimated_cost_usd": 0.0001736,
+        "latency_ms": 1410
+      },
+      {
+        "usage_id": 231,
+        "called_at": "2026-12-14T10:37:37Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "hull__accommodation",
+        "status": "ok",
+        "input_tokens": 937,
+        "output_tokens": 207,
+        "total_tokens": 1144,
+        "estimated_cost_usd": 0.0001765,
+        "latency_ms": 978
+      },
+      {
+        "usage_id": 230,
+        "called_at": "2026-12-14T10:37:16Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "salford__accommodation",
+        "status": "ok",
+        "input_tokens": 1019,
+        "output_tokens": 223,
+        "total_tokens": 1242,
+        "estimated_cost_usd": 0.00019109999999999998,
+        "latency_ms": 1606
+      },
+      {
+        "usage_id": 229,
+        "called_at": "2026-12-14T10:37:06Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "dmu__accommodation",
+        "status": "ok",
+        "input_tokens": 931,
+        "output_tokens": 205,
+        "total_tokens": 1136,
+        "estimated_cost_usd": 0.0001751,
+        "latency_ms": 1444
+      },
+      {
+        "usage_id": 228,
+        "called_at": "2026-12-14T10:36:57Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "coventry__accommodation",
+        "status": "ok",
+        "input_tokens": 1148,
+        "output_tokens": 210,
+        "total_tokens": 1358,
+        "estimated_cost_usd": 0.0001988,
+        "latency_ms": 3696
+      },
+      {
+        "usage_id": 227,
+        "called_at": "2026-12-14T10:36:44Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "portsmouth__accommodation",
+        "status": "ok",
+        "input_tokens": 916,
+        "output_tokens": 211,
+        "total_tokens": 1127,
+        "estimated_cost_usd": 0.000176,
+        "latency_ms": 1319
+      },
+      {
+        "usage_id": 226,
+        "called_at": "2026-12-14T10:36:36Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "ntu__accommodation",
+        "status": "ok",
+        "input_tokens": 2118,
+        "output_tokens": 226,
+        "total_tokens": 2344,
+        "estimated_cost_usd": 0.00030220000000000003,
+        "latency_ms": 1573
+      },
+      {
+        "usage_id": 225,
+        "called_at": "2026-12-14T10:36:25Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield__accommodation",
+        "status": "ok",
+        "input_tokens": 1089,
+        "output_tokens": 265,
+        "total_tokens": 1354,
+        "estimated_cost_usd": 0.0002149,
+        "latency_ms": 6882
+      },
+      {
+        "usage_id": 224,
+        "called_at": "2026-12-14T10:36:09Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds__accommodation",
+        "status": "ok",
+        "input_tokens": 1209,
+        "output_tokens": 220,
+        "total_tokens": 1429,
+        "estimated_cost_usd": 0.00020890000000000004,
+        "latency_ms": 1636
+      },
+      {
+        "usage_id": 223,
+        "called_at": "2026-12-14T10:36:00Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york__accommodation",
+        "status": "ok",
+        "input_tokens": 902,
+        "output_tokens": 203,
+        "total_tokens": 1105,
+        "estimated_cost_usd": 0.00017140000000000002,
+        "latency_ms": 3815
+      },
+      {
+        "usage_id": 222,
+        "called_at": "2026-12-14T10:35:48Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "teesside__accommodation",
+        "status": "ok",
+        "input_tokens": 976,
+        "output_tokens": 206,
+        "total_tokens": 1182,
+        "estimated_cost_usd": 0.00017999999999999998,
+        "latency_ms": 1282
+      },
+      {
+        "usage_id": 221,
+        "called_at": "2026-12-14T10:35:40Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "northumbria__accommodation",
+        "status": "ok",
+        "input_tokens": 1156,
+        "output_tokens": 225,
+        "total_tokens": 1381,
+        "estimated_cost_usd": 0.0002056,
+        "latency_ms": 4062
+      },
+      {
+        "usage_id": 220,
+        "called_at": "2026-12-14T10:35:27Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "bradford__accommodation",
+        "status": "ok",
+        "input_tokens": 1113,
+        "output_tokens": 211,
+        "total_tokens": 1324,
+        "estimated_cost_usd": 0.0001957,
+        "latency_ms": 3158
+      },
+      {
+        "usage_id": 219,
+        "called_at": "2026-12-14T10:35:15Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield-hallam__accommodation",
+        "status": "ok",
+        "input_tokens": 1001,
+        "output_tokens": 206,
+        "total_tokens": 1207,
+        "estimated_cost_usd": 0.0001825,
+        "latency_ms": 1506
+      },
+      {
+        "usage_id": 218,
+        "called_at": "2026-12-14T10:35:05Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "lincoln__accommodation",
+        "status": "ok",
+        "input_tokens": 1728,
+        "output_tokens": 223,
+        "total_tokens": 1951,
+        "estimated_cost_usd": 0.00026199999999999997,
+        "latency_ms": 1919
+      },
+      {
+        "usage_id": 217,
+        "called_at": "2026-12-14T10:34:53Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york-st-john__accommodation",
+        "status": "ok",
+        "input_tokens": 1941,
+        "output_tokens": 270,
+        "total_tokens": 2211,
+        "estimated_cost_usd": 0.0003021,
+        "latency_ms": 3182
+      },
+      {
+        "usage_id": 216,
+        "called_at": "2026-12-14T10:34:33Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds-beckett__accommodation",
+        "status": "ok",
+        "input_tokens": 916,
+        "output_tokens": 205,
+        "total_tokens": 1121,
+        "estimated_cost_usd": 0.0001736,
+        "latency_ms": 4553
+      },
+      {
+        "usage_id": 215,
+        "called_at": "2026-12-14T10:34:13Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "hull__accommodation",
+        "status": "ok",
+        "input_tokens": 937,
+        "output_tokens": 207,
+        "total_tokens": 1144,
+        "estimated_cost_usd": 0.0001765,
+        "latency_ms": 1032
+      },
+      {
+        "usage_id": 214,
+        "called_at": "2026-12-02T10:11:57Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
         "course_key": "salford-law-ug",
         "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 132,
-        "total_tokens": 2802,
-        "estimated_cost_usd": 0.00024,
-        "latency_ms": 7029
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 37597
       },
       {
-        "usage_id": 142,
-        "called_at": "2026-12-10T12:01:34Z",
+        "usage_id": 213,
+        "called_at": "2026-12-02T10:11:18Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
+        "course_key": "salford-law-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 26817
+      },
+      {
+        "usage_id": 212,
+        "called_at": "2026-12-02T10:10:52Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (ux-vision)",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "salford-law-ug",
+        "status": "ok",
+        "input_tokens": 7917,
+        "output_tokens": 987,
+        "total_tokens": 8904,
+        "estimated_cost_usd": 0.00178,
+        "latency_ms": 2517
+      },
+      {
+        "usage_id": 211,
+        "called_at": "2026-12-02T10:09:35Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
         "course_key": "dmu-law-ug",
         "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 147,
-        "total_tokens": 2818,
-        "estimated_cost_usd": 0.000244,
-        "latency_ms": 5913
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 46607
       },
       {
-        "usage_id": 141,
-        "called_at": "2026-12-10T12:01:10Z",
+        "usage_id": 210,
+        "called_at": "2026-12-02T10:08:47Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
+        "course_key": "dmu-law-ug",
+        "status": "ok",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 32433
+      },
+      {
+        "usage_id": 209,
+        "called_at": "2026-12-02T10:08:15Z",
         "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
+        "model_or_endpoint": "gemini-3.5-flash-lite",
+        "course_key": "dmu-law-ug",
+        "status": "ok",
+        "input_tokens": 12486,
+        "output_tokens": 1122,
+        "total_tokens": 13608,
+        "estimated_cost_usd": 0.002546,
+        "latency_ms": 3087
+      },
+      {
+        "usage_id": 208,
+        "called_at": "2026-12-02T10:06:35Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-desktop",
         "course_key": "coventry-bm-ug",
         "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 122,
-        "total_tokens": 2792,
-        "estimated_cost_usd": 0.000237,
-        "latency_ms": 17249
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 20095
       },
       {
-        "usage_id": 140,
-        "called_at": "2026-12-10T12:00:36Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "ntu-bm-ug",
-        "status": "ok",
-        "input_tokens": 2673,
-        "output_tokens": 141,
-        "total_tokens": 2814,
-        "estimated_cost_usd": 0.000243,
-        "latency_ms": 2370
-      },
-      {
-        "usage_id": 139,
-        "called_at": "2026-12-10T12:00:05Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "sheffield-law-ug",
-        "status": "ok",
-        "input_tokens": 2667,
-        "output_tokens": 141,
-        "total_tokens": 2808,
-        "estimated_cost_usd": 0.000242,
-        "latency_ms": 1603
-      },
-      {
-        "usage_id": 138,
-        "called_at": "2026-12-10T11:59:52Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "york-law-ug",
-        "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 138,
-        "total_tokens": 2808,
-        "estimated_cost_usd": 0.000242,
-        "latency_ms": 1592
-      },
-      {
-        "usage_id": 137,
-        "called_at": "2026-12-10T11:59:37Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "teesside-law-ug",
-        "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 134,
-        "total_tokens": 2805,
-        "estimated_cost_usd": 0.000241,
-        "latency_ms": 13734
-      },
-      {
-        "usage_id": 136,
-        "called_at": "2026-12-10T11:59:10Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "northumbria-law-ug",
-        "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 147,
-        "total_tokens": 2817,
-        "estimated_cost_usd": 0.000244,
-        "latency_ms": 6094
-      },
-      {
-        "usage_id": 135,
-        "called_at": "2026-12-10T11:58:47Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "bradford-law-ug",
-        "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 138,
-        "total_tokens": 2808,
-        "estimated_cost_usd": 0.000242,
-        "latency_ms": 1627
-      },
-      {
-        "usage_id": 134,
-        "called_at": "2026-12-10T11:58:24Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (ux-vision)",
-        "course_key": "sheffield-hallam-law-ug",
-        "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 150,
-        "total_tokens": 2821,
-        "estimated_cost_usd": 0.000245,
-        "latency_ms": 6544
-      },
-      {
-        "usage_id": 133,
-        "called_at": "2026-12-10T11:57:53Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "lincoln-law-ug",
-        "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 128,
-        "total_tokens": 2798,
-        "estimated_cost_usd": 0.000239,
-        "latency_ms": 2943
-      },
-      {
-        "usage_id": 132,
-        "called_at": "2026-12-10T11:57:34Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (ux-vision)",
-        "course_key": "york-st-john-law-ug",
-        "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 150,
-        "total_tokens": 2821,
-        "estimated_cost_usd": 0.000245,
-        "latency_ms": 6140
-      },
-      {
-        "usage_id": 131,
-        "called_at": "2026-12-10T11:57:10Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-law-ug",
-        "status": "ok",
-        "input_tokens": 2670,
-        "output_tokens": 142,
-        "total_tokens": 2812,
-        "estimated_cost_usd": 0.000243,
-        "latency_ms": 2875
-      },
-      {
-        "usage_id": 130,
-        "called_at": "2026-12-10T11:56:51Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (ux-vision)",
-        "course_key": "sheffield-bm-ug",
-        "status": "ok",
-        "input_tokens": 2668,
-        "output_tokens": 152,
-        "total_tokens": 2820,
-        "estimated_cost_usd": 0.000246,
-        "latency_ms": 5878
-      },
-      {
-        "usage_id": 129,
-        "called_at": "2026-12-10T11:56:31Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "york-bm-ug",
-        "status": "ok",
-        "input_tokens": 2672,
-        "output_tokens": 141,
-        "total_tokens": 2813,
-        "estimated_cost_usd": 0.000243,
-        "latency_ms": 1843
-      },
-      {
-        "usage_id": 128,
-        "called_at": "2026-12-10T11:56:17Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "northumbria-bm-ug",
-        "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 144,
-        "total_tokens": 2815,
-        "estimated_cost_usd": 0.000244,
-        "latency_ms": 1855
-      },
-      {
-        "usage_id": 127,
-        "called_at": "2026-12-10T11:55:59Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "bradford-bm-ug",
-        "status": "ok",
-        "input_tokens": 2672,
-        "output_tokens": 129,
-        "total_tokens": 2801,
-        "estimated_cost_usd": 0.000239,
-        "latency_ms": 2858
-      },
-      {
-        "usage_id": 126,
-        "called_at": "2026-12-10T11:55:36Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (ux-vision)",
-        "course_key": "sheffield-hallam-bm-ug",
-        "status": "ok",
-        "input_tokens": 2672,
-        "output_tokens": 154,
-        "total_tokens": 2826,
-        "estimated_cost_usd": 0.000247,
-        "latency_ms": 6052
-      },
-      {
-        "usage_id": 125,
-        "called_at": "2026-12-10T11:55:05Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "lincoln-bm-ug",
-        "status": "ok",
-        "input_tokens": 2672,
-        "output_tokens": 134,
-        "total_tokens": 2806,
-        "estimated_cost_usd": 0.000241,
-        "latency_ms": 1934
-      },
-      {
-        "usage_id": 124,
-        "called_at": "2026-12-10T11:54:48Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "york-st-john-bm-ug",
-        "status": "ok",
-        "input_tokens": 2672,
-        "output_tokens": 142,
-        "total_tokens": 2814,
-        "estimated_cost_usd": 0.000243,
-        "latency_ms": 1942
-      },
-      {
-        "usage_id": 123,
-        "called_at": "2026-12-10T11:54:31Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (ux-vision)",
-        "course_key": "hull-bm-ug",
-        "status": "ok",
-        "input_tokens": 2671,
-        "output_tokens": 137,
-        "total_tokens": 2808,
-        "estimated_cost_usd": 0.000241,
-        "latency_ms": 1941
-      },
-      {
-        "usage_id": 122,
-        "called_at": "2026-12-10T09:46:27Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (du-assessment)",
-        "course_key": "salford-law-ug",
-        "status": "ok",
-        "input_tokens": 1912,
-        "output_tokens": 130,
-        "total_tokens": 2042,
-        "estimated_cost_usd": 0.000182,
-        "latency_ms": 7682
-      },
-      {
-        "usage_id": 121,
-        "called_at": "2026-12-10T09:46:18Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "dmu-law-ug",
-        "status": "ok",
-        "input_tokens": 1999,
-        "output_tokens": 107,
-        "total_tokens": 2106,
-        "estimated_cost_usd": 0.000182,
-        "latency_ms": 1418
-      },
-      {
-        "usage_id": 120,
-        "called_at": "2026-12-10T09:46:17Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
+        "usage_id": 207,
+        "called_at": "2026-12-02T10:06:14Z",
+        "provider": "pagespeed",
+        "model_or_endpoint": "psi-mobile",
         "course_key": "coventry-bm-ug",
         "status": "ok",
-        "input_tokens": 1849,
-        "output_tokens": 97,
-        "total_tokens": 1946,
-        "estimated_cost_usd": 0.000168,
-        "latency_ms": 755
-      },
-      {
-        "usage_id": 119,
-        "called_at": "2026-12-10T09:46:15Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "ntu-bm-ug",
-        "status": "ok",
-        "input_tokens": 456,
-        "output_tokens": 123,
-        "total_tokens": 579,
-        "estimated_cost_usd": 7.1e-05,
-        "latency_ms": 530
-      },
-      {
-        "usage_id": 118,
-        "called_at": "2026-12-10T09:46:13Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "sheffield-law-ug",
-        "status": "ok",
-        "input_tokens": 2006,
-        "output_tokens": 117,
-        "total_tokens": 2123,
-        "estimated_cost_usd": 0.000186,
-        "latency_ms": 1130
-      },
-      {
-        "usage_id": 117,
-        "called_at": "2026-12-10T09:46:11Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "leeds-law-ug",
-        "status": "ok",
-        "input_tokens": 427,
-        "output_tokens": 111,
-        "total_tokens": 538,
-        "estimated_cost_usd": 6.5e-05,
-        "latency_ms": 675
-      },
-      {
-        "usage_id": 116,
-        "called_at": "2026-12-10T09:46:09Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "york-law-ug",
-        "status": "ok",
-        "input_tokens": 1803,
-        "output_tokens": 122,
-        "total_tokens": 1925,
-        "estimated_cost_usd": 0.000172,
-        "latency_ms": 755
-      },
-      {
-        "usage_id": 115,
-        "called_at": "2026-12-10T09:46:07Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "teesside-law-ug",
-        "status": "ok",
-        "input_tokens": 1908,
-        "output_tokens": 128,
-        "total_tokens": 2036,
-        "estimated_cost_usd": 0.000181,
-        "latency_ms": 648
-      },
-      {
-        "usage_id": 114,
-        "called_at": "2026-12-10T09:46:06Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "northumbria-law-ug",
-        "status": "ok",
-        "input_tokens": 1939,
-        "output_tokens": 71,
-        "total_tokens": 2010,
-        "estimated_cost_usd": 0.000167,
-        "latency_ms": 714
-      },
-      {
-        "usage_id": 113,
-        "called_at": "2026-12-10T09:46:03Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "bradford-law-ug",
-        "status": "ok",
-        "input_tokens": 2085,
-        "output_tokens": 160,
-        "total_tokens": 2245,
-        "estimated_cost_usd": 0.000204,
-        "latency_ms": 863
-      },
-      {
-        "usage_id": 112,
-        "called_at": "2026-12-10T09:46:01Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "sheffield-hallam-law-ug",
-        "status": "ok",
-        "input_tokens": 2016,
-        "output_tokens": 127,
-        "total_tokens": 2143,
-        "estimated_cost_usd": 0.000189,
-        "latency_ms": 638
-      },
-      {
-        "usage_id": 111,
-        "called_at": "2026-12-10T09:45:59Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "lincoln-law-ug",
-        "status": "ok",
-        "input_tokens": 1906,
-        "output_tokens": 71,
-        "total_tokens": 1977,
-        "estimated_cost_usd": 0.000164,
-        "latency_ms": 621
-      },
-      {
-        "usage_id": 110,
-        "called_at": "2026-12-10T09:45:57Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "york-st-john-law-ug",
-        "status": "ok",
-        "input_tokens": 2000,
-        "output_tokens": 100,
-        "total_tokens": 2100,
-        "estimated_cost_usd": 0.00018,
-        "latency_ms": 931
-      },
-      {
-        "usage_id": 109,
-        "called_at": "2026-12-10T09:45:53Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "hull-law-ug",
-        "status": "ok",
-        "input_tokens": 1425,
-        "output_tokens": 124,
-        "total_tokens": 1549,
-        "estimated_cost_usd": 0.000144,
-        "latency_ms": 642
-      },
-      {
-        "usage_id": 108,
-        "called_at": "2026-12-10T09:45:52Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "sheffield-bm-ug",
-        "status": "ok",
-        "input_tokens": 2005,
-        "output_tokens": 132,
-        "total_tokens": 2137,
-        "estimated_cost_usd": 0.00019,
-        "latency_ms": 12145
-      },
-      {
-        "usage_id": 107,
-        "called_at": "2026-12-10T09:45:39Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (du-assessment)",
-        "course_key": "leeds-bm-ug",
-        "status": "ok",
-        "input_tokens": 426,
-        "output_tokens": 102,
-        "total_tokens": 528,
-        "estimated_cost_usd": 6.3e-05,
-        "latency_ms": 4415
-      },
-      {
-        "usage_id": 106,
-        "called_at": "2026-12-10T09:45:31Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "york-bm-ug",
-        "status": "ok",
-        "input_tokens": 2012,
-        "output_tokens": 108,
-        "total_tokens": 2120,
-        "estimated_cost_usd": 0.000183,
-        "latency_ms": 738
-      },
-      {
-        "usage_id": 105,
-        "called_at": "2026-12-10T09:45:29Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "northumbria-bm-ug",
-        "status": "ok",
-        "input_tokens": 1826,
-        "output_tokens": 71,
-        "total_tokens": 1897,
-        "estimated_cost_usd": 0.000158,
-        "latency_ms": 747
-      },
-      {
-        "usage_id": 104,
-        "called_at": "2026-12-10T09:45:27Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "bradford-bm-ug",
-        "status": "ok",
-        "input_tokens": 1962,
-        "output_tokens": 106,
-        "total_tokens": 2068,
-        "estimated_cost_usd": 0.000179,
-        "latency_ms": 753
-      },
-      {
-        "usage_id": 103,
-        "called_at": "2026-12-10T09:44:51Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "lincoln-bm-ug",
-        "status": "ok",
-        "input_tokens": 1803,
-        "output_tokens": 71,
-        "total_tokens": 1874,
-        "estimated_cost_usd": 0.000157,
-        "latency_ms": 519
-      },
-      {
-        "usage_id": 102,
-        "called_at": "2026-12-10T09:44:50Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "york-st-john-bm-ug",
-        "status": "ok",
-        "input_tokens": 1887,
-        "output_tokens": 113,
-        "total_tokens": 2000,
-        "estimated_cost_usd": 0.000175,
-        "latency_ms": 1187
-      },
-      {
-        "usage_id": 101,
-        "called_at": "2026-12-10T09:44:46Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "hull-bm-ug",
-        "status": "ok",
-        "input_tokens": 1822,
-        "output_tokens": 113,
-        "total_tokens": 1935,
-        "estimated_cost_usd": 0.000171,
-        "latency_ms": 701
-      },
-      {
-        "usage_id": 100,
-        "called_at": "2026-12-10T09:28:43Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "hull-law-ug",
-        "status": "ok",
-        "input_tokens": 1425,
-        "output_tokens": 124,
-        "total_tokens": 1549,
-        "estimated_cost_usd": 0.000144,
-        "latency_ms": 642
-      },
-      {
-        "usage_id": 99,
-        "called_at": "2026-12-10T09:28:42Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "hull-bm-ug",
-        "status": "ok",
-        "input_tokens": 1822,
-        "output_tokens": 113,
-        "total_tokens": 1935,
-        "estimated_cost_usd": 0.000171,
-        "latency_ms": 701
-      },
-      {
-        "usage_id": 98,
-        "called_at": "2026-12-10T09:28:04Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "dmu-law-ug",
-        "status": "ok",
-        "input_tokens": 1999,
-        "output_tokens": 107,
-        "total_tokens": 2106,
-        "estimated_cost_usd": 0.000182,
-        "latency_ms": 1418
-      },
-      {
-        "usage_id": 97,
-        "called_at": "2026-12-10T09:28:02Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3-flash-preview (du-assessment)",
-        "course_key": "hull-law-ug",
-        "status": "ok",
-        "input_tokens": 1310,
-        "output_tokens": 120,
-        "total_tokens": 1430,
-        "estimated_cost_usd": 0.000134,
-        "latency_ms": 4540
-      },
-      {
-        "usage_id": 96,
-        "called_at": "2026-12-10T09:27:48Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "hull-bm-ug",
-        "status": "ok",
-        "input_tokens": 2051,
-        "output_tokens": 71,
-        "total_tokens": 2122,
-        "estimated_cost_usd": 0.000175,
-        "latency_ms": 892
-      },
-      {
-        "usage_id": 95,
-        "called_at": "2026-12-10T09:26:53Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "salford-law-ug",
-        "status": "ok",
-        "input_tokens": 1912,
-        "output_tokens": 71,
-        "total_tokens": 1983,
-        "estimated_cost_usd": 0.000165,
-        "latency_ms": 578
-      },
-      {
-        "usage_id": 94,
-        "called_at": "2026-12-10T09:26:52Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-flash-lite-latest (du-assessment)",
-        "course_key": "dmu-law-ug",
-        "status": "ok",
-        "input_tokens": 1999,
-        "output_tokens": 109,
-        "total_tokens": 2108,
-        "estimated_cost_usd": 0.000183,
-        "latency_ms": 807
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "latency_ms": 29164
       }
     ]
   }

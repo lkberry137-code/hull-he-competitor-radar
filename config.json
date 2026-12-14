@@ -1,777 +1,805 @@
 {
-  "pilot_name": "University of Hull — HE Competitor & Web/SEO Intelligence Radar",
-  "default_subject": "Business Management",
-  "priority_intl_markets": [
-    "India",
-    "Nigeria",
-    "China",
-    "Pakistan",
-    "Ghana",
-    "Bangladesh"
-  ],
-  "institutions": [
-    {
-      "institution_id": "hull",
-      "name": "University of Hull",
-      "ukprn": "10007149",
-      "city": "Kingston upon Hull",
-      "ons_area_code": "E06000010",
-      "ror_id": "https://ror.org/04nkhwh30",
-      "search_aliases": [
-        "University of Hull",
-        "Uni of Hull",
-        "Hull Uni",
-        "Hull University"
-      ],
-      "is_hull": true,
-      "cohorts": [
-        "Baseline"
-      ],
-      "intl_country_url_template": "https://www.hull.ac.uk/study/international-students/your-country/{country}",
-      "intl_use_playwright": true,
-      "tef_rating": "Gold",
-      "times_rank": 64,
-      "guardian_rank": 74,
-      "cug_rank": 54,
-      "subject_rank_times": 57,
-      "subject_rank_guardian": 58,
-      "subject_rank_cug": 52
-    },
-    {
-      "institution_id": "leeds-beckett",
-      "name": "Leeds Beckett University",
-      "ukprn": "10003861",
-      "city": "Leeds",
-      "ons_area_code": "E08000035",
-      "ror_id": "https://ror.org/02xsh5r57",
-      "search_aliases": [
-        "Leeds Beckett",
-        "Leeds Beckett University",
-        "LBU"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.leedsbeckett.ac.uk/international-students/countries/{country}/{country}-entry-requirements/",
-      "tef_rating": "Silver",
-      "times_rank": 116,
-      "guardian_rank": 103,
-      "cug_rank": 110,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "york-st-john",
-      "name": "York St John University",
-      "ukprn": "10007713",
-      "city": "York",
-      "ons_area_code": "E06000014",
-      "ror_id": "https://ror.org/00z5fkj61",
-      "search_aliases": [
-        "York St John",
-        "York St John University",
-        "YSJ"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.yorksj.ac.uk/international/how-to-apply/entry-requirements-for-your-country-or-region/",
-      "tef_rating": "Silver",
-      "times_rank": 100,
-      "guardian_rank": 80,
-      "cug_rank": 96,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "lincoln",
-      "name": "University of Lincoln",
-      "ukprn": "10007151",
-      "city": "Lincoln",
-      "ons_area_code": "E07000138",
-      "ror_id": "https://ror.org/03yeq9x20",
-      "search_aliases": [
-        "University of Lincoln",
-        "Uni of Lincoln",
-        "Lincoln Uni",
-        "Lincoln University"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.lincoln.ac.uk/studywithus/internationalstudents/entryrequirementsandyourcountry/{country}/",
-      "tef_rating": "Gold",
-      "times_rank": 59,
-      "guardian_rank": 66,
-      "cug_rank": 62,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "sheffield-hallam",
-      "name": "Sheffield Hallam University",
-      "ukprn": "10005790",
-      "city": "Sheffield",
-      "ons_area_code": "E08000039",
-      "ror_id": "https://ror.org/019wt1929",
-      "search_aliases": [
-        "Sheffield Hallam",
-        "Sheffield Hallam University",
-        "Hallam",
-        "SHU"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.shu.ac.uk/study-here/international/entry-requirements/entry-requirements-for-{country}",
-      "tef_rating": "Gold",
-      "times_rank": 87,
-      "guardian_rank": 76,
-      "cug_rank": 79,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "bradford",
-      "name": "University of Bradford",
-      "ukprn": "10007785",
-      "city": "Bradford",
-      "ons_area_code": "E08000032",
-      "ror_id": "https://ror.org/00vs8d940",
-      "search_aliases": [
-        "University of Bradford",
-        "Uni of Bradford",
-        "Bradford Uni",
-        "Bradford University"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.bradford.ac.uk/international/country/{country}/",
-      "tef_rating": "Silver",
-      "times_rank": 96,
-      "guardian_rank": 98,
-      "cug_rank": 99,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "northumbria",
-      "name": "Northumbria University",
-      "ukprn": "10001282",
-      "city": "Newcastle upon Tyne",
-      "ons_area_code": "E08000021",
-      "ror_id": "https://ror.org/049e6bc10",
-      "search_aliases": [
-        "Northumbria University",
-        "Northumbria Uni",
-        "Uni of Northumbria"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.northumbria.ac.uk/international/your-country/{country}/",
-      "tef_rating": "Silver",
-      "times_rank": 46,
-      "guardian_rank": 52,
-      "cug_rank": 38,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "teesside",
-      "name": "Teesside University",
-      "ukprn": "10007161",
-      "city": "Middlesbrough",
-      "ons_area_code": "E06000002",
-      "ror_id": "https://ror.org/03z28gk75",
-      "search_aliases": [
-        "Teesside University",
-        "Teesside Uni",
-        "Uni of Teesside"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local"
-      ],
-      "intl_country_url_template": "https://www.tees.ac.uk/sections/international/country/{country}.cfm",
-      "tef_rating": "Gold",
-      "times_rank": 92,
-      "guardian_rank": 89,
-      "cug_rank": 95,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "york",
-      "name": "University of York",
-      "ukprn": "10007167",
-      "city": "York",
-      "ons_area_code": "E06000014",
-      "ror_id": "https://ror.org/04m01e293",
-      "search_aliases": [
-        "University of York",
-        "Uni of York",
-        "York Uni",
-        "UoY"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local",
-        "Aspirational / Russell Group"
-      ],
-      "intl_country_url_template": "https://www.york.ac.uk/study/international/your-country/{country}/",
-      "tef_rating": "Gold",
-      "times_rank": 17,
-      "guardian_rank": 19,
-      "cug_rank": 17,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "leeds",
-      "name": "University of Leeds",
-      "ukprn": "10007795",
-      "city": "Leeds",
-      "ons_area_code": "E08000035",
-      "ror_id": "https://ror.org/024mrxd33",
-      "search_aliases": [
-        "University of Leeds",
-        "Uni of Leeds",
-        "Leeds Uni",
-        "UoL"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local",
-        "Aspirational / Russell Group"
-      ],
-      "intl_country_url_template": "https://www.leeds.ac.uk/international-visiting-students/doc/{country}",
-      "tef_rating": "Silver",
-      "times_rank": 23,
-      "guardian_rank": 28,
-      "cug_rank": 22,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "sheffield",
-      "name": "University of Sheffield",
-      "ukprn": "10007157",
-      "city": "Sheffield",
-      "ons_area_code": "E08000039",
-      "ror_id": "https://ror.org/05krs5044",
-      "search_aliases": [
-        "University of Sheffield",
-        "Uni of Sheffield",
-        "Sheffield Uni",
-        "UoS Sheffield"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "Local",
-        "Aspirational / Russell Group"
-      ],
-      "intl_country_url_template": "https://www.sheffield.ac.uk/international/countries/{country}",
-      "tef_rating": "Silver",
-      "times_rank": 14,
-      "guardian_rank": 21,
-      "cug_rank": 18,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "ntu",
-      "name": "Nottingham Trent University",
-      "ukprn": "10004797",
-      "city": "Nottingham",
-      "ons_area_code": "E06000018",
-      "ror_id": "https://ror.org/04xyxjd90",
-      "search_aliases": [
-        "Nottingham Trent",
-        "Nottingham Trent University",
-        "NTU"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "National"
-      ],
-      "tef_rating": "Gold",
-      "times_rank": 49,
-      "guardian_rank": 54,
-      "cug_rank": 46,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "portsmouth",
-      "name": "University of Portsmouth",
-      "ukprn": "10007155",
-      "city": "Portsmouth",
-      "ons_area_code": "E06000044",
-      "ror_id": "https://ror.org/03ykbk197",
-      "search_aliases": [
-        "University of Portsmouth",
-        "Uni of Portsmouth",
-        "Portsmouth Uni",
-        "UoP"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "National"
-      ],
-      "tef_rating": "Gold",
-      "times_rank": 56,
-      "guardian_rank": 48,
-      "cug_rank": 53,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "coventry",
-      "name": "Coventry University",
-      "ukprn": "10001726",
-      "city": "Coventry",
-      "ons_area_code": "E08000026",
-      "ror_id": "https://ror.org/01tgmhj36",
-      "search_aliases": [
-        "Coventry University",
-        "Coventry Uni",
-        "Uni of Coventry"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "National"
-      ],
-      "tef_rating": "Gold",
-      "times_rank": 61,
-      "guardian_rank": 49,
-      "cug_rank": 55,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "dmu",
-      "name": "De Montfort University",
-      "ukprn": "10001883",
-      "city": "Leicester",
-      "ons_area_code": "E06000016",
-      "ror_id": "https://ror.org/0312pnr83",
-      "search_aliases": [
-        "De Montfort",
-        "De Montfort University",
-        "DMU"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "National"
-      ],
-      "tef_rating": "Silver",
-      "times_rank": 108,
-      "guardian_rank": 102,
-      "cug_rank": 101,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    },
-    {
-      "institution_id": "salford",
-      "name": "University of Salford",
-      "ukprn": "10007156",
-      "city": "Salford",
-      "ons_area_code": "E08000006",
-      "ror_id": "https://ror.org/01tmqtf75",
-      "search_aliases": [
-        "University of Salford",
-        "Uni of Salford",
-        "Salford Uni",
-        "Salford University"
-      ],
-      "is_hull": false,
-      "cohorts": [
-        "National"
-      ],
-      "tef_rating": "Silver",
-      "times_rank": 94,
-      "guardian_rank": 97,
-      "cug_rank": 98,
-      "subject_rank_times": null,
-      "subject_rank_guardian": null,
-      "subject_rank_cug": null
-    }
-  ],
-  "courses": [
-    {
-      "course_key": "hull-bm-ug",
-      "institution_id": "hull",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N200",
-      "cohorts": [
-        "Baseline"
-      ],
-      "url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007149/UGBUSMXFU01/FullTime/"
-    },
-    {
-      "course_key": "leeds-beckett-bm-ug",
-      "institution_id": "leeds-beckett",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business and Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "NND2",
-      "cohorts": [
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10003861/BHBMT_A264/Full-time/",
-      "ucas_fallback_modules": {
-        "modules_yr1": "Entrepreneurial Strategy (Core), Global Business Environment (Core), Marketing & the Digital Customer Experience (Core), Accounting & Finance for Managers (Core), Data Decisions & Understanding AI (Core), Managing Organisations & People (Core)",
-        "modules_yr2": "Managerial Decision Making (Core), Future Focused Management for Sustainability (Core), Business Finance (Core), Developing Professional & Employability Skills (Core), Operations & Supply Chain Management (Core), Managing a Small & Sustainable Business (Core)",
-        "modules_yr3": "Business Strategy (Core), Strategic Human Resource Management for Leaders (Core), Governance, Ethics & Corporate Social Responsibility (Core), Leading Innovation & Change (Core), plus selected option modules",
-        "source_label": "UCAS (NND2)"
-      }
-    },
-    {
-      "course_key": "york-st-john-bm-ug",
-      "institution_id": "york-st-john",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N202",
-      "cohorts": [
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007713/U1BABSMNS/FullTime/"
-    },
-    {
-      "course_key": "lincoln-bm-ug",
-      "institution_id": "lincoln",
-      "subject_area": "Business Management",
-      "course_title": "BSc (Hons) Business and Management",
-      "degree_type": "BSc (Hons)",
-      "ucas_code": "NN15",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007151/BMGTBSUB/FullTime/"
-    },
-    {
-      "course_key": "sheffield-hallam-bm-ug",
-      "institution_id": "sheffield-hallam",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N201",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10005790/13955/FullTime/"
-    },
-    {
-      "course_key": "bradford-bm-ug",
-      "institution_id": "bradford",
-      "subject_area": "Business Management",
-      "course_title": "BSc (Hons) Business and Management",
-      "degree_type": "BSc (Hons)",
-      "ucas_code": "N200",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007785/UBAM4UFJ-D003/FullTime/"
-    },
-    {
-      "course_key": "northumbria-bm-ug",
-      "institution_id": "northumbria",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N200",
-      "cohorts": [
-        "Subject League Table Peers"
-      ],
-      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10001282/21SBNB-N-BNB1/FullTime/"
-    },
-    {
-      "course_key": "york-bm-ug",
-      "institution_id": "york",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business and Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N200",
-      "cohorts": [],
-      "url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007167/UMANMAN~UMANMAN~UBMGMSBMG3/Full-time/"
-    },
-    {
-      "course_key": "leeds-bm-ug",
-      "institution_id": "leeds",
-      "subject_area": "Business Management",
-      "course_title": "BA Business Management",
-      "degree_type": "BA",
-      "ucas_code": "N200",
-      "cohorts": [],
-      "url": "https://courses.leeds.ac.uk/i475/business-management-ba",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007795/N200/Full-time/"
-    },
-    {
-      "course_key": "sheffield-bm-ug",
-      "institution_id": "sheffield",
-      "subject_area": "Business Management",
-      "course_title": "BA Business Management",
-      "degree_type": "BA",
-      "ucas_code": "N200",
-      "cohorts": [],
-      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007157/N200/Full-time/"
-    },
-    {
-      "course_key": "hull-law-ug",
-      "institution_id": "hull",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Baseline"
-      ],
-      "url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007149/UGLAWXXFU01/FullTime/"
-    },
-    {
-      "course_key": "leeds-beckett-law-ug",
-      "institution_id": "leeds-beckett",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10003861/LLBLW_A742/FullTime/"
-    },
-    {
-      "course_key": "york-st-john-law-ug",
-      "institution_id": "york-st-john",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007713/U1LLBLAWS/FullTime/"
-    },
-    {
-      "course_key": "lincoln-law-ug",
-      "institution_id": "lincoln",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.lincoln.ac.uk/course/lawlawub/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007151/LAWLAWUB/FullTime/"
-    },
-    {
-      "course_key": "sheffield-hallam-law-ug",
-      "institution_id": "sheffield-hallam",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10005790/12180/FullTime/"
-    },
-    {
-      "course_key": "bradford-law-ug",
-      "institution_id": "bradford",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.bradford.ac.uk/courses/ug/law-llb",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007785/ULAW3UFI-D001/FullTime/"
-    },
-    {
-      "course_key": "northumbria-law-ug",
-      "institution_id": "northumbria",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Subject League Table Peers"
-      ],
-      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10001282/21SLYW-N-LYW1/FullTime/"
-    },
-    {
-      "course_key": "teesside-law-ug",
-      "institution_id": "teesside",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007161/LWSNG_FT/FullTime/"
-    },
-    {
-      "course_key": "york-law-ug",
-      "institution_id": "york",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [],
-      "url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007167/ULAWLAW~ULAWLAW~UBLAWSLAW3/Full-time/"
-    },
-    {
-      "course_key": "leeds-law-ug",
-      "institution_id": "leeds",
-      "subject_area": "Law",
-      "course_title": "LLB Law",
-      "degree_type": "LLB",
-      "ucas_code": "M100",
-      "cohorts": [],
-      "url": "https://courses.leeds.ac.uk/3010/law-llb",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007795/M100/Full-time/"
-    },
-    {
-      "course_key": "sheffield-law-ug",
-      "institution_id": "sheffield",
-      "subject_area": "Law",
-      "course_title": "LLB Law",
-      "degree_type": "LLB",
-      "ucas_code": "M100",
-      "cohorts": [],
-      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007157/M100/FullTime/"
-    },
-    {
-      "course_key": "ntu-bm-ug",
-      "institution_id": "ntu",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management and Marketing",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N2N5",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10004797/BUSI116_1/FullTime/"
-    },
-    {
-      "course_key": "portsmouth-bm-ug",
-      "institution_id": "portsmouth",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business and Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N200",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007155/U2439PYC/FullTime/",
-      "manual_assessment_override": {
-        "verified_date": "2026-12-10",
-        "spec_cycle": "2027/28",
-        "assessment_style": "Non-Committal / Generic",
-        "evidence_level": "Generic / Boilerplate Only",
-        "assessment_formats": "In-seminar quizzes, Group presentations, Mini-projects, Role plays, Exams & tests, Dissertations, Portfolios, Reflective compositions (generic institutional list)",
-        "assessment_summary": "Non-committal university-wide template under the 'Teaching' tab ('some courses may...', 'depending on your course subject', 'this might include...'); lists continuous, traditional (exams/lab-work) and alternative methods with no course-specific commitment for BA Business & Management.",
-        "accordion_types": "Vertical Tabbed Page (WAF Blocked on automated HTTP)"
-      }
-    },
-    {
-      "course_key": "coventry-bm-ug",
-      "institution_id": "coventry",
-      "subject_area": "Business Management",
-      "course_title": "BA (Hons) Business Management",
-      "degree_type": "BA (Hons)",
-      "ucas_code": "N200",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10001726/266/FullTime/"
-    },
-    {
-      "course_key": "dmu-law-ug",
-      "institution_id": "dmu",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
-      "discover_uni_url": "",
-      "discover_uni_note": "DMU page embeds broken Discover Uni widget 10001883/M100DM/FullTime ('Provider to check data'); no active Discover Uni record found."
-    },
-    {
-      "course_key": "salford-law-ug",
-      "institution_id": "salford",
-      "subject_area": "Law",
-      "course_title": "LLB (Hons) Law",
-      "degree_type": "LLB (Hons)",
-      "ucas_code": "M100",
-      "cohorts": [
-        "Subject League Table Peers",
-        "Tariff / Clearing-Risk"
-      ],
-      "url": "https://www.salford.ac.uk/courses/undergraduate/law",
-      "discover_uni_url": "https://www.discoveruni.gov.uk/course-details/10007156/LB_L_F/FullTime/"
-    }
-  ]
+    "pilot_name":  "University of Hull Ã¢â‚¬â€ HE Competitor \u0026 Web/SEO Intelligence Radar",
+    "default_subject":  "Business Management",
+    "priority_intl_markets":  [
+                                  "India",
+                                  "Nigeria",
+                                  "China",
+                                  "Pakistan",
+                                  "Ghana",
+                                  "Bangladesh"
+                              ],
+    "institutions":  [
+                         {
+                             "institution_id":  "hull",
+                             "name":  "University of Hull",
+                             "ukprn":  "10007149",
+                             "city":  "Kingston upon Hull",
+                             "ons_area_code":  "E06000010",
+                             "ror_id":  "https://ror.org/04nkhwh30",
+                             "search_aliases":  [
+                                                    "University of Hull",
+                                                    "Uni of Hull",
+                                                    "Hull Uni",
+                                                    "Hull University"
+                                                ],
+                             "is_hull":  true,
+                             "cohorts":  [
+                                             "Baseline"
+                                         ],
+                             "intl_country_url_template":  "https://www.hull.ac.uk/study/international-students/your-country/{country}",
+                             "intl_use_playwright":  true,
+                             "tef_rating":  "Gold",
+                             "times_rank":  64,
+                             "guardian_rank":  74,
+                             "cug_rank":  54,
+                             "subject_rank_times":  57,
+                             "subject_rank_guardian":  58,
+                             "subject_rank_cug":  52,
+                             "accommodation_url":  "https://www.hull.ac.uk/life-at-hull/accommodation"
+                         },
+                         {
+                             "institution_id":  "leeds-beckett",
+                             "name":  "Leeds Beckett University",
+                             "ukprn":  "10003861",
+                             "city":  "Leeds",
+                             "ons_area_code":  "E08000035",
+                             "ror_id":  "https://ror.org/02xsh5r57",
+                             "search_aliases":  [
+                                                    "Leeds Beckett",
+                                                    "Leeds Beckett University",
+                                                    "LBU"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.leedsbeckett.ac.uk/international-students/countries/{country}/{country}-entry-requirements/",
+                             "tef_rating":  "Silver",
+                             "times_rank":  116,
+                             "guardian_rank":  103,
+                             "cug_rank":  110,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.leedsbeckett.ac.uk/student-experience/accommodation-map/"
+                         },
+                         {
+                             "institution_id":  "york-st-john",
+                             "name":  "York St John University",
+                             "ukprn":  "10007713",
+                             "city":  "York",
+                             "ons_area_code":  "E06000014",
+                             "ror_id":  "https://ror.org/00z5fkj61",
+                             "search_aliases":  [
+                                                    "York St John",
+                                                    "York St John University",
+                                                    "YSJ"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.yorksj.ac.uk/international/how-to-apply/entry-requirements-for-your-country-or-region/",
+                             "tef_rating":  "Silver",
+                             "times_rank":  100,
+                             "guardian_rank":  80,
+                             "cug_rank":  96,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.yorksj.ac.uk/accommodation/"
+                         },
+                         {
+                             "institution_id":  "lincoln",
+                             "name":  "University of Lincoln",
+                             "ukprn":  "10007151",
+                             "city":  "Lincoln",
+                             "ons_area_code":  "E07000138",
+                             "ror_id":  "https://ror.org/03yeq9x20",
+                             "search_aliases":  [
+                                                    "University of Lincoln",
+                                                    "Uni of Lincoln",
+                                                    "Lincoln Uni",
+                                                    "Lincoln University"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.lincoln.ac.uk/studywithus/internationalstudents/entryrequirementsandyourcountry/{country}/",
+                             "tef_rating":  "Gold",
+                             "times_rank":  59,
+                             "guardian_rank":  66,
+                             "cug_rank":  62,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.lincoln.ac.uk/home/studywithus/accommodation/"
+                         },
+                         {
+                             "institution_id":  "sheffield-hallam",
+                             "name":  "Sheffield Hallam University",
+                             "ukprn":  "10005790",
+                             "city":  "Sheffield",
+                             "ons_area_code":  "E08000039",
+                             "ror_id":  "https://ror.org/019wt1929",
+                             "search_aliases":  [
+                                                    "Sheffield Hallam",
+                                                    "Sheffield Hallam University",
+                                                    "Hallam",
+                                                    "SHU"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.shu.ac.uk/study-here/international/entry-requirements/entry-requirements-for-{country}",
+                             "tef_rating":  "Gold",
+                             "times_rank":  87,
+                             "guardian_rank":  76,
+                             "cug_rank":  79,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.shu.ac.uk/study-here/accommodation/find-accommodation"
+                         },
+                         {
+                             "institution_id":  "bradford",
+                             "name":  "University of Bradford",
+                             "ukprn":  "10007785",
+                             "city":  "Bradford",
+                             "ons_area_code":  "E08000032",
+                             "ror_id":  "https://ror.org/00vs8d940",
+                             "search_aliases":  [
+                                                    "University of Bradford",
+                                                    "Uni of Bradford",
+                                                    "Bradford Uni",
+                                                    "Bradford University"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.bradford.ac.uk/international/country/{country}/",
+                             "tef_rating":  "Silver",
+                             "times_rank":  96,
+                             "guardian_rank":  98,
+                             "cug_rank":  99,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.bradford.ac.uk/accommodation/"
+                         },
+                         {
+                             "institution_id":  "northumbria",
+                             "name":  "Northumbria University",
+                             "ukprn":  "10001282",
+                             "city":  "Newcastle upon Tyne",
+                             "ons_area_code":  "E08000021",
+                             "ror_id":  "https://ror.org/049e6bc10",
+                             "search_aliases":  [
+                                                    "Northumbria University",
+                                                    "Northumbria Uni",
+                                                    "Uni of Northumbria"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.northumbria.ac.uk/international/your-country/{country}/",
+                             "tef_rating":  "Silver",
+                             "times_rank":  46,
+                             "guardian_rank":  52,
+                             "cug_rank":  38,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.northumbria.ac.uk/study-at-northumbria/accommodation/"
+                         },
+                         {
+                             "institution_id":  "teesside",
+                             "name":  "Teesside University",
+                             "ukprn":  "10007161",
+                             "city":  "Middlesbrough",
+                             "ons_area_code":  "E06000002",
+                             "ror_id":  "https://ror.org/03z28gk75",
+                             "search_aliases":  [
+                                                    "Teesside University",
+                                                    "Teesside Uni",
+                                                    "Uni of Teesside"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local"
+                                         ],
+                             "intl_country_url_template":  "https://www.tees.ac.uk/sections/international/country/{country}.cfm",
+                             "tef_rating":  "Gold",
+                             "times_rank":  92,
+                             "guardian_rank":  89,
+                             "cug_rank":  95,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.tees.ac.uk/sections/accommodation/"
+                         },
+                         {
+                             "institution_id":  "york",
+                             "name":  "University of York",
+                             "ukprn":  "10007167",
+                             "city":  "York",
+                             "ons_area_code":  "E06000014",
+                             "ror_id":  "https://ror.org/04m01e293",
+                             "search_aliases":  [
+                                                    "University of York",
+                                                    "Uni of York",
+                                                    "York Uni",
+                                                    "UoY"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local",
+                                             "Aspirational / Russell Group"
+                                         ],
+                             "intl_country_url_template":  "https://www.york.ac.uk/study/international/your-country/{country}/",
+                             "tef_rating":  "Gold",
+                             "times_rank":  17,
+                             "guardian_rank":  19,
+                             "cug_rank":  17,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.york.ac.uk/study/accommodation/rooms-prices/"
+                         },
+                         {
+                             "institution_id":  "leeds",
+                             "name":  "University of Leeds",
+                             "ukprn":  "10007795",
+                             "city":  "Leeds",
+                             "ons_area_code":  "E08000035",
+                             "ror_id":  "https://ror.org/024mrxd33",
+                             "search_aliases":  [
+                                                    "University of Leeds",
+                                                    "Uni of Leeds",
+                                                    "Leeds Uni",
+                                                    "UoL"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local",
+                                             "Aspirational / Russell Group"
+                                         ],
+                             "intl_country_url_template":  "https://www.leeds.ac.uk/international-visiting-students/doc/{country}",
+                             "tef_rating":  "Silver",
+                             "times_rank":  23,
+                             "guardian_rank":  28,
+                             "cug_rank":  22,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://accommodation.leeds.ac.uk/residences/"
+                         },
+                         {
+                             "institution_id":  "sheffield",
+                             "name":  "University of Sheffield",
+                             "ukprn":  "10007157",
+                             "city":  "Sheffield",
+                             "ons_area_code":  "E08000039",
+                             "ror_id":  "https://ror.org/05krs5044",
+                             "search_aliases":  [
+                                                    "University of Sheffield",
+                                                    "Uni of Sheffield",
+                                                    "Sheffield Uni",
+                                                    "UoS Sheffield"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "Local",
+                                             "Aspirational / Russell Group"
+                                         ],
+                             "intl_country_url_template":  "https://www.sheffield.ac.uk/international/countries/{country}",
+                             "tef_rating":  "Silver",
+                             "times_rank":  14,
+                             "guardian_rank":  21,
+                             "cug_rank":  18,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://sheffield.ac.uk/accommodation/explore-your-living-options"
+                         },
+                         {
+                             "institution_id":  "ntu",
+                             "name":  "Nottingham Trent University",
+                             "ukprn":  "10004797",
+                             "city":  "Nottingham",
+                             "ons_area_code":  "E06000018",
+                             "ror_id":  "https://ror.org/04xyxjd90",
+                             "search_aliases":  [
+                                                    "Nottingham Trent",
+                                                    "Nottingham Trent University",
+                                                    "NTU"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "National"
+                                         ],
+                             "tef_rating":  "Gold",
+                             "times_rank":  49,
+                             "guardian_rank":  54,
+                             "cug_rank":  46,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.ntu.ac.uk/student-life/housing/accommodation"
+                         },
+                         {
+                             "institution_id":  "portsmouth",
+                             "name":  "University of Portsmouth",
+                             "ukprn":  "10007155",
+                             "city":  "Portsmouth",
+                             "ons_area_code":  "E06000044",
+                             "ror_id":  "https://ror.org/03ykbk197",
+                             "search_aliases":  [
+                                                    "University of Portsmouth",
+                                                    "Uni of Portsmouth",
+                                                    "Portsmouth Uni",
+                                                    "UoP"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "National"
+                                         ],
+                             "tef_rating":  "Gold",
+                             "times_rank":  56,
+                             "guardian_rank":  48,
+                             "cug_rank":  53,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.port.ac.uk/student-life/student-accommodation"
+                         },
+                         {
+                             "institution_id":  "coventry",
+                             "name":  "Coventry University",
+                             "ukprn":  "10001726",
+                             "city":  "Coventry",
+                             "ons_area_code":  "E08000026",
+                             "ror_id":  "https://ror.org/01tgmhj36",
+                             "search_aliases":  [
+                                                    "Coventry University",
+                                                    "Coventry Uni",
+                                                    "Uni of Coventry"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "National"
+                                         ],
+                             "tef_rating":  "Gold",
+                             "times_rank":  61,
+                             "guardian_rank":  49,
+                             "cug_rank":  55,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.coventry.ac.uk/life-on-campus/accommodation/"
+                         },
+                         {
+                             "institution_id":  "dmu",
+                             "name":  "De Montfort University",
+                             "ukprn":  "10001883",
+                             "city":  "Leicester",
+                             "ons_area_code":  "E06000016",
+                             "ror_id":  "https://ror.org/0312pnr83",
+                             "search_aliases":  [
+                                                    "De Montfort",
+                                                    "De Montfort University",
+                                                    "DMU"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "National"
+                                         ],
+                             "tef_rating":  "Silver",
+                             "times_rank":  108,
+                             "guardian_rank":  102,
+                             "cug_rank":  101,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.dmu.ac.uk/Study/accommodation/index.aspx"
+                         },
+                         {
+                             "institution_id":  "salford",
+                             "name":  "University of Salford",
+                             "ukprn":  "10007156",
+                             "city":  "Salford",
+                             "ons_area_code":  "E08000006",
+                             "ror_id":  "https://ror.org/01tmqtf75",
+                             "search_aliases":  [
+                                                    "University of Salford",
+                                                    "Uni of Salford",
+                                                    "Salford Uni",
+                                                    "Salford University"
+                                                ],
+                             "is_hull":  false,
+                             "cohorts":  [
+                                             "National"
+                                         ],
+                             "tef_rating":  "Silver",
+                             "times_rank":  94,
+                             "guardian_rank":  97,
+                             "cug_rank":  98,
+                             "subject_rank_times":  null,
+                             "subject_rank_guardian":  null,
+                             "subject_rank_cug":  null,
+                             "accommodation_url":  "https://www.salford.ac.uk/accommodation/im-a-new-student"
+                         }
+                     ],
+    "courses":  [
+                    {
+                        "course_key":  "hull-bm-ug",
+                        "institution_id":  "hull",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+                                        "Baseline"
+                                    ],
+                        "url":  "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007149/UGBUSMXFU01/FullTime/"
+                    },
+                    {
+                        "course_key":  "leeds-beckett-bm-ug",
+                        "institution_id":  "leeds-beckett",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business and Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "NND2",
+                        "cohorts":  [
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10003861/BHBMT_A264/Full-time/",
+                        "ucas_fallback_modules":  {
+                                                      "modules_yr1":  "Entrepreneurial Strategy (Core), Global Business Environment (Core), Marketing \u0026 the Digital Customer Experience (Core), Accounting \u0026 Finance for Managers (Core), Data Decisions \u0026 Understanding AI (Core), Managing Organisations \u0026 People (Core)",
+                                                      "modules_yr2":  "Managerial Decision Making (Core), Future Focused Management for Sustainability (Core), Business Finance (Core), Developing Professional \u0026 Employability Skills (Core), Operations \u0026 Supply Chain Management (Core), Managing a Small \u0026 Sustainable Business (Core)",
+                                                      "modules_yr3":  "Business Strategy (Core), Strategic Human Resource Management for Leaders (Core), Governance, Ethics \u0026 Corporate Social Responsibility (Core), Leading Innovation \u0026 Change (Core), plus selected option modules",
+                                                      "source_label":  "UCAS (NND2)"
+                                                  }
+                    },
+                    {
+                        "course_key":  "york-st-john-bm-ug",
+                        "institution_id":  "york-st-john",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N202",
+                        "cohorts":  [
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007713/U1BABSMNS/FullTime/"
+                    },
+                    {
+                        "course_key":  "lincoln-bm-ug",
+                        "institution_id":  "lincoln",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BSc (Hons) Business and Management",
+                        "degree_type":  "BSc (Hons)",
+                        "ucas_code":  "NN15",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.lincoln.ac.uk/course/bmgtbsub/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007151/BMGTBSUB/FullTime/"
+                    },
+                    {
+                        "course_key":  "sheffield-hallam-bm-ug",
+                        "institution_id":  "sheffield-hallam",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N201",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10005790/13955/FullTime/"
+                    },
+                    {
+                        "course_key":  "bradford-bm-ug",
+                        "institution_id":  "bradford",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BSc (Hons) Business and Management",
+                        "degree_type":  "BSc (Hons)",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007785/UBAM4UFJ-D003/FullTime/"
+                    },
+                    {
+                        "course_key":  "northumbria-bm-ug",
+                        "institution_id":  "northumbria",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+                                        "Subject League Table Peers"
+                                    ],
+                        "url":  "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10001282/21SBNB-N-BNB1/FullTime/"
+                    },
+                    {
+                        "course_key":  "york-bm-ug",
+                        "institution_id":  "york",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business and Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+
+                                    ],
+                        "url":  "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007167/UMANMAN~UMANMAN~UBMGMSBMG3/Full-time/"
+                    },
+                    {
+                        "course_key":  "leeds-bm-ug",
+                        "institution_id":  "leeds",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA Business Management",
+                        "degree_type":  "BA",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+
+                                    ],
+                        "url":  "https://courses.leeds.ac.uk/i475/business-management-ba",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007795/N200/Full-time/"
+                    },
+                    {
+                        "course_key":  "sheffield-bm-ug",
+                        "institution_id":  "sheffield",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA Business Management",
+                        "degree_type":  "BA",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+
+                                    ],
+                        "url":  "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007157/N200/Full-time/"
+                    },
+                    {
+                        "course_key":  "hull-law-ug",
+                        "institution_id":  "hull",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Baseline"
+                                    ],
+                        "url":  "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007149/UGLAWXXFU01/FullTime/"
+                    },
+                    {
+                        "course_key":  "leeds-beckett-law-ug",
+                        "institution_id":  "leeds-beckett",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.leedsbeckett.ac.uk/courses/law-llb/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10003861/LLBLW_A742/FullTime/"
+                    },
+                    {
+                        "course_key":  "york-st-john-law-ug",
+                        "institution_id":  "york-st-john",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007713/U1LLBLAWS/FullTime/"
+                    },
+                    {
+                        "course_key":  "lincoln-law-ug",
+                        "institution_id":  "lincoln",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.lincoln.ac.uk/course/lawlawub/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007151/LAWLAWUB/FullTime/"
+                    },
+                    {
+                        "course_key":  "sheffield-hallam-law-ug",
+                        "institution_id":  "sheffield-hallam",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10005790/12180/FullTime/"
+                    },
+                    {
+                        "course_key":  "bradford-law-ug",
+                        "institution_id":  "bradford",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.bradford.ac.uk/courses/ug/law-llb",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007785/ULAW3UFI-D001/FullTime/"
+                    },
+                    {
+                        "course_key":  "northumbria-law-ug",
+                        "institution_id":  "northumbria",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Subject League Table Peers"
+                                    ],
+                        "url":  "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10001282/21SLYW-N-LYW1/FullTime/"
+                    },
+                    {
+                        "course_key":  "teesside-law-ug",
+                        "institution_id":  "teesside",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007161/LWSNG_FT/FullTime/"
+                    },
+                    {
+                        "course_key":  "york-law-ug",
+                        "institution_id":  "york",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+
+                                    ],
+                        "url":  "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007167/ULAWLAW~ULAWLAW~UBLAWSLAW3/Full-time/"
+                    },
+                    {
+                        "course_key":  "leeds-law-ug",
+                        "institution_id":  "leeds",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB Law",
+                        "degree_type":  "LLB",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+
+                                    ],
+                        "url":  "https://courses.leeds.ac.uk/3010/law-llb",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007795/M100/Full-time/"
+                    },
+                    {
+                        "course_key":  "sheffield-law-ug",
+                        "institution_id":  "sheffield",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB Law",
+                        "degree_type":  "LLB",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+
+                                    ],
+                        "url":  "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007157/M100/FullTime/"
+                    },
+                    {
+                        "course_key":  "ntu-bm-ug",
+                        "institution_id":  "ntu",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business Management and Marketing",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N2N5",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10004797/BUSI116_1/FullTime/"
+                    },
+                    {
+                        "course_key":  "portsmouth-bm-ug",
+                        "institution_id":  "portsmouth",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business and Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.port.ac.uk/study/courses/undergraduate/ba-hons-business-and-management",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007155/U2439PYC/FullTime/",
+                        "manual_assessment_override":  {
+                                                           "verified_date":  "2026-12-10",
+                                                           "spec_cycle":  "2027/28",
+                                                           "assessment_style":  "Non-Committal / Generic",
+                                                           "evidence_level":  "Generic / Boilerplate Only",
+                                                           "assessment_formats":  "In-seminar quizzes, Group presentations, Mini-projects, Role plays, Exams \u0026 tests, Dissertations, Portfolios, Reflective compositions (generic institutional list)",
+                                                           "assessment_summary":  "Non-committal university-wide template under the \u0027Teaching\u0027 tab (\u0027some courses may...\u0027, \u0027depending on your course subject\u0027, \u0027this might include...\u0027); lists continuous, traditional (exams/lab-work) and alternative methods with no course-specific commitment for BA Business \u0026 Management.",
+                                                           "accordion_types":  "Vertical Tabbed Page (WAF Blocked on automated HTTP)"
+                                                       }
+                    },
+                    {
+                        "course_key":  "coventry-bm-ug",
+                        "institution_id":  "coventry",
+                        "subject_area":  "Business Management",
+                        "course_title":  "BA (Hons) Business Management",
+                        "degree_type":  "BA (Hons)",
+                        "ucas_code":  "N200",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10001726/266/FullTime/"
+                    },
+                    {
+                        "course_key":  "dmu-law-ug",
+                        "institution_id":  "dmu",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
+                        "discover_uni_url":  "",
+                        "discover_uni_note":  "DMU page embeds broken Discover Uni widget 10001883/M100DM/FullTime (\u0027Provider to check data\u0027); no active Discover Uni record found."
+                    },
+                    {
+                        "course_key":  "salford-law-ug",
+                        "institution_id":  "salford",
+                        "subject_area":  "Law",
+                        "course_title":  "LLB (Hons) Law",
+                        "degree_type":  "LLB (Hons)",
+                        "ucas_code":  "M100",
+                        "cohorts":  [
+                                        "Subject League Table Peers",
+                                        "Tariff / Clearing-Risk"
+                                    ],
+                        "url":  "https://www.salford.ac.uk/courses/undergraduate/law",
+                        "discover_uni_url":  "https://www.discoveruni.gov.uk/course-details/10007156/LB_L_F/FullTime/"
+                    }
+                ]
 }

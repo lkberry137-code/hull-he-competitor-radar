@@ -531,6 +531,37 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_ux_visual_course_date
                 ON fact_ux_visual_audit (course_key, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_institution_accommodation (
+                accom_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                price_page_url TEXT,
+                content_hash TEXT,
+                academic_year TEXT,
+                overall_weekly_min_gbp REAL,
+                overall_weekly_max_gbp REAL,
+                standard_weekly_min_gbp REAL,
+                standard_weekly_max_gbp REAL,
+                ensuite_weekly_min_gbp REAL,
+                ensuite_weekly_max_gbp REAL,
+                studio_weekly_min_gbp REAL,
+                studio_weekly_max_gbp REAL,
+                contract_weeks TEXT,
+                bills_included TEXT,
+                catered_options TEXT,
+                first_year_guarantee TEXT,
+                perks_summary TEXT,
+                evidence_quote TEXT,
+                llm_model TEXT,
+                status TEXT NOT NULL DEFAULT 'ok',
+                notes TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_inst_accom_date
+                ON fact_institution_accommodation (institution_id, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -1696,6 +1727,92 @@ def save_ux_visual_audit(rec: dict[str, Any], db_path: Path = DB_PATH) -> int:
         conn.close()
 
 
+def get_latest_institution_accommodation(
+    institution_id: str, db_path: Path = DB_PATH
+) -> dict[str, Any] | None:
+    conn = get_conn(db_path)
+    try:
+        row = conn.execute(
+            """
+            SELECT * FROM fact_institution_accommodation
+            WHERE institution_id = ?
+            ORDER BY snapshot_date DESC, accom_id DESC
+            LIMIT 1
+            """,
+            (institution_id,),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def save_institution_accommodation(
+    institution_id: str,
+    source_url: str,
+    data: dict[str, Any],
+    price_page_url: str | None = None,
+    content_hash: str | None = None,
+    llm_model: str = "",
+    status: str = "ok",
+    notes: str = "",
+    db_path: Path = DB_PATH,
+) -> int:
+    def _num(v: Any) -> float | None:
+        if v is None or v == "":
+            return None
+        try:
+            f = float(v)
+            return round(f, 2) if f > 0 else None
+        except (TypeError, ValueError):
+            return None
+
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_institution_accommodation (
+                snapshot_date, institution_id, source_url, price_page_url, content_hash,
+                academic_year, overall_weekly_min_gbp, overall_weekly_max_gbp,
+                standard_weekly_min_gbp, standard_weekly_max_gbp,
+                ensuite_weekly_min_gbp, ensuite_weekly_max_gbp,
+                studio_weekly_min_gbp, studio_weekly_max_gbp,
+                contract_weeks, bills_included, catered_options,
+                first_year_guarantee, perks_summary, evidence_quote,
+                llm_model, status, notes
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                utc_now_iso()[:10],
+                institution_id,
+                source_url,
+                price_page_url or source_url,
+                content_hash or "",
+                str(data.get("academic_year") or ""),
+                _num(data.get("overall_weekly_min_gbp")),
+                _num(data.get("overall_weekly_max_gbp")),
+                _num(data.get("standard_weekly_min_gbp")),
+                _num(data.get("standard_weekly_max_gbp")),
+                _num(data.get("ensuite_weekly_min_gbp")),
+                _num(data.get("ensuite_weekly_max_gbp")),
+                _num(data.get("studio_weekly_min_gbp")),
+                _num(data.get("studio_weekly_max_gbp")),
+                str(data.get("contract_weeks") or ""),
+                str(data.get("bills_included") or "Not stated"),
+                str(data.get("catered_options") or "Not stated"),
+                str(data.get("first_year_guarantee") or "Not stated"),
+                str(data.get("perks_summary") or "Not stated"),
+                str(data.get("evidence_quote") or ""),
+                llm_model,
+                status,
+                notes,
+            ),
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
@@ -1727,6 +1844,7 @@ def export_fabric_star_schema(
         "fact_research_metrics",
         "fact_discover_uni_assessment",
         "fact_ux_visual_audit",
+        "fact_institution_accommodation",
         "fact_api_usage",
     ]
 
@@ -2087,6 +2205,23 @@ def export_dashboard_json(
                 ux_seen.add(ck_u)
                 latest_ux_visual_audit.append(ur)
 
+        accom_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_institution_accommodation
+                ORDER BY snapshot_date DESC, accom_id DESC
+                """
+            ).fetchall()
+        ]
+        accom_seen: set[str] = set()
+        latest_accommodation: list[dict[str, Any]] = []
+        for ar in accom_all:
+            iid = ar["institution_id"]
+            if iid not in accom_seen:
+                accom_seen.add(iid)
+                latest_accommodation.append(ar)
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -2125,6 +2260,8 @@ def export_dashboard_json(
             latest_discover_uni_assessment = existing_payload["latest_discover_uni_assessment"]
         if not latest_ux_visual_audit and existing_payload.get("latest_ux_visual_audit"):
             latest_ux_visual_audit = existing_payload["latest_ux_visual_audit"]
+        if not latest_accommodation and existing_payload.get("latest_accommodation"):
+            latest_accommodation = existing_payload["latest_accommodation"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -2159,6 +2296,7 @@ def export_dashboard_json(
             "latest_research_metrics": latest_research_metrics,
             "latest_discover_uni_assessment": latest_discover_uni_assessment,
             "latest_ux_visual_audit": latest_ux_visual_audit,
+            "latest_accommodation": latest_accommodation,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }
