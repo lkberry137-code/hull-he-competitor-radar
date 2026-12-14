@@ -11,6 +11,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import time
 import zipfile
@@ -29,6 +30,58 @@ SENTIMENT_CACHE_DIR = BASE_DIR / "cache" / "sentiment"
 
 REDDIT_USER_AGENT = "python:hull-he-competitor-radar:v1.0 (UK HE competitive intelligence research)"
 TSR_USER_AGENT = harvester.USER_AGENT
+
+_REDDIT_OAUTH_CACHE: dict[str, Any] = {"token": None, "expires_at": 0.0}
+
+
+def _get_reddit_oauth_token(timeout: int = 12) -> str | None:
+    """
+    Obtain an official Reddit OAuth2 application-only bearer token via client_credentials
+    when REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET are configured in .env.
+    """
+    client_id = os.getenv("REDDIT_CLIENT_ID", "").strip()
+    client_secret = os.getenv("REDDIT_CLIENT_SECRET", "").strip()
+    if not client_id or not client_secret:
+        return None
+    now = time.time()
+    if _REDDIT_OAUTH_CACHE["token"] and now < _REDDIT_OAUTH_CACHE["expires_at"] - 60:
+        return _REDDIT_OAUTH_CACHE["token"]
+    try:
+        resp = requests.post(
+            "https://www.reddit.com/api/v1/access_token",
+            auth=(client_id, client_secret),
+            data={"grant_type": "client_credentials"},
+            headers={"User-Agent": REDDIT_USER_AGENT},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return None
+        payload = resp.json()
+        tok = str(payload.get("access_token") or "").strip()
+        exp = int(payload.get("expires_in") or 3600)
+        if tok:
+            _REDDIT_OAUTH_CACHE["token"] = tok
+            _REDDIT_OAUTH_CACHE["expires_at"] = now + exp
+            return tok
+    except Exception:
+        return None
+    return None
+
+
+def _reddit_api_base_and_headers() -> tuple[str, dict[str, str], bool]:
+    """Return (base_url, headers, is_oauth) — prefers official oauth.reddit.com when configured."""
+    tok = _get_reddit_oauth_token()
+    if tok:
+        return (
+            "https://oauth.reddit.com",
+            {"Authorization": f"bearer {tok}", "User-Agent": REDDIT_USER_AGENT, "Accept": "application/json"},
+            True,
+        )
+    return (
+        "https://www.reddit.com",
+        {"User-Agent": REDDIT_USER_AGENT, "Accept": "application/json"},
+        False,
+    )
 
 SUBJECT_SEARCH_TERMS: dict[str, list[str]] = {
     "Business Management": [
@@ -251,8 +304,8 @@ def _fetch_reddit_top_comments(
         if cached is not None:
             return cached.get("comments", [])
 
-    url = f"https://www.reddit.com{clean_perm}.json"
-    headers = {"User-Agent": REDDIT_USER_AGENT, "Accept": "application/json"}
+    base_url, headers, is_oauth = _reddit_api_base_and_headers()
+    url = f"{base_url}{clean_perm}" if is_oauth else f"{base_url}{clean_perm}.json"
     try:
         resp = requests.get(
             url,
@@ -1063,7 +1116,7 @@ def harvest_reddit_institution_whole(
     for csub in city_subs:
         search_plan.append((csub, "city_subreddit", f"({alias_clause}) (uni OR university OR student OR halls OR campus)", "relevance", 12, True, True))
 
-    headers = {"User-Agent": REDDIT_USER_AGENT, "Accept": "application/json"}
+    base_url, headers, is_oauth = _reddit_api_base_and_headers()
     candidates: dict[str, dict[str, Any]] = {}
     status = "ok"
     note_parts: list[str] = []
@@ -1071,9 +1124,10 @@ def harvest_reddit_institution_whole(
     subreddits_hit: set[str] = set()
 
     for sub, scope, q, sort_mode, lim, req_alias, req_stu in search_plan:
+        search_endpoint = f"{base_url}/r/{sub}/search" if is_oauth else f"{base_url}/r/{sub}/search.json"
         try:
             resp = requests.get(
-                f"https://www.reddit.com/r/{sub}/search.json",
+                search_endpoint,
                 params={
                     "q": q,
                     "restrict_sr": "on",
@@ -1118,7 +1172,9 @@ def harvest_reddit_institution_whole(
             combined = f"{title} {selftext}"
             if len(combined) < 20:
                 continue
-            if req_alias and not _alias_matches_text(aliases, combined):
+            if SPAM_LIST_RE.search(title):
+                continue
+            if req_alias and not _matches_institution_strict(inst_id, aliases, combined):
                 continue
             if req_stu and not STUDENT_CONTEXT_RE.search(combined):
                 continue
