@@ -1402,6 +1402,23 @@
     let MATRIX_CAT_FILTER = "ALL";
     let CHANGES_INST_FILTER = "ALL";
     let CHANGES_TYPE_FILTER = "ALL";
+    let SEO_GUIDE_OPEN = false;
+    let UX_SORT_KEY = "overall_ux_score";
+    let UX_SORT_DIR = "desc";
+    let SEO_SORT_KEY = "perf_score";
+    let SEO_SORT_DIR = "desc";
+
+    function toggleSeoGuide() { SEO_GUIDE_OPEN = !SEO_GUIDE_OPEN; renderSEO(filteredCourses()); }
+    function sortUxTable(key) {
+      if (UX_SORT_KEY === key) UX_SORT_DIR = UX_SORT_DIR === "desc" ? "asc" : "desc";
+      else { UX_SORT_KEY = key; UX_SORT_DIR = "desc"; }
+      renderSEO(filteredCourses());
+    }
+    function sortSeoTable(key) {
+      if (SEO_SORT_KEY === key) SEO_SORT_DIR = SEO_SORT_DIR === "desc" ? "asc" : "desc";
+      else { SEO_SORT_KEY = key; SEO_SORT_DIR = key === "lcp_ms" ? "asc" : "desc"; }
+      renderSEO(filteredCourses());
+    }
 
     function toggleDriverSliders() { DRIVERS_SLIDERS_OPEN = !DRIVERS_SLIDERS_OPEN; renderDrivers(filteredCourses()); }
     function toggleExecDigest() { EXEC_DIGEST_OPEN = !EXEC_DIGEST_OPEN; renderExec(filteredCourses()); }
@@ -1874,7 +1891,13 @@
         </div>
       ` : "";
 
-      const tableRows = [...scored, ...blocked, ...missing].map(({ course, ux }) => {
+      const sortedScored = [...scored].sort((a, b) => {
+        const va = a.ux?.[UX_SORT_KEY] != null ? Number(a.ux[UX_SORT_KEY]) : -999;
+        const vb = b.ux?.[UX_SORT_KEY] != null ? Number(b.ux[UX_SORT_KEY]) : -999;
+        if (va !== vb) return UX_SORT_DIR === "desc" ? (vb - va) : (va - vb);
+        return (b.course.inst.is_hull ? 1 : 0) - (a.course.inst.is_hull ? 1 : 0);
+      });
+      const tableRows = [...sortedScored, ...blocked, ...missing].map(({ course, ux }) => {
         const isHull = course.inst.is_hull;
         if (!ux) {
           return `
@@ -2012,14 +2035,16 @@
       ` : "";
 
       return `
-        <div class="exec-explainer">
-          <div class="ex-title">How We Score Page UX Objectively (Plain-English Guide for Leadership)</div>
-          Google Lighthouse alone can score a bare, dated wall-of-text template at 93/100 because it only measures code speed.
-          To benchmark real <strong>Applicant Page Experience (0–100)</strong> objectively, we combine two strictly separated layers:
-          <strong>Layer A — 100% Deterministic DOM Hygiene (45%)</strong> (CMA/OfS completeness including assessment transparency, broken images &amp; JS errors, Flesch readability &amp; paragraph length, mobile above-the-fold H1/CTA/hero checks, overlay clutter, and photo/video proof),
-          <strong>Layer B — Anchored 5-Criterion Visual Rubric (35%)</strong> (Gemini Vision scoring real live Desktop &amp; Mobile screenshots on Modernity, Above-the-Fold Clarity, Scannability, Clutter, and Trust), plus
-          <strong>Core Web Vitals &amp; Accessibility (20%)</strong>. Every score is backed by the live screenshot below so leadership can verify it in 2 seconds.
-        </div>
+        ${SEO_GUIDE_OPEN ? `
+          <div class="exec-explainer">
+            <div class="ex-title">How We Score Page UX Objectively (Plain-English Guide for Leadership)</div>
+            Google Lighthouse alone can score a bare, dated wall-of-text template at 93/100 because it only measures code speed.
+            To benchmark real <strong>Applicant Page Experience (0–100)</strong> objectively, we combine two strictly separated layers:
+            <strong>Layer A — 100% Deterministic DOM Hygiene (45%)</strong> (CMA/OfS completeness including assessment transparency, broken images &amp; JS errors, Flesch readability &amp; paragraph length, mobile above-the-fold H1/CTA/hero checks, overlay clutter, and photo/video proof),
+            <strong>Layer B — Anchored 5-Criterion Visual Rubric (35%)</strong> (Gemini Vision scoring real live Desktop &amp; Mobile screenshots on Modernity, Above-the-Fold Clarity, Scannability, Clutter, and Trust), plus
+            <strong>Core Web Vitals &amp; Accessibility (20%)</strong>. Every score is backed by the live screenshot below so leadership can verify it in 2 seconds.
+          </div>
+        ` : ""}
 
         ${flagBanner}
 
@@ -2027,7 +2052,7 @@
           <div class="h2h-header">
             <div>
               <strong style="font-size:1.0rem;">Objective Page UX &amp; Visual Polish Leaderboard (${esc(ACTIVE_SUBJECT)})</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Ranked highest to lowest Overall Applicant Page Experience (Layer A Deterministic + Layer B Visual Rubric + Lighthouse)</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Click any score header to sort · Layer A Deterministic DOM + Layer B Visual Rubric + Lighthouse</div>
             </div>
             <span class="badge hull">${scored.length} Scored · ${blocked.length} Blocked</span>
           </div>
@@ -2037,9 +2062,9 @@
                 <tr>
                   <th style="text-align:center;">Rank</th>
                   <th>Institution &amp; Verdict</th>
-                  <th style="text-align:center;">Overall UX</th>
-                  <th>Layer A: Deterministic DOM (0–100)</th>
-                  <th>Layer B: Visual Rubric (0–100)</th>
+                  <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortUxTable('overall_ux_score')">Overall UX${sortArrow(UX_SORT_KEY, UX_SORT_DIR, 'overall_ux_score')}</th>
+                  <th style="cursor:pointer;user-select:none;" onclick="sortUxTable('deterministic_ux_score')">Layer A: Deterministic DOM (0–100)${sortArrow(UX_SORT_KEY, UX_SORT_DIR, 'deterministic_ux_score')}</th>
+                  <th style="cursor:pointer;user-select:none;" onclick="sortUxTable('visual_ux_score')">Layer B: Visual Rubric (0–100)${sortArrow(UX_SORT_KEY, UX_SORT_DIR, 'visual_ux_score')}</th>
                   <th>Screenshot-Grounded Critique</th>
                 </tr>
               </thead>
@@ -2735,13 +2760,15 @@
       `;
 
       return `
-        <div class="exec-explainer">
-          <div class="ex-title">University of Hull — Actionable Issues &amp; Linear Queue (100% Live Audit-Driven)</div>
-          Every ticket below is scoped strictly to <strong>University of Hull</strong> course pages and generated automatically from live Playwright, Lighthouse, and Discover Uni audits — <strong>nothing is hardcoded</strong>.
-          When your web or content team deploys a fix, the ticket disappears automatically on the next audit run.
-          Shared template bugs (such as broken <code>.woff2</code> brand font URLs across Business Management &amp; Law) are auto-grouped into a single clean ticket so Linear stays duplicate-free.
-          Use <strong>↗ Open in Linear</strong> to create a pre-filled ticket immediately, <strong>📋 Copy for Linear</strong> for full Markdown checklists, or <strong>⬇ Export Linear CSV</strong> to bulk-import straight into a Linear team or cycle.
-        </div>
+        ${SEO_GUIDE_OPEN ? `
+          <div class="exec-explainer">
+            <div class="ex-title">University of Hull — Actionable Issues &amp; Linear Queue (100% Live Audit-Driven)</div>
+            Every ticket below is scoped strictly to <strong>University of Hull</strong> course pages and generated automatically from live Playwright, Lighthouse, and Discover Uni audits — <strong>nothing is hardcoded</strong>.
+            When your web or content team deploys a fix, the ticket disappears automatically on the next audit run.
+            Shared template bugs (such as broken <code>.woff2</code> brand font URLs across Business Management &amp; Law) are auto-grouped into a single clean ticket so Linear stays duplicate-free.
+            Use <strong>↗ Open in Linear</strong> to create a pre-filled ticket immediately, <strong>📋 Copy for Linear</strong> for full Markdown checklists, or <strong>⬇ Export Linear CSV</strong> to bulk-import straight into a Linear team or cycle.
+          </div>
+        ` : ""}
 
         <div class="issue-kpi-grid">
           <div class="issue-kpi">
@@ -2785,26 +2812,75 @@
 
     function renderSEO(courses) {
       const el = document.getElementById("panel-seo");
-      const hullIssueCount = buildActionableIssuesList().length;
+      const allIssues = buildActionableIssuesList();
+      const hullIssueCount = allIssues.length;
+      const highIssues = allIssues.filter(i => i.priority === "High").length;
+      const quickIssues = allIssues.filter(i => i.quickWin).length;
+
+      // Top 4-card Executive Summary Strip for Area 3
+      const hullCourse = courses.find(c => c.inst.is_hull);
+      const hullMob = hullCourse ? ((DATA.latest_seo[hullCourse.course_key] || {}).mobile || {}) : {};
+      const uxByCourse = Object.fromEntries((DATA.latest_ux_visual_audit || []).map(u => [u.course_key, u]));
+      const hullUx = hullCourse ? uxByCourse[hullCourse.course_key] : null;
+      const scoredUx = courses.map(c => uxByCourse[c.course_key]).filter(u => u && u.ux_status === "ok" && u.overall_ux_score != null)
+        .sort((a, b) => Number(b.overall_ux_score) - Number(a.overall_ux_score));
+      const hullUxRank = hullUx ? scoredUx.findIndex(u => u.course_key === hullUx.course_key) + 1 : 0;
+
+      const area3ExecHtml = `
+        <div class="exec-grid" style="margin-bottom:12px;">
+          <div class="insight-card ${hullUxRank === 1 ? 'lead' : ''}">
+            <div class="tag">Hull Visual UX Score (${esc(ACTIVE_SUBJECT)})</div>
+            <h3>${hullUx?.overall_ux_score != null ? `${hullUx.overall_ux_score}/100${hullUxRank ? ' (#' + hullUxRank + ' of ' + scoredUx.length + ')' : ''}` : "Pending"}</h3>
+            <p>${hullUx ? `Deterministic: <strong>${hullUx.deterministic_ux_score}/100</strong> · Vision Rubric: <strong>${hullUx.visual_ux_score ?? '—'}/100</strong>.` : "Run --ux-audit to capture."}</p>
+          </div>
+          <div class="insight-card ${(hullMob.perf_score || 0) >= 60 ? 'lead' : 'warn'}">
+            <div class="tag">Hull Mobile Speed &amp; A11y</div>
+            <h3>Perf: ${hullMob.perf_score ?? '—'}/100 · A11y: ${hullMob.accessibility_score ?? '—'}/100</h3>
+            <p>Lab LCP: <strong>${hullMob.lcp_ms ? (hullMob.lcp_ms / 1000).toFixed(2) + 's' : '—'}</strong> · SEO Score: <strong>${hullMob.seo_score ?? '—'}/100</strong> (${esc(hullMob.cms_platform || 'Contensis')}).</p>
+          </div>
+          <div class="insight-card ${highIssues ? 'warn' : 'lead'}">
+            <div class="tag">Hull Web Action Queue</div>
+            <h3>${hullIssueCount} Open Ticket${hullIssueCount === 1 ? '' : 's'} (${highIssues} High)</h3>
+            <p><strong>${quickIssues}</strong> quick win${quickIssues === 1 ? '' : 's'} (&lt;2h fix) ready to copy into Linear, Jira, or CSV for your Web team.</p>
+          </div>
+          <div class="insight-card">
+            <div class="tag">Schema &amp; Conversion Signals</div>
+            <h3>${hullMob.has_course_schema ? 'Course Schema ✓' : 'No Course Schema'} · ${hullUx?.mobile_cta_above_fold ? 'CTA Above Fold ✓' : 'CTA Below Fold'}</h3>
+            <p>Chat widget: <strong>${esc(hullMob.chat_widget || 'None detected')}</strong> · Missing alt tags: <strong>${hullMob.missing_alt_count ?? 0}/${hullMob.total_images ?? 0}</strong>.</p>
+          </div>
+        </div>
+      `;
+
       const subToggle = `
-        <div class="device-toggle" style="margin-bottom:14px;">
-          <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Tab 3 View:</span>
-          <button class="cohort-btn ${SEO_SUBVIEW === 'ux' ? 'active' : ''}" onclick="setSeoSubview('ux')">★ Visual UX &amp; Screenshot Scorecard (BETA)</button>
-          <button class="cohort-btn ${SEO_SUBVIEW === 'issues' ? 'active' : ''}" onclick="setSeoSubview('issues')">🛠 Hull Actionable Issues &amp; Linear Queue (${hullIssueCount})</button>
-          <button class="cohort-btn ${SEO_SUBVIEW === 'tech' ? 'active' : ''}" onclick="setSeoSubview('tech')">Technical SEO, Lighthouse &amp; CrUX</button>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="cohort-btn ${SEO_SUBVIEW === 'ux' ? 'active' : ''}" onclick="setSeoSubview('ux')">🎨 Visual UX &amp; Screenshots</button>
+            <button class="cohort-btn ${SEO_SUBVIEW === 'issues' ? 'active' : ''}" onclick="setSeoSubview('issues')">🛠 Hull Web Action Queue (${hullIssueCount})</button>
+            <button class="cohort-btn ${SEO_SUBVIEW === 'tech' ? 'active' : ''}" onclick="setSeoSubview('tech')">⚡ Technical SEO, Lighthouse &amp; CrUX</button>
+          </div>
+          <button class="chip-btn" onclick="toggleSeoGuide()">${SEO_GUIDE_OPEN ? "Hide Methodology ▲" : "How This Works ▼"}</button>
         </div>
       `;
 
       if (SEO_SUBVIEW === "ux") {
-        el.innerHTML = subToggle + buildVisualUxSection(courses);
+        el.innerHTML = area3ExecHtml + subToggle + buildVisualUxSection(courses);
         return;
       }
       if (SEO_SUBVIEW === "issues") {
-        el.innerHTML = subToggle + buildActionableIssuesSection();
+        el.innerHTML = area3ExecHtml + subToggle + buildActionableIssuesSection();
         return;
       }
 
-      const rows = courses.map(c => {
+      const sortedSeoCourses = [...courses].sort((a, b) => {
+        const ma = (DATA.latest_seo[a.course_key] || {})[ACTIVE_DEVICE] || {};
+        const mb = (DATA.latest_seo[b.course_key] || {})[ACTIVE_DEVICE] || {};
+        const va = ma[SEO_SORT_KEY] != null ? Number(ma[SEO_SORT_KEY]) : (SEO_SORT_DIR === "asc" ? 999999 : -999);
+        const vb = mb[SEO_SORT_KEY] != null ? Number(mb[SEO_SORT_KEY]) : (SEO_SORT_DIR === "asc" ? 999999 : -999);
+        if (va !== vb) return SEO_SORT_DIR === "desc" ? (vb - va) : (va - vb);
+        return (b.inst.is_hull ? 1 : 0) - (a.inst.is_hull ? 1 : 0);
+      });
+
+      const rows = sortedSeoCourses.map(c => {
         const m = (DATA.latest_seo[c.course_key] || {})[ACTIVE_DEVICE] || {};
         const isHull = c.inst.is_hull;
         const lcp = m.lcp_ms ? `${(m.lcp_ms / 1000).toFixed(2)}s` : "—";
@@ -2845,14 +2921,17 @@
       }).join("");
 
       el.innerHTML = `
+        ${area3ExecHtml}
         ${subToggle}
-        <div class="exec-explainer">
-          <div class="ex-title">How to Read Lab vs. Real-User Speed (Plain-English Guide)</div>
-          <strong>Lighthouse (Lab)</strong> runs a single simulated test from a Google server — ideal for spotting code regressions before launch.
-          <strong>CrUX 28-Day (Real Users)</strong> measures how fast the page actually felt for real prospective students browsing on real phones and laptops over the last 28 days (Google uses this for Search ranking).
-          <em>URL</em> means data for this exact course page; <em>Origin</em> means the course page had low traffic so Google reported the whole university website instead.
-          Green thresholds: LCP &le; 2.5s, INP &le; 200ms, CLS &le; 0.10.
-        </div>
+        ${SEO_GUIDE_OPEN ? `
+          <div class="exec-explainer">
+            <div class="ex-title">How to Read Lab vs. Real-User Speed (Plain-English Guide)</div>
+            <strong>Lighthouse (Lab)</strong> runs a single simulated test from a Google server — ideal for spotting code regressions before launch.
+            <strong>CrUX 28-Day (Real Users)</strong> measures how fast the page actually felt for real prospective students browsing on real phones and laptops over the last 28 days (Google uses this for Search ranking).
+            <em>URL</em> means data for this exact course page; <em>Origin</em> means the course page had low traffic so Google reported the whole university website instead.
+            Green thresholds: LCP &le; 2.5s, INP &le; 200ms, CLS &le; 0.10.
+          </div>
+        ` : ""}
         <div class="device-toggle">
           <span style="font-size:0.84rem;color:var(--muted);">Device View (Lighthouse Lab &amp; CrUX Field):</span>
           <button class="cohort-btn ${ACTIVE_DEVICE === 'mobile' ? 'active' : ''}" onclick="setDevice('mobile')">Mobile (Phone)</button>
@@ -2863,11 +2942,11 @@
             <thead>
               <tr>
                 <th>Institution / CMS</th>
-                <th>Lab Perf</th>
-                <th>A11y</th>
-                <th>Best Prac</th>
-                <th>SEO</th>
-                <th>Lab LCP / CLS</th>
+                <th style="cursor:pointer;user-select:none;" onclick="sortSeoTable('perf_score')">Lab Perf${sortArrow(SEO_SORT_KEY, SEO_SORT_DIR, 'perf_score')}</th>
+                <th style="cursor:pointer;user-select:none;" onclick="sortSeoTable('accessibility_score')">A11y${sortArrow(SEO_SORT_KEY, SEO_SORT_DIR, 'accessibility_score')}</th>
+                <th style="cursor:pointer;user-select:none;" onclick="sortSeoTable('best_practices_score')">Best Prac${sortArrow(SEO_SORT_KEY, SEO_SORT_DIR, 'best_practices_score')}</th>
+                <th style="cursor:pointer;user-select:none;" onclick="sortSeoTable('seo_score')">SEO${sortArrow(SEO_SORT_KEY, SEO_SORT_DIR, 'seo_score')}</th>
+                <th style="cursor:pointer;user-select:none;" onclick="sortSeoTable('lcp_ms')">Lab LCP / CLS${sortArrow(SEO_SORT_KEY, SEO_SORT_DIR, 'lcp_ms')}</th>
                 <th>Real-User CrUX (28-Day p75)</th>
                 <th>Schema.org</th>
                 <th>Chat Widget</th>
