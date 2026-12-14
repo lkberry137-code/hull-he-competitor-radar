@@ -5416,11 +5416,6 @@
           ? `<span class="badge hull">£${Number(ac.private_student_avg_weekly_gbp).toFixed(0)}/wk</span>`
           : `<span style="color:var(--muted);">—</span>`;
         const tourBadge = pr.virtual_tour_live === "Yes" ? `<span class="badge good" style="margin-top:3px;">360° Tour</span>` : "";
-        const tefBadge = (val, lbl) => {
-          const v = String(val || "—");
-          const c = v.toLowerCase().includes("gold") ? "good" : (v.toLowerCase().includes("silver") ? "warn" : (v.toLowerCase().includes("bronze") ? "bad" : "na"));
-          return `<span class="badge ${c}" style="font-size:0.68rem;">${lbl ? lbl + ': ' : ''}${esc(v)}</span>`;
-        };
         const greenCls = String(pr.green_league_class || "").includes("First") ? "good" : "na";
         const scaleHtml = pr.hesa_total_students
           ? `<div style="font-size:0.75rem;color:#cbd5e1;margin-top:3px;">👥 <strong>${Number(pr.hesa_total_students).toLocaleString()}</strong> students (${pr.hesa_intl_pct ?? '—'}% Intl) · SSR <strong>${pr.student_staff_ratio ?? '—'}:1</strong></div>`
@@ -5429,11 +5424,6 @@
           <tr class="${isHull ? 'hull-col' : ''}">
             <td class="${isHull ? 'hull-col' : ''}" style="min-width:210px;">
               <strong>${esc(inst.name)}</strong>
-              <div style="margin-top:3px;">
-                ${tefBadge(inst.tef_rating, 'TEF')}
-                ${pr.tef_student_experience ? tefBadge(pr.tef_student_experience, 'Exp') : ''}
-                ${pr.tef_student_outcomes ? tefBadge(pr.tef_student_outcomes, 'Out') : ''}
-              </div>
               <div style="font-size:0.73rem;color:var(--muted);margin-top:2px;">
                 Times: ${inst.times_rank ?? '—'} · Guardian: ${inst.guardian_rank ?? '—'} · CUG: ${inst.cug_rank ?? '—'}
               </div>
@@ -5518,7 +5508,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Institution, TEF &amp; Ranks</th>
+                  <th>Institution, Scale &amp; Ranks</th>
                   <th>Pillar 1 · Campus &amp; Facilities</th>
                   <th>Pillar 2 · Student Community &amp; SU</th>
                   <th>Pillar 3 · Living &amp; Connectivity</th>
