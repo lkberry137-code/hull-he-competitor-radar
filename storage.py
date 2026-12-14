@@ -554,6 +554,9 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 first_year_guarantee TEXT,
                 perks_summary TEXT,
                 evidence_quote TEXT,
+                private_student_avg_weekly_gbp REAL,
+                private_student_source_url TEXT,
+                private_student_quote TEXT,
                 llm_model TEXT,
                 status TEXT NOT NULL DEFAULT 'ok',
                 notes TEXT,
@@ -575,6 +578,14 @@ def init_db(db_path: Path = DB_PATH) -> None:
         ):
             if col_name not in inst_cols:
                 conn.execute(f"ALTER TABLE dim_institutions ADD COLUMN {col_name} {col_def}")
+        accom_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_institution_accommodation)").fetchall()}
+        for col_name, col_def in (
+            ("private_student_avg_weekly_gbp", "REAL"),
+            ("private_student_source_url", "TEXT"),
+            ("private_student_quote", "TEXT"),
+        ):
+            if col_name not in accom_cols:
+                conn.execute(f"ALTER TABLE fact_institution_accommodation ADD COLUMN {col_name} {col_def}")
 
         seo_cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_web_seo_metrics)").fetchall()}
         for col_name, col_def in (
@@ -1778,8 +1789,9 @@ def save_institution_accommodation(
                 studio_weekly_min_gbp, studio_weekly_max_gbp,
                 contract_weeks, bills_included, catered_options,
                 first_year_guarantee, perks_summary, evidence_quote,
+                private_student_avg_weekly_gbp, private_student_source_url, private_student_quote,
                 llm_model, status, notes
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 utc_now_iso()[:10],
@@ -1802,6 +1814,9 @@ def save_institution_accommodation(
                 str(data.get("first_year_guarantee") or "Not stated"),
                 str(data.get("perks_summary") or "Not stated"),
                 str(data.get("evidence_quote") or ""),
+                _num(data.get("private_student_avg_weekly_gbp")),
+                str(data.get("private_student_source_url") or ""),
+                str(data.get("private_student_quote") or ""),
                 llm_model,
                 status,
                 notes,

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:51:59Z",
+  "generated_at": "2026-12-14T11:03:48Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -13,7 +13,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": "Contensis",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007149",
       "city": "Kingston upon Hull",
       "ons_area_code": "E06000010",
@@ -41,7 +41,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10003861",
       "city": "Leeds",
       "ons_area_code": "E08000035",
@@ -68,7 +68,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007713",
       "city": "York",
       "ons_area_code": "E06000014",
@@ -95,7 +95,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007151",
       "city": "Lincoln",
       "ons_area_code": "E07000138",
@@ -123,7 +123,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10005790",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
@@ -151,7 +151,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "WordPress",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007167",
       "city": "York",
       "ons_area_code": "E06000014",
@@ -180,7 +180,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007795",
       "city": "Leeds",
       "ons_area_code": "E08000035",
@@ -209,7 +209,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007785",
       "city": "Bradford",
       "ons_area_code": "E08000032",
@@ -237,7 +237,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10001282",
       "city": "Newcastle upon Tyne",
       "ons_area_code": "E08000021",
@@ -264,7 +264,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007161",
       "city": "Middlesbrough",
       "ons_area_code": "E06000002",
@@ -291,7 +291,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007157",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
@@ -320,7 +320,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10004797",
       "city": "Nottingham",
       "ons_area_code": "E06000018",
@@ -347,7 +347,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007155",
       "city": "Portsmouth",
       "ons_area_code": "E06000044",
@@ -375,7 +375,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10001726",
       "city": "Coventry",
       "ons_area_code": "E08000026",
@@ -402,7 +402,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Contensis",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10001883",
       "city": "Leicester",
       "ons_area_code": "E06000016",
@@ -429,7 +429,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "ukprn": "10007156",
       "city": "Salford",
       "ons_area_code": "E08000006",
@@ -458,7 +458,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -474,7 +474,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -490,7 +490,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -506,7 +506,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -523,7 +523,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -540,7 +540,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": []
     },
     {
@@ -554,7 +554,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/i475/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": []
     },
     {
@@ -568,7 +568,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -584,7 +584,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -600,7 +600,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -617,7 +617,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/lawlawub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -634,7 +634,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -651,7 +651,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": []
     },
     {
@@ -665,7 +665,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/3010/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": []
     },
     {
@@ -679,7 +679,7 @@
       "resolved_url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -696,7 +696,7 @@
       "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -712,7 +712,7 @@
       "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": []
     },
     {
@@ -726,7 +726,7 @@
       "resolved_url": "https://www.bradford.ac.uk/courses/ug/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -742,7 +742,7 @@
       "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -758,7 +758,7 @@
       "resolved_url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -774,7 +774,7 @@
       "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": []
     },
     {
@@ -788,7 +788,7 @@
       "resolved_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -805,7 +805,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -822,7 +822,7 @@
       "resolved_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -839,7 +839,7 @@
       "resolved_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -856,7 +856,7 @@
       "resolved_url": "https://www.salford.ac.uk/courses/undergraduate/law",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T10:48:32Z",
+      "updated_at": "2026-12-14T11:01:48Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -17077,13 +17077,13 @@
   ],
   "latest_accommodation": [
     {
-      "accom_id": 48,
+      "accom_id": 64,
       "snapshot_date": "2026-12-14",
       "institution_id": "salford",
       "source_url": "https://www.salford.ac.uk/accommodation/im-a-new-student",
       "price_page_url": "https://www.salford.ac.uk/undergraduate/fees-and-funding",
       "content_hash": "ef9c317c35c64d8b699f6a487335d8a43546fb1a3ec01dde999dca49f1af5b47",
-      "academic_year": "2027/28",
+      "academic_year": "Not stated",
       "overall_weekly_min_gbp": null,
       "overall_weekly_max_gbp": null,
       "standard_weekly_min_gbp": null,
@@ -17092,18 +17092,21 @@
       "ensuite_weekly_max_gbp": null,
       "studio_weekly_min_gbp": null,
       "studio_weekly_max_gbp": null,
-      "contract_weeks": "42 or 51 weeks",
+      "contract_weeks": "42–51 weeks",
       "bills_included": "Yes",
       "catered_options": "Self-catered only",
       "first_year_guarantee": "Not stated",
-      "perks_summary": "All utility bills, Wi-Fi, free gym, contents insurance (not stated directly on page but standard for CLV; explicitly utility bills and Wi-Fi)",
+      "perks_summary": "All utility bills, Wi-Fi, 24/7 security, gym, communal areas, study spaces, cinema room, games room",
       "evidence_quote": "The prices of each room vary depending on the room type, you can find out more information on the CLV website.",
-      "llm_model": "gemini-3.5-flash-lite",
+      "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 181.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/manchester",
+      "private_student_quote": "UniHomes Manchester student listings median (bills included): £181.00 pppw"
     },
     {
-      "accom_id": 47,
+      "accom_id": 63,
       "snapshot_date": "2026-12-14",
       "institution_id": "dmu",
       "source_url": "https://www.dmu.ac.uk/Study/accommodation/index.aspx",
@@ -17126,10 +17129,13 @@
       "evidence_quote": "At DMU, we guarantee accommodation for first-year students, making your transition to uni life that much easier.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 155.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/leicester",
+      "private_student_quote": "UniHomes Leicester student listings median (bills included): £155.00 pppw"
     },
     {
-      "accom_id": 46,
+      "accom_id": 62,
       "snapshot_date": "2026-12-14",
       "institution_id": "coventry",
       "source_url": "https://www.coventry.ac.uk/life-on-campus/accommodation/",
@@ -17152,10 +17158,13 @@
       "evidence_quote": "We offer a guaranteed place in either University or privately-owned accommodation for all Coventry University and CU Coventry applicants accepted through UCAS Clearing.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 154.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/coventry",
+      "private_student_quote": "UniHomes Coventry student listings median (bills included): £154.00 pppw"
     },
     {
-      "accom_id": 45,
+      "accom_id": 61,
       "snapshot_date": "2026-12-14",
       "institution_id": "portsmouth",
       "source_url": "https://www.port.ac.uk/student-life/student-accommodation",
@@ -17178,10 +17187,13 @@
       "evidence_quote": "",
       "llm_model": "",
       "status": "waf_blocked",
-      "notes": "WAF / anti-bot challenge detected (skipped cleanly)"
+      "notes": "WAF / anti-bot challenge detected (skipped cleanly)",
+      "private_student_avg_weekly_gbp": 167.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/portsmouth",
+      "private_student_quote": "UniHomes Portsmouth student listings median (bills included): £167.00 pppw"
     },
     {
-      "accom_id": 44,
+      "accom_id": 60,
       "snapshot_date": "2026-12-14",
       "institution_id": "ntu",
       "source_url": "https://www.ntu.ac.uk/student-life/housing/accommodation",
@@ -17204,10 +17216,13 @@
       "evidence_quote": "Find out what it's like to live and study here, including the cost of living in Nottingham, our international food guide and much more.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 165.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/nottingham",
+      "private_student_quote": "UniHomes Nottingham student listings median (bills included): £165.00 pppw"
     },
     {
-      "accom_id": 43,
+      "accom_id": 59,
       "snapshot_date": "2026-12-14",
       "institution_id": "sheffield",
       "source_url": "https://sheffield.ac.uk/accommodation/explore-your-living-options",
@@ -17226,14 +17241,17 @@
       "bills_included": "Yes",
       "catered_options": "Not stated",
       "first_year_guarantee": "Not stated",
-      "perks_summary": "utility bills (gas, water, electric), contents insurance up to £5,000 (or £7,500 for families)",
-      "evidence_quote": "In all of our accommodation your rent will cover the cost of utility bills (gas, water, electric), and contents insurance up to £5,000",
+      "perks_summary": "Utility bills (gas, water, electric), contents insurance up to £5,000 (£7,500 for families)",
+      "evidence_quote": "In all of our accommodation your rent will cover the cost of utility bills (gas, water, electric), and contents insurance up to £5,000, or £7,500 for families.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 132.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/sheffield",
+      "private_student_quote": "UniHomes Sheffield student listings median (bills included): £132.00 pppw"
     },
     {
-      "accom_id": 42,
+      "accom_id": 58,
       "snapshot_date": "2026-12-14",
       "institution_id": "leeds",
       "source_url": "https://accommodation.leeds.ac.uk/residences/",
@@ -17256,10 +17274,13 @@
       "evidence_quote": "Rents below are for academic year 2027/28. Self catered en suite £202 - £215 per week. Self catered shared bathroom £175 - £192 per week.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 158.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/leeds",
+      "private_student_quote": "UniHomes Leeds student listings median (bills included): £158.00 pppw"
     },
     {
-      "accom_id": 41,
+      "accom_id": 57,
       "snapshot_date": "2026-12-14",
       "institution_id": "york",
       "source_url": "https://www.york.ac.uk/study/accommodation/rooms-prices/",
@@ -17282,10 +17303,13 @@
       "evidence_quote": "The prices and room availability shown below are for the 2026/27 academic year only.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 234.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/york",
+      "private_student_quote": "UniHomes York student listings median (bills included): £234.00 pppw"
     },
     {
-      "accom_id": 40,
+      "accom_id": 56,
       "snapshot_date": "2026-12-14",
       "institution_id": "teesside",
       "source_url": "https://www.tees.ac.uk/sections/accommodation/",
@@ -17308,10 +17332,13 @@
       "evidence_quote": "Cornell Quarter - £175 a week... Parkside Halls - £85 a week. All bills are included in your rent",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 125.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/middlesbrough",
+      "private_student_quote": "UniHomes Middlesbrough student listings median (bills included): £125.00 pppw"
     },
     {
-      "accom_id": 39,
+      "accom_id": 55,
       "snapshot_date": "2026-12-14",
       "institution_id": "northumbria",
       "source_url": "https://www.northumbria.ac.uk/study-at-northumbria/accommodation/",
@@ -17334,10 +17361,13 @@
       "evidence_quote": "Winn From £179.48 per week New Bridge From £183.68 per week Trinity Square From £170.10 per week Glenamara From £127.05 per week Stephenson From £137.59 per week",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 191.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/newcastle",
+      "private_student_quote": "UniHomes Newcastle student listings median (bills included): £191.00 pppw"
     },
     {
-      "accom_id": 38,
+      "accom_id": 54,
       "snapshot_date": "2026-12-14",
       "institution_id": "bradford",
       "source_url": "https://www.bradford.ac.uk/accommodation/",
@@ -17360,10 +17390,13 @@
       "evidence_quote": "The University of Bradford does not own or operate its own student accommodation.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 80.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/bradford",
+      "private_student_quote": "UniHomes Bradford student listings median (bills included): £80.00 pppw"
     },
     {
-      "accom_id": 37,
+      "accom_id": 53,
       "snapshot_date": "2026-12-14",
       "institution_id": "sheffield-hallam",
       "source_url": "https://www.shu.ac.uk/study-here/accommodation/find-accommodation",
@@ -17386,10 +17419,13 @@
       "evidence_quote": "We have 10 halls of residence you can choose from. You will never be more than a 30 minute walk from campus and each offer varying room sizes, facilities and prices.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 132.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/sheffield",
+      "private_student_quote": "UniHomes Sheffield student listings median (bills included): £132.00 pppw"
     },
     {
-      "accom_id": 36,
+      "accom_id": 52,
       "snapshot_date": "2026-12-14",
       "institution_id": "lincoln",
       "source_url": "https://www.lincoln.ac.uk/home/studywithus/accommodation/",
@@ -17412,10 +17448,13 @@
       "evidence_quote": "Award-winning accommodation from £129 a week. Where extras aren’t extra.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 135.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/lincoln",
+      "private_student_quote": "UniHomes Lincoln student listings median (bills included): £135.00 pppw"
     },
     {
-      "accom_id": 35,
+      "accom_id": 51,
       "snapshot_date": "2026-12-14",
       "institution_id": "york-st-john",
       "source_url": "https://www.yorksj.ac.uk/accommodation/",
@@ -17438,10 +17477,13 @@
       "evidence_quote": "We guarantee accommodation for all UK, EU and international students in their first year of undergraduate study, as long as you meet our application deadlines.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 234.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/york",
+      "private_student_quote": "UniHomes York student listings median (bills included): £234.00 pppw"
     },
     {
-      "accom_id": 34,
+      "accom_id": 50,
       "snapshot_date": "2026-12-14",
       "institution_id": "leeds-beckett",
       "source_url": "https://www.leedsbeckett.ac.uk/student-experience/accommodation-map/",
@@ -17464,10 +17506,13 @@
       "evidence_quote": "Bronze iQ Leeds 44 weeks £143.00 per week / £6,292.00 total (2026/27)",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 158.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/leeds",
+      "private_student_quote": "UniHomes Leeds student listings median (bills included): £158.00 pppw"
     },
     {
-      "accom_id": 33,
+      "accom_id": 49,
       "snapshot_date": "2026-12-14",
       "institution_id": "hull",
       "source_url": "https://www.hull.ac.uk/life-at-hull/accommodation",
@@ -17490,11 +17535,14 @@
       "evidence_quote": "The closing date to guarantee a single-person room within our University-owned, managed or directed accommodation is 31 July in your year of entry.",
       "llm_model": "gemini-3.1-flash-lite",
       "status": "ok",
-      "notes": ""
+      "notes": "",
+      "private_student_avg_weekly_gbp": 100.0,
+      "private_student_source_url": "https://www.unihomes.co.uk/student-accommodation/hull",
+      "private_student_quote": "UniHomes Hull student listings median (bills included): £100.00 pppw"
     }
   ],
   "fabric_export": {
-    "exported_at": "2026-12-14T10:51:59Z",
+    "exported_at": "2026-12-14T11:03:48Z",
     "export_dir": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric",
     "format": "csv",
     "tables": [
@@ -17608,31 +17656,226 @@
       },
       {
         "table": "fact_institution_accommodation",
-        "rows": 48,
+        "rows": 64,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_accommodation.csv",
-        "size_bytes": 20273
+        "size_bytes": 30575
       },
       {
         "table": "fact_api_usage",
-        "rows": 266,
+        "rows": 281,
         "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_api_usage.csv",
-        "size_bytes": 26951
+        "size_bytes": 28669
       }
     ]
   },
   "api_usage": {
-    "gemini_total_calls": 160,
-    "gemini_calls_today": 52,
+    "gemini_total_calls": 175,
+    "gemini_calls_today": 67,
     "gemini_cache_hits": 28,
-    "gemini_input_tokens": 670913,
-    "gemini_output_tokens": 70086,
-    "gemini_total_tokens": 740999,
-    "estimated_cost_usd": 0.13437,
-    "estimated_cost_gbp": 0.10615,
+    "gemini_input_tokens": 741902,
+    "gemini_output_tokens": 74018,
+    "gemini_total_tokens": 815920,
+    "estimated_cost_usd": 0.14304,
+    "estimated_cost_gbp": 0.113,
     "pagespeed_total_calls": 78,
     "pagespeed_calls_today": 0,
     "pagespeed_daily_quota": 25000,
     "recent_calls": [
+      {
+        "usage_id": 281,
+        "called_at": "2026-12-14T11:02:57Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "salford__accommodation",
+        "status": "ok",
+        "input_tokens": 6250,
+        "output_tokens": 254,
+        "total_tokens": 6504,
+        "estimated_cost_usd": 0.0007266000000000001,
+        "latency_ms": 1640
+      },
+      {
+        "usage_id": 280,
+        "called_at": "2026-12-14T11:02:53Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "dmu__accommodation",
+        "status": "ok",
+        "input_tokens": 1540,
+        "output_tokens": 256,
+        "total_tokens": 1796,
+        "estimated_cost_usd": 0.0002564,
+        "latency_ms": 1068
+      },
+      {
+        "usage_id": 279,
+        "called_at": "2026-12-14T11:02:42Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "coventry__accommodation",
+        "status": "ok",
+        "input_tokens": 2788,
+        "output_tokens": 262,
+        "total_tokens": 3050,
+        "estimated_cost_usd": 0.0003836,
+        "latency_ms": 1618
+      },
+      {
+        "usage_id": 278,
+        "called_at": "2026-12-14T11:02:29Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "ntu__accommodation",
+        "status": "ok",
+        "input_tokens": 2118,
+        "output_tokens": 226,
+        "total_tokens": 2344,
+        "estimated_cost_usd": 0.00030220000000000003,
+        "latency_ms": 1294
+      },
+      {
+        "usage_id": 277,
+        "called_at": "2026-12-14T11:02:26Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield__accommodation",
+        "status": "ok",
+        "input_tokens": 2824,
+        "output_tokens": 269,
+        "total_tokens": 3093,
+        "estimated_cost_usd": 0.00039000000000000005,
+        "latency_ms": 1329
+      },
+      {
+        "usage_id": 276,
+        "called_at": "2026-12-14T11:02:21Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds__accommodation",
+        "status": "ok",
+        "input_tokens": 2797,
+        "output_tokens": 305,
+        "total_tokens": 3102,
+        "estimated_cost_usd": 0.0004017,
+        "latency_ms": 1444
+      },
+      {
+        "usage_id": 275,
+        "called_at": "2026-12-14T11:02:17Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york__accommodation",
+        "status": "ok",
+        "input_tokens": 4786,
+        "output_tokens": 265,
+        "total_tokens": 5051,
+        "estimated_cost_usd": 0.0005846,
+        "latency_ms": 1290
+      },
+      {
+        "usage_id": 274,
+        "called_at": "2026-12-14T11:02:14Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "teesside__accommodation",
+        "status": "ok",
+        "input_tokens": 1531,
+        "output_tokens": 266,
+        "total_tokens": 1797,
+        "estimated_cost_usd": 0.0002595,
+        "latency_ms": 1089
+      },
+      {
+        "usage_id": 273,
+        "called_at": "2026-12-14T11:02:11Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "northumbria__accommodation",
+        "status": "ok",
+        "input_tokens": 21623,
+        "output_tokens": 275,
+        "total_tokens": 21898,
+        "estimated_cost_usd": 0.0022723,
+        "latency_ms": 1578
+      },
+      {
+        "usage_id": 272,
+        "called_at": "2026-12-14T11:02:07Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "bradford__accommodation",
+        "status": "ok",
+        "input_tokens": 1112,
+        "output_tokens": 211,
+        "total_tokens": 1323,
+        "estimated_cost_usd": 0.00019559999999999998,
+        "latency_ms": 1159
+      },
+      {
+        "usage_id": 271,
+        "called_at": "2026-12-14T11:02:04Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "sheffield-hallam__accommodation",
+        "status": "ok",
+        "input_tokens": 14768,
+        "output_tokens": 236,
+        "total_tokens": 15004,
+        "estimated_cost_usd": 0.0015712,
+        "latency_ms": 1318
+      },
+      {
+        "usage_id": 270,
+        "called_at": "2026-12-14T11:02:00Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "lincoln__accommodation",
+        "status": "ok",
+        "input_tokens": 1720,
+        "output_tokens": 229,
+        "total_tokens": 1949,
+        "estimated_cost_usd": 0.0002636,
+        "latency_ms": 1361
+      },
+      {
+        "usage_id": 269,
+        "called_at": "2026-12-14T11:01:57Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "york-st-john__accommodation",
+        "status": "ok",
+        "input_tokens": 1943,
+        "output_tokens": 290,
+        "total_tokens": 2233,
+        "estimated_cost_usd": 0.0003103,
+        "latency_ms": 1325
+      },
+      {
+        "usage_id": 268,
+        "called_at": "2026-12-14T11:01:53Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "leeds-beckett__accommodation",
+        "status": "ok",
+        "input_tokens": 2326,
+        "output_tokens": 283,
+        "total_tokens": 2609,
+        "estimated_cost_usd": 0.0003458,
+        "latency_ms": 1310
+      },
+      {
+        "usage_id": 267,
+        "called_at": "2026-12-14T11:01:50Z",
+        "provider": "gemini",
+        "model_or_endpoint": "gemini-3.1-flash-lite",
+        "course_key": "hull__accommodation",
+        "status": "ok",
+        "input_tokens": 2863,
+        "output_tokens": 305,
+        "total_tokens": 3168,
+        "estimated_cost_usd": 0.0004083,
+        "latency_ms": 1839
+      },
       {
         "usage_id": 266,
         "called_at": "2026-12-14T10:51:58Z",
@@ -18217,201 +18460,6 @@
         "total_tokens": 1182,
         "estimated_cost_usd": 0.00017999999999999998,
         "latency_ms": 1282
-      },
-      {
-        "usage_id": 221,
-        "called_at": "2026-12-14T10:35:40Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "northumbria__accommodation",
-        "status": "ok",
-        "input_tokens": 1156,
-        "output_tokens": 225,
-        "total_tokens": 1381,
-        "estimated_cost_usd": 0.0002056,
-        "latency_ms": 4062
-      },
-      {
-        "usage_id": 220,
-        "called_at": "2026-12-14T10:35:27Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "bradford__accommodation",
-        "status": "ok",
-        "input_tokens": 1113,
-        "output_tokens": 211,
-        "total_tokens": 1324,
-        "estimated_cost_usd": 0.0001957,
-        "latency_ms": 3158
-      },
-      {
-        "usage_id": 219,
-        "called_at": "2026-12-14T10:35:15Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "sheffield-hallam__accommodation",
-        "status": "ok",
-        "input_tokens": 1001,
-        "output_tokens": 206,
-        "total_tokens": 1207,
-        "estimated_cost_usd": 0.0001825,
-        "latency_ms": 1506
-      },
-      {
-        "usage_id": 218,
-        "called_at": "2026-12-14T10:35:05Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "lincoln__accommodation",
-        "status": "ok",
-        "input_tokens": 1728,
-        "output_tokens": 223,
-        "total_tokens": 1951,
-        "estimated_cost_usd": 0.00026199999999999997,
-        "latency_ms": 1919
-      },
-      {
-        "usage_id": 217,
-        "called_at": "2026-12-14T10:34:53Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "york-st-john__accommodation",
-        "status": "ok",
-        "input_tokens": 1941,
-        "output_tokens": 270,
-        "total_tokens": 2211,
-        "estimated_cost_usd": 0.0003021,
-        "latency_ms": 3182
-      },
-      {
-        "usage_id": 216,
-        "called_at": "2026-12-14T10:34:33Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "leeds-beckett__accommodation",
-        "status": "ok",
-        "input_tokens": 916,
-        "output_tokens": 205,
-        "total_tokens": 1121,
-        "estimated_cost_usd": 0.0001736,
-        "latency_ms": 4553
-      },
-      {
-        "usage_id": 215,
-        "called_at": "2026-12-14T10:34:13Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.1-flash-lite",
-        "course_key": "hull__accommodation",
-        "status": "ok",
-        "input_tokens": 937,
-        "output_tokens": 207,
-        "total_tokens": 1144,
-        "estimated_cost_usd": 0.0001765,
-        "latency_ms": 1032
-      },
-      {
-        "usage_id": 214,
-        "called_at": "2026-12-02T10:11:57Z",
-        "provider": "pagespeed",
-        "model_or_endpoint": "psi-desktop",
-        "course_key": "salford-law-ug",
-        "status": "ok",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 37597
-      },
-      {
-        "usage_id": 213,
-        "called_at": "2026-12-02T10:11:18Z",
-        "provider": "pagespeed",
-        "model_or_endpoint": "psi-mobile",
-        "course_key": "salford-law-ug",
-        "status": "ok",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 26817
-      },
-      {
-        "usage_id": 212,
-        "called_at": "2026-12-02T10:10:52Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.5-flash-lite",
-        "course_key": "salford-law-ug",
-        "status": "ok",
-        "input_tokens": 7917,
-        "output_tokens": 987,
-        "total_tokens": 8904,
-        "estimated_cost_usd": 0.00178,
-        "latency_ms": 2517
-      },
-      {
-        "usage_id": 211,
-        "called_at": "2026-12-02T10:09:35Z",
-        "provider": "pagespeed",
-        "model_or_endpoint": "psi-desktop",
-        "course_key": "dmu-law-ug",
-        "status": "ok",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 46607
-      },
-      {
-        "usage_id": 210,
-        "called_at": "2026-12-02T10:08:47Z",
-        "provider": "pagespeed",
-        "model_or_endpoint": "psi-mobile",
-        "course_key": "dmu-law-ug",
-        "status": "ok",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 32433
-      },
-      {
-        "usage_id": 209,
-        "called_at": "2026-12-02T10:08:15Z",
-        "provider": "gemini",
-        "model_or_endpoint": "gemini-3.5-flash-lite",
-        "course_key": "dmu-law-ug",
-        "status": "ok",
-        "input_tokens": 12486,
-        "output_tokens": 1122,
-        "total_tokens": 13608,
-        "estimated_cost_usd": 0.002546,
-        "latency_ms": 3087
-      },
-      {
-        "usage_id": 208,
-        "called_at": "2026-12-02T10:06:35Z",
-        "provider": "pagespeed",
-        "model_or_endpoint": "psi-desktop",
-        "course_key": "coventry-bm-ug",
-        "status": "ok",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 20095
-      },
-      {
-        "usage_id": 207,
-        "called_at": "2026-12-02T10:06:14Z",
-        "provider": "pagespeed",
-        "model_or_endpoint": "psi-mobile",
-        "course_key": "coventry-bm-ug",
-        "status": "ok",
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "total_tokens": 0,
-        "estimated_cost_usd": 0.0,
-        "latency_ms": 29164
       }
     ]
   }

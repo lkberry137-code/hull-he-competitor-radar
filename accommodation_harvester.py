@@ -70,6 +70,72 @@ _BOT_CHALLENGE_RE = re.compile(
 )
 
 
+_UNIHOMES_CITY_SLUGS = {
+    "hull": "hull",
+    "leeds-beckett": "leeds",
+    "york-st-john": "york",
+    "lincoln": "lincoln",
+    "sheffield-hallam": "sheffield",
+    "bradford": "bradford",
+    "northumbria": "newcastle",
+    "teesside": "middlesbrough",
+    "york": "york",
+    "leeds": "leeds",
+    "sheffield": "sheffield",
+    "ntu": "nottingham",
+    "portsmouth": "portsmouth",
+    "coventry": "coventry",
+    "dmu": "leicester",
+    "salford": "manchester",
+}
+
+
+def fetch_unihomes_private_student_rent(institution_id: str) -> dict[str, Any]:
+    """Fetch live 2026/27 bills-included private student HMO average weekly rent (pppw) from UniHomes."""
+    slug = _UNIHOMES_CITY_SLUGS.get(institution_id)
+    if not slug:
+        return {}
+    url = f"https://www.unihomes.co.uk/student-accommodation/{slug}"
+    try:
+        r = requests.get(
+            url,
+            timeout=15,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0 Safari/537.36"},
+        )
+        if r.status_code != 200:
+            return {}
+        soup = harvester._make_soup(r.text)
+        text = soup.get_text(" ", strip=True)
+        # 1. Prefer explicit city average sentence (skipping the £176 national average reference)
+        avg_val: float | None = None
+        quote = ""
+        for m in re.finditer(r"([^.?!]{0,160}(?:average|averaged)[^.?!]{0,100}£(\d{2,3}(?:\.\d{2})?)[^.?!]{0,120}[.?!]?)", text, re.I):
+            sent = m.group(1).strip()
+            val = float(m.group(2))
+            if "national average" in sent.lower() and abs(val - 176.0) < 0.5:
+                continue
+            if 70 <= val <= 320:
+                avg_val = val
+                quote = sent[:220]
+                break
+        if avg_val is None:
+            # 2. Fallback: median of all £xx pppw values on page (excluding £176 national avg)
+            vals = [float(x) for x in re.findall(r"£(\d{2,3}(?:\.\d{2})?)\s*(?:pppw|per\s*person|pw)", text, re.I) if 70 <= float(x) <= 320 and abs(float(x) - 176.0) > 0.5]
+            if vals:
+                s = sorted(vals)
+                avg_val = s[len(s) // 2]
+                quote = f"UniHomes {slug.title()} student listings median (bills included): £{avg_val:.2f} pppw"
+        if avg_val is None:
+            return {}
+        return {
+            "private_student_avg_weekly_gbp": round(avg_val, 2),
+            "private_student_source_url": url,
+            "private_student_quote": quote,
+        }
+    except Exception:
+        return {}
+
+
 def _fetch_raw_html_quick(url: str) -> str:
     try:
         r = requests.get(
@@ -368,6 +434,11 @@ def audit_institution_accommodation(
         status = "waf_blocked" if is_blocked else ("not_found" if is_404 else "no_prices")
         notes = "WAF / anti-bot challenge detected (skipped cleanly)" if is_blocked else "Page unavailable"
 
+    # Step 2: Enrich with live UniHomes 2026/27 bills-included private student HMO average rent (pppw)
+    uh = fetch_unihomes_private_student_rent(inst_id)
+    if uh:
+        data.update(uh)
+
     storage.save_institution_accommodation(
         institution_id=inst_id,
         source_url=url,
@@ -379,9 +450,9 @@ def audit_institution_accommodation(
         notes=notes,
     )
     print(
-        f"    ✓ Saved [{status}] ({model_used}): Overall £{data.get('overall_weekly_min_gbp')}–£{data.get('overall_weekly_max_gbp')}/wk "
+        f"    ✓ Saved [{status}] ({model_used}): Halls £{data.get('overall_weekly_min_gbp')}–£{data.get('overall_weekly_max_gbp')}/wk "
         f"| En-suite £{data.get('ensuite_weekly_min_gbp')}–£{data.get('ensuite_weekly_max_gbp')}/wk "
-        f"| Bills: {data.get('bills_included')}"
+        f"| Private HMO £{data.get('private_student_avg_weekly_gbp')}/wk (UniHomes)"
     )
     return {"institution_id": inst_id, "status": status, "data": data}
 
