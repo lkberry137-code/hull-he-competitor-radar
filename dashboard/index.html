@@ -5015,7 +5015,7 @@
             </p>
             <div class="hub-stat-row">
               <span class="badge hull">${totalInsts} UK Universities</span>
-              <span class="badge good">${totalCourses} Tracked Courses (${subjects.length} Subjects)</span>
+              <span class="badge good">${subjects.length} Active Subjects</span>
               <span class="badge">${intlMarkets} Priority Intl Markets</span>
               <span class="badge">${fxTables} MS Fabric Star-Schema Tables</span>
             </div>
@@ -5046,7 +5046,7 @@
               </p>
             </div>
             <div class="hub-tile-kpis">
-              <div><div class="hub-kpi-k">Courses</div><div class="hub-kpi-v">${courses.length} (${esc(ACTIVE_SUBJECT.split(' ')[0])})</div></div>
+              <div><div class="hub-kpi-k">Hull Tariff</div><div class="hub-kpi-v">${hullSnap.ucas_tariff_min ? (hullSnap.ucas_tariff_max && hullSnap.ucas_tariff_max !== hullSnap.ucas_tariff_min ? hullSnap.ucas_tariff_min + '–' + hullSnap.ucas_tariff_max : hullSnap.ucas_tariff_min) + ' pts' : '—'}</div></div>
               <div><div class="hub-kpi-k">Hull NSS</div><div class="hub-kpi-v" style="color:var(--hull);">${hullNssTxt}</div></div>
               <div><div class="hub-kpi-k">Diffs Logged</div><div class="hub-kpi-v">${totalChanges}</div></div>
             </div>
@@ -5327,10 +5327,7 @@
           ${items.map(it => `
             <button class="subj-item ${it.subject === ACTIVE_SUBJECT ? 'active' : ''}" onclick="selectSubjectFromPicker('${esc(it.subject)}', '${esc(it.level)}')">
               <span>${esc(it.subject)}</span>
-              <span style="display:inline-flex;gap:6px;align-items:center;">
-                <span class="badge">${esc(it.level)}</span>
-                <span class="badge ${it.subject === ACTIVE_SUBJECT ? 'hull' : ''}">${it.count} courses</span>
-              </span>
+              <span class="badge ${it.subject === ACTIVE_SUBJECT ? 'hull' : ''}">${esc(it.level)}</span>
             </button>
           `).join("")}
         </div>
