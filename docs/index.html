@@ -1284,9 +1284,9 @@
         tabs: [
           { id: "exec", label: "Executive Briefing" },
           { id: "academic", label: "★ Academic View" },
-          { id: "drivers", label: "🏆 Key Drivers", badge: "BETA" },
-          { id: "matrix", label: "Course Audit Matrix" },
+          { id: "drivers", label: "🏆 Key Drivers" },
           { id: "ug-statutory", label: "Official NSS & Outcomes" },
+          { id: "matrix", label: "Course Audit Matrix" },
           { id: "changes", label: "What Changed (Diffs)" }
         ]
       },
@@ -1390,6 +1390,49 @@
     let REDDIT_SORT_DIR = "desc";
     let TR_SORT_KEY = "transport_score";
     let TR_SORT_DIR = "desc";
+    let DRIVERS_SLIDERS_OPEN = false;
+    let EXEC_DIGEST_OPEN = false;
+    let ACAD_SUBVIEW = "radar"; // 'radar' | 'modules' | 'assessments'
+    let STAT_SUBVIEW = "both"; // 'outcomes' | 'nss' | 'both'
+    let STAT_GUIDE_OPEN = false;
+    let NSS_SORT_KEY = "overall_positivity_pct";
+    let NSS_SORT_DIR = "desc";
+    let OUT_SORT_KEY = "median_salary_15m_gbp";
+    let OUT_SORT_DIR = "desc";
+    let MATRIX_CAT_FILTER = "ALL";
+    let CHANGES_INST_FILTER = "ALL";
+    let CHANGES_TYPE_FILTER = "ALL";
+
+    function toggleDriverSliders() { DRIVERS_SLIDERS_OPEN = !DRIVERS_SLIDERS_OPEN; renderDrivers(filteredCourses()); }
+    function toggleExecDigest() { EXEC_DIGEST_OPEN = !EXEC_DIGEST_OPEN; renderExec(filteredCourses()); }
+    function setAcadSubview(v) { ACAD_SUBVIEW = v || "radar"; renderAcademic(filteredCourses()); }
+    function setStatSubview(v) { STAT_SUBVIEW = v || "both"; renderSentiment(filteredCourses()); }
+    function toggleStatGuide() { STAT_GUIDE_OPEN = !STAT_GUIDE_OPEN; renderSentiment(filteredCourses()); }
+    function sortNss(key) {
+      if (NSS_SORT_KEY === key) NSS_SORT_DIR = NSS_SORT_DIR === "desc" ? "asc" : "desc";
+      else { NSS_SORT_KEY = key; NSS_SORT_DIR = "desc"; }
+      renderSentiment(filteredCourses());
+    }
+    function sortOutcomes(key) {
+      if (OUT_SORT_KEY === key) OUT_SORT_DIR = OUT_SORT_DIR === "desc" ? "asc" : "desc";
+      else { OUT_SORT_KEY = key; OUT_SORT_DIR = "desc"; }
+      renderSentiment(filteredCourses());
+    }
+    function setMatrixCat(cat) { MATRIX_CAT_FILTER = cat || "ALL"; renderMatrix(filteredCourses()); }
+    function setChangesInstFilter(val) { CHANGES_INST_FILTER = val || "ALL"; renderChanges(filteredCourses()); }
+    function setChangesTypeFilter(val) { CHANGES_TYPE_FILTER = val || "ALL"; renderChanges(filteredCourses()); }
+    function friendlyFieldName(f) {
+      const map = {
+        entry_requirements: "Entry Requirements", ucas_tariff_min: "UCAS Tariff (Min)", ucas_tariff_max: "UCAS Tariff (Max)",
+        fees_home: "Home Tuition Fee", accreditations: "Accreditations (PSRBs)", usps: "Course USPs",
+        authentic_learning: "Placements & Real-World Learning", employability_outcomes: "Employability & Careers",
+        international_opportunities: "Study Abroad", equipment_facilities: "Equipment & Facilities",
+        talking_heads_count: "Talking Head Videos", talking_heads_summary: "Video Summary",
+        modules_yr1: "Year 1 Modules", modules_yr2: "Year 2 Modules", modules_yr3: "Year 3 Modules",
+        assessments: "Assessment Breakdown", subject_ranking_claimed: "Subject Rankings"
+      };
+      return map[f] || String(f || "").replace(/_/g, " ").replace(/\b\w/g, ch => ch.toUpperCase());
+    }
 
     function setVoiceSubview(view) {
       VOICE_SUBVIEW = view || "whatuni";
@@ -1644,8 +1687,22 @@
         `;
       }).join("");
 
+      const matrixCatGroup = (label) => {
+        const l = label.toLowerCase();
+        if (/(entry|tariff|fee)/.test(l)) return "Entry & Fees";
+        if (/(module|assessment|equipment|facilit)/.test(l)) return "Modules & Curriculum";
+        if (/(authentic|employability|study abroad|global)/.test(l)) return "Placements & Careers";
+        return "Reputation & Video";
+      };
+      const matrixCats = ["ALL", "Entry & Fees", "Modules & Curriculum", "Placements & Careers", "Reputation & Video"];
+      const catPillsHtml = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;">
+        <span style="font-size:0.78rem;color:var(--muted);margin-right:4px;">Category:</span>
+        ${matrixCats.map(cat => `<button class="cohort-btn ${MATRIX_CAT_FILTER === cat ? 'active' : ''}" onclick="setMatrixCat('${cat}')">${cat === 'ALL' ? 'All (' + MATRIX_ROWS.length + ')' : cat}</button>`).join("")}
+      </div>`;
+
       let matchedRows = 0;
       const body = MATRIX_ROWS.map(row => {
+        if (MATRIX_CAT_FILTER !== "ALL" && matrixCatGroup(row.label) !== MATRIX_CAT_FILTER) return "";
         const rowValues = courses.map(c => {
           const snap = DATA.latest_snapshots[c.course_key] || {};
           if (row.instFn) return row.instFn(c.inst);
@@ -1680,31 +1737,49 @@
 
       const statusTxt = SEARCH_QUERY.trim()
         ? `Showing ${matchedRows} of ${MATRIX_ROWS.length} categories matching “${SEARCH_QUERY}”`
-        : `${MATRIX_ROWS.length} categories`;
-      el.innerHTML = `${searchBarHtml(statusTxt)}<div class="table-wrap"><table><thead><tr><th class="cat-col">Audit Category</th>${headers}</tr></thead><tbody>${body || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">No rows matched your search.</td></tr>'}</tbody></table></div>`;
+        : `Showing ${matchedRows} of ${MATRIX_ROWS.length} categories`;
+      el.innerHTML = `${searchBarHtml(statusTxt)}${catPillsHtml}<div class="table-wrap"><table><thead><tr><th class="cat-col">Audit Category</th>${headers}</tr></thead><tbody>${body || '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">No rows matched your search.</td></tr>'}</tbody></table></div>`;
     }
 
     function renderChanges(courses) {
       const el = document.getElementById("panel-changes");
       const courseMap = Object.fromEntries(courses.map(c => [c.course_key, c]));
-      const visible = DATA.changes.filter(ch => {
+      const baseVisible = DATA.changes.filter(ch => {
         if (!courseMap[ch.course_key]) return false;
         if (INTL_ONLY_DIFF_FIELDS.has(ch.field_name)) return false;
-        if (!SEARCH_QUERY.trim()) return true;
-        return matchesQuery(`${courseMap[ch.course_key].inst.name} ${ch.field_name} ${ch.old_value} ${ch.new_value}`);
+        return true;
       });
+      const visible = baseVisible.filter(ch => {
+        if (CHANGES_INST_FILTER !== "ALL" && courseMap[ch.course_key].institution_id !== CHANGES_INST_FILTER) return false;
+        if (CHANGES_TYPE_FILTER !== "ALL" && String(ch.change_type || "").toLowerCase() !== CHANGES_TYPE_FILTER) return false;
+        if (!SEARCH_QUERY.trim()) return true;
+        return matchesQuery(`${courseMap[ch.course_key].inst.name} ${friendlyFieldName(ch.field_name)} ${ch.field_name} ${ch.old_value} ${ch.new_value}`);
+      });
+
+      const instOpts = `<option value="ALL">All universities (${courses.length})</option>` +
+        courses.map(c => `<option value="${esc(c.institution_id)}" ${CHANGES_INST_FILTER === c.institution_id ? 'selected' : ''}>${esc(c.inst.name)}</option>`).join("");
+      const typePills = ["ALL", "added", "changed", "removed"].map(t =>
+        `<button class="cohort-btn ${CHANGES_TYPE_FILTER === t ? 'active' : ''}" onclick="setChangesTypeFilter('${t}')">${t === 'ALL' ? 'All Types' : t.charAt(0).toUpperCase() + t.slice(1)}</button>`
+      ).join("");
+      const filterBar = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${typePills}</div>
+          <select class="h2h-select" onchange="setChangesInstFilter(this.value)">${instOpts}</select>
+        </div>
+      `;
+
       if (!visible.length) {
-        el.innerHTML = `${searchBarHtml("0 matching changes")}<div class="empty">No field-level changes matched your filter.</div>`;
+        el.innerHTML = `${searchBarHtml("0 matching changes")}${filterBar}<div class="empty">No field-level changes matched your filter.</div>`;
         return;
       }
       const rows = visible.map(ch => {
         const c = courseMap[ch.course_key];
         const typeCls = ch.change_type === "added" ? "good" : ch.change_type === "removed" ? "bad" : "warn";
         return `
-          <tr>
-            <td><strong>${hl(c.inst.name)}</strong><div style="font-size:0.76rem;color:var(--muted);">${esc(ch.detected_date)}</div></td>
+          <tr class="${c.inst.is_hull ? 'hull-col' : ''}">
+            <td class="${c.inst.is_hull ? 'hull-col' : ''}"><strong>${hl(c.inst.name)}</strong><div style="font-size:0.76rem;color:var(--muted);">${esc(ch.detected_date)}</div></td>
             <td><span class="badge">${esc(ch.comparison_type)}</span></td>
-            <td><code>${hl(ch.field_name)}</code></td>
+            <td><strong>${hl(friendlyFieldName(ch.field_name))}</strong></td>
             <td><span class="badge ${typeCls}">${esc(ch.change_type)}</span></td>
             <td style="max-width:340px;color:var(--muted);">${hl(ch.old_value || "—")}</td>
             <td style="max-width:340px;">${hl(ch.new_value || "—")}</td>
@@ -1713,9 +1788,10 @@
       }).join("");
       const statusTxt = SEARCH_QUERY.trim()
         ? `${visible.length} changes matching “${SEARCH_QUERY}”`
-        : `${visible.length} tracked changes`;
+        : `${visible.length} of ${baseVisible.length} tracked changes`;
       el.innerHTML = `
         ${searchBarHtml(statusTxt)}
+        ${filterBar}
         <div class="table-wrap">
           <table>
             <thead><tr><th>Institution</th><th>Comparison</th><th>Field</th><th>Type</th><th>Previous Value</th><th>Current Value</th></tr></thead>
@@ -3294,16 +3370,21 @@
         </div>
 
         <div class="teams-card">
-          <div class="teams-header">
+          <div class="teams-header" style="margin-bottom:${EXEC_DIGEST_OPEN ? '10px' : '0'};">
             <div>
-              <strong style="font-size:0.98rem;">Preview: Automated Monday 09:00 Home UG Change Digest</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">High-signal competitor course-page moves (entry requirements, modules, accreditations, USPs, placements)</div>
+              <strong style="font-size:0.95rem;">Preview: Automated Monday 09:00 Home UG Change Digest</strong>
+              <span style="font-size:0.78rem;color:var(--muted);margin-left:8px;">(${digestItems.length} recent Home UG course updates)</span>
             </div>
-            <span class="teams-badge">MS Teams / Fabric Alert Preview</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="teams-badge">MS Teams / Fabric Alert</span>
+              <button class="chip-btn" onclick="toggleExecDigest()">${EXEC_DIGEST_OPEN ? "Hide Digest ▲" : "Show Digest ▼"}</button>
+            </div>
           </div>
-          <ul class="teams-list">
-            ${digestItems.join("") || '<li>No Home UG competitor changes detected in the latest cycle.</li>'}
-          </ul>
+          ${EXEC_DIGEST_OPEN ? `
+            <ul class="teams-list">
+              ${digestItems.join("") || '<li>No Home UG competitor changes detected in the latest cycle.</li>'}
+            </ul>
+          ` : ""}
         </div>
       `;
     }
@@ -3854,11 +3935,21 @@
             <p>
               ${visibilityGaps.length
                 ? `Items currently returning <em>“Not stated on page”</em> on Hull’s ${esc(ACTIVE_SUBJECT)} page: <strong>${esc(visibilityGaps.join("; "))}</strong>. Surfacing these clearly helps prospective students compare Hull fairly against peers.`
-                : `Hull’s ${esc(ACTIVE_SUBJECT)} page clearly surfaces assessments, IB points, and fees inline.`}
+                : `Hull’s ${esc(ACTIVE_SUBJECT)} page clearly surfaces assessments and Home fees inline.`}
             </p>
           </div>
         </div>
 
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="cohort-btn ${ACAD_SUBVIEW === 'radar' ? 'active' : ''}" onclick="setAcadSubview('radar')">📡 USP &amp; Curriculum Theme Radar</button>
+            <button class="cohort-btn ${ACAD_SUBVIEW === 'modules' ? 'active' : ''}" onclick="setAcadSubview('modules')">📚 Modules &amp; Course Dimensions</button>
+            <button class="cohort-btn ${ACAD_SUBVIEW === 'assessments' ? 'active' : ''}" onclick="setAcadSubview('assessments')">📝 Discover Uni Assessment Splits</button>
+          </div>
+          <span style="font-size:0.76rem;color:var(--muted);">${courses.length} universities · ${esc(ACTIVE_SUBJECT)}</span>
+        </div>
+
+        ${ACAD_SUBVIEW === "radar" ? `
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
@@ -3873,14 +3964,12 @@
             </table>
           </div>
         </div>
-
-        ${buildDiscoverUniAssessmentSection(courses)}
-
+        ` : (ACAD_SUBVIEW === "assessments" ? buildDiscoverUniAssessmentSection(courses) : `
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
               <strong style="font-size:0.98rem;">Curriculum, Assessment &amp; Employability Evidence</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Switch between zero-scroll Dimension Cards (default) or the Full 7-University Sticky-Hull Table</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Switch between zero-scroll Dimension Cards (default) or the Full Sticky-Hull Table</div>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="cohort-btn ${ACAD_VIEW_MODE === 'cards' ? 'active' : ''}" onclick="setAcadViewMode('cards')">Dimension Cards (No Scroll)</button>
@@ -3889,6 +3978,7 @@
           </div>
           ${ACAD_VIEW_MODE === 'cards' ? dimCardsHtml : fullTableHtml}
         </div>
+        `)}
       `;
     }
 
@@ -4448,10 +4538,10 @@
       const gapToFirst = hullItem && topItem ? topItem.weighted - hullItem.weighted : 0;
 
       el.innerHTML = `
-        <div class="h2h-card" style="border-left:4px solid var(--amber);">
+        <div class="h2h-card" style="border-left:4px solid var(--hull);">
           <div class="h2h-header" style="margin-bottom:8px;">
             <div>
-              <strong style="font-size:1.05rem;">Key Drivers Leaderboard — ${esc(ACTIVE_SUBJECT)} <span class="beta-pill">BETA</span></strong>
+              <strong style="font-size:1.05rem;">Key Drivers Leaderboard — ${esc(ACTIVE_SUBJECT)}</strong>
               <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">
                 ${isFaculty
                   ? `Aligned to <strong>Faculty Liaison’s 2-Pillar / 10-Element Framework</strong> (<em>Quality of Teaching</em> + <em>Graduate Prospects</em>), combining on-page evidence with official OfS NSS, HESA/LEO Graduate Outcomes &amp; Discover Uni assessment splits.`
@@ -4459,15 +4549,15 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <span class="badge hull">Home UG · 2 Pillars / 10 Elements</span>
               <button class="cohort-btn" onclick="openScoringModal()">📘 Full Scoring Scheme</button>
+              <button class="chip-btn" onclick="toggleDriverSliders()">${DRIVERS_SLIDERS_OPEN ? "Hide Weight Sliders ▲" : "🎛 Fine-Tune Weights ▼"}</button>
             </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;">
-            <span style="font-size:0.8rem;color:var(--muted);">Student Persona &amp; Weight Presets:</span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;">
+            <span style="font-size:0.8rem;color:var(--muted);">Student Persona Presets:</span>
             ${presetButtons}
           </div>
-          <div class="sliders-grid">${slidersHtml}</div>
+          ${DRIVERS_SLIDERS_OPEN ? `<div class="sliders-grid">${slidersHtml}</div>` : ""}
         </div>
 
         <div class="exec-grid">
@@ -4898,8 +4988,16 @@
         `;
       }).join("");
 
-      // 2. Official NSS Benchmark Table
-      const nssRows = visibleInsts.map(inst => {
+      // 2. Official NSS Benchmark Table (click-to-sort supported)
+      const sortedNssInsts = [...visibleInsts].sort((a, b) => {
+        const na = nssByInst[a.institution_id]?.[NSS_SORT_KEY];
+        const nb = nssByInst[b.institution_id]?.[NSS_SORT_KEY];
+        const va = na != null ? Number(na) : -999;
+        const vb = nb != null ? Number(nb) : -999;
+        if (va !== vb) return NSS_SORT_DIR === "desc" ? (vb - va) : (va - vb);
+        return (b.is_hull ? 1 : 0) - (a.is_hull ? 1 : 0);
+      });
+      const nssRows = sortedNssInsts.map(inst => {
         const isHull = inst.is_hull;
         const n = nssByInst[inst.institution_id];
         if (!n) {
@@ -5303,7 +5401,16 @@
         const hasCompletion = allOutcomes.some(o => o.completion_pct != null);
         const hasFirst21 = allOutcomes.some(o => o.first_or_21_pct != null);
         const fifthColHeader = hasFirst21 ? "First / 2:1 %" : (hasCompletion ? "Completion % (OfS B3)" : "First / 2:1 %");
-        const outRows = visibleInsts.map(inst => {
+        const sortedOutInsts = [...visibleInsts].sort((a, b) => {
+          const oa = outByInst[a.institution_id];
+          const ob = outByInst[b.institution_id];
+          const key = OUT_SORT_KEY === "fifth" ? (hasFirst21 ? "first_or_21_pct" : "completion_pct") : OUT_SORT_KEY;
+          const va = oa?.[key] != null ? Number(oa[key]) : -999;
+          const vb = ob?.[key] != null ? Number(ob[key]) : -999;
+          if (va !== vb) return OUT_SORT_DIR === "desc" ? (vb - va) : (va - vb);
+          return (b.is_hull ? 1 : 0) - (a.is_hull ? 1 : 0);
+        });
+        const outRows = sortedOutInsts.map(inst => {
           const o = outByInst[inst.institution_id];
           const isHull = inst.is_hull;
           if (!o) {
@@ -5351,21 +5458,23 @@
               </div>
               ${allOutcomes.length ? `<span class="badge good">${allOutcomes.length} institutions loaded</span>` : `<span class="badge na">Pending --outcomes-csv</span>`}
             </div>
-            <div class="exec-explainer">
-              <div class="ex-title">How to Read Official Student Outcomes (Plain-English Guide)</div>
-              This table answers the #1 question parents and applicants ask: <em>“Will this degree lead to a good job?”</em>
-              <strong>Median Salary</strong> and <strong>In Work / Study %</strong> come from official HMRC/DfE Longitudinal Education Outcomes (1 year post-graduation, tax year 2022/23); <strong>Highly Skilled %</strong> (OfS Progression), <strong>Continuation %</strong> (Year 1 → Year 2), and <strong>Completion %</strong> come directly from the Office for Students Condition B3 dataset (Nov 2026 release).
-            </div>
+            ${STAT_GUIDE_OPEN ? `
+              <div class="exec-explainer">
+                <div class="ex-title">How to Read Official Student Outcomes (Plain-English Guide)</div>
+                This table answers the #1 question parents and applicants ask: <em>“Will this degree lead to a good job?”</em>
+                <strong>Median Salary</strong> and <strong>In Work / Study %</strong> come from official HMRC/DfE Longitudinal Education Outcomes (1 year post-graduation, tax year 2022/23); <strong>Highly Skilled %</strong> (OfS Progression), <strong>Continuation %</strong> (Year 1 → Year 2), and <strong>Completion %</strong> come directly from the Office for Students Condition B3 dataset (Nov 2026 release).
+              </div>
+            ` : ""}
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Institution (UKPRN)</th>
-                    <th style="text-align:center;"><span class="th-tip" title="HMRC/DfE Longitudinal Education Outcomes (LEO): median UK graduate earnings 1 year after graduation (tax year 2022/23).">Median Salary (1yr LEO)</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="OfS Condition B3 Progression: % of graduates in managerial/professional employment or further study 15 months after graduating.">Highly Skilled %</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="DfE/HMRC LEO: % of graduates in sustained employment, further study, or both.">In Work / Study %</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="OfS Condition B3 Continuation: % of first-year entrants continuing into Year 2 (or qualifying).">Continuation %</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="OfS Condition B3 Completion (or First/2:1 attainment where published): % of entrants who complete their degree."> ${fifthColHeader}</span></th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortOutcomes('median_salary_15m_gbp')"><span class="th-tip" title="HMRC/DfE Longitudinal Education Outcomes (LEO): median UK graduate earnings 1 year after graduation (tax year 2022/23).">Median Salary (1yr LEO)</span>${sortArrow(OUT_SORT_KEY, OUT_SORT_DIR, 'median_salary_15m_gbp')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortOutcomes('highly_skilled_pct')"><span class="th-tip" title="OfS Condition B3 Progression: % of graduates in managerial/professional employment or further study 15 months after graduating.">Highly Skilled %</span>${sortArrow(OUT_SORT_KEY, OUT_SORT_DIR, 'highly_skilled_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortOutcomes('in_work_or_study_pct')"><span class="th-tip" title="DfE/HMRC LEO: % of graduates in sustained employment, further study, or both.">In Work / Study %</span>${sortArrow(OUT_SORT_KEY, OUT_SORT_DIR, 'in_work_or_study_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortOutcomes('continuation_pct')"><span class="th-tip" title="OfS Condition B3 Continuation: % of first-year entrants continuing into Year 2 (or qualifying).">Continuation %</span>${sortArrow(OUT_SORT_KEY, OUT_SORT_DIR, 'continuation_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortOutcomes('fifth')"><span class="th-tip" title="OfS Condition B3 Completion (or First/2:1 attainment where published): % of entrants who complete their degree.">${fifthColHeader}</span>${sortArrow(OUT_SORT_KEY, OUT_SORT_DIR, 'fifth')}</th>
                     <th>Source &amp; Year</th>
                   </tr>
                 </thead>
@@ -5377,12 +5486,22 @@
       })();
 
       if (statEl) {
-        statEl.innerHTML = `
+        const statNav = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:10px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="cohort-btn ${STAT_SUBVIEW === 'both' ? 'active' : ''}" onclick="setStatSubview('both')">📋 Both Tables</button>
+              <button class="cohort-btn ${STAT_SUBVIEW === 'nss' ? 'active' : ''}" onclick="setStatSubview('nss')">🎓 National Student Survey (NSS)</button>
+              <button class="cohort-btn ${STAT_SUBVIEW === 'outcomes' ? 'active' : ''}" onclick="setStatSubview('outcomes')">💼 Graduate Outcomes (Salary &amp; Jobs)</button>
+            </div>
+            <button class="chip-btn" onclick="toggleStatGuide()">${STAT_GUIDE_OPEN ? "Hide Data Guide ▲" : "How to Read ▼"}</button>
+          </div>
+        `;
+        const nssCardHtml = `
           <div class="h2h-card">
             <div class="h2h-header">
               <div>
                 <strong style="font-size:1rem;">Official National Student Survey (NSS) Benchmark — ${esc(ACTIVE_SUBJECT)}</strong>
-                <div style="font-size:0.78rem;color:var(--muted);">Joined on verified UKPRN · Hover any column header for plain-English OfS theme definitions (positivity % = share of final-year students answering positively)</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Click any column header to sort · Hover headers for plain-English OfS theme definitions</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -5390,24 +5509,24 @@
                 <thead>
                   <tr>
                     <th><span class="th-tip" title="University name and official UK Provider Reference Number (UKPRN) used to join OfS &amp; Discover Uni statutory tables.">Institution (UKPRN)</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="Overall positivity measure across NSS themes (or Q28 overall satisfaction where published in devolved/historical series). Higher % = more final-year students responding positively.">Overall</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 1 (Q1–Q4): Teaching on my course — how well staff explain things, make the subject engaging, challenge students, and support learning.">Teaching</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 2 (Q5–Q9): Learning opportunities — chances to explore ideas in depth, apply learning, and develop skills for the future.">Learning Opps</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 3 (Q10–Q14): Assessment and feedback — clarity of marking criteria, fairness of marking, and timeliness/usefulness of feedback.">Assessment</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 4 (Q15–Q16): Academic support — ease of contacting teaching staff and quality of academic advice and study support.">Acad Support</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 5 (Q17–Q18): Organisation and management — how well the course is organised and how clearly timetable/course changes are communicated.">Org &amp; Mgmt</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 6 (Q19–Q21): Learning resources — IT, library, and subject-specific facilities/equipment needed for the course.">Resources</span></th>
-                    <th style="text-align:center;"><span class="th-tip" title="NSS Theme 7 (Q22–Q25): Student voice — opportunities to give feedback on the course and confidence that staff act on student opinions.">Student Voice</span></th>
-                    <th><span class="th-tip" title="Indicates whether the score is Subject-level (CAH subject grouping) or Provider-level (whole university), and whether loaded from Official OfS CSV or Discover Uni.">Level &amp; Source</span></th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('overall_positivity_pct')"><span class="th-tip" title="Overall positivity measure across NSS themes.">Overall</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'overall_positivity_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('teaching_pct')"><span class="th-tip" title="NSS Theme 1 (Q1–Q4): Teaching on my course.">Teaching</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'teaching_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('learning_opps_pct')"><span class="th-tip" title="NSS Theme 2 (Q5–Q9): Learning opportunities.">Learning Opps</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'learning_opps_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('assessment_feedback_pct')"><span class="th-tip" title="NSS Theme 3 (Q10–Q14): Assessment and feedback.">Assessment</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'assessment_feedback_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('academic_support_pct')"><span class="th-tip" title="NSS Theme 4 (Q15–Q16): Academic support.">Acad Support</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'academic_support_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('organisation_mgmt_pct')"><span class="th-tip" title="NSS Theme 5 (Q17–Q18): Organisation and management.">Org &amp; Mgmt</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'organisation_mgmt_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('learning_resources_pct')"><span class="th-tip" title="NSS Theme 6 (Q19–Q21): Learning resources.">Resources</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'learning_resources_pct')}</th>
+                    <th style="text-align:center;cursor:pointer;user-select:none;" onclick="sortNss('student_voice_pct')"><span class="th-tip" title="NSS Theme 7 (Q22–Q25): Student voice.">Student Voice</span>${sortArrow(NSS_SORT_KEY, NSS_SORT_DIR, 'student_voice_pct')}</th>
+                    <th><span class="th-tip" title="Subject-level (CAH) vs Provider-level and data source.">Level &amp; Source</span></th>
                   </tr>
                 </thead>
                 <tbody>${nssRows}</tbody>
               </table>
             </div>
           </div>
-
-          ${outcomesCardHtml}
         `;
+        statEl.innerHTML = statNav
+          + (STAT_SUBVIEW === "outcomes" ? outcomesCardHtml : (STAT_SUBVIEW === "nss" ? nssCardHtml : (nssCardHtml + outcomesCardHtml)));
       }
 
       if (livingEl) {
