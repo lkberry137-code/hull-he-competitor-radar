@@ -1278,14 +1278,7 @@
     const MATRIX_ROWS = [
       { label: "Entry Requirements (Home / UK)", key: "entry_requirements", quoteKey: "entry_requirements" },
       { label: "UCAS Tariff Range", fn: (s) => formatTariffText(s) },
-      { label: "Intl Entry — IELTS (Normalised)", fn: (s) => (s.ielts_overall ? `IELTS ${Number(s.ielts_overall).toFixed(1)}${s.ielts_min_component ? ' (min ' + Number(s.ielts_min_component).toFixed(1) + ')' : ''}` : "Not stated on page") },
-      { label: "Intl Entry — IB Diploma (Normalised)", fn: (s) => (s.ib_points ? `${s.ib_points} IB points` : "Not stated on page") },
-      { label: "Intl Entry — Summary & Alt English Tests", fn: (s) => {
-          const parts = [s.intl_entry_summary, s.english_alt_tests && s.english_alt_tests !== 'Not stated on page' ? `Alt tests: ${s.english_alt_tests}` : '', s.intl_foundation_pathway && s.intl_foundation_pathway !== 'Not stated on page' ? `Pathway: ${s.intl_foundation_pathway}` : ''].filter(Boolean);
-          return parts.length ? parts.join(" · ") : "Not stated on page";
-        }, quoteKey: "intl_entry" },
       { label: "Tuition Fees — Home (UK)", key: "fees_home", quoteKey: "fees" },
-      { label: "Tuition Fees — International", key: "fees_international" },
       { label: "TEF Rating", instFn: (i) => i.tef_rating || "—" },
       { label: "Rankings (University Level)", instFn: (i) => `Times: ${i.times_rank ?? '—'} | Guardian: ${i.guardian_rank ?? '—'} | CUG: ${i.cug_rank ?? '—'}` },
       { label: "Rankings (Subject Claimed)", key: "subject_ranking_claimed" },
@@ -1293,7 +1286,7 @@
       { label: "USPs", key: "usps", quoteKey: "usps" },
       { label: "Authentic Learning (Placements & Business Links)", key: "authentic_learning", quoteKey: "authentic_learning" },
       { label: "Employability Outcomes", key: "employability_outcomes", quoteKey: "employability_outcomes" },
-      { label: "International Opportunities", key: "international_opportunities" },
+      { label: "Study Abroad / Global Opportunities", key: "international_opportunities" },
       { label: "Equipment / Facilities", key: "equipment_facilities" },
       { label: "Talking Heads (Video)", fn: (s) => `${s.talking_heads_count ?? 0} video(s) — ${s.talking_heads_summary || 'None'}` },
       { label: "Modules — Year 1", key: "modules_yr1", isModule: true },
@@ -1396,21 +1389,70 @@
         .sort((a, b) => (b.inst.is_hull ? 1 : 0) - (a.inst.is_hull ? 1 : 0));
     }
 
-    function renderKPIs(courses) {
-      const snaps = courses.map(c => DATA.latest_snapshots[c.course_key]).filter(Boolean);
-      const hullCourse = courses.find(c => c.inst.is_hull);
-      const hullSeo = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.mobile || {}) : {};
-      const avgA11y = (() => {
-        const vals = courses.map(c => DATA.latest_seo[c.course_key]?.mobile?.accessibility_score).filter(v => typeof v === "number");
-        return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : "—";
-      })();
+    const INTL_ONLY_DIFF_FIELDS = new Set([
+      "fees_international", "fee_intl_gbp", "ielts_overall", "ielts_min_component",
+      "ib_points", "english_alt_tests", "intl_foundation_pathway", "intl_entry_summary"
+    ]);
 
-      document.getElementById("kpiCards").innerHTML = `
-        <div class="card"><div class="k">Institutions Shown</div><div class="v">${courses.length}</div></div>
-        <div class="card"><div class="k">Snapshots Captured</div><div class="v">${snaps.length}</div></div>
-        <div class="card"><div class="k">Detected Changes</div><div class="v">${DATA.changes.length}</div></div>
-        <div class="card"><div class="k">Hull Mobile Perf / A11y</div><div class="v">${hullSeo.perf_score ?? '—'} / ${hullSeo.accessibility_score ?? '—'}</div></div>
-        <div class="card"><div class="k">Peer Avg Mobile A11y</div><div class="v">${avgA11y}</div></div>
+    function renderKPIs(courses) {
+      const kpiEl = document.getElementById("kpiCards");
+      if (!kpiEl) return;
+      const hullCourse = courses.find(c => c.inst.is_hull);
+      const hullSnap = hullCourse ? (DATA.latest_snapshots[hullCourse.course_key] || {}) : {};
+
+      if (ACTIVE_AREA === "seo") {
+        const hullSeo = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.mobile || {}) : {};
+        const avgA11y = (() => {
+          const vals = courses.map(c => DATA.latest_seo[c.course_key]?.mobile?.accessibility_score).filter(v => typeof v === "number");
+          return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : "—";
+        })();
+        const schemaCount = courses.filter(c => DATA.latest_seo[c.course_key]?.mobile?.has_course_schema).length;
+        kpiEl.innerHTML = `
+          <div class="card"><div class="k">Pages Audited</div><div class="v">${courses.length}</div></div>
+          <div class="card"><div class="k">Hull Mobile Perf</div><div class="v">${hullSeo.perf_score ?? '—'}/100</div></div>
+          <div class="card"><div class="k">Hull Mobile A11y</div><div class="v">${hullSeo.accessibility_score ?? '—'}/100</div></div>
+          <div class="card"><div class="k">Peer Avg Mobile A11y</div><div class="v">${avgA11y}/100</div></div>
+          <div class="card"><div class="k">Course Schema Live</div><div class="v">${schemaCount} / ${courses.length}</div></div>
+        `;
+        return;
+      }
+
+      if (ACTIVE_AREA === "intl") {
+        const markets = [...new Set((DATA.latest_intl_reqs || []).map(r => r.country).filter(Boolean))].length;
+        kpiEl.innerHTML = `
+          <div class="card"><div class="k">Priority Markets</div><div class="v">${markets || 6}</div></div>
+          <div class="card"><div class="k">Hull Intl Fee</div><div class="v">${hullSnap.fee_intl_gbp ? '£' + Number(hullSnap.fee_intl_gbp).toLocaleString() : '—'}</div></div>
+          <div class="card"><div class="k">Hull IELTS Gate</div><div class="v">${hullSnap.ielts_overall ? Number(hullSnap.ielts_overall).toFixed(1) : '—'}</div></div>
+          <div class="card"><div class="k">Institutions Tracked</div><div class="v">${courses.length}</div></div>
+        `;
+        return;
+      }
+
+      if (ACTIVE_AREA === "inst") {
+        const hullAff = (DATA.latest_city_affordability || []).find(r => r.institution_id === "hull");
+        const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT && r.overall_sentiment_score != null);
+        kpiEl.innerHTML = `
+          <div class="card"><div class="k">Universities Tracked</div><div class="v">${(DATA.institutions || []).length}</div></div>
+          <div class="card"><div class="k">Hull City Rent Rank</div><div class="v">${hullAff?.affordability_rank_in_cohort ? '#' + hullAff.affordability_rank_in_cohort : '—'}</div></div>
+          <div class="card"><div class="k">Hull Organic Pulse</div><div class="v">${hullSent ? (Math.round(Number(hullSent.overall_sentiment_score)*100) > 0 ? '+' : '') + Math.round(Number(hullSent.overall_sentiment_score)*100) + '/100' : '—'}</div></div>
+        `;
+        return;
+      }
+
+      // Default (Area 1: Home UG Courses) — 100% Home UG KPIs
+      const hullNss = (DATA.latest_nss_metrics || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT);
+      const hullOut = (DATA.latest_graduate_outcomes || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT);
+      const courseKeys = new Set(courses.map(c => c.course_key));
+      const homeChanges = (DATA.changes || []).filter(ch => courseKeys.has(ch.course_key) && !INTL_ONLY_DIFF_FIELDS.has(ch.field_name)).length;
+      const tariffStr = hullSnap.ucas_tariff_min
+        ? `${hullSnap.ucas_tariff_min}${hullSnap.ucas_tariff_max && hullSnap.ucas_tariff_max !== hullSnap.ucas_tariff_min ? '–' + hullSnap.ucas_tariff_max : ''} pts`
+        : "—";
+      kpiEl.innerHTML = `
+        <div class="card"><div class="k">Universities Shown</div><div class="v">${courses.length}</div></div>
+        <div class="card"><div class="k">Hull UCAS Tariff</div><div class="v" style="color:var(--hull);">${tariffStr}</div></div>
+        <div class="card"><div class="k">Hull Official NSS</div><div class="v">${hullNss && hullNss.overall_positivity_pct != null ? Number(hullNss.overall_positivity_pct).toFixed(1) + '%' : '—'}</div></div>
+        <div class="card"><div class="k">Hull 1yr LEO Salary</div><div class="v">${hullOut && hullOut.median_salary_15m_gbp ? '£' + Number(hullOut.median_salary_15m_gbp).toLocaleString() : '—'}</div></div>
+        <div class="card"><div class="k">Home UG Changes</div><div class="v">${homeChanges}</div></div>
       `;
     }
 
@@ -1477,6 +1519,7 @@
       const courseMap = Object.fromEntries(courses.map(c => [c.course_key, c]));
       const visible = DATA.changes.filter(ch => {
         if (!courseMap[ch.course_key]) return false;
+        if (INTL_ONLY_DIFF_FIELDS.has(ch.field_name)) return false;
         if (!SEARCH_QUERY.trim()) return true;
         return matchesQuery(`${courseMap[ch.course_key].inst.name} ${ch.field_name} ${ch.old_value} ${ch.new_value}`);
       });
@@ -2818,74 +2861,89 @@
 
       const hullCourse = courses.find(c => c.inst.is_hull);
       const hullSnap = hullCourse ? (DATA.latest_snapshots[hullCourse.course_key] || {}) : {};
-      const hullMob = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.mobile || {}) : {};
       const peers = courses.filter(c => !c.inst.is_hull);
 
-      // Compute peer averages & comparisons dynamically
-      const peerA11yVals = peers.map(c => DATA.latest_seo[c.course_key]?.mobile?.accessibility_score).filter(v => typeof v === "number");
-      const peerAvgA11y = peerA11yVals.length ? Math.round(peerA11yVals.reduce((a, b) => a + b, 0) / peerA11yVals.length) : "—";
-      const bestA11y = peerA11yVals.length ? Math.max(...peerA11yVals) : "—";
+      const nssByInst = Object.fromEntries(
+        (DATA.latest_nss_metrics || []).filter(r => r.subject_area === ACTIVE_SUBJECT).map(r => [r.institution_id, r])
+      );
+      const outByInst = Object.fromEntries(
+        (DATA.latest_graduate_outcomes || []).filter(r => r.subject_area === ACTIVE_SUBJECT).map(r => [r.institution_id, r])
+      );
+      const duByCourse = Object.fromEntries(
+        (DATA.latest_discover_uni_assessment || []).map(r => [r.course_key, r])
+      );
 
-      const hullFee = hullSnap.fee_intl_gbp;
-      const nonRgPeerFees = peers
-        .filter(c => !(c.inst.cohorts || []).includes("Aspirational / Russell Group"))
-        .map(c => ({ name: c.inst.name.replace(" University", "").replace("University of ", ""), fee: DATA.latest_snapshots[c.course_key]?.fee_intl_gbp }))
-        .filter(x => typeof x.fee === "number");
-      const feeComparisons = hullFee && nonRgPeerFees.length
-        ? nonRgPeerFees.map(x => `${x.name} (£${x.fee.toLocaleString()}, ${hullFee - x.fee >= 0 ? '+£' + (hullFee - x.fee).toLocaleString() : '-£' + (x.fee - hullFee).toLocaleString()})`).join(" · ")
-        : "Compare international tuition fees across peers in the chart below.";
+      const hullNss = nssByInst["hull"] || null;
+      const hullOut = outByInst["hull"] || null;
+      const hullDu = hullCourse ? (duByCourse[hullCourse.course_key] || null) : null;
 
-      const hullIntlReqs = (DATA.latest_intl_reqs || []).filter(r => r.institution_id === "hull");
-      const directCountries = hullIntlReqs.filter(r => r.direct_entry_ug === "Yes").map(r => `${r.country}${r.normalised_pct_min ? ' (' + r.normalised_pct_min + '%)' : ''}`);
-      const hullWaiverStated = hullIntlReqs.filter(r => r.english_waiver_accepted === "Yes").length;
+      // Peer NSS & Tariff summaries
+      const peerNssVals = peers.map(c => nssByInst[c.institution_id]?.overall_positivity_pct).filter(v => v != null).map(Number);
+      const peerAvgNss = peerNssVals.length ? (peerNssVals.reduce((a, b) => a + b, 0) / peerNssVals.length).toFixed(1) : null;
 
-      // 1. International Fee Chart (sorted low -> high)
-      const feeData = courses
-        .map(c => ({
-          name: c.inst.name.replace(" University", "").replace("University of ", ""),
-          isHull: c.inst.is_hull,
-          val: DATA.latest_snapshots[c.course_key]?.fee_intl_gbp || 0,
-          ielts: DATA.latest_snapshots[c.course_key]?.ielts_overall
-        }))
-        .filter(x => x.val > 0)
-        .sort((a, b) => a.val - b.val);
-      const maxFee = Math.max(...feeData.map(x => x.val), 30000);
-      const feeBars = feeData.map(x => `
+      const peerTariffs = peers
+        .map(c => DATA.latest_snapshots[c.course_key]?.ucas_tariff_min)
+        .filter(v => typeof v === "number" && v > 0)
+        .sort((a, b) => a - b);
+      const medianPeerTariff = peerTariffs.length ? peerTariffs[Math.floor(peerTariffs.length / 2)] : null;
+      const minPeerTariff = peerTariffs.length ? peerTariffs[0] : null;
+      const maxPeerTariff = peerTariffs.length ? peerTariffs[peerTariffs.length - 1] : null;
+
+      // 1. UCAS Entry Tariff Chart (sorted low -> high)
+      const tariffData = courses
+        .map(c => {
+          const s = DATA.latest_snapshots[c.course_key] || {};
+          return {
+            name: c.inst.name.replace(" University", "").replace("University of ", ""),
+            isHull: c.inst.is_hull,
+            minPts: Number(s.ucas_tariff_min || 0),
+            maxPts: Number(s.ucas_tariff_max || s.ucas_tariff_min || 0),
+            grades: tariffToAlevel(s.ucas_tariff_min)
+          };
+        })
+        .filter(x => x.minPts > 0)
+        .sort((a, b) => a.minPts - b.minPts);
+      const maxTariffChart = Math.max(...tariffData.map(x => x.minPts), 144);
+      const tariffBars = tariffData.map(x => `
         <div class="bar-row">
-          <div class="bar-label ${x.isHull ? 'is-hull' : ''}">${esc(x.name)}${x.ielts ? ` <span style="color:var(--muted);font-size:0.72rem;">(${Number(x.ielts).toFixed(1)})</span>` : ''}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val / maxFee) * 100)}%;background:${x.isHull ? 'var(--hull)' : '#6366f1'};"></div></div>
-          <div class="bar-val" style="color:${x.isHull ? 'var(--hull)' : 'var(--text)'};">£${x.val.toLocaleString()}</div>
+          <div class="bar-label ${x.isHull ? 'is-hull' : ''}">${esc(x.name)}${x.grades ? ` <span style="color:var(--muted);font-size:0.72rem;">(${esc(x.grades)})</span>` : ''}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.minPts / maxTariffChart) * 100)}%;background:${x.isHull ? 'var(--hull)' : '#6366f1'};"></div></div>
+          <div class="bar-val" style="color:${x.isHull ? 'var(--hull)' : 'var(--text)'};">${x.minPts}${x.maxPts > x.minPts ? '–' + x.maxPts : ''} pts</div>
         </div>
       `).join("");
 
-      // 2. Mobile Accessibility Chart (sorted high -> low)
-      const a11yData = courses
-        .map(c => ({
-          name: c.inst.name.replace(" University", "").replace("University of ", ""),
-          isHull: c.inst.is_hull,
-          a11y: DATA.latest_seo[c.course_key]?.mobile?.accessibility_score ?? null,
-          perf: DATA.latest_seo[c.course_key]?.mobile?.perf_score ?? null
-        }))
-        .filter(x => x.a11y !== null)
-        .sort((a, b) => b.a11y - a.a11y);
-      const a11yBars = a11yData.map(x => {
-        const barColor = x.isHull ? 'var(--hull)' : (x.a11y >= 95 ? 'var(--green)' : '#64748b');
+      // 2. Official NSS Overall Positivity Chart (sorted high -> low)
+      const nssData = courses
+        .map(c => {
+          const n = nssByInst[c.institution_id];
+          return {
+            name: c.inst.name.replace(" University", "").replace("University of ", ""),
+            isHull: c.inst.is_hull,
+            overall: n && n.overall_positivity_pct != null ? Number(n.overall_positivity_pct) : null,
+            teaching: n && n.teaching_pct != null ? Number(n.teaching_pct) : null
+          };
+        })
+        .filter(x => x.overall !== null)
+        .sort((a, b) => b.overall - a.overall);
+      const nssBars = nssData.map(x => {
+        const barColor = x.isHull ? 'var(--hull)' : (x.overall >= 85 ? 'var(--green)' : '#64748b');
         return `
           <div class="bar-row">
-            <div class="bar-label ${x.isHull ? 'is-hull' : ''}">${esc(x.name)} <span style="color:var(--muted);font-size:0.72rem;">(Perf ${x.perf ?? '—'})</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${x.a11y}%;background:${barColor};"></div></div>
-            <div class="bar-val" style="color:${x.isHull ? 'var(--hull)' : 'var(--text)'};">${x.a11y}/100</div>
+            <div class="bar-label ${x.isHull ? 'is-hull' : ''}">${esc(x.name)}${x.teaching != null ? ` <span style="color:var(--muted);font-size:0.72rem;">(Teach ${x.teaching.toFixed(0)}%)</span>` : ''}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.round(x.overall))}%;background:${barColor};"></div></div>
+            <div class="bar-val" style="color:${x.isHull ? 'var(--hull)' : 'var(--text)'};">${x.overall.toFixed(1)}%</div>
           </div>
         `;
       }).join("");
 
-      // 3. Real Weekly Teams Digest Preview from fact_course_changes (Wayback 12m + live diffs)
+      // 3. Weekly Teams Digest Preview — Home UG Course Content Changes Only
       const courseMap = Object.fromEntries(DATA.courses.map(c => [c.course_key, DATA.institutions.find(i => i.institution_id === c.institution_id)?.name || c.course_key]));
-      const highlightFields = new Set(["entry_requirements", "accreditations", "usps", "talking_heads_count", "modules_yr1", "fees_international"]);
+      const highlightFields = new Set(["entry_requirements", "accreditations", "usps", "talking_heads_count", "modules_yr1", "authentic_learning", "assessments", "employability_outcomes"]);
+      const visibleKeys = new Set(courses.map(c => c.course_key));
       const digestItems = [];
       const seenDigest = new Set();
       for (const ch of (DATA.changes || [])) {
-        if (!highlightFields.has(ch.field_name)) continue;
+        if (!visibleKeys.has(ch.course_key) || !highlightFields.has(ch.field_name)) continue;
         const key = `${ch.course_key}:${ch.field_name}`;
         if (seenDigest.has(key)) continue;
         seenDigest.add(key);
@@ -2895,9 +2953,7 @@
         if (digestItems.length >= 5) break;
       }
 
-      const usage = DATA.api_usage || {};
-
-      // 4. Head-to-Head Scorecard (Hull vs Selected Peer for active subject)
+      // 4. Home UG Head-to-Head Scorecard (Hull vs Selected Peer)
       const allPeers = DATA.courses
         .filter(c => !ACTIVE_SUBJECT || c.subject_area === ACTIVE_SUBJECT)
         .map(c => ({ ...c, inst: DATA.institutions.find(i => i.institution_id === c.institution_id) }))
@@ -2907,19 +2963,13 @@
       }
       const peerObj = allPeers.find(p => p.institution_id === H2H_PEER_ID);
       const pSnap = peerObj ? (DATA.latest_snapshots[peerObj.course_key] || {}) : {};
-      const pMob = peerObj ? (DATA.latest_seo[peerObj.course_key]?.mobile || {}) : {};
-      const pDesk = peerObj ? (DATA.latest_seo[peerObj.course_key]?.desktop || {}) : {};
-      const hullDesk = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.desktop || {}) : {};
-
-      const intlLookup = (instId, country) => (DATA.latest_intl_reqs || []).find(r => r.institution_id === instId && r.country === country);
-      const hullIndia = intlLookup("hull", "India");
-      const peerIndia = peerObj ? intlLookup(peerObj.institution_id, "India") : null;
-      const hullPak = intlLookup("hull", "Pakistan");
-      const peerPak = peerObj ? intlLookup(peerObj.institution_id, "Pakistan") : null;
+      const pNss = peerObj ? (nssByInst[peerObj.institution_id] || null) : null;
+      const pOut = peerObj ? (outByInst[peerObj.institution_id] || null) : null;
+      const pDu = peerObj ? (duByCourse[peerObj.course_key] || null) : null;
 
       const deltaBadge = (hullVal, peerVal, higherIsBetter = true, unit = "") => {
         if (typeof hullVal !== "number" || typeof peerVal !== "number") return `<span class="badge">—</span>`;
-        const diff = hullVal - peerVal;
+        const diff = Number((hullVal - peerVal).toFixed(1));
         if (diff === 0) return `<span class="badge">Parity</span>`;
         const hullWins = higherIsBetter ? diff > 0 : diff < 0;
         const sign = diff > 0 ? "+" : "";
@@ -2930,96 +2980,106 @@
         `<option value="${esc(p.institution_id)}" ${p.institution_id === H2H_PEER_ID ? 'selected' : ''}>${esc(p.inst.name)}</option>`
       ).join("");
 
+      const fmtAssessment = (du, snap) => {
+        if (du && du.coursework_pct != null) return `${du.coursework_pct}% coursework / ${du.exam_pct || 0}% exam${du.practical_pct ? ' / ' + du.practical_pct + '% practical' : ''}`;
+        if (du && du.assessment_style && !du.assessment_style.includes("No Results")) return du.assessment_style;
+        return hasRealText(snap.assessments) ? snap.assessments.slice(0, 90) + (snap.assessments.length > 90 ? '…' : '') : "Not stated on page";
+      };
+
       const h2hRows = peerObj ? [
         [
-          "UCAS Tariff (Min)",
+          "UCAS Entry Tariff (Home UG)",
           hullSnap.ucas_tariff_min ? formatTariffText(hullSnap) : (hullSnap.entry_requirements || "—"),
           pSnap.ucas_tariff_min ? formatTariffText(pSnap) : (pSnap.entry_requirements || "—"),
           (hullSnap.ucas_tariff_min && pSnap.ucas_tariff_min) ? `<span class="badge">${hullSnap.ucas_tariff_min - pSnap.ucas_tariff_min === 0 ? 'Same' : (hullSnap.ucas_tariff_min > pSnap.ucas_tariff_min ? '+' : '') + (hullSnap.ucas_tariff_min - pSnap.ucas_tariff_min) + ' pts'}</span>` : `<span class="badge">Different scale</span>`
         ],
         [
-          "International Tuition Fee",
-          hullSnap.fee_intl_gbp ? `£${hullSnap.fee_intl_gbp.toLocaleString()}/yr` : "Not stated",
-          pSnap.fee_intl_gbp ? `£${pSnap.fee_intl_gbp.toLocaleString()}/yr` : "Not stated",
-          deltaBadge(hullSnap.fee_intl_gbp, pSnap.fee_intl_gbp, false, " £")
+          "Home (UK) Tuition Fee",
+          hullSnap.fees_home || (hullSnap.fee_home_gbp ? `£${Number(hullSnap.fee_home_gbp).toLocaleString()}/yr` : "Not stated on page"),
+          pSnap.fees_home || (pSnap.fee_home_gbp ? `£${Number(pSnap.fee_home_gbp).toLocaleString()}/yr` : "Not stated on page"),
+          `<span class="badge">UK Statutory</span>`
         ],
         [
-          "IELTS Gate (Overall)",
-          hullSnap.ielts_overall ? `${Number(hullSnap.ielts_overall).toFixed(1)} (min ${Number(hullSnap.ielts_min_component || 5.5).toFixed(1)})` : "—",
-          pSnap.ielts_overall ? `${Number(pSnap.ielts_overall).toFixed(1)} (min ${Number(pSnap.ielts_min_component || 5.5).toFixed(1)})` : "Not stated",
-          (hullSnap.ielts_overall && pSnap.ielts_overall) ? (hullSnap.ielts_overall === pSnap.ielts_overall ? `<span class="badge">Parity</span>` : `<span class="badge ${hullSnap.ielts_overall < pSnap.ielts_overall ? 'good' : 'warn'}">${hullSnap.ielts_overall < pSnap.ielts_overall ? 'Hull more accessible' : 'Peer lower gate'}</span>`) : `<span class="badge">—</span>`
+          "Accreditations (PSRBs)",
+          hasRealText(hullSnap.accreditations) ? hullSnap.accreditations.slice(0, 100) : "Not stated",
+          hasRealText(pSnap.accreditations) ? pSnap.accreditations.slice(0, 100) : "Not stated",
+          hasRealText(hullSnap.accreditations) && !hasRealText(pSnap.accreditations) ? `<span class="badge good">Hull leads</span>` : (hasRealText(hullSnap.accreditations) === hasRealText(pSnap.accreditations) ? `<span class="badge">Both stated</span>` : `<span class="badge warn">Peer states PSRB</span>`)
         ],
         [
-          "Mobile Accessibility (WCAG)",
-          hullMob.accessibility_score != null ? `${hullMob.accessibility_score}/100` : "—",
-          pMob.accessibility_score != null ? `${pMob.accessibility_score}/100` : "—",
-          deltaBadge(hullMob.accessibility_score, pMob.accessibility_score, true, " pts")
+          "Official NSS (Overall / Teaching)",
+          hullNss && hullNss.overall_positivity_pct != null ? `${Number(hullNss.overall_positivity_pct).toFixed(1)}% / ${hullNss.teaching_pct != null ? Number(hullNss.teaching_pct).toFixed(1) + '%' : '—'}` : "—",
+          pNss && pNss.overall_positivity_pct != null ? `${Number(pNss.overall_positivity_pct).toFixed(1)}% / ${pNss.teaching_pct != null ? Number(pNss.teaching_pct).toFixed(1) + '%' : '—'}` : "—",
+          deltaBadge(hullNss?.overall_positivity_pct != null ? Number(hullNss.overall_positivity_pct) : null, pNss?.overall_positivity_pct != null ? Number(pNss.overall_positivity_pct) : null, true, "%")
         ],
         [
-          "Mobile Performance",
-          hullMob.perf_score != null ? `${hullMob.perf_score}/100` : "—",
-          pMob.perf_score != null ? `${pMob.perf_score}/100` : "—",
-          deltaBadge(hullMob.perf_score, pMob.perf_score, true, " pts")
+          "Graduate Salary (1yr LEO)",
+          hullOut?.median_salary_15m_gbp ? `£${Number(hullOut.median_salary_15m_gbp).toLocaleString()}` : "—",
+          pOut?.median_salary_15m_gbp ? `£${Number(pOut.median_salary_15m_gbp).toLocaleString()}` : "—",
+          deltaBadge(hullOut?.median_salary_15m_gbp ? Number(hullOut.median_salary_15m_gbp) : null, pOut?.median_salary_15m_gbp ? Number(pOut.median_salary_15m_gbp) : null, true, " £")
         ],
         [
-          "Desktop Perf / A11y",
-          `${hullDesk.perf_score ?? '—'} / ${hullDesk.accessibility_score ?? '—'}`,
-          `${pDesk.perf_score ?? '—'} / ${pDesk.accessibility_score ?? '—'}`,
-          deltaBadge(hullDesk.perf_score, pDesk.perf_score, true, " perf")
+          "Highly Skilled Jobs (OfS B3)",
+          hullOut?.highly_skilled_pct != null ? `${Number(hullOut.highly_skilled_pct).toFixed(1)}%` : "—",
+          pOut?.highly_skilled_pct != null ? `${Number(pOut.highly_skilled_pct).toFixed(1)}%` : "—",
+          deltaBadge(hullOut?.highly_skilled_pct != null ? Number(hullOut.highly_skilled_pct) : null, pOut?.highly_skilled_pct != null ? Number(pOut.highly_skilled_pct) : null, true, "%")
         ],
         [
-          "Course Schema.org (SEO/AI)",
-          hullMob.has_course_schema ? "Yes (Course + Instance)" : "No",
-          pMob.has_course_schema ? "Yes" : "No",
-          hullMob.has_course_schema && !pMob.has_course_schema ? `<span class="badge good">Hull leads</span>` : (hullMob.has_course_schema === pMob.has_course_schema ? `<span class="badge">Parity</span>` : `<span class="badge bad">Peer leads</span>`)
+          "Assessment Style (Discover Uni)",
+          fmtAssessment(hullDu, hullSnap),
+          fmtAssessment(pDu, pSnap),
+          `<span class="badge">See Academic View</span>`
         ],
         [
           "Talking Heads (Videos)",
           `${hullSnap.talking_heads_count ?? 0} video(s)`,
           `${pSnap.talking_heads_count ?? 0} video(s)`,
           deltaBadge(hullSnap.talking_heads_count ?? 0, pSnap.talking_heads_count ?? 0, true, "")
-        ],
-        [
-          "India / Pakistan UG Direct Entry",
-          `India: ${hullIndia?.direct_entry_ug || '—'}${hullIndia?.normalised_pct_min ? ' (' + hullIndia.normalised_pct_min + '%)' : ''} · Pak: ${hullPak?.direct_entry_ug || '—'}`,
-          `India: ${peerIndia?.direct_entry_ug || '—'}${peerIndia?.normalised_pct_min ? ' (' + peerIndia.normalised_pct_min + '%)' : ''} · Pak: ${peerPak?.direct_entry_ug || '—'}`,
-          (hullPak?.direct_entry_ug === "Yes" && peerPak?.direct_entry_ug === "Foundation Required") ? `<span class="badge good">Hull Direct Entry edge</span>` : `<span class="badge">See Tab 6</span>`
         ]
       ].map(r => `<tr><td style="font-weight:600;color:#cbd5e1;">${esc(r[0])}</td><td class="hull-col"><strong>${esc(r[1])}</strong></td><td>${esc(r[2])}</td><td>${r[3]}</td></tr>`).join("") : "";
 
       const hullLeadSummary = (() => {
-        const acc = hullSnap.accreditations && !hullSnap.accreditations.toLowerCase().startsWith("not stated")
-          ? `<strong>${esc(hullSnap.accreditations.slice(0, 85))}</strong>, `
-          : "";
-        return `Hull (${esc(ACTIVE_SUBJECT)}) features ${acc}<strong>Course Schema.org</strong> live, <strong>${hullSnap.talking_heads_count ?? 2} embedded videos</strong>, and <strong>Direct UG Entry</strong> for ${esc(directCountries.join(", ") || "India & Pakistan")}.`;
+        const acc = hasRealText(hullSnap.accreditations)
+          ? `<strong>${esc(hullSnap.accreditations.slice(0, 95))}</strong>`
+          : `strong core curriculum`;
+        return `Hull’s ${esc(ACTIVE_SUBJECT)} page showcases ${acc}, <strong>${hullSnap.talking_heads_count ?? 0} embedded video(s)</strong>, and full Year 1–3 module visibility.`;
       })();
+
+      const homeCopyGaps = [];
+      if (!hasRealText(hullSnap.assessments)) homeCopyGaps.push("assessment breakdown");
+      if (!hasRealText(hullSnap.fees_home) && !hullSnap.fee_home_gbp) homeCopyGaps.push("Home (UK) tuition fee");
+      if (!hasRealText(hullSnap.employability_outcomes)) homeCopyGaps.push("concrete graduate roles/stats");
 
       el.innerHTML = `
         <div class="exec-grid">
           <div class="insight-card lead">
             <div class="tag">Where Hull Leads (${esc(ACTIVE_SUBJECT)})</div>
-            <h3>Positioning, Schema &amp; Direct Intl Entry</h3>
+            <h3>Accreditations, Video &amp; Course Depth</h3>
             <p>${hullLeadSummary}</p>
           </div>
-          <div class="insight-card warn">
-            <div class="tag">Commercial Pricing Signal</div>
-            <h3>Highest Intl Fee Among IELTS 6.0 Peers</h3>
-            <p>
-              At <strong>£${hullFee ? hullFee.toLocaleString() : '19,305'}/yr</strong> on an IELTS 6.0 gate, Hull sits above local peers: ${esc(feeComparisons)}.
-            </p>
-          </div>
-          <div class="insight-card risk">
-            <div class="tag">Quick Tech &amp; WCAG Win</div>
-            <h3>Mobile Accessibility: ${hullMob.accessibility_score ?? '—'}/100 (Lowest in Group)</h3>
-            <p>
-              Peer average is <strong>${peerAvgA11y}/100</strong> (York hits <strong>${bestA11y}/100</strong>). Closing this 6–11 point gap on Hull’s Contensis course template directly supports <strong>WCAG 2.2 AA</strong> compliance and mobile conversion.
-            </p>
-          </div>
           <div class="insight-card">
-            <div class="tag">International Conversion Gap</div>
-            <h3>English Waivers Not Stated Inline on Country Pages</h3>
+            <div class="tag">Home Entry Positioning</div>
+            <h3>UCAS Tariff: ${hullSnap.ucas_tariff_min ? formatTariffText(hullSnap) : "See Matrix"}</h3>
             <p>
-              Lincoln, Sheffield Hallam, Leeds Beckett &amp; York explicitly state <strong>CBSE / WAEC English waivers</strong> right on their country pages. Hull’s country pages currently list <strong>${hullWaiverStated}/6</strong> waivers inline — an easy copy win.
+              ${medianPeerTariff
+                ? `Peer minimum tariffs range from <strong>${minPeerTariff}–${maxPeerTariff} pts</strong> (median <strong>${medianPeerTariff} pts</strong>, illustrative ${esc(tariffToAlevel(medianPeerTariff))}).`
+                : "Compare Home UG entry tariffs across peers in the chart below."}
+            </p>
+          </div>
+          <div class="insight-card ${hullNss && peerAvgNss && Number(hullNss.overall_positivity_pct) >= Number(peerAvgNss) ? 'lead' : 'warn'}">
+            <div class="tag">Official NSS &amp; Outcomes Proof</div>
+            <h3>NSS: ${hullNss && hullNss.overall_positivity_pct != null ? Number(hullNss.overall_positivity_pct).toFixed(1) + '%' : 'Pending'} · Salary: ${hullOut?.median_salary_15m_gbp ? '£' + Number(hullOut.median_salary_15m_gbp).toLocaleString() : '—'}</h3>
+            <p>
+              ${hullNss ? `Teaching positivity: <strong>${hullNss.teaching_pct != null ? Number(hullNss.teaching_pct).toFixed(1) + '%' : '—'}</strong> (peer overall avg: <strong>${peerAvgNss ? peerAvgNss + '%' : '—'}</strong>).` : "See Official NSS & Outcomes tab."}
+              ${hullOut?.highly_skilled_pct != null ? ` Highly skilled employment: <strong>${Number(hullOut.highly_skilled_pct).toFixed(1)}%</strong>.` : ""}
+            </p>
+          </div>
+          <div class="insight-card warn">
+            <div class="tag">Home Course-Page Copy Watchpoints</div>
+            <h3>${homeCopyGaps.length ? homeCopyGaps.length + " Visibility Gap(s) on Default View" : "Strong On-Page Completeness"}</h3>
+            <p>
+              ${homeCopyGaps.length
+                ? `Items currently not explicit on Hull’s ${esc(ACTIVE_SUBJECT)} page: <strong>${esc(homeCopyGaps.join(", "))}</strong>. Surfacing these clearly strengthens comparison against peers.`
+                : `Hull’s ${esc(ACTIVE_SUBJECT)} page surfaces modules, assessments, fees, and career outcomes inline.`}
             </p>
           </div>
         </div>
@@ -3027,8 +3087,8 @@
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
-              <strong style="font-size:1rem;">Head-to-Head Scorecard: University of Hull vs. Competitor</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Pick any peer to compare commercial, international, and technical KPIs side-by-side</div>
+              <strong style="font-size:1rem;">Home UG Head-to-Head Scorecard: University of Hull vs. Competitor</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Side-by-side Home UG course comparison — tariff, accreditations, NSS, graduate outcomes, assessments &amp; video</div>
             </div>
             <div>
               <label style="font-size:0.8rem;color:var(--muted);margin-right:6px;">Compare against:</label>
@@ -3039,7 +3099,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Benchmark KPI</th>
+                  <th>Home UG Benchmark KPI</th>
                   <th class="hull-col">University of Hull (Baseline)</th>
                   <th>${esc(peerObj ? peerObj.inst.name : 'Peer')}</th>
                   <th>Position</th>
@@ -3052,27 +3112,27 @@
 
         <div class="charts-grid">
           <div class="chart-card">
-            <h3>International Tuition Fee Benchmark (£/yr, 2027/28)</h3>
-            <div class="chart-sub">Hull highlighted in blue · IELTS overall requirement shown in brackets</div>
-            ${feeBars || '<div style="color:var(--muted);">No fee data available.</div>'}
+            <h3>UCAS Entry Tariff Benchmark (Min Points — Home UG)</h3>
+            <div class="chart-sub">Hull highlighted in blue · Illustrative 3 A-level equivalent shown in brackets</div>
+            ${tariffBars || '<div style="color:var(--muted);">No tariff data available.</div>'}
           </div>
           <div class="chart-card">
-            <h3>Mobile Accessibility Benchmark (Google Lighthouse)</h3>
-            <div class="chart-sub">Hull highlighted in blue · Mobile Performance score shown in brackets</div>
-            ${a11yBars || '<div style="color:var(--muted);">No Lighthouse data available.</div>'}
+            <h3>Official NSS Overall Positivity Benchmark (%)</h3>
+            <div class="chart-sub">Hull highlighted in blue · NSS Teaching % shown in brackets</div>
+            ${nssBars || '<div style="color:var(--muted);">No NSS data available.</div>'}
           </div>
         </div>
 
         <div class="teams-card">
           <div class="teams-header">
             <div>
-              <strong style="font-size:0.98rem;">Preview: Automated Monday 09:00 Microsoft Teams Digest</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">How Marketing &amp; Recruitment receives high-signal competitor moves without opening a spreadsheet · Est. run cost: £${Number(usage.estimated_cost_gbp || 0).toFixed(4)}</div>
+              <strong style="font-size:0.98rem;">Preview: Automated Monday 09:00 Home UG Change Digest</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">High-signal competitor course-page moves (entry requirements, modules, accreditations, USPs, placements)</div>
             </div>
             <span class="teams-badge">MS Teams / Fabric Alert Preview</span>
           </div>
           <ul class="teams-list">
-            ${digestItems.join("") || '<li>No competitor changes detected in the latest cycle.</li>'}
+            ${digestItems.join("") || '<li>No Home UG competitor changes detected in the latest cycle.</li>'}
           </ul>
         </div>
       `;
@@ -3475,25 +3535,17 @@
       if (!hullSnap.assessments || hullSnap.assessments.toLowerCase().startsWith("not stated")) {
         visibilityGaps.push("Assessment breakdown (coursework vs. exams)");
       }
-      if (!hullSnap.ib_points) {
-        visibilityGaps.push("IB Diploma points equivalent");
-      }
       if (!hullSnap.fees_home || hullSnap.fees_home.toLowerCase().startsWith("not stated")) {
         visibilityGaps.push("Home (UK) tuition fee on default view");
       }
-      const lowerIeltsPeers = peers.filter(c => {
-        const ps = DATA.latest_snapshots[c.course_key] || {};
-        return hullSnap.ielts_overall && ps.ielts_overall && ps.ielts_overall < hullSnap.ielts_overall;
-      }).map(c => c.inst.name.replace(" University", "").replace("University of ", ""));
 
       const academicFields = [
         { label: "Year 1 Modules", key: "modules_yr1", isModule: true },
         { label: "Year 2 Modules", key: "modules_yr2", isModule: true },
         { label: "Year 3 Modules", key: "modules_yr3", isModule: true },
-        { label: "Entry Gate (Tariff & IELTS)", fn: (s) => {
+        { label: "Entry Requirements (Home / UCAS Tariff)", fn: (s) => {
             const tariffBit = s.ucas_tariff_min ? ` · ${formatTariffText(s)}` : "";
-            const ieltsBit = s.ielts_overall ? ` · IELTS ${Number(s.ielts_overall).toFixed(1)} (min ${Number(s.ielts_min_component || 5.5).toFixed(1)})` : " · IELTS: Not stated";
-            return `${s.entry_requirements || '—'}${tariffBit}${ieltsBit}`;
+            return `${s.entry_requirements || '—'}${tariffBit}`;
           } },
         { label: "Accreditations", key: "accreditations", quoteKey: "accreditations" },
         { label: "Authentic Learning & Placements", key: "authentic_learning", quoteKey: "authentic_learning" },
@@ -3624,7 +3676,6 @@
             <h3>Curriculum &amp; Entry Gate Discussion Points</h3>
             <p>
               ${peerLeadingThemes.length ? `Themes explicitly highlighted by peers that aren’t yet explicit on Hull’s page: ${peerLeadingThemes.join(", ")}.` : `Hull matches peers across all tracked curriculum themes.`}
-              ${lowerIeltsPeers.length ? `<br/><br/><strong>IELTS Context:</strong> ${esc(lowerIeltsPeers.join(" & "))} sit 0.5 band lower than Hull’s IELTS ${Number(hullSnap.ielts_overall).toFixed(1)} — worth reviewing for academic readiness vs. international conversion.` : ""}
             </p>
           </div>
           <div class="insight-card">
@@ -3693,7 +3744,7 @@
       { id: "fl_lecturers", pillar: "Quality of Teaching", short: "Expert Staff", label: "Passionate, Expert Lecturers", basis: "NSS Teaching %, staff videos & named expertise/support signals" },
       { id: "fl_delivery", pillar: "Quality of Teaching", short: "Delivery", label: "Engaging, Interactive Delivery", basis: "Assessments, Discover Uni coursework/practical mix & field trips" },
       { id: "fl_relevance", pillar: "Quality of Teaching", short: "Real-World", label: "Real-World Professional Relevance", basis: "Placements, live briefs/clinics, PSRBs, industry & study abroad" },
-      { id: "fl_support", pillar: "Quality of Teaching", short: "Support", label: "Personalised Support & Community", basis: "NSS Academic Support & Student Voice, personal tutor/societies, chat" },
+      { id: "fl_support", pillar: "Quality of Teaching", short: "Support", label: "Personalised Support & Community", basis: "NSS Academic Support & Student Voice, personal tutor/societies copy" },
       { id: "fl_reputation", pillar: "Quality of Teaching", short: "Reputation", label: "Reputation & Credibility", basis: "PSRBs, TEF, subject rankings, NSS Overall & organic sentiment" },
       { id: "fl_careers", pillar: "Graduate Prospects", short: "Career Routes", label: "Career Pathways & Support", basis: "Explicit career pathways, job roles & careers support on page" },
       { id: "fl_skills", pillar: "Graduate Prospects", short: "Skills", label: "Technical & Transferable Skills", basis: "Subject-specific technical skills & transferable soft-skills copy" },
@@ -3706,8 +3757,7 @@
       persona_career: { label: "💼 Career & ROI Focused", weights: { fl_curriculum: 8, fl_lecturers: 5, fl_delivery: 5, fl_relevance: 18, fl_support: 4, fl_reputation: 10, fl_careers: 18, fl_skills: 10, fl_outcomes: 18, fl_voices: 4 } },
       persona_budget: { label: "💷 Cost-Conscious / Value", weights: { fl_curriculum: 10, fl_lecturers: 5, fl_delivery: 8, fl_relevance: 15, fl_support: 12, fl_reputation: 8, fl_careers: 14, fl_skills: 8, fl_outcomes: 16, fl_voices: 4 } },
       persona_campus: { label: "🎓 Campus & Student Life", weights: { fl_curriculum: 8, fl_lecturers: 14, fl_delivery: 12, fl_relevance: 8, fl_support: 22, fl_reputation: 12, fl_careers: 5, fl_skills: 5, fl_outcomes: 4, fl_voices: 10 } },
-      persona_coursework: { label: "📝 Exam-Averse / Coursework", weights: { fl_curriculum: 16, fl_lecturers: 10, fl_delivery: 26, fl_relevance: 14, fl_support: 14, fl_reputation: 5, fl_careers: 5, fl_skills: 5, fl_outcomes: 3, fl_voices: 2 } },
-      persona_intl: { label: "🌍 International Applicant", weights: { fl_curriculum: 10, fl_lecturers: 8, fl_delivery: 6, fl_relevance: 14, fl_support: 12, fl_reputation: 20, fl_careers: 10, fl_skills: 5, fl_outcomes: 10, fl_voices: 5 } }
+      persona_coursework: { label: "📝 Exam-Averse / Coursework", weights: { fl_curriculum: 16, fl_lecturers: 10, fl_delivery: 26, fl_relevance: 14, fl_support: 14, fl_reputation: 5, fl_careers: 5, fl_skills: 5, fl_outcomes: 3, fl_voices: 2 } }
     };
 
     let FACULTY_WEIGHTS = { ...FACULTY_PRESETS.balanced.weights };
@@ -3800,20 +3850,19 @@
       if (hasRealText(snap.international_opportunities)) { c4 += 20; c4H.push("Study abroad/global"); } else c4M.push("No study abroad highlighted");
       c4 = Math.min(100, c4);
 
-      // 5. Personalised Support & Community
+      // 5. Personalised Support & Community (100% Home UG student experience — no tech pixels)
       let c5 = 0, c5H = [], c5M = [];
       if (nss && nss.academic_support_pct != null) {
-        c5 += Math.round((Number(nss.academic_support_pct) / 100) * 45);
+        c5 += Math.round((Number(nss.academic_support_pct) / 100) * 50);
         c5H.push(`NSS Acad Support ${Number(nss.academic_support_pct).toFixed(1)}%`);
       } else c5M.push("NSS Support % pending");
       if (nss && nss.student_voice_pct != null) {
-        c5 += Math.round((Number(nss.student_voice_pct) / 100) * 20);
+        c5 += Math.round((Number(nss.student_voice_pct) / 100) * 25);
         c5H.push(`NSS Voice ${Number(nss.student_voice_pct).toFixed(1)}%`);
-      }
+      } else c5M.push("NSS Student Voice % pending");
       if (/\b(personal tutor|supervision|mentor|community|societ|small group|supportive|one-to-one)\b/i.test(blob)) {
-        c5 += 20; c5H.push("Support/community copy on page");
+        c5 += 25; c5H.push("Personal tutor/community copy on page");
       } else c5M.push("Personal tutor/community not explicit");
-      if (hasRealText(mob.chat_widget)) { c5 += 15; c5H.push(`Chat: ${mob.chat_widget}`); } else c5M.push("No live chat/Unibuddy");
       c5 = Math.min(100, c5);
 
       // 6. Reputation & Credibility
@@ -4240,8 +4289,7 @@
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="cohort-btn ${isFaculty ? 'active' : ''}" onclick="setDriverFramework('faculty')">Faculty Liaison (10 Elements)</button>
-              <button class="cohort-btn ${!isFaculty ? 'active' : ''}" onclick="setDriverFramework('sector')">Sector Marketing &amp; Digital (6 Drivers)</button>
+              <span class="badge hull">Home UG · 2 Pillars / 10 Elements</span>
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;">
@@ -5440,6 +5488,7 @@
       document.querySelectorAll(".hub-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.area === areaId);
       });
+      if (DATA) renderKPIs(filteredCourses());
       setTab(targetTab);
     }
 
