@@ -565,6 +565,30 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_inst_accom_date
                 ON fact_institution_accommodation (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_institution_profile (
+                profile_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                source_url TEXT NOT NULL,
+                content_hash TEXT,
+                campus_type TEXT,
+                campus_facilities TEXT,
+                virtual_tour_live TEXT,
+                clubs_societies_count TEXT,
+                su_highlights TEXT,
+                campus_to_city_distance TEXT,
+                london_rail_time TEXT,
+                part_time_work_support TEXT,
+                city_life_summary TEXT,
+                evidence_quote TEXT,
+                llm_model TEXT,
+                status TEXT NOT NULL DEFAULT 'ok',
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_inst_profile_date
+                ON fact_institution_profile (institution_id, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -1828,6 +1852,72 @@ def save_institution_accommodation(
         conn.close()
 
 
+def get_latest_institution_profile(
+    institution_id: str, db_path: Path = DB_PATH
+) -> dict[str, Any] | None:
+    conn = get_conn(db_path)
+    try:
+        row = conn.execute(
+            """
+            SELECT * FROM fact_institution_profile
+            WHERE institution_id = ?
+            ORDER BY snapshot_date DESC, profile_id DESC
+            LIMIT 1
+            """,
+            (institution_id,),
+        ).fetchone()
+        return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def save_institution_profile(
+    institution_id: str,
+    source_url: str,
+    data: dict[str, Any],
+    content_hash: str = "",
+    llm_model: str = "",
+    status: str = "ok",
+    db_path: Path = DB_PATH,
+) -> int:
+    conn = get_conn(db_path)
+    try:
+        cur = conn.execute(
+            """
+            INSERT INTO fact_institution_profile (
+                snapshot_date, institution_id, source_url, content_hash,
+                campus_type, campus_facilities, virtual_tour_live,
+                clubs_societies_count, su_highlights,
+                campus_to_city_distance, london_rail_time,
+                part_time_work_support, city_life_summary,
+                evidence_quote, llm_model, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                utc_now_iso()[:10],
+                institution_id,
+                source_url,
+                content_hash,
+                str(data.get("campus_type") or "Not stated"),
+                str(data.get("campus_facilities") or "Not stated"),
+                str(data.get("virtual_tour_live") or "Not stated"),
+                str(data.get("clubs_societies_count") or "Not stated"),
+                str(data.get("su_highlights") or "Not stated"),
+                str(data.get("campus_to_city_distance") or "Not stated"),
+                str(data.get("london_rail_time") or "Not stated"),
+                str(data.get("part_time_work_support") or "Not stated"),
+                str(data.get("city_life_summary") or "Not stated"),
+                str(data.get("evidence_quote") or ""),
+                llm_model,
+                status,
+            ),
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
@@ -1860,6 +1950,7 @@ def export_fabric_star_schema(
         "fact_discover_uni_assessment",
         "fact_ux_visual_audit",
         "fact_institution_accommodation",
+        "fact_institution_profile",
         "fact_api_usage",
     ]
 
@@ -2237,6 +2328,23 @@ def export_dashboard_json(
                 accom_seen.add(iid)
                 latest_accommodation.append(ar)
 
+        prof_all = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT * FROM fact_institution_profile
+                ORDER BY snapshot_date DESC, profile_id DESC
+                """
+            ).fetchall()
+        ]
+        prof_seen: set[str] = set()
+        latest_institution_profiles: list[dict[str, Any]] = []
+        for pr in prof_all:
+            iid = pr["institution_id"]
+            if iid not in prof_seen:
+                prof_seen.add(iid)
+                latest_institution_profiles.append(pr)
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -2277,6 +2385,8 @@ def export_dashboard_json(
             latest_ux_visual_audit = existing_payload["latest_ux_visual_audit"]
         if not latest_accommodation and existing_payload.get("latest_accommodation"):
             latest_accommodation = existing_payload["latest_accommodation"]
+        if not latest_institution_profiles and existing_payload.get("latest_institution_profiles"):
+            latest_institution_profiles = existing_payload["latest_institution_profiles"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -2312,6 +2422,7 @@ def export_dashboard_json(
             "latest_discover_uni_assessment": latest_discover_uni_assessment,
             "latest_ux_visual_audit": latest_ux_visual_audit,
             "latest_accommodation": latest_accommodation,
+            "latest_institution_profiles": latest_institution_profiles,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }

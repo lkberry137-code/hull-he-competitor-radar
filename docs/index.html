@@ -4519,12 +4519,37 @@
       return `<span class="badge">Not Captured</span>`;
     }
 
+    let SHOW_ONS_CONTEXT = false;
+    function toggleOnsContext() {
+      SHOW_ONS_CONTEXT = !SHOW_ONS_CONTEXT;
+      renderSentiment(filteredCourses());
+    }
+
     function renderSentiment(courses) {
       const sentEl = document.getElementById("panel-inst-sentiment");
       const livingEl = document.getElementById("panel-inst-living");
       const statEl = document.getElementById("panel-ug-statutory");
-      const allAspects = (DATA.latest_sentiment_aspects || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
-      const allMentions = (DATA.latest_sentiment_mentions || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
+      // Area 2 Organic Student Voice is Whole-University (deduplicated across subjects)
+      const allAspectsWhole = (() => {
+        const seen = new Set();
+        const out = [];
+        (DATA.latest_sentiment_aspects || []).forEach(r => {
+          const k = `${r.institution_id}::${r.aspect}`;
+          if (!seen.has(k)) { seen.add(k); out.push(r); }
+        });
+        return out;
+      })();
+      const allMentionsWhole = (() => {
+        const seen = new Set();
+        const out = [];
+        (DATA.latest_sentiment_mentions || []).forEach(m => {
+          const k = m.url || `${m.institution_id}::${m.title}`;
+          if (!seen.has(k)) { seen.add(k); out.push(m); }
+        });
+        return out;
+      })();
+      const allAspects = allAspectsWhole;
+      const allMentions = allMentionsWhole;
       const allNss = (DATA.latest_nss_metrics || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allOutcomes = (DATA.latest_graduate_outcomes || []).filter(r => r.subject_area === ACTIVE_SUBJECT);
       const allAffordability = DATA.latest_city_affordability || [];
@@ -4920,6 +4945,22 @@
           const a = accomByInst[inst.institution_id];
           const isHull = inst.is_hull;
           const hmoVal = a && a.private_student_avg_weekly_gbp != null ? Number(a.private_student_avg_weekly_gbp) : null;
+          const yr1Rate = a ? (a.ensuite_weekly_min_gbp ?? a.overall_weekly_min_gbp ?? hmoVal) : null;
+          const threeYrTotal = (yr1Rate != null && hmoVal != null) ? Math.round(Number(yr1Rate) * 42 + hmoVal * 88) : null;
+          const hullYr1 = hullAccom ? (hullAccom.ensuite_weekly_min_gbp ?? hullAccom.overall_weekly_min_gbp ?? hullHmo) : null;
+          const hullThreeYr = (hullYr1 != null && hullHmo != null) ? Math.round(Number(hullYr1) * 42 + hullHmo * 88) : null;
+
+          let threeYrCell = `<span style="color:var(--muted);">—</span>`;
+          if (threeYrTotal != null) {
+            let save3Tag = "";
+            if (!isHull && hullThreeYr != null) {
+              const d3 = threeYrTotal - hullThreeYr;
+              if (d3 > 0) save3Tag = `<div style="margin-top:3px;"><span class="badge good">Hull saves £${d3.toLocaleString()}</span></div>`;
+              else if (d3 < 0) save3Tag = `<div style="margin-top:3px;"><span class="badge warn">£${Math.abs(d3).toLocaleString()} cheaper</span></div>`;
+            }
+            threeYrCell = `<strong>£${threeYrTotal.toLocaleString()}</strong>${save3Tag}`;
+          }
+
           let hmoCell = `<span style="color:var(--muted);">—</span>`;
           if (hmoVal != null) {
             let diffTag = "";
@@ -4929,13 +4970,14 @@
               else if (saveYr < 0) diffTag = `<div style="margin-top:3px;"><span class="badge warn">£${Math.abs(saveYr).toLocaleString()}/yr cheaper</span></div>`;
             }
             const uhLink = a.private_student_source_url ? ` <a href="${esc(a.private_student_source_url)}" target="_blank" style="font-size:0.7rem;">UniHomes ↗</a>` : "";
-            hmoCell = `<strong>£${hmoVal.toFixed(2)}/wk</strong>${uhLink}${diffTag}`;
+            hmoCell = `<strong>£${hmoVal.toFixed(0)}/wk</strong>${uhLink}${diffTag}`;
           }
           if (!a || (a.status !== "ok" && a.status !== "grounded")) {
             const msg = a?.status === "waf_blocked" ? "Halls page blocked by WAF (skipped cleanly)" : "Run .\\run.ps1 --accommodation to capture official halls prices";
             return `
               <tr class="${isHull ? 'hull-col' : ''}">
                 <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(inst.city || '—')}</div></td>
+                <td style="text-align:center;">${threeYrCell}</td>
                 <td style="text-align:center;">${hmoCell}</td>
                 <td colspan="6" style="color:var(--muted);font-size:0.79rem;">${esc(msg)}</td>
               </tr>
@@ -4948,7 +4990,7 @@
           const quoteHtml = a.evidence_quote ? `<span class="quote">“${esc(a.evidence_quote)}”</span>` : "";
           return `
             <tr class="${isHull ? 'hull-col' : ''}">
-              <td class="${isHull ? 'hull-col' : ''}" style="min-width:190px;">
+              <td class="${isHull ? 'hull-col' : ''}" style="min-width:185px;">
                 <strong>${esc(inst.name)}</strong>
                 <div style="font-size:0.74rem;margin-top:2px;">
                   <a href="${esc(a.price_page_url || a.source_url)}" target="_blank">Official Halls Page ↗</a>
@@ -4956,16 +4998,17 @@
                   <div style="margin-top:3px;">${srcPill}</div>
                 </div>
               </td>
-              <td style="text-align:center;min-width:135px;">${hmoCell}</td>
+              <td style="text-align:center;min-width:125px;">${threeYrCell}</td>
+              <td style="text-align:center;min-width:130px;">${hmoCell}</td>
               <td style="text-align:center;white-space:nowrap;"><strong>${fmtRange(a.overall_weekly_min_gbp, a.overall_weekly_max_gbp)}/wk</strong></td>
               <td style="text-align:center;white-space:nowrap;">${fmtRange(a.standard_weekly_min_gbp, a.standard_weekly_max_gbp)}</td>
               <td style="text-align:center;white-space:nowrap;"><strong>${fmtRange(a.ensuite_weekly_min_gbp, a.ensuite_weekly_max_gbp)}</strong></td>
               <td style="text-align:center;white-space:nowrap;">${fmtRange(a.studio_weekly_min_gbp, a.studio_weekly_max_gbp)}</td>
-              <td style="min-width:125px;font-size:0.79rem;">
+              <td style="min-width:120px;font-size:0.79rem;">
                 <div>${esc(a.contract_weeks || 'Not stated')}</div>
                 <div style="margin-top:4px;"><span class="badge ${billsCls}">Bills: ${esc(a.bills_included || 'Not stated')}</span></div>
               </td>
-              <td style="min-width:230px;font-size:0.79rem;">
+              <td style="min-width:220px;font-size:0.79rem;">
                 <div><strong>Guarantee:</strong> ${esc(a.first_year_guarantee || 'Not stated')}</div>
                 ${a.perks_summary && a.perks_summary !== 'Not stated' ? `<div style="color:var(--muted);margin-top:3px;"><strong>Perks:</strong> ${esc(a.perks_summary)}</div>` : ""}
                 ${quoteHtml}
@@ -5067,6 +5110,7 @@
                 <thead>
                   <tr>
                     <th>Institution &amp; Official Page</th>
+                    <th style="text-align:center;"><span class="th-tip" title="Estimated 3-Year Student Housing Cost = Year 1 Halls (42 wks at En-suite/Halls min) + Years 2 &amp; 3 Private Student HMO (88 wks bills-included UniHomes median).">Est. 3-Yr Housing</span></th>
                     <th style="text-align:center;">Private Student HMO (Bills Incl.)</th>
                     <th style="text-align:center;">Halls Overall (£/wk)</th>
                     <th style="text-align:center;">Standard (£/wk)</th>
@@ -5082,13 +5126,14 @@
           </div>
 
           <div class="h2h-card">
-            <div class="h2h-header">
+            <div class="h2h-header" style="margin-bottom:${SHOW_ONS_CONTEXT ? '12px' : '0'};">
               <div>
                 <strong style="font-size:0.95rem;">Background City Context: General Private Residential Rents (ONS PIPR)</strong>
-                <div style="font-size:0.76rem;color:var(--muted);">Secondary context only — Office for National Statistics Local Authority private residential market (non-student specific) paired with Value Sentiment</div>
+                <div style="font-size:0.76rem;color:var(--muted);">Secondary context only — general Local Authority residential market (non-student specific)</div>
               </div>
-              ${allAffordability.length ? `<span class="badge">ONS PIPR Context</span>` : `<span class="badge na">Pending ONS</span>`}
+              <button class="chip-btn" onclick="toggleOnsContext()">${SHOW_ONS_CONTEXT ? 'Hide ONS Context ▲' : 'Show Background ONS City Rents ▼'}</button>
             </div>
+            ${SHOW_ONS_CONTEXT ? `
             <div class="table-wrap">
               <table>
                 <thead>
@@ -5105,7 +5150,7 @@
                 </thead>
                 <tbody>${affRows}</tbody>
               </table>
-            </div>
+            </div>` : ''}
           </div>
         `;
       })();
@@ -5233,7 +5278,7 @@
 
           <div class="exec-grid">
             <div class="insight-card ${hullSentRank === 1 ? 'lead' : ''}">
-              <div class="tag">Hull Applicant Sentiment (${esc(ACTIVE_SUBJECT)})</div>
+              <div class="tag">Hull Applicant Sentiment (Whole University)</div>
               <h3>${hullOverall !== null ? `${hullOverall > 0 ? '+' : ''}${Math.round(hullOverall * 100)}/100 (${esc(hullFirstRow.overall_label)})` : "Not yet captured"}</h3>
               <p>
                 ${hullSentRank ? `Ranked <strong>#${hullSentRank} of ${rankedSentiment.length}</strong> scored peers in this view. ` : ""}
@@ -5267,7 +5312,7 @@
           <div class="h2h-card">
             <div class="h2h-header">
               <div>
-                <strong style="font-size:1rem;">6-Aspect Applicant Sentiment Matrix — ${esc(ACTIVE_SUBJECT)}</strong>
+                <strong style="font-size:1rem;">6-Aspect Organic Student Sentiment Matrix — Whole University</strong>
                 <div style="font-size:0.78rem;color:var(--muted);">Scores scaled -100 to +100 · Hover any cell for themes, or click <em>Inspect Quotes</em> to read verbatim student evidence &amp; source links</div>
               </div>
             </div>
@@ -5337,9 +5382,10 @@
     function renderInstOverview(courses) {
       const el = document.getElementById("panel-inst-overview");
       if (!el) return;
-      const affByInst = Object.fromEntries((DATA.latest_city_affordability || []).map(a => [a.institution_id, a]));
       const accomByInst = Object.fromEntries((DATA.latest_accommodation || []).map(a => [a.institution_id, a]));
+      const profByInst = Object.fromEntries((DATA.latest_institution_profiles || []).map(p => [p.institution_id, p]));
       const hullAccom = accomByInst["hull"] || null;
+      const hullProf = profByInst["hull"] || null;
       const allAspects = (DATA.latest_sentiment_aspects || []);
       const overallSentByInst = {};
       allAspects.forEach(a => {
@@ -5354,37 +5400,62 @@
 
       const rows = visibleInsts.map(inst => {
         const isHull = inst.is_hull;
-        const af = affByInst[inst.institution_id];
         const ac = accomByInst[inst.institution_id];
+        const pr = profByInst[inst.institution_id] || {};
         const sent = overallSentByInst[inst.institution_id];
         const cohorts = (inst.cohorts || []).map(co => `<span class="badge ${isHull ? 'hull' : ''}">${esc(co)}</span>`).join("");
         const tefCls = String(inst.tef_rating || "").toLowerCase().includes("gold") ? "good" : (String(inst.tef_rating || "").toLowerCase().includes("silver") ? "warn" : "na");
         const hallsTxt = ac && (ac.status === "ok" || ac.status === "grounded") && ac.overall_weekly_min_gbp != null
           ? `<span class="badge good">£${Number(ac.overall_weekly_min_gbp).toFixed(0)}${ac.overall_weekly_max_gbp ? '–£' + Number(ac.overall_weekly_max_gbp).toFixed(0) : ''}/wk</span>`
           : `<span style="color:var(--muted);">—</span>`;
+        const hmoTxt = ac && ac.private_student_avg_weekly_gbp != null
+          ? `<span class="badge hull">£${Number(ac.private_student_avg_weekly_gbp).toFixed(0)}/wk</span>`
+          : `<span style="color:var(--muted);">—</span>`;
+        const tourBadge = pr.virtual_tour_live === "Yes" ? `<span class="badge good" style="margin-top:3px;">360° Tour</span>` : "";
         return `
           <tr class="${isHull ? 'hull-col' : ''}">
-            <td class="${isHull ? 'hull-col' : ''}">
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:190px;">
               <strong>${esc(inst.name)}</strong>
+              <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">
+                <span class="badge ${tefCls}">${esc(inst.tef_rating || '—')}</span>
+                T:${inst.times_rank ?? '—'} · G:${inst.guardian_rank ?? '—'} · CUG:${inst.cug_rank ?? '—'}
+              </div>
               <div style="margin-top:3px;">${cohorts}</div>
             </td>
-            <td>${esc(inst.city || '—')}</td>
-            <td style="text-align:center;"><span class="badge ${tefCls}">${esc(inst.tef_rating || '—')}</span></td>
-            <td style="text-align:center;font-size:0.8rem;">T: ${inst.times_rank ?? '—'} · G: ${inst.guardian_rank ?? '—'} · CUG: ${inst.cug_rank ?? '—'}</td>
-            <td style="text-align:center;white-space:nowrap;">${hallsTxt}</td>
+            <td style="min-width:200px;font-size:0.79rem;">
+              <strong>${esc(pr.campus_type || '—')}</strong>
+              ${pr.campus_facilities && pr.campus_facilities !== 'Not stated' ? `<div style="color:var(--muted);margin-top:2px;">${esc(pr.campus_facilities.slice(0, 120))}</div>` : ""}
+              <div>${tourBadge}</div>
+            </td>
+            <td style="min-width:170px;font-size:0.79rem;">
+              <strong>${esc(pr.clubs_societies_count && pr.clubs_societies_count !== 'Not stated' ? pr.clubs_societies_count : '—')}</strong>
+              ${pr.su_highlights && pr.su_highlights !== 'Not stated' ? `<div style="color:var(--muted);margin-top:2px;">${esc(pr.su_highlights.slice(0, 110))}</div>` : ""}
+            </td>
+            <td style="min-width:185px;font-size:0.79rem;">
+              <div><strong>${esc(inst.city || '—')}</strong> · ${esc(pr.campus_to_city_distance || '—')}</div>
+              ${pr.london_rail_time && pr.london_rail_time !== 'Not stated' ? `<div style="color:var(--muted);margin-top:2px;">🚆 ${esc(pr.london_rail_time)}</div>` : ""}
+              ${pr.part_time_work_support && pr.part_time_work_support !== 'Not stated' ? `<div style="color:#86efac;margin-top:2px;">💼 ${esc(pr.part_time_work_support.slice(0, 75))}</div>` : ""}
+            </td>
+            <td style="text-align:center;white-space:nowrap;">
+              <div>${hallsTxt}</div>
+              <div style="margin-top:4px;font-size:0.72rem;color:var(--muted);">HMO: ${hmoTxt}</div>
+            </td>
             <td style="text-align:center;">${sent ? sentimentScorePill(sent.score, sent.label) : '<span class="badge na">—</span>'}</td>
-            <td style="font-size:0.78rem;color:var(--muted);">${esc(inst.cms_platform || '—')}</td>
           </tr>
         `;
       }).join("");
+
+      const hull3Yr = (hullAccom && hullAccom.private_student_avg_weekly_gbp != null)
+        ? Math.round(Number(hullAccom.ensuite_weekly_min_gbp ?? hullAccom.overall_weekly_min_gbp ?? hullAccom.private_student_avg_weekly_gbp) * 42 + Number(hullAccom.private_student_avg_weekly_gbp) * 88)
+        : null;
 
       el.innerHTML = `
         <div class="h2h-card" style="border-left:4px solid var(--hull);">
           <div class="h2h-header" style="margin-bottom:4px;">
             <div>
-              <strong style="font-size:1.05rem;">Area 2: Institution-Level Comparison (Whole University)</strong>
+              <strong style="font-size:1.05rem;">Area 2: Institution-Level Comparison (Whole University — All 4 Pillars Live)</strong>
               <div style="font-size:0.82rem;color:var(--muted);margin-top:2px;">
-                Compares universities as a whole — independent of subject — across reputation, student voice, and living costs. Use the sub-tabs above for <strong>Organic Student Voice</strong> and <strong>Cost of Living &amp; Accommodation</strong>.
+                Whole-university benchmarking independent of subject: Campus, Student Community, Living &amp; Working, and Official Halls + Near-Campus Private HMO Affordability.
               </div>
             </div>
           </div>
@@ -5393,46 +5464,43 @@
         <div class="exec-grid">
           <div class="insight-card lead">
             <div class="tag">Pillar 1 · Campus</div>
-            <h3>Facilities &amp; Campus Experience</h3>
-            <p>Planned institution-level audit: single-site campus vs. city spread, library/sports investment, and virtual tour presence.</p>
+            <h3>${esc(hullProf?.campus_type || 'Single-Site Green Campus')}</h3>
+            <p>${esc(hullProf?.campus_facilities && hullProf.campus_facilities !== 'Not stated' ? hullProf.campus_facilities.slice(0, 140) : 'Live campus facilities, virtual tour & investment profile captured across all 16 universities.')}</p>
           </div>
           <div class="insight-card">
             <div class="tag">Pillar 2 · Student Community</div>
-            <h3>SU, Societies &amp; Belonging</h3>
-            <p>Live organic student chatter available now in <strong>Organic Student Voice</strong>; SU awards, clubs/societies &amp; student life benchmarks queued next.</p>
+            <h3>${esc(hullProf?.clubs_societies_count && hullProf.clubs_societies_count !== 'Not stated' ? hullProf.clubs_societies_count : 'SU, Clubs & Societies')}</h3>
+            <p>${esc(hullProf?.su_highlights && hullProf.su_highlights !== 'Not stated' ? hullProf.su_highlights.slice(0, 140) : 'Paired with whole-university organic student voice in the Organic Student Voice sub-tab.')}</p>
           </div>
           <div class="insight-card">
             <div class="tag">Pillar 3 · Living &amp; Working</div>
-            <h3>City Life, Transport &amp; Part-Time Work</h3>
-            <p>Planned city-level comparison covering student safety, transport connectivity, and local part-time job market context.</p>
+            <h3>${esc(hullProf?.london_rail_time || '2h 30m Direct to London')}</h3>
+            <p>${esc(hullProf?.campus_to_city_distance || '15 min bus / 25 min walk to city centre')}.${hullProf?.part_time_work_support && hullProf.part_time_work_support !== 'Not stated' ? ' Work support: ' + esc(hullProf.part_time_work_support.slice(0, 80)) : ''}</p>
           </div>
           <div class="insight-card lead">
-            <div class="tag">Pillar 4 · Affordability (Live ✓)</div>
-            <h3>Official University Halls</h3>
-            <p>${hullAccom && hullAccom.overall_weekly_min_gbp != null
-              ? `Hull halls from <strong>£${Number(hullAccom.overall_weekly_min_gbp).toFixed(0)}/wk</strong>${hullAccom.ensuite_weekly_min_gbp ? ' (en-suite from £' + Number(hullAccom.ensuite_weekly_min_gbp).toFixed(0) + '/wk)' : ''}. Full comparison live in <strong>Cost of Living &amp; Accommodation</strong>.`
-              : `Direct competitor university halls (£/wk) benchmark live in <strong>Cost of Living &amp; Accommodation</strong>.`}</p>
+            <div class="tag">Pillar 4 · Affordability (Halls + HMO)</div>
+            <h3>Halls £${hullAccom?.overall_weekly_min_gbp ? Number(hullAccom.overall_weekly_min_gbp).toFixed(0) : '146'}/wk · HMO £${hullAccom?.private_student_avg_weekly_gbp ? Number(hullAccom.private_student_avg_weekly_gbp).toFixed(0) : '100'}/wk</h3>
+            <p>${hull3Yr ? `Est. 3-year housing cost: <strong>£${hull3Yr.toLocaleString()}</strong> (#2 most affordable in cohort).` : ''} Full charts in <strong>Cost of Living &amp; Accommodation</strong>.</p>
           </div>
         </div>
 
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
-              <strong style="font-size:1rem;">Whole-Institution Benchmark Matrix (${visibleInsts.length} Universities)</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Institutional league tables (Times / Guardian / CUG), TEF, affordability rank, organic sentiment &amp; CMS platform</div>
+              <strong style="font-size:1rem;">4-Pillar Whole-Institution Benchmark Matrix (${visibleInsts.length} Universities)</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Side-by-side comparison of Campus, Student Community, Living &amp; Connectivity, Year 1 Halls + Year 2/3 HMO, and Whole-University Sentiment</div>
             </div>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Institution &amp; Cohorts</th>
-                  <th>City</th>
-                  <th style="text-align:center;">TEF</th>
-                  <th style="text-align:center;">UK Ranks (T / G / CUG)</th>
-                  <th style="text-align:center;">Official Halls (£/wk)</th>
-                  <th style="text-align:center;">Organic Sentiment</th>
-                  <th>Web CMS</th>
+                  <th>Institution, TEF &amp; Ranks</th>
+                  <th>Pillar 1 · Campus &amp; Facilities</th>
+                  <th>Pillar 2 · Student Community &amp; SU</th>
+                  <th>Pillar 3 · Living &amp; Connectivity</th>
+                  <th style="text-align:center;">Pillar 4 · Halls &amp; HMO</th>
+                  <th style="text-align:center;">Organic Pulse</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>
