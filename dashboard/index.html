@@ -812,13 +812,112 @@
       border-bottom: 1px dotted rgba(148, 163, 184, 0.7);
       display: inline-block;
     }
+    /* Hub Homepage Portal */
+    .hub-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--hull);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hub-hero h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+    .hub-hero p { margin: 0; color: var(--muted); font-size: 0.88rem; max-width: 720px; }
+    .hub-stat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hub-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .hub-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--hull);
+      border-radius: 14px;
+      padding: 20px 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .hub-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--hull);
+      background: #233047;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .hub-tile.t-inst { border-top-color: #22c55e; }
+    .hub-tile.t-seo { border-top-color: #f59e0b; }
+    .hub-tile.t-intl { border-top-color: #818cf8; }
+    .hub-tile.t-research { border-top-color: #64748b; }
+    .hub-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hub-tile-num {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .hub-tile h3 { margin: 4px 0 6px; font-size: 1.12rem; color: #fff; }
+    .hub-tile-desc { font-size: 0.84rem; color: #cbd5e1; margin: 0; }
+    .hub-tile-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .hub-kpi-k { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hub-kpi-v { font-size: 0.96rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .hub-tile-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .hub-quick-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hub-open-cta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--hull);
+      white-space: nowrap;
+    }
+    .hub-ops-strip {
+      background: #141e33;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div>
+    <div style="cursor:pointer;" onclick="setArea('home')" title="Return to Intelligence Hub Home">
       <h1>University of Hull — HE Intelligence Hub</h1>
-      <div class="sub" id="headerSub">Area 1: Home UG Course Comparison · Microsoft Fabric Star Schema</div>
+      <div class="sub" id="headerSub">Higher Education Competitor, Student &amp; Digital Intelligence Platform</div>
     </div>
     <div class="header-actions">
       <div style="display:flex;align-items:center;gap:6px;" id="subjectWrap">
@@ -831,7 +930,10 @@
   </header>
 
   <nav class="hub-nav" aria-label="Intelligence Hub Areas">
-    <button class="hub-btn active" data-area="ug" onclick="setArea('ug')">
+    <button class="hub-btn active" data-area="home" onclick="setArea('home')">
+      🏠 Hub Home
+    </button>
+    <button class="hub-btn" data-area="ug" onclick="setArea('ug')">
       <span class="hub-num">1</span> Home UG Courses
     </button>
     <button class="hub-btn" data-area="inst" onclick="setArea('inst')">
@@ -851,7 +953,7 @@
     </button>
   </nav>
 
-  <div class="toolbar">
+  <div class="toolbar" id="subToolbar">
     <div class="tabs" id="subTabs"></div>
     <div class="cohorts" id="cohortFilters">
       <span style="font-size:0.8rem;color:var(--muted);">Cohort:</span>
@@ -861,8 +963,11 @@
   <main>
     <div class="cards" id="kpiCards"></div>
 
+    <!-- Intelligence Hub Home Portal -->
+    <section class="panel active" id="panel-home"></section>
+
     <!-- Area 1: Home UG Course Comparison -->
-    <section class="panel active" id="panel-exec"></section>
+    <section class="panel" id="panel-exec"></section>
     <section class="panel" id="panel-academic"></section>
     <section class="panel" id="panel-drivers"></section>
     <section class="panel" id="panel-matrix"></section>
@@ -901,9 +1006,18 @@
 
   <script>
     let DATA = null;
-    let ACTIVE_AREA = "ug";
-    let ACTIVE_TAB = "exec";
+    let ACTIVE_AREA = "home";
+    let ACTIVE_TAB = "home";
     const HUB_AREAS = {
+      home: {
+        title: "Intelligence Hub Home",
+        subtitle: () => `Higher Education Competitor, Student & Digital Intelligence Platform · 5 Core Workspaces`,
+        showSubject: true,
+        isHome: true,
+        tabs: [
+          { id: "home", label: "Hub Home" }
+        ]
+      },
       ug: {
         title: "Area 1: Home UG Course Comparison",
         subtitle: (subj) => `Area 1: Home UG Course Comparison (${subj}) · Subject-Level Benchmarking`,
@@ -963,6 +1077,7 @@
       }
     };
     const AREA_LAST_TAB = {
+      home: "home",
       ug: "exec",
       inst: "inst-overview",
       seo: "seo",
@@ -4722,14 +4837,231 @@
       }).join("");
     }
 
+    function openSeoSubview(sub) {
+      SEO_SUBVIEW = sub;
+      setArea("seo", "seo");
+      renderSEO(filteredCourses());
+    }
+
+    function renderHome(courses) {
+      const el = document.getElementById("panel-home");
+      if (!el) return;
+
+      const subjects = [...new Set((DATA.courses || []).map(c => c.subject_area).filter(Boolean))];
+      const totalInsts = (DATA.institutions || []).length;
+      const totalCourses = (DATA.courses || []).length;
+      const totalChanges = (DATA.changes || []).length;
+      const hullCourse = courses.find(c => c.inst.is_hull);
+      const hullSnap = hullCourse ? (DATA.latest_snapshots[hullCourse.course_key] || {}) : {};
+      const hullMob = hullCourse ? (DATA.latest_seo[hullCourse.course_key]?.mobile || {}) : {};
+      const hullNss = (DATA.latest_nss_metrics || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT);
+      const hullAff = (DATA.latest_city_affordability || []).find(r => r.institution_id === "hull");
+      const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === ACTIVE_SUBJECT && r.overall_sentiment_score != null);
+      const intlMarkets = [...new Set((DATA.latest_intl_reqs || []).map(r => r.country).filter(Boolean))].length || 6;
+      const fxTables = (DATA.fabric_export?.tables || []).length;
+      const usage = DATA.api_usage || {};
+
+      const hullNssTxt = hullNss && hullNss.overall_positivity_pct != null ? `${Number(hullNss.overall_positivity_pct).toFixed(1)}%` : "—";
+      const hullAffTxt = hullAff && hullAff.affordability_rank_in_cohort ? `#${hullAff.affordability_rank_in_cohort} of ${totalInsts}` : "—";
+      const hullSentTxt = hullSent ? `${Math.round(Number(hullSent.overall_sentiment_score) * 100) > 0 ? '+' : ''}${Math.round(Number(hullSent.overall_sentiment_score) * 100)}/100` : "—";
+      const hullA11yTxt = hullMob.accessibility_score != null ? `${hullMob.accessibility_score}/100` : "—";
+      const hullPerfTxt = hullMob.perf_score != null ? `${hullMob.perf_score}/100` : "—";
+      const hullIntlFeeTxt = hullSnap.fee_intl_gbp ? `£${Number(hullSnap.fee_intl_gbp).toLocaleString()}` : "—";
+      const hullIeltsTxt = hullSnap.ielts_overall ? Number(hullSnap.ielts_overall).toFixed(1) : "—";
+
+      el.innerHTML = `
+        <div class="hub-hero">
+          <div>
+            <h2>University of Hull — Higher Education Intelligence Hub</h2>
+            <p>
+              Select a workspace below to explore live UK university competitor benchmarking, student perception, technical UX/SEO, international markets, and Microsoft Fabric outputs. Active subject context: <strong>${esc(ACTIVE_SUBJECT)}</strong>.
+            </p>
+            <div class="hub-stat-row">
+              <span class="badge hull">${totalInsts} UK Universities</span>
+              <span class="badge good">${totalCourses} Tracked Courses (${subjects.length} Subjects)</span>
+              <span class="badge">${intlMarkets} Priority Intl Markets</span>
+              <span class="badge">${fxTables} MS Fabric Star-Schema Tables</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <span style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Quick Subject Switch</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${subjects.map(s => `<button class="cohort-btn ${s === ACTIVE_SUBJECT ? 'active' : ''}" onclick="setSubject('${esc(s)}')">${esc(s)}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="hub-tiles">
+          <!-- Area 1: Home UG Courses -->
+          <div class="hub-tile" onclick="setArea('ug', 'exec')">
+            <div>
+              <div class="hub-tile-top">
+                <div>
+                  <div class="hub-tile-num">Area 1 · Marketing, Recruitment &amp; Faculty Liaison</div>
+                  <h3>🎓 Home UG Course Comparison</h3>
+                </div>
+                <span class="badge hull">Live</span>
+              </div>
+              <p class="hub-tile-desc">
+                Subject-level UK undergraduate benchmarking: entry tariffs, Yr 1–3 modules, assessments, Key Drivers ranking, official OfS NSS &amp; Graduate Outcomes, and change alerts.
+              </p>
+            </div>
+            <div class="hub-tile-kpis">
+              <div><div class="hub-kpi-k">Courses</div><div class="hub-kpi-v">${courses.length} (${esc(ACTIVE_SUBJECT.split(' ')[0])})</div></div>
+              <div><div class="hub-kpi-k">Hull NSS</div><div class="hub-kpi-v" style="color:var(--hull);">${hullNssTxt}</div></div>
+              <div><div class="hub-kpi-k">Diffs Logged</div><div class="hub-kpi-v">${totalChanges}</div></div>
+            </div>
+            <div class="hub-tile-foot">
+              <div class="hub-quick-links">
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('ug','exec')">Briefing</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('ug','academic')">★ Academic</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('ug','drivers')">🏆 Key Drivers</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('ug','ug-statutory')">NSS &amp; Outcomes</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('ug','matrix')">Matrix</button>
+              </div>
+              <span class="hub-open-cta">Open Area →</span>
+            </div>
+          </div>
+
+          <!-- Area 2: Institution Comparison -->
+          <div class="hub-tile t-inst" onclick="setArea('inst', 'inst-overview')">
+            <div>
+              <div class="hub-tile-top">
+                <div>
+                  <div class="hub-tile-num">Area 2 · Brand, Student Life &amp; Leadership</div>
+                  <h3>🏛 Institution Comparison</h3>
+                </div>
+                <span class="badge good">Live + Expanding</span>
+              </div>
+              <p class="hub-tile-desc">
+                Whole-university benchmarking independent of subject: TEF &amp; league tables, organic student sentiment (r/UniUK), cost of living &amp; upcoming university halls, campus &amp; community.
+              </p>
+            </div>
+            <div class="hub-tile-kpis">
+              <div><div class="hub-kpi-k">Institutions</div><div class="hub-kpi-v">${totalInsts}</div></div>
+              <div><div class="hub-kpi-k">Hull Rent Rank</div><div class="hub-kpi-v" style="color:var(--green);">${hullAffTxt}</div></div>
+              <div><div class="hub-kpi-k">Hull Pulse</div><div class="hub-kpi-v">${hullSentTxt}</div></div>
+            </div>
+            <div class="hub-tile-foot">
+              <div class="hub-quick-links">
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-overview')">Overview</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-sentiment')">Student Voice</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-living')">Living &amp; Halls</button>
+              </div>
+              <span class="hub-open-cta">Open Area →</span>
+            </div>
+          </div>
+
+          <!-- Area 3: Technical SEO & Design -->
+          <div class="hub-tile t-seo" onclick="setArea('seo', 'seo')">
+            <div>
+              <div class="hub-tile-top">
+                <div>
+                  <div class="hub-tile-num">Area 3 · Digital, Web &amp; UX Engineering</div>
+                  <h3>🎨 Technical SEO &amp; Design</h3>
+                </div>
+                <span class="badge warn">UX + Linear</span>
+              </div>
+              <p class="hub-tile-desc">
+                Objective 2-layer Visual UX &amp; Screenshot Scorecard, Lighthouse Mobile/Desktop WCAG &amp; Core Web Vitals, Schema.org, CMS fingerprinting, and Hull’s Actionable Issues &amp; Linear Queue.
+              </p>
+            </div>
+            <div class="hub-tile-kpis">
+              <div><div class="hub-kpi-k">Hull A11y</div><div class="hub-kpi-v" style="color:var(--amber);">${hullA11yTxt}</div></div>
+              <div><div class="hub-kpi-k">Hull Mob Perf</div><div class="hub-kpi-v">${hullPerfTxt}</div></div>
+              <div><div class="hub-kpi-k">Course Schema</div><div class="hub-kpi-v" style="color:var(--green);">${hullMob.has_course_schema ? 'Live ✓' : 'Missing'}</div></div>
+            </div>
+            <div class="hub-tile-foot">
+              <div class="hub-quick-links">
+                <button class="chip-btn" onclick="event.stopPropagation(); openSeoSubview('ux')">Visual UX</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); openSeoSubview('issues')">Hull Linear Queue</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); openSeoSubview('tech')">Lighthouse &amp; SEO</button>
+              </div>
+              <span class="hub-open-cta">Open Area →</span>
+            </div>
+          </div>
+
+          <!-- Area 4: International PG -->
+          <div class="hub-tile t-intl" onclick="setArea('intl', 'intl')">
+            <div>
+              <div class="hub-tile-top">
+                <div>
+                  <div class="hub-tile-num">Area 4 · International Recruitment</div>
+                  <h3>🌍 International PG Courses</h3>
+                </div>
+                <span class="badge">Layer 2 Live</span>
+              </div>
+              <p class="hub-tile-desc">
+                Priority market country equivalencies &amp; English waivers (India, Nigeria, China, Pakistan, Ghana, Bangladesh) plus dedicated space for Postgraduate international fees &amp; visa benchmarks.
+              </p>
+            </div>
+            <div class="hub-tile-kpis">
+              <div><div class="hub-kpi-k">Markets</div><div class="hub-kpi-v">${intlMarkets}</div></div>
+              <div><div class="hub-kpi-k">Hull Intl Fee</div><div class="hub-kpi-v" style="color:var(--hull);">${hullIntlFeeTxt}</div></div>
+              <div><div class="hub-kpi-k">Hull IELTS</div><div class="hub-kpi-v">${hullIeltsTxt}</div></div>
+            </div>
+            <div class="hub-tile-foot">
+              <div class="hub-quick-links">
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('intl','intl')">Priority Markets</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('intl','intl-pg')">PG Roadmap</button>
+              </div>
+              <span class="hub-open-cta">Open Area →</span>
+            </div>
+          </div>
+
+          <!-- Area 5: Research Comparison -->
+          <div class="hub-tile t-research" onclick="setArea('research', 'research')">
+            <div>
+              <div class="hub-tile-top">
+                <div>
+                  <div class="hub-tile-num">Area 5 · Academic Research (Isolated)</div>
+                  <h3>🔬 Research Comparison</h3>
+                </div>
+                <span class="badge">Low Priority</span>
+              </div>
+              <p class="hub-tile-desc">
+                Post-REF trailing 3-year OpenAlex research output, citation impact, and Open Access share — kept cleanly separate from undergraduate &amp; postgraduate recruitment views.
+              </p>
+            </div>
+            <div class="hub-tile-kpis">
+              <div><div class="hub-kpi-k">Source</div><div class="hub-kpi-v">OpenAlex</div></div>
+              <div><div class="hub-kpi-k">Window</div><div class="hub-kpi-v">3-Yr Trailing</div></div>
+              <div><div class="hub-kpi-k">Status</div><div class="hub-kpi-v" style="color:var(--muted);">Separate</div></div>
+            </div>
+            <div class="hub-tile-foot">
+              <div class="hub-quick-links">
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('research','research')">OpenAlex Momentum</button>
+              </div>
+              <span class="hub-open-cta">Open Area →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hub-ops-strip">
+          <div>
+            <strong style="font-size:0.92rem;">⚙ Platform &amp; Microsoft Fabric Operations</strong>
+            <span style="font-size:0.8rem;color:var(--muted);margin-left:10px;">
+              ${fxTables} Star-Schema Tables Exported · Est. Gemini API Spend: <strong>£${Number(usage.estimated_cost_gbp || 0).toFixed(4)}</strong> · Hash-Cache Hits Saved: <strong style="color:var(--green);">${usage.gemini_cache_hits ?? 0}</strong>
+            </span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="cohort-btn" onclick="setArea('ops','fabric')">MS Fabric Export</button>
+            <button class="cohort-btn" onclick="setArea('ops','usage')">API Usage &amp; Cost</button>
+          </div>
+        </div>
+      `;
+    }
+
     function updateHeaderForArea() {
-      const areaCfg = HUB_AREAS[ACTIVE_AREA] || HUB_AREAS.ug;
+      const areaCfg = HUB_AREAS[ACTIVE_AREA] || HUB_AREAS.home;
       const subEl = document.getElementById("headerSub");
       if (subEl) subEl.textContent = areaCfg.subtitle(ACTIVE_SUBJECT);
       const subjWrap = document.getElementById("subjectWrap");
       if (subjWrap) subjWrap.style.opacity = areaCfg.showSubject ? "1" : "0.45";
+      const subBar = document.getElementById("subToolbar");
+      if (subBar) subBar.style.display = areaCfg.isHome ? "none" : "flex";
       const kpiEl = document.getElementById("kpiCards");
-      if (kpiEl) kpiEl.style.display = (ACTIVE_AREA === "ops" || ACTIVE_AREA === "research") ? "none" : "grid";
+      if (kpiEl) kpiEl.style.display = (areaCfg.isHome || ACTIVE_AREA === "ops" || ACTIVE_AREA === "research") ? "none" : "grid";
     }
 
     function setArea(areaId, explicitTab = null) {
@@ -4780,6 +5112,7 @@
     function renderAll() {
       const courses = filteredCourses();
       renderKPIs(courses);
+      renderHome(courses);
       renderExec(courses);
       renderAcademic(courses);
       renderDrivers(courses);
@@ -4825,7 +5158,7 @@
       if (hArea && HUB_AREAS[hArea]) {
         setArea(hArea, hTab || null);
       } else {
-        setArea("ug", "exec");
+        setArea("home", "home");
       }
 
       renderAll();
