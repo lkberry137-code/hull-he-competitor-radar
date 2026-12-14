@@ -637,6 +637,29 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_inst_opendays_date
                 ON fact_institution_open_days (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_institution_transport (
+                transport_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                snapshot_date TEXT NOT NULL,
+                institution_id TEXT NOT NULL,
+                station_name TEXT,
+                station_to_campus_mins INTEGER,
+                station_to_campus_mode TEXT,
+                student_bus_pass_annual_gbp REAL,
+                bus_operator_scheme TEXT,
+                free_campus_shuttle TEXT,
+                walk_cycle_rating TEXT,
+                london_rail_mins INTEGER,
+                regional_rail_summary TEXT,
+                nearest_intl_airport TEXT,
+                airport_transit_mins INTEGER,
+                transport_score INTEGER,
+                score_breakdown TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_inst_transport_date
+                ON fact_institution_transport (institution_id, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -2102,6 +2125,48 @@ def update_institution_profile_benchmarks(
         conn.close()
 
 
+def save_institution_transport(
+    institution_id: str,
+    data: dict[str, Any],
+    db_path: Path = DB_PATH,
+) -> int:
+    conn = get_conn(db_path)
+    try:
+        conn.execute("DELETE FROM fact_institution_transport WHERE institution_id = ?", (institution_id,))
+        cur = conn.execute(
+            """
+            INSERT INTO fact_institution_transport (
+                snapshot_date, institution_id, station_name, station_to_campus_mins,
+                station_to_campus_mode, student_bus_pass_annual_gbp, bus_operator_scheme,
+                free_campus_shuttle, walk_cycle_rating, london_rail_mins,
+                regional_rail_summary, nearest_intl_airport, airport_transit_mins,
+                transport_score, score_breakdown
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                utc_now_iso()[:10],
+                institution_id,
+                str(data.get("station_name") or ""),
+                int(data["station_to_campus_mins"]) if data.get("station_to_campus_mins") is not None else None,
+                str(data.get("station_to_campus_mode") or ""),
+                float(data["student_bus_pass_annual_gbp"]) if data.get("student_bus_pass_annual_gbp") is not None else None,
+                str(data.get("bus_operator_scheme") or ""),
+                str(data.get("free_campus_shuttle") or "No"),
+                str(data.get("walk_cycle_rating") or ""),
+                int(data["london_rail_mins"]) if data.get("london_rail_mins") is not None else None,
+                str(data.get("regional_rail_summary") or ""),
+                str(data.get("nearest_intl_airport") or ""),
+                int(data["airport_transit_mins"]) if data.get("airport_transit_mins") is not None else None,
+                int(data.get("transport_score") or 0),
+                str(data.get("score_breakdown") or ""),
+            ),
+        )
+        conn.commit()
+        return int(cur.lastrowid)
+    finally:
+        conn.close()
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
@@ -2137,6 +2202,7 @@ def export_fabric_star_schema(
         "fact_institution_profile",
         "fact_institution_bursaries",
         "fact_institution_open_days",
+        "fact_institution_transport",
         "fact_api_usage",
     ]
 
@@ -2563,6 +2629,13 @@ def export_dashboard_json(
                     odr["upcoming_dates"] = []
                 latest_open_days.append(odr)
 
+        latest_transport = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM fact_institution_transport ORDER BY transport_score DESC, institution_id ASC"
+            ).fetchall()
+        ]
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -2609,6 +2682,8 @@ def export_dashboard_json(
             latest_bursaries = existing_payload["latest_bursaries"]
         if not latest_open_days and existing_payload.get("latest_open_days"):
             latest_open_days = existing_payload["latest_open_days"]
+        if not latest_transport and existing_payload.get("latest_transport"):
+            latest_transport = existing_payload["latest_transport"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -2647,6 +2722,7 @@ def export_dashboard_json(
             "latest_institution_profiles": latest_institution_profiles,
             "latest_bursaries": latest_bursaries,
             "latest_open_days": latest_open_days,
+            "latest_transport": latest_transport,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }

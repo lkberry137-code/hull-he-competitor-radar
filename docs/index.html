@@ -1103,6 +1103,7 @@
     <section class="panel" id="panel-inst-overview"></section>
     <section class="panel" id="panel-inst-bursaries"></section>
     <section class="panel" id="panel-inst-opendays"></section>
+    <section class="panel" id="panel-inst-transport"></section>
     <section class="panel" id="panel-inst-sentiment"></section>
     <section class="panel" id="panel-inst-living"></section>
 
@@ -1297,6 +1298,7 @@
           { id: "inst-overview", label: "Campus, Community & Overview" },
           { id: "inst-bursaries", label: "Bursaries & Cash Support" },
           { id: "inst-opendays", label: "Open Day Clash Radar" },
+          { id: "inst-transport", label: "Transport & Commuting" },
           { id: "inst-sentiment", label: "Organic Student Voice", badge: "BETA" },
           { id: "inst-living", label: "Cost of Living & Accommodation" }
         ]
@@ -5818,6 +5820,123 @@
       `;
     }
 
+    function renderInstTransport() {
+      const el = document.getElementById("panel-inst-transport");
+      if (!el) return;
+      const trByInst = Object.fromEntries((DATA.latest_transport || []).map(t => [t.institution_id, t]));
+      const visibleInsts = DATA.institutions
+        .filter(i => i.is_hull || ACTIVE_COHORT === "All" || (i.cohorts || []).includes(ACTIVE_COHORT))
+        .map(inst => ({ inst, tr: trByInst[inst.institution_id] || null }))
+        .sort((a, b) => (b.tr?.transport_score || 0) - (a.tr?.transport_score || 0) || (b.inst.is_hull ? 1 : 0) - (a.inst.is_hull ? 1 : 0));
+
+      const scoreBarsHtml = visibleInsts.filter(x => x.tr).map((x, idx) => {
+        const sc = Number(x.tr.transport_score || 0);
+        const barColor = x.inst.is_hull ? "var(--hull)" : (sc >= 80 ? "var(--green)" : sc >= 65 ? "#6366f1" : "var(--amber)");
+        return `
+          <div class="bar-row" title="${esc(x.tr.score_breakdown || '')}">
+            <div class="bar-label ${x.inst.is_hull ? 'is-hull' : ''}">#${idx + 1} ${esc(x.inst.name.replace(" University", "").replace("University of ", ""))}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${sc}%;background:${barColor};"></div></div>
+            <div class="bar-val" style="color:${x.inst.is_hull ? 'var(--hull)' : 'var(--text)'};">${sc}/100</div>
+          </div>
+        `;
+      }).join("");
+
+      const busSorted = visibleInsts.filter(x => x.tr && x.tr.student_bus_pass_annual_gbp != null)
+        .sort((a, b) => Number(a.tr.student_bus_pass_annual_gbp) - Number(b.tr.student_bus_pass_annual_gbp));
+      const maxBus = Math.max(...busSorted.map(x => Number(x.tr.student_bus_pass_annual_gbp)), 720);
+      const busBarsHtml = busSorted.map(x => {
+        const val = Number(x.tr.student_bus_pass_annual_gbp);
+        return `
+          <div class="bar-row">
+            <div class="bar-label ${x.inst.is_hull ? 'is-hull' : ''}">${esc(x.inst.name.replace(" University", "").replace("University of ", ""))}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((val / maxBus) * 100)}%;background:${x.inst.is_hull ? 'var(--hull)' : (val <= 400 ? 'var(--green)' : '#6366f1')};"></div></div>
+            <div class="bar-val" style="color:${x.inst.is_hull ? 'var(--hull)' : 'var(--text)'};">£${val.toFixed(0)}/yr</div>
+          </div>
+        `;
+      }).join("");
+
+      const rows = visibleInsts.map(({ inst, tr }, idx) => {
+        const isHull = inst.is_hull;
+        if (!tr) return "";
+        const sc = Number(tr.transport_score || 0);
+        const scCls = sc >= 80 ? "good" : (sc >= 65 ? "warn" : "bad");
+        const medalCls = idx === 0 ? "r1" : idx === 1 ? "r2" : idx === 2 ? "r3" : "";
+        const shuttleCls = String(tr.free_campus_shuttle || "").toLowerCase().startsWith("yes") ? "good" : "na";
+        return `
+          <tr class="${isHull ? 'hull-col' : ''}">
+            <td style="text-align:center;"><span class="rank-medal ${medalCls}">#${idx + 1}</span></td>
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:185px;">
+              <strong>${esc(inst.name)}</strong>
+              <div style="font-size:0.74rem;color:var(--muted);">${esc(inst.city || '—')}</div>
+            </td>
+            <td style="text-align:center;min-width:95px;" title="${esc(tr.score_breakdown || '')}">
+              <span class="score ${scCls}">${sc}/100</span>
+              <div style="font-size:0.68rem;color:var(--muted);margin-top:3px;">Hover rubric</div>
+            </td>
+            <td style="min-width:180px;font-size:0.79rem;">
+              <strong>${esc(tr.station_name || '—')}</strong>
+              <div style="color:var(--muted);margin-top:2px;">${esc(tr.station_to_campus_mode || '—')}</div>
+            </td>
+            <td style="min-width:180px;font-size:0.79rem;">
+              <strong>£${Number(tr.student_bus_pass_annual_gbp || 0).toFixed(0)}/yr</strong>
+              <div style="color:var(--muted);margin-top:2px;">${esc(tr.bus_operator_scheme || '—')}</div>
+              <div style="margin-top:3px;"><span class="badge ${shuttleCls}" style="font-size:0.69rem;">Shuttle: ${esc((tr.free_campus_shuttle || 'No').slice(0, 42))}</span></div>
+            </td>
+            <td style="min-width:170px;font-size:0.79rem;">${esc(tr.walk_cycle_rating || '—')}</td>
+            <td style="min-width:210px;font-size:0.78rem;">
+              <div>🚆 ${esc(tr.regional_rail_summary || '—')}</div>
+              <div style="color:var(--muted);margin-top:3px;">✈️ ${esc(tr.nearest_intl_airport || '—')}</div>
+              <div style="color:#94a3b8;font-size:0.71rem;margin-top:4px;">${esc(tr.score_breakdown || '')}</div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="h2h-card" style="border-left:4px solid var(--hull);">
+          <div class="h2h-header" style="margin-bottom:4px;">
+            <div>
+              <strong style="font-size:1.05rem;">Student Public Transport &amp; Commuter Connectivity Rating (0–100)</strong>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:2px;">
+                Transparent deterministic score: <strong>Station-to-Campus Access (30 pts)</strong> + <strong>Local Bus Pass Cost &amp; Walkability/Shuttle (30 pts)</strong> + <strong>Regional &amp; London Rail (25 pts)</strong> + <strong>International Airport Access (15 pts)</strong>.
+              </div>
+            </div>
+            <span class="badge good">16 Universities Rated</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Student Transport &amp; Commuter Score (0–100)</h3>
+            <div class="chart-sub">Hull highlighted in blue · Hover any bar to inspect point breakdown</div>
+            ${scoreBarsHtml}
+          </div>
+          <div class="chart-card">
+            <h3>Annual Student Bus Pass Cost (2025/26, £/yr)</h3>
+            <div class="chart-sub">Hull highlighted in blue · Official operator academic-year student pass</div>
+            ${busBarsHtml}
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:center;">Rank</th>
+                <th>Institution</th>
+                <th style="text-align:center;">Score</th>
+                <th>Main Rail Station → Campus</th>
+                <th>Student Bus Pass &amp; Shuttle</th>
+                <th>Walk &amp; Cycle Friendliness</th>
+                <th>Regional Rail, Airport &amp; Breakdown</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderIntlPG(courses) {
       const el = document.getElementById("panel-intl-pg");
       if (!el) return;
@@ -6012,6 +6131,7 @@
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-overview')">Overview</button>
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-bursaries')">Bursaries</button>
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-opendays')">Open Days</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-transport')">Transport</button>
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-sentiment')">Student Voice</button>
                 <button class="chip-btn" onclick="event.stopPropagation(); setArea('inst','inst-living')">Halls &amp; HMO</button>
               </div>
@@ -6320,6 +6440,7 @@
       renderInstOverview(courses);
       renderInstBursaries();
       renderInstOpenDays();
+      renderInstTransport();
       renderIntlPG(courses);
       renderResearch(courses);
     }
