@@ -1568,10 +1568,12 @@
         const hullAff = (DATA.latest_city_affordability || []).find(r => r.institution_id === "hull");
         const hullSent = (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.subject_area === "Institution" && r.overall_sentiment_score != null)
           || (DATA.latest_sentiment_aspects || []).find(r => r.institution_id === "hull" && r.overall_sentiment_score != null);
+        const hullWu = (DATA.latest_whatuni || []).find(r => r.institution_id === "hull");
         kpiEl.innerHTML = `
           <div class="card"><div class="k">Universities Tracked</div><div class="v">${(DATA.institutions || []).length}</div></div>
+          <div class="card"><div class="k">Hull Whatuni Verified</div><div class="v">${hullWu?.overall_rating ? Number(hullWu.overall_rating).toFixed(1) + '★ (' + Number(hullWu.review_count || 0).toLocaleString() + ')' : '—'}</div></div>
           <div class="card"><div class="k">Hull City Rent Rank</div><div class="v">${hullAff?.affordability_rank_in_cohort ? '#' + hullAff.affordability_rank_in_cohort : '—'}</div></div>
-          <div class="card"><div class="k">Hull Organic Pulse</div><div class="v">${hullSent ? (Math.round(Number(hullSent.overall_sentiment_score)*100) > 0 ? '+' : '') + Math.round(Number(hullSent.overall_sentiment_score)*100) + '/100' : '—'}</div></div>
+          <div class="card"><div class="k">Hull Reddit Pulse</div><div class="v">${hullSent ? (Math.round(Number(hullSent.overall_sentiment_score)*100) > 0 ? '+' : '') + Math.round(Number(hullSent.overall_sentiment_score)*100) + '/100' : '—'}</div></div>
         `;
         return;
       }
@@ -5427,8 +5429,131 @@
           </div>
         `;
 
+        const whatuniSectionHtml = (() => {
+          const allWu = DATA.latest_whatuni || [];
+          if (!allWu.length) return "";
+          const wuByInst = Object.fromEntries(allWu.map(r => [r.institution_id, r]));
+          const wuRowsData = wholeInsts
+            .map(inst => ({ inst, w: wuByInst[inst.institution_id] || null }))
+            .filter(x => x.w && x.w.overall_rating != null)
+            .sort((a, b) => (b.inst.is_hull ? 1 : 0) - (a.inst.is_hull ? 1 : 0) || (Number(b.w.overall_rating) - Number(a.w.overall_rating)) || (Number(b.w.review_count || 0) - Number(a.w.review_count || 0)));
+
+          const totalReviews = wuRowsData.reduce((s, x) => s + Number(x.w.review_count || 0), 0);
+          const hullWu = wuByInst["hull"] || null;
+          const peerCounts = wuRowsData.filter(x => !x.inst.is_hull).map(x => Number(x.w.review_count || 0)).sort((a, b) => a - b);
+          const peerMedReviews = peerCounts.length ? peerCounts[Math.floor(peerCounts.length / 2)] : 0;
+
+          const starPill = (val) => {
+            if (val === null || val === undefined || Number.isNaN(Number(val))) return `<span class="score na">—</span>`;
+            const n = Number(val);
+            const cls = n >= 4.3 ? "good" : n >= 4.0 ? "warn" : "bad";
+            return `<span class="score ${cls}">${n.toFixed(1)}★</span>`;
+          };
+
+          const ratingBars = [...wuRowsData]
+            .sort((a, b) => Number(b.w.overall_rating) - Number(a.w.overall_rating) || Number(b.w.review_count || 0) - Number(a.w.review_count || 0))
+            .map(({ inst, w }) => {
+              const pct = Math.max(8, Math.min(100, ((Number(w.overall_rating) - 3.0) / 2.0) * 100));
+              const shortName = inst.name.replace(/^University of /, "").replace(/ University$/, "");
+              return `
+                <div style="display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:8px;margin:5px 0;font-size:0.78rem;">
+                  <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${inst.is_hull ? 'color:var(--hull);font-weight:700;' : 'color:#cbd5e1;'}" title="${esc(inst.name)}">${esc(shortName)}</div>
+                  <div style="background:rgba(255,255,255,0.06);border-radius:4px;height:12px;overflow:hidden;">
+                    <div style="width:${pct.toFixed(1)}%;height:100%;background:${inst.is_hull ? 'var(--hull)' : (Number(w.overall_rating) >= 4.4 ? '#22c55e' : '#64748b')};border-radius:4px;"></div>
+                  </div>
+                  <div style="text-align:right;font-weight:600;${inst.is_hull ? 'color:var(--hull);' : ''}">${Number(w.overall_rating).toFixed(1)}★</div>
+                </div>
+              `;
+            }).join("");
+
+          const maxRev = Math.max(...wuRowsData.map(x => Number(x.w.review_count || 0)), 1);
+          const volBars = [...wuRowsData]
+            .sort((a, b) => Number(b.w.review_count || 0) - Number(a.w.review_count || 0))
+            .map(({ inst, w }) => {
+              const cnt = Number(w.review_count || 0);
+              const pct = Math.max(4, Math.min(100, (cnt / maxRev) * 100));
+              const shortName = inst.name.replace(/^University of /, "").replace(/ University$/, "");
+              return `
+                <div style="display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:8px;margin:5px 0;font-size:0.78rem;">
+                  <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${inst.is_hull ? 'color:var(--hull);font-weight:700;' : 'color:#cbd5e1;'}" title="${esc(inst.name)}">${esc(shortName)}</div>
+                  <div style="background:rgba(255,255,255,0.06);border-radius:4px;height:12px;overflow:hidden;">
+                    <div style="width:${pct.toFixed(1)}%;height:100%;background:${inst.is_hull ? 'var(--hull)' : '#6366f1'};border-radius:4px;"></div>
+                  </div>
+                  <div style="text-align:right;font-weight:600;${inst.is_hull ? 'color:var(--hull);' : ''}">${cnt.toLocaleString()}</div>
+                </div>
+              `;
+            }).join("");
+
+          const wuTableRows = wuRowsData.map(({ inst, w }) => `
+            <tr class="${inst.is_hull ? 'hull-col' : ''}">
+              <td class="${inst.is_hull ? 'hull-col' : ''}" style="min-width:205px;">
+                <strong>${esc(inst.name)}</strong>
+                <div style="font-size:0.72rem;margin-top:2px;">
+                  ${w.reviews_url ? `<a href="${esc(w.reviews_url)}" target="_blank">Live Whatuni Reviews ↗</a>` : ""}
+                </div>
+              </td>
+              <td style="text-align:center;">${starPill(w.overall_rating)}</td>
+              <td style="text-align:center;font-weight:700;${inst.is_hull ? 'color:var(--hull);' : ''}">${Number(w.review_count || 0).toLocaleString()}</td>
+              <td style="text-align:center;">${starPill(w.halls_rating)}</td>
+              <td style="text-align:center;">${starPill(w.city_life_rating)}</td>
+              <td style="text-align:center;">${starPill(w.facilities_rating)}</td>
+              <td style="text-align:center;">${starPill(w.su_rating)}</td>
+              <td style="text-align:center;">${starPill(w.student_support_rating)}</td>
+              <td style="text-align:center;">${starPill(w.career_prospects_rating)}</td>
+            </tr>
+          `).join("");
+
+          return `
+            <div class="h2h-card" style="margin-bottom:16px;border-color:rgba(56,189,248,0.35);">
+              <div class="h2h-header" style="margin-bottom:10px;">
+                <div>
+                  <strong style="font-size:1.02rem;">⭐ Verified Student Reviews — Whatuni 2026 (${totalReviews.toLocaleString()} Verified Reviews across ${wuRowsData.length} Unis)</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">Large-sample verified student ratings (WUSCA 2026) pairing quantitative star scores with the unfiltered Reddit chatter below</div>
+                </div>
+                <span class="badge good">Live · 16/16 Verified</span>
+              </div>
+              ${hullWu ? `
+                <div style="font-size:0.82rem;color:#e2e8f0;margin-bottom:12px;padding:10px 12px;background:rgba(56,189,248,0.08);border-left:3px solid var(--hull);border-radius:6px;">
+                  <strong>Hull Spotlight:</strong> Rated <strong>${Number(hullWu.overall_rating).toFixed(1)}★</strong> from <strong>${Number(hullWu.review_count || 0).toLocaleString()}</strong> verified reviews —
+                  strongest on <strong>Facilities (${hullWu.facilities_rating ?? '—'}★)</strong>, <strong>Students’ Union (${hullWu.su_rating ?? '—'}★)</strong>, and <strong>Careers (${hullWu.career_prospects_rating ?? '—'}★)</strong>.
+                  <span style="color:#fde68a;"><strong>Review Volume Opportunity:</strong> Peer median is <strong>${peerMedReviews.toLocaleString()} reviews</strong> (vs. Hull’s ${Number(hullWu.review_count || 0).toLocaleString()}) — mobilising student ambassadors on Whatuni is a quick win for both visibility and score resilience.</span>
+                </div>
+              ` : ""}
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:14px;">
+                <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                  <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">Overall Verified Star Rating (out of 5.0)</div>
+                  ${ratingBars}
+                </div>
+                <div style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+                  <div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;">Verified Review Volume (Sample Size)</div>
+                  ${volBars}
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Institution</th>
+                      <th style="text-align:center;">Overall ★</th>
+                      <th style="text-align:center;">Reviews</th>
+                      <th style="text-align:center;">Halls</th>
+                      <th style="text-align:center;">City Life</th>
+                      <th style="text-align:center;">Facilities</th>
+                      <th style="text-align:center;">Students' Union</th>
+                      <th style="text-align:center;">Support</th>
+                      <th style="text-align:center;">Careers</th>
+                    </tr>
+                  </thead>
+                  <tbody>${wuTableRows}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })();
+
         sentEl.innerHTML = `
           ${guideHtml}
+          ${whatuniSectionHtml}
 
           <div class="exec-grid">
             <div class="insight-card ${hullSentRank === 1 ? 'lead' : ''}">

@@ -660,6 +660,29 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_inst_transport_date
                 ON fact_institution_transport (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_whatuni_reviews (
+                whatuni_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                institution_id TEXT NOT NULL,
+                snapshot_date TEXT NOT NULL,
+                whatuni_institution_id TEXT,
+                profile_url TEXT,
+                reviews_url TEXT,
+                overall_rating REAL,
+                wusca_overall_rating REAL,
+                review_count INTEGER,
+                halls_rating REAL,
+                city_life_rating REAL,
+                facilities_rating REAL,
+                su_rating REAL,
+                student_support_rating REAL,
+                career_prospects_rating REAL,
+                status TEXT DEFAULT 'ok',
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_whatuni_reviews_date
+                ON fact_whatuni_reviews (institution_id, snapshot_date DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -2167,6 +2190,44 @@ def save_institution_transport(
         conn.close()
 
 
+def save_whatuni_reviews(
+    institution_id: str,
+    rec: dict[str, Any],
+    db_path: Path = DB_PATH,
+) -> None:
+    """Upsert latest Whatuni Verified Student Review ratings for one institution."""
+    snap_date = utc_now_iso()[:10]
+    with get_conn(db_path) as conn:
+        conn.execute("DELETE FROM fact_whatuni_reviews WHERE institution_id = ?", (institution_id,))
+        conn.execute(
+            """
+            INSERT INTO fact_whatuni_reviews (
+                institution_id, snapshot_date, whatuni_institution_id,
+                profile_url, reviews_url, overall_rating, wusca_overall_rating,
+                review_count, halls_rating, city_life_rating, facilities_rating,
+                su_rating, student_support_rating, career_prospects_rating, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                institution_id,
+                snap_date,
+                rec.get("whatuni_institution_id"),
+                rec.get("profile_url"),
+                rec.get("reviews_url"),
+                rec.get("overall_rating"),
+                rec.get("wusca_overall_rating"),
+                rec.get("review_count"),
+                rec.get("halls_rating"),
+                rec.get("city_life_rating"),
+                rec.get("facilities_rating"),
+                rec.get("su_rating"),
+                rec.get("student_support_rating"),
+                rec.get("career_prospects_rating"),
+                rec.get("status") or "ok",
+            ),
+        )
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
@@ -2203,6 +2264,7 @@ def export_fabric_star_schema(
         "fact_institution_bursaries",
         "fact_institution_open_days",
         "fact_institution_transport",
+        "fact_whatuni_reviews",
         "fact_api_usage",
     ]
 
@@ -2637,6 +2699,13 @@ def export_dashboard_json(
             ).fetchall()
         ]
 
+        latest_whatuni = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM fact_whatuni_reviews ORDER BY overall_rating DESC, review_count DESC, institution_id ASC"
+            ).fetchall()
+        ]
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -2685,6 +2754,8 @@ def export_dashboard_json(
             latest_open_days = existing_payload["latest_open_days"]
         if not latest_transport and existing_payload.get("latest_transport"):
             latest_transport = existing_payload["latest_transport"]
+        if not latest_whatuni and existing_payload.get("latest_whatuni"):
+            latest_whatuni = existing_payload["latest_whatuni"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -2724,6 +2795,7 @@ def export_dashboard_json(
             "latest_bursaries": latest_bursaries,
             "latest_open_days": latest_open_days,
             "latest_transport": latest_transport,
+            "latest_whatuni": latest_whatuni,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }
