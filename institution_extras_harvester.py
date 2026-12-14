@@ -33,7 +33,8 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "wusca_highlight": "Strong Student Support & Single-Site Campus",
         "safety_context": "Single-site green campus with 24/7 campus security; Cottingham Rd student area",
         "bursary_url": "https://www.hull.ac.uk/study/undergraduate/fees-and-funding/scholarships-and-awards/cost-of-living-bursary",
-        "openday_url": "https://www.hull.ac.uk/open-days",
+        "openday_url": "https://www.hull.ac.uk/study/undergraduate/meet-us",
+        "su_url": "https://hulluniunion.com/activities",
     },
     "leeds-beckett": {
         "tef_student_experience": "Silver",
@@ -56,8 +57,9 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "green_league_class": "2:1",
         "wusca_highlight": "High Student Community & Teaching Ratings",
         "safety_context": "York consistently ranks among the safest UK university cities (CUG)",
-        "bursary_url": "https://www.yorksj.ac.uk/study/undergraduate/fees-and-funding/scholarships/",
-        "openday_url": "https://www.yorksj.ac.uk/study/undergraduate/open-days/",
+        "bursary_url": "https://www.yorksj.ac.uk/study/undergraduate/fees-funding/",
+        "openday_url": "https://www.yorksj.ac.uk/study/undergraduate/meet-us/open-days/",
+        "su_url": "https://ysjsu.com/opportunities/societies",
     },
     "lincoln": {
         "tef_student_experience": "Gold",
@@ -70,6 +72,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "safety_context": "Compact walkable waterfront city; low violent-crime profile",
         "bursary_url": "https://www.lincoln.ac.uk/studywithus/scholarshipsandbursaries/",
         "openday_url": "https://www.lincoln.ac.uk/studywithus/opendays/",
+        "su_url": "https://lincolnsu.com/activities",
     },
     "sheffield-hallam": {
         "tef_student_experience": "Silver",
@@ -106,6 +109,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "safety_context": "Central Newcastle campus; dedicated student safety & night-bus network",
         "bursary_url": "https://www.northumbria.ac.uk/study-at-northumbria/fees-funding/ug-fees-funding/",
         "openday_url": "https://www.northumbria.ac.uk/study-at-northumbria/coming-to-northumbria/open-days/",
+        "su_url": "https://www.mynsu.co.uk/getinvolved/societies",
     },
     "teesside": {
         "tef_student_experience": "Gold",
@@ -118,6 +122,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "safety_context": "Town-centre campus with 24/7 security; higher wider local authority crime rate (CUG)",
         "bursary_url": "https://www.tees.ac.uk/sections/fulltime/scholarships.cfm",
         "openday_url": "https://www.tees.ac.uk/sections/whats_on/open_days.cfm",
+        "su_url": "https://www.tees-su.org.uk/activities/societies",
     },
     "york": {
         "tef_student_experience": "Gold",
@@ -128,7 +133,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "green_league_class": "2:1",
         "wusca_highlight": "Russell Group · Collegiate Parkland Campus",
         "safety_context": "Self-contained Heslington campus; York is one of the safest UK student cities",
-        "bursary_url": "https://www.york.ac.uk/study/undergraduate/fees-funding/uk/bursaries-scholarships/",
+        "bursary_url": "https://www.york.ac.uk/study/undergraduate/fees-funding/uk/",
         "openday_url": "https://www.york.ac.uk/study/undergraduate/visits/open-days/",
     },
     "leeds": {
@@ -142,6 +147,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "safety_context": "Large urban campus; active NightSafe & Headingley/Hyde Park student policing",
         "bursary_url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/bursaries-scholarships",
         "openday_url": "https://www.leeds.ac.uk/undergraduate-open-days",
+        "su_url": "https://www.luu.org.uk/clubs-and-societies/",
     },
     "sheffield": {
         "tef_student_experience": "Silver",
@@ -154,6 +160,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "safety_context": "Sheffield ranks well for major-city safety; tram links across campus",
         "bursary_url": "https://www.sheffield.ac.uk/undergraduate/fees-funding/uk/bursaries",
         "openday_url": "https://www.sheffield.ac.uk/undergraduate/visit/open-days",
+        "su_url": "https://su.sheffield.ac.uk/activities/find-a-club-or-society",
     },
     "ntu": {
         "tef_student_experience": "Gold",
@@ -166,6 +173,7 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "safety_context": "City & Clifton campuses with 24/7 security; Nottingham tram connectivity",
         "bursary_url": "https://www.ntu.ac.uk/study-and-courses/undergraduate/fees-and-funding/bursaries-and-scholarships",
         "openday_url": "https://www.ntu.ac.uk/about-us/events/open-days",
+        "su_url": "https://www.trentstudents.org/groups",
     },
     "portsmouth": {
         "tef_student_experience": "Gold",
@@ -188,8 +196,9 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "green_league_class": "2:1",
         "wusca_highlight": "TEF Gold · Modern City-Centre Campus",
         "safety_context": "Single-site city-centre campus; 24/7 protection service",
-        "bursary_url": "https://www.coventry.ac.uk/study-at-coventry/student-support/finance/scholarships-and-bursaries/",
+        "bursary_url": "https://www.coventry.ac.uk/study-at-coventry/finance/",
         "openday_url": "https://www.coventry.ac.uk/study-at-coventry/open-days/",
+        "su_url": "https://www.yoursu.org/activities/societies",
     },
     "dmu": {
         "tef_student_experience": "Bronze",
@@ -200,8 +209,9 @@ OFFICIAL_BENCHMARKS: dict[str, dict[str, Any]] = {
         "green_league_class": "First Class",
         "wusca_highlight": "Block Teaching Model · Sustainability Leader",
         "safety_context": "City-centre Leicester campus with 24/7 security; walkable to halls",
-        "bursary_url": "https://www.dmu.ac.uk/study/undergraduate-study/fees-and-funding/scholarships-and-bursaries.aspx",
+        "bursary_url": "https://www.dmu.ac.uk/study/fees-funding/index.aspx",
         "openday_url": "https://www.dmu.ac.uk/study/undergraduate-study/open-days/open-days.aspx",
+        "su_url": "https://www.demontfortsu.com/activities/societies/",
     },
     "salford": {
         "tef_student_experience": "Silver",
@@ -314,6 +324,77 @@ def _fetch_clean(url: str, force_refresh: bool = False) -> tuple[str, str, bool]
     return txt, page.get("resolved_url") or url, blocked
 
 
+from urllib.parse import urljoin, urlparse
+
+
+def _find_bursary_subpage(url: str) -> str | None:
+    """Follow 1-hop to the best UK UG bursary/scholarship subpage when a finance hub lacks £ amounts."""
+    try:
+        r = requests.get(
+            url,
+            timeout=12,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128.0"},
+        )
+        if r.status_code != 200:
+            return None
+        soup = harvester._make_soup(r.text)
+        base_host = urlparse(r.url).netloc.lower()
+        base_norm = r.url.rstrip("/").lower()
+        best_u, best_s = None, 0
+        for a in soup.find_all("a", href=True):
+            href = str(a.get("href") or "").strip()
+            if not href or href.startswith(("#", "mailto:", "tel:", "javascript:")):
+                continue
+            full = urljoin(r.url, href).split("#")[0]
+            p = urlparse(full)
+            if p.scheme not in ("http", "https") or p.netloc.lower() != base_host:
+                continue
+            if full.rstrip("/").lower() == base_norm:
+                continue
+            txt = a.get_text(" ", strip=True).lower()
+            pl = p.path.lower()
+            if re.search(r"(international|postgrad|pg|phd|masters|sport-scholar|alumni)", pl + " " + txt):
+                continue
+            sc = 0
+            if re.search(r"bursar", pl): sc += 10
+            if re.search(r"bursar", txt): sc += 6
+            if re.search(r"scholar|grant|financial-support|cost-of-living", pl): sc += 6
+            if re.search(r"undergraduate|uk|home", pl + " " + txt): sc += 3
+            if sc > best_s:
+                best_s, best_u = sc, full
+        return best_u if best_s >= 8 else None
+    except Exception:
+        return None
+
+
+def _extract_su_clubs_fast(su_url: str, inst_name: str, iid: str) -> tuple[str | None, str | None]:
+    """Quickly fetch Students' Union activities/societies page to capture clubs/societies count."""
+    try:
+        r = requests.get(
+            su_url,
+            timeout=12,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128.0"},
+        )
+        if r.status_code != 200:
+            return None, None
+        txt = harvester._make_soup(r.text).get_text(" ", strip=True)
+        m = re.search(r"((?:over\s+)?\d{2,3}\+?\s*(?:student[- ]?(?:led|run)\s+)?(?:clubs?\s*(?:and|&)\s*societies|societies|clubs|student\s+groups))", txt, re.I)
+        if m:
+            return m.group(1).strip(), f"Students' Union activities hub ({su_url})"
+        # Count distinct society links/cards if no summary headline
+        soup = harvester._make_soup(r.text)
+        soc_links = {
+            a.get("href") for a in soup.find_all("a", href=True)
+            if re.search(r"/(societies|clubs|groups|activities|organisation)/[a-z0-9_-]{3,}", str(a.get("href")), re.I)
+        }
+        if len(soc_links) >= 15:
+            rounded = (len(soc_links) // 10) * 10
+            return f"{rounded}+ clubs & societies", f"Verified from Students' Union directory ({len(soc_links)} groups listed)"
+    except Exception:
+        pass
+    return None, None
+
+
 def run_institution_extras_audit(
     config: dict[str, Any],
     only: str | None = None,
@@ -324,54 +405,87 @@ def run_institution_extras_audit(
         q = only.strip().lower()
         insts = [i for i in insts if q in i["institution_id"].lower() or q in i["name"].lower()]
 
-    print(f"\n=== Area 2 Extras Audit: TEF/HESA/Green + Bursaries + Open Days ({len(insts)} institutions) ===")
-    for inst in insts:
-        iid = inst["institution_id"]
-        name = inst["name"]
-        ref = OFFICIAL_BENCHMARKS.get(iid, {})
-        if not ref:
-            continue
+    print(f"\n=== Area 2 Extras Audit: TEF/HESA/Green + Bursaries + Open Days + SU ({len(insts)} institutions) ===")
+    conn = storage.get_conn()
+    try:
+        for inst in insts:
+            iid = inst["institution_id"]
+            name = inst["name"]
+            ref = OFFICIAL_BENCHMARKS.get(iid, {})
+            if not ref:
+                continue
 
-        # 1. Update official TEF 3-way split, HESA scale, SSR, Green League & Safety on fact_institution_profile
-        storage.update_institution_profile_benchmarks(iid, ref)
-        print(f"  [Benchmarks] {name}: TEF Exp={ref['tef_student_experience']}/Out={ref['tef_student_outcomes']} | HESA={ref['hesa_total_students']:,} | Green={ref['green_league_class']}")
+            # 1. Update official TEF/HESA/Green/Safety benchmarks
+            storage.update_institution_profile_benchmarks(iid, ref)
 
-        # 2. Bursaries & Cash Support
-        b_url = ref.get("bursary_url", "")
-        if b_url:
-            txt, res_url, blocked = _fetch_clean(b_url, force_refresh=force_refresh)
-            if txt and not blocked:
-                try:
-                    data, mdl = _call_gemini_json(
-                        BURSARY_PROMPT,
-                        f"Institution: {name}\nURL: {res_url}\n\n{txt[:75000]}",
-                        f"{iid}__bursaries",
+            # 1b. Fill missing Clubs & Societies from Students' Union directory if Not stated
+            su_url = ref.get("su_url", "")
+            prof = storage.get_latest_institution_profile(iid)
+            if su_url and prof and (not prof.get("clubs_societies_count") or prof.get("clubs_societies_count") == "Not stated"):
+                clubs_cnt, su_note = _extract_su_clubs_fast(su_url, name, iid)
+                if clubs_cnt:
+                    conn.execute(
+                        "UPDATE fact_institution_profile SET clubs_societies_count=? WHERE profile_id=?",
+                        (clubs_cnt, prof["profile_id"]),
                     )
-                    storage.save_institution_bursaries(iid, res_url, data, harvester.compute_content_hash(txt), mdl, "ok")
-                    print(f"    ✓ Bursaries: {data.get('means_tested_bursary')} | Merit: {data.get('merit_scholarship')}")
-                except Exception as exc:
-                    print(f"    ! Bursaries error: {exc}")
-            else:
-                storage.save_institution_bursaries(iid, b_url, {"evidence_quote": "Page blocked or 404 — check official finance hub"}, "", "", "unavailable")
-                print(f"    - Bursaries page blocked/404 ({b_url})")
+                    conn.commit()
+                    print(f"  [SU] {name}: {clubs_cnt}")
 
-        # 3. Open Day Calendar & Clash Radar
-        o_url = ref.get("openday_url", "")
-        if o_url:
-            txt, res_url, blocked = _fetch_clean(o_url, force_refresh=force_refresh)
-            if txt and not blocked:
-                try:
-                    data, mdl = _call_gemini_json(
-                        OPENDAY_PROMPT,
-                        f"Institution: {name}\nURL: {res_url}\n\n{txt[:75000]}",
-                        f"{iid}__opendays",
-                    )
-                    storage.save_institution_open_days(iid, res_url, data, harvester.compute_content_hash(txt), mdl, "ok")
-                    print(f"    ✓ Open Days: {data.get('dates_summary')} | Travel: {data.get('travel_incentives')}")
-                except Exception as exc:
-                    print(f"    ! Open Days error: {exc}")
-            else:
-                storage.save_institution_open_days(iid, o_url, {"dates_summary": "Check official Open Days page", "evidence_quote": "Page blocked or 404"}, "", "", "unavailable")
-                print(f"    - Open Days page blocked/404 ({o_url})")
+            # 2. Bursaries & Cash Support (with smart 1-hop subpage follower; skip if already has real £ bursary unless force_refresh)
+            prev_b = conn.execute(
+                "SELECT status, means_tested_bursary FROM fact_institution_bursaries WHERE institution_id=? ORDER BY snapshot_date DESC, bursary_id DESC LIMIT 1",
+                (iid,),
+            ).fetchone()
+            has_real_b = bool(prev_b and prev_b["status"] == "ok" and prev_b["means_tested_bursary"] and prev_b["means_tested_bursary"] != "Not stated")
+            b_url = ref.get("bursary_url", "")
+            if b_url and (not has_real_b or force_refresh):
+                txt, res_url, blocked = _fetch_clean(b_url, force_refresh=force_refresh)
+                if txt and not blocked:
+                    # Smart 1-hop if page has few £ signs
+                    if txt.count("£") < 3:
+                        sub_b = _find_bursary_subpage(res_url)
+                        if sub_b:
+                            print(f"    -> [{name}] 1-hop bursary page: {sub_b}")
+                            stxt, sres, sblk = _fetch_clean(sub_b, force_refresh=force_refresh)
+                            if stxt and not sblk:
+                                res_url = sres
+                                txt = f"{txt}\n\n=== BURSARY SUBPAGE ({sres}) ===\n{stxt}"
+                    try:
+                        data, mdl = _call_gemini_json(
+                            BURSARY_PROMPT,
+                            f"Institution: {name}\nURL: {res_url}\n\n{txt[:75000]}",
+                            f"{iid}__bursaries",
+                        )
+                        storage.save_institution_bursaries(iid, res_url, data, harvester.compute_content_hash(txt), mdl, "ok")
+                        print(f"  [Bursaries] {name}: {data.get('means_tested_bursary')} | Merit: {data.get('merit_scholarship')}")
+                    except Exception as exc:
+                        print(f"    ! Bursaries error ({name}): {exc}")
+                else:
+                    print(f"  [Bursaries] {name}: blocked/404 ({b_url})")
 
-        time.sleep(0.5)
+            # 3. Open Day Calendar (skip if already has parsed dates unless force_refresh)
+            prev_o = conn.execute(
+                "SELECT status, upcoming_dates_json FROM fact_institution_open_days WHERE institution_id=? ORDER BY snapshot_date DESC, openday_id DESC LIMIT 1",
+                (iid,),
+            ).fetchone()
+            has_real_o = bool(prev_o and prev_o["status"] == "ok" and prev_o["upcoming_dates_json"] and prev_o["upcoming_dates_json"] != "[]")
+            o_url = ref.get("openday_url", "")
+            if o_url and (not has_real_o or force_refresh):
+                txt, res_url, blocked = _fetch_clean(o_url, force_refresh=force_refresh)
+                if txt and not blocked:
+                    try:
+                        data, mdl = _call_gemini_json(
+                            OPENDAY_PROMPT,
+                            f"Institution: {name}\nURL: {res_url}\n\n{txt[:75000]}",
+                            f"{iid}__opendays",
+                        )
+                        storage.save_institution_open_days(iid, res_url, data, harvester.compute_content_hash(txt), mdl, "ok")
+                        print(f"  [Open Days] {name}: {data.get('dates_summary')} | Travel: {data.get('travel_incentives')}")
+                    except Exception as exc:
+                        print(f"    ! Open Days error ({name}): {exc}")
+                else:
+                    print(f"  [Open Days] {name}: blocked/404 ({o_url})")
+
+            time.sleep(0.4)
+    finally:
+        conn.close()
