@@ -118,7 +118,8 @@
       top: 0;
       z-index: 2;
     }
-    th.hull-col, td.hull-col { background: var(--hull-bg); }
+    th.hull-col { background: #14324c; }
+    td.hull-col { background: #13263b; }
     .cat-col {
       min-width: 190px;
       font-weight: 600;
@@ -126,7 +127,13 @@
       background: #172033;
       position: sticky;
       left: 0;
-      z-index: 1;
+      z-index: 3;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.28);
+    }
+    th.cat-col {
+      z-index: 6;
+      background: #172033;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.38);
     }
     .uni-col { min-width: 240px; max-width: 320px; }
     .badge {
@@ -381,11 +388,11 @@
     .sticky-hull {
       position: sticky;
       left: 190px;
-      z-index: 2;
+      z-index: 3;
       background: #12283d !important;
       box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35);
     }
-    th.sticky-hull { z-index: 3; background: #14324c !important; }
+    th.sticky-hull { z-index: 5; background: #14324c !important; }
     .beta-pill {
       display: inline-block;
       background: rgba(245, 158, 11, 0.22);
@@ -1451,7 +1458,7 @@
         : "";
       return `
         <div class="search-bar">
-          <input class="search-input" type="text" placeholder="Search keyword across all 7 universities (e.g. AI, placement)..." value="${esc(SEARCH_QUERY)}" oninput="setSearch(this.value, true)" />
+          <input class="search-input" type="text" placeholder="Search keyword across all universities (e.g. AI, placement)..." value="${esc(SEARCH_QUERY)}" oninput="setSearch(this.value, true)" />
           <span style="font-size:0.76rem;color:var(--muted);">Quick filter:</span>
           ${chips}
           ${clearBtn}
