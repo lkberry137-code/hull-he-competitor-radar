@@ -1,0 +1,21 @@
+{
+  "persona": {
+    "first_name": "Ricky",
+    "last_name": "Lambert",
+    "entry_year": "2027",
+    "study_level": "Undergraduate",
+    "subject_interest": "Business Management",
+    "domicile": "UK (Home)",
+    "postcode_example": "YO1 7EP"
+  },
+  "signups": {
+    "hull": { "signed_up_at": "", "form_url": "https://www.hull.ac.uk/study/undergraduate/order-a-prospectus" },
+    "leeds-beckett": { "signed_up_at": "", "form_url": "https://www.leedsbeckett.ac.uk/study/undergraduate/order-a-prospectus/" },
+    "york-st-john": { "signed_up_at": "", "form_url": "https://www.yorksj.ac.uk/study/undergraduate/order-a-prospectus/" },
+    "lincoln": { "signed_up_at": "", "form_url": "https://www.lincoln.ac.uk/studywithus/undergraduate/orderaprospectus/" },
+    "sheffield-hallam": { "signed_up_at": "", "form_url": "https://www.shu.ac.uk/study-here/order-a-prospectus" },
+    "bradford": { "signed_up_at": "", "form_url": "https://www.bradford.ac.uk/undergraduate/order-a-prospectus/" },
+    "york": { "signed_up_at": "", "form_url": "https://www.york.ac.uk/study/undergraduate/prospectus/" },
+    "northumbria": { "signed_up_at": "", "form_url": "https://www.northumbria.ac.uk/study-at-northumbria/order-a-prospectus/" }
+  }
+}

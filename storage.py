@@ -683,6 +683,30 @@ def init_db(db_path: Path = DB_PATH) -> None:
 
             CREATE INDEX IF NOT EXISTS idx_whatuni_reviews_date
                 ON fact_whatuni_reviews (institution_id, snapshot_date DESC);
+
+            CREATE TABLE IF NOT EXISTS fact_competitor_emails (
+                email_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                message_uid TEXT NOT NULL UNIQUE,
+                institution_id TEXT NOT NULL,
+                received_at TEXT NOT NULL,
+                response_mins INTEGER,
+                sender_name TEXT,
+                sender_domain TEXT,
+                crm_platform_hint TEXT,
+                subject TEXT,
+                snippet TEXT,
+                funnel_stage TEXT,
+                personalisation_score INTEGER,
+                key_hook TEXT,
+                urgency_tactic TEXT,
+                cta_count INTEGER DEFAULT 0,
+                content_hash TEXT,
+                llm_model TEXT,
+                FOREIGN KEY (institution_id) REFERENCES dim_institutions(institution_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_comp_emails_inst_date
+                ON fact_competitor_emails (institution_id, received_at DESC);
             """
         )
         # Lightweight schema migrations for existing SQLite databases
@@ -2228,6 +2252,43 @@ def save_whatuni_reviews(
         )
 
 
+def save_competitor_email(
+    rec: dict[str, Any],
+    db_path: Path = DB_PATH,
+) -> bool:
+    """Insert a competitor CRM email if message_uid is new. Returns True if inserted."""
+    with get_conn(db_path) as conn:
+        cur = conn.execute(
+            """
+            INSERT OR IGNORE INTO fact_competitor_emails (
+                message_uid, institution_id, received_at, response_mins,
+                sender_name, sender_domain, crm_platform_hint, subject, snippet,
+                funnel_stage, personalisation_score, key_hook, urgency_tactic,
+                cta_count, content_hash, llm_model
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                rec.get("message_uid"),
+                rec.get("institution_id"),
+                rec.get("received_at"),
+                rec.get("response_mins"),
+                rec.get("sender_name"),
+                rec.get("sender_domain"),
+                rec.get("crm_platform_hint"),
+                rec.get("subject"),
+                rec.get("snippet"),
+                rec.get("funnel_stage"),
+                rec.get("personalisation_score"),
+                rec.get("key_hook"),
+                rec.get("urgency_tactic"),
+                rec.get("cta_count", 0),
+                rec.get("content_hash"),
+                rec.get("llm_model"),
+            ),
+        )
+        return cur.rowcount > 0
+
+
 def export_fabric_star_schema(
     export_dir: Path | None = None, db_path: Path = DB_PATH
 ) -> dict[str, Any]:
@@ -2265,6 +2326,7 @@ def export_fabric_star_schema(
         "fact_institution_open_days",
         "fact_institution_transport",
         "fact_whatuni_reviews",
+        "fact_competitor_emails",
         "fact_api_usage",
     ]
 
@@ -2716,6 +2778,13 @@ def export_dashboard_json(
             ).fetchall()
         ]
 
+        latest_competitor_emails = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM fact_competitor_emails ORDER BY received_at DESC LIMIT 300"
+            ).fetchall()
+        ]
+
         # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
@@ -2766,6 +2835,8 @@ def export_dashboard_json(
             latest_transport = existing_payload["latest_transport"]
         if not latest_whatuni and existing_payload.get("latest_whatuni"):
             latest_whatuni = existing_payload["latest_whatuni"]
+        if not latest_competitor_emails and existing_payload.get("latest_competitor_emails"):
+            latest_competitor_emails = existing_payload["latest_competitor_emails"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
@@ -2806,6 +2877,7 @@ def export_dashboard_json(
             "latest_open_days": latest_open_days,
             "latest_transport": latest_transport,
             "latest_whatuni": latest_whatuni,
+            "latest_competitor_emails": latest_competitor_emails,
             "fabric_export": fabric_summary or {},
             "api_usage": api_usage_summary,
         }

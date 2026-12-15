@@ -1106,6 +1106,7 @@
     <section class="panel" id="panel-inst-transport"></section>
     <section class="panel" id="panel-inst-sentiment"></section>
     <section class="panel" id="panel-inst-living"></section>
+    <section class="panel" id="panel-inst-crm"></section>
 
     <!-- Area 3: Technical SEO & Design Comparison -->
     <section class="panel" id="panel-seo"></section>
@@ -1300,7 +1301,8 @@
           { id: "inst-bursaries", label: "Bursaries & Cash Support" },
           { id: "inst-transport", label: "Transport & Commuting" },
           { id: "inst-opendays", label: "Open Day Clash Radar" },
-          { id: "inst-sentiment", label: "Student Voice (Whatuni & Reddit)" }
+          { id: "inst-sentiment", label: "Student Voice (Whatuni & Reddit)" },
+          { id: "inst-crm", label: "CRM & Email Pulse", badge: "PILOT" }
         ]
       },
       seo: {
@@ -6437,6 +6439,142 @@
       `;
     }
 
+    let CRM_INST_FILTER = "ALL";
+    let CRM_STAGE_FILTER = "ALL";
+    function setCrmInstFilter(v) { CRM_INST_FILTER = v || "ALL"; renderInstCrm(); }
+    function setCrmStageFilter(v) { CRM_STAGE_FILTER = v || "ALL"; renderInstCrm(); }
+
+    function renderInstCrm() {
+      const el = document.getElementById("panel-inst-crm");
+      if (!el) return;
+      const emails = DATA.latest_competitor_emails || [];
+      const instMap = Object.fromEntries((DATA.institutions || []).map(i => [i.institution_id, i]));
+
+      if (!emails.length) {
+        const pilotInsts = ["hull", "leeds-beckett", "york-st-john", "lincoln", "sheffield-hallam", "bradford", "york", "northumbria"];
+        el.innerHTML = `
+          <div class="h2h-card" style="border-left:4px solid var(--hull);">
+            <div class="h2h-header" style="margin-bottom:8px;">
+              <div>
+                <strong style="font-size:1.05rem;">✉️ Competitor CRM &amp; Nurture Email “Mystery Shopper” Pulse <span class="badge hull">PILOT READY</span></strong>
+                <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">
+                  Automated read-only Gmail IMAP ingester (<code>email_ingester.py</code>) + Gemini funnel-stage &amp; personalisation tagging into <code>fact_competitor_emails</code>.
+                </div>
+              </div>
+              <span class="badge warn">Awaiting First Sign-Ups</span>
+            </div>
+            <div style="font-size:0.84rem;color:#e2e8f0;line-height:1.6;margin-bottom:14px;">
+              <strong>3 steps to go live (~10 mins):</strong>
+              <ol style="margin:6px 0 0 18px;padding:0;">
+                <li>Create a normal student-looking Gmail inbox for the <strong>Ricky Lambert</strong> (2027 Home UG Business Management) persona.</li>
+                <li>Submit the 8 prospectus/enquiry forms in your <strong>Sign-Up Pack</strong> (Hull baseline + 7 Local Ring peers) using that same email address — no <code>+alias</code> needed.</li>
+                <li>Add <code>MYSTERY_EMAIL_ADDRESS</code> &amp; <code>MYSTERY_EMAIL_APP_PASSWORD</code> to local <code>.env</code> and run <code>python email_ingester.py</code>. Personal details are automatically redacted before exporting.</li>
+              </ol>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${pilotInsts.map(id => `<span class="badge ${id === 'hull' ? 'hull' : ''}">${esc(instMap[id]?.name || id)}</span>`).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Group emails by institution
+      const byInst = {};
+      emails.forEach(e => {
+        if (!byInst[e.institution_id]) byInst[e.institution_id] = [];
+        byInst[e.institution_id].push(e);
+      });
+
+      const stages = ["Auto-Responder", "Welcome", "Open Day Push", "Accommodation & City", "Student Story", "Bursary & Finance", "Application / UCAS", "Clearing"];
+      const summaryRows = Object.entries(byInst)
+        .sort((a, b) => (a[0] === "hull" ? -1 : b[0] === "hull" ? 1 : b[1].length - a[1].length))
+        .map(([iid, list]) => {
+          const inst = instMap[iid] || { name: iid, is_hull: iid === "hull" };
+          const respVals = list.map(x => x.response_mins).filter(v => v != null).sort((a, b) => a - b);
+          const firstResp = respVals.length ? (respVals[0] < 60 ? `${respVals[0]}m` : `${(respVals[0] / 60).toFixed(1)}h`) : "—";
+          const persVals = list.map(x => x.personalisation_score).filter(v => v != null);
+          const avgPers = persVals.length ? (persVals.reduce((s, v) => s + Number(v), 0) / persVals.length).toFixed(1) : "—";
+          const crm = list.find(x => x.crm_platform_hint && !x.crm_platform_hint.startsWith("In-House"))?.crm_platform_hint || list[0]?.crm_platform_hint || "—";
+          const stageSet = new Set(list.map(x => x.funnel_stage));
+          const stageCells = stages.map(st => `<td style="text-align:center;">${stageSet.has(st) ? '<span class="badge good">✓</span>' : '<span style="color:var(--muted);">·</span>'}</td>`).join("");
+          return `
+            <tr class="${inst.is_hull ? 'hull-col' : ''}">
+              <td class="${inst.is_hull ? 'hull-col' : ''}"><strong>${esc(inst.name)}</strong><div style="font-size:0.72rem;color:var(--muted);">${esc(crm)}</div></td>
+              <td style="text-align:center;font-weight:700;">${list.length}</td>
+              <td style="text-align:center;">${esc(firstResp)}</td>
+              <td style="text-align:center;"><span class="score ${Number(avgPers) >= 4 ? 'good' : Number(avgPers) >= 3 ? 'warn' : 'na'}">${avgPers}${avgPers !== '—' ? '/5' : ''}</span></td>
+              ${stageCells}
+            </tr>
+          `;
+        }).join("");
+
+      const filtered = emails.filter(e =>
+        (CRM_INST_FILTER === "ALL" || e.institution_id === CRM_INST_FILTER) &&
+        (CRM_STAGE_FILTER === "ALL" || e.funnel_stage === CRM_STAGE_FILTER)
+      );
+      const instOpts = `<option value="ALL">All universities (${Object.keys(byInst).length})</option>` +
+        Object.keys(byInst).map(id => `<option value="${esc(id)}" ${CRM_INST_FILTER === id ? 'selected' : ''}>${esc(instMap[id]?.name || id)} (${byInst[id].length})</option>`).join("");
+      const stageOpts = `<option value="ALL">All funnel stages</option>` +
+        [...new Set(emails.map(e => e.funnel_stage).filter(Boolean))].map(st => `<option value="${esc(st)}" ${CRM_STAGE_FILTER === st ? 'selected' : ''}>${esc(st)}</option>`).join("");
+
+      const feedCards = filtered.slice(0, 30).map(e => {
+        const inst = instMap[e.institution_id] || { name: e.institution_id, is_hull: e.institution_id === "hull" };
+        return `
+          <div class="mention-card ${inst.is_hull ? 'is-hull' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;">
+              <div>
+                <strong style="${inst.is_hull ? 'color:var(--hull);' : ''}">${esc(inst.name)}</strong>
+                <span class="badge hull" style="margin-left:6px;">${esc(e.funnel_stage || 'General')}</span>
+                ${e.urgency_tactic && e.urgency_tactic !== 'None' ? `<span class="badge warn" style="margin-left:4px;">${esc(e.urgency_tactic)}</span>` : ""}
+              </div>
+              <span class="badge">Pers ${e.personalisation_score ?? '—'}/5</span>
+            </div>
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:4px;">${esc(e.subject || '(No subject)')}</div>
+            <div style="font-size:0.8rem;color:#cbd5e1;">${esc(e.key_hook || e.snippet || '')}</div>
+            <div style="margin-top:6px;font-size:0.72rem;color:var(--muted);">
+              ${esc((e.received_at || '').slice(0, 16).replace('T', ' '))} UTC · CRM: ${esc(e.crm_platform_hint || '—')} · CTAs: ${e.cta_count ?? 0}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div>
+              <strong style="font-size:1rem;">✉️ CRM Response Speed, Cadence &amp; Funnel Coverage (${emails.length} Emails Captured)</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Automated Gmail IMAP capture + CRM platform detection + Gemini funnel tagging (persona redacted)</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Institution &amp; CRM</th>
+                  <th style="text-align:center;">Emails</th>
+                  <th style="text-align:center;">1st Reply</th>
+                  <th style="text-align:center;">Personalisation</th>
+                  ${stages.map(s => `<th style="text-align:center;font-size:0.72rem;">${esc(s)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>${summaryRows}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="h2h-card">
+          <div class="h2h-header">
+            <div><strong style="font-size:1rem;">Competitor Subject Line &amp; Messaging Feed (${filtered.length})</strong></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select class="h2h-select" onchange="setCrmInstFilter(this.value)">${instOpts}</select>
+              <select class="h2h-select" onchange="setCrmStageFilter(this.value)">${stageOpts}</select>
+            </div>
+          </div>
+          <div class="mention-list">${feedCards}</div>
+        </div>
+      `;
+    }
+
     function renderIntlPG(courses) {
       const el = document.getElementById("panel-intl-pg");
       if (!el) return;
@@ -6945,6 +7083,7 @@
       renderInstBursaries();
       renderInstOpenDays();
       renderInstTransport();
+      renderInstCrm();
       renderIntlPG(courses);
       renderResearch(courses);
     }
