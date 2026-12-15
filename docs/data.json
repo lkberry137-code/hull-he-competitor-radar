@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:57:04Z",
+  "generated_at": "2026-12-15T09:34:32Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -13,7 +13,7 @@
       "subject_rank_guardian": 58,
       "subject_rank_cug": 52,
       "cms_platform": "Contensis",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007149",
       "city": "Kingston upon Hull",
       "ons_area_code": "E06000010",
@@ -41,7 +41,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10003861",
       "city": "Leeds",
       "ons_area_code": "E08000035",
@@ -68,7 +68,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007713",
       "city": "York",
       "ons_area_code": "E06000014",
@@ -95,7 +95,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007151",
       "city": "Lincoln",
       "ons_area_code": "E07000138",
@@ -123,7 +123,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10005790",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
@@ -151,7 +151,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "WordPress",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007167",
       "city": "York",
       "ons_area_code": "E06000014",
@@ -180,7 +180,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007795",
       "city": "Leeds",
       "ons_area_code": "E08000035",
@@ -209,7 +209,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007785",
       "city": "Bradford",
       "ons_area_code": "E08000032",
@@ -237,7 +237,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Sitecore",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10001282",
       "city": "Newcastle upon Tyne",
       "ons_area_code": "E08000021",
@@ -264,7 +264,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007161",
       "city": "Middlesbrough",
       "ons_area_code": "E06000002",
@@ -291,7 +291,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007157",
       "city": "Sheffield",
       "ons_area_code": "E08000039",
@@ -320,7 +320,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Squiz Matrix / Funnelback",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10004797",
       "city": "Nottingham",
       "ons_area_code": "E06000018",
@@ -347,7 +347,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": null,
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007155",
       "city": "Portsmouth",
       "ons_area_code": "E06000044",
@@ -375,7 +375,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Unknown",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10001726",
       "city": "Coventry",
       "ons_area_code": "E08000026",
@@ -402,7 +402,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Contensis",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10001883",
       "city": "Leicester",
       "ons_area_code": "E06000016",
@@ -429,7 +429,7 @@
       "subject_rank_guardian": null,
       "subject_rank_cug": null,
       "cms_platform": "Drupal",
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "ukprn": "10007156",
       "city": "Salford",
       "ons_area_code": "E08000006",
@@ -458,7 +458,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/business-management-ba-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -474,7 +474,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/business-management-ba/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T16:56:17Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -490,7 +490,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/business-management/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T16:57:35Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -506,7 +506,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/bmgtbsub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T16:58:32Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -523,7 +523,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Business-and-management/BA-Honours-Business-Management/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T16:59:27Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -540,7 +540,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/ba-business-management/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:07:23Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": []
     },
     {
@@ -554,7 +554,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/i475/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:08:28Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": []
     },
     {
@@ -568,7 +568,7 @@
       "resolved_url": "https://www.hull.ac.uk/study/undergraduate/courses/law-llb-hons",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:09:38Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Baseline"
       ]
@@ -584,7 +584,7 @@
       "resolved_url": "https://www.leedsbeckett.ac.uk/courses/law-llb/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:11:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -600,7 +600,7 @@
       "resolved_url": "https://www.yorksj.ac.uk/courses/undergraduate/law/law-llb-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:12:18Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -617,7 +617,7 @@
       "resolved_url": "https://www.lincoln.ac.uk/course/lawlawub/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:13:32Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -634,7 +634,7 @@
       "resolved_url": "https://www.shu.ac.uk/courses/Law/LLB-Hons-Law/Full-time",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:15:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -651,7 +651,7 @@
       "resolved_url": "https://www.york.ac.uk/study/undergraduate/courses/llb-law/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:19:40Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": []
     },
     {
@@ -665,7 +665,7 @@
       "resolved_url": "https://courses.leeds.ac.uk/3010/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:20:38Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": []
     },
     {
@@ -679,7 +679,7 @@
       "resolved_url": "https://www.bradford.ac.uk/courses/ug/business-and-management-bsc",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:05:32Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -696,7 +696,7 @@
       "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:06:22Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -712,7 +712,7 @@
       "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:09:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": []
     },
     {
@@ -726,7 +726,7 @@
       "resolved_url": "https://www.bradford.ac.uk/courses/ug/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:16:40Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -742,7 +742,7 @@
       "resolved_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/llb-hons-law-uuslyw1/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:17:36Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers"
       ]
@@ -758,7 +758,7 @@
       "resolved_url": "https://www.tees.ac.uk/undergraduate_courses/law/llb_(hons)_law.cfm",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:18:42Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Tariff / Clearing-Risk"
       ]
@@ -774,7 +774,7 @@
       "resolved_url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:21:15Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": []
     },
     {
@@ -788,7 +788,7 @@
       "resolved_url": "https://www.ntu.ac.uk/course/nottingham-business-school/ug/ba-hons-business-management-and-marketing",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:21:50Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -805,7 +805,7 @@
       "resolved_url": null,
       "http_status": null,
       "is_active": 1,
-      "updated_at": "2026-12-14T16:55:03Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -822,7 +822,7 @@
       "resolved_url": "https://www.coventry.ac.uk/course-structure/ug/fbl/business-management-ba-hons/",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:26:37Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -839,7 +839,7 @@
       "resolved_url": "https://www.dmu.ac.uk/study/courses/undergraduate-courses/law-llb-degree/law-llb-hons.aspx",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:27:24Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -856,7 +856,7 @@
       "resolved_url": "https://www.salford.ac.uk/courses/undergraduate/law",
       "http_status": 200,
       "is_active": 1,
-      "updated_at": "2026-12-14T17:28:24Z",
+      "updated_at": "2026-12-15T09:33:46Z",
       "course_cohorts": [
         "Subject League Table Peers",
         "Tariff / Clearing-Risk"
@@ -13127,7 +13127,346 @@
       "data_source": "ons_pipr_xlsx"
     }
   ],
-  "latest_research_metrics": [],
+  "latest_research_metrics": [
+    {
+      "research_id": 26,
+      "snapshot_date": "2026-12-15T09:34:32Z",
+      "institution_id": "salford",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 49,
+      "cited_by_count_3yr": 148,
+      "citations_per_work": 3.02,
+      "open_access_pct": 53.1,
+      "top_research_topics": "Criminal Justice and Penology; Legal and Social Justice Studies; Digitalization, Law, and Regulation; Legal Education and Practice Innovations",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/01tmqtf75,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 25,
+      "snapshot_date": "2026-12-15T09:34:31Z",
+      "institution_id": "dmu",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 77,
+      "cited_by_count_3yr": 98,
+      "citations_per_work": 1.27,
+      "open_access_pct": 55.8,
+      "top_research_topics": "Digitalization, Law, and Regulation; Criminal Justice and Penology; Corporate Insolvency and Governance; Administrative Law and Governance",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/0312pnr83,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 24,
+      "snapshot_date": "2026-12-15T09:34:29Z",
+      "institution_id": "coventry",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 474,
+      "cited_by_count_3yr": 3723,
+      "citations_per_work": 7.85,
+      "open_access_pct": 74.5,
+      "top_research_topics": "Entrepreneurship Studies and Influences; Corporate Social Responsibility Reporting; Islamic Finance and Banking Studies; Sustainable Supply Chain Management",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/01tgmhj36,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 23,
+      "snapshot_date": "2026-12-15T09:34:28Z",
+      "institution_id": "portsmouth",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 561,
+      "cited_by_count_3yr": 7748,
+      "citations_per_work": 13.81,
+      "open_access_pct": 69.0,
+      "top_research_topics": "Auditing, Earnings Management, Governance; Sustainable Supply Chain Management; Corporate Social Responsibility Reporting; Digital Marketing and Social Media",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/03ykbk197,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 22,
+      "snapshot_date": "2026-12-15T09:34:26Z",
+      "institution_id": "ntu",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 512,
+      "cited_by_count_3yr": 5254,
+      "citations_per_work": 10.26,
+      "open_access_pct": 62.1,
+      "top_research_topics": "Entrepreneurship Studies and Influences; Environmental Sustainability in Business; Corporate Social Responsibility Reporting; Job Satisfaction and Organizational Behavior",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/04xyxjd90,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 21,
+      "snapshot_date": "2026-12-15T09:34:25Z",
+      "institution_id": "sheffield",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 235,
+      "cited_by_count_3yr": 876,
+      "citations_per_work": 3.73,
+      "open_access_pct": 78.3,
+      "top_research_topics": "Criminal Justice and Penology; Freedom of Expression and Defamation; Digitalization, Law, and Regulation; Judicial and Constitutional Studies",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/05krs5044,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 20,
+      "snapshot_date": "2026-12-15T09:34:24Z",
+      "institution_id": "leeds",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 255,
+      "cited_by_count_3yr": 916,
+      "citations_per_work": 3.59,
+      "open_access_pct": 85.1,
+      "top_research_topics": "Diverse Legal and Medical Studies; Digitalization, Law, and Regulation; Intellectual Property Law; Criminal Justice and Penology",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/024mrxd33,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 19,
+      "snapshot_date": "2026-12-15T09:34:22Z",
+      "institution_id": "york",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 206,
+      "cited_by_count_3yr": 877,
+      "citations_per_work": 4.26,
+      "open_access_pct": 62.1,
+      "top_research_topics": "Legal principles and applications; Digitalization, Law, and Regulation; Environmental law and policy; Criminal Justice and Penology",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/04m01e293,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 18,
+      "snapshot_date": "2026-12-15T09:34:21Z",
+      "institution_id": "teesside",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 30,
+      "cited_by_count_3yr": 87,
+      "citations_per_work": 2.9,
+      "open_access_pct": 83.3,
+      "top_research_topics": "Criminal Justice and Penology; Digitalization, Law, and Regulation; Cybercrime and Law Enforcement Studies; Occupational and Professional Licensing Regulation",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/03z28gk75,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 17,
+      "snapshot_date": "2026-12-15T09:34:20Z",
+      "institution_id": "northumbria",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 153,
+      "cited_by_count_3yr": 475,
+      "citations_per_work": 3.1,
+      "open_access_pct": 77.8,
+      "top_research_topics": "Legal Education and Practice Innovations; Criminal Justice and Penology; Digitalization, Law, and Regulation; Criminal Law and Policy",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/049e6bc10,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 16,
+      "snapshot_date": "2026-12-15T09:34:19Z",
+      "institution_id": "bradford",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 46,
+      "cited_by_count_3yr": 217,
+      "citations_per_work": 4.72,
+      "open_access_pct": 58.7,
+      "top_research_topics": "Digitalization, Law, and Regulation; Religious Freedom and Discrimination; Judicial and Constitutional Studies; International Arbitration and Investment Law",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/00vs8d940,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 15,
+      "snapshot_date": "2026-12-15T09:34:18Z",
+      "institution_id": "sheffield-hallam",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 54,
+      "cited_by_count_3yr": 86,
+      "citations_per_work": 1.59,
+      "open_access_pct": 75.9,
+      "top_research_topics": "Criminal Justice and Penology; Cybercrime and Law Enforcement Studies; Legal Education and Practice Innovations; Environmental law and policy",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/019wt1929,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 14,
+      "snapshot_date": "2026-12-15T09:34:16Z",
+      "institution_id": "lincoln",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 64,
+      "cited_by_count_3yr": 251,
+      "citations_per_work": 3.92,
+      "open_access_pct": 68.8,
+      "top_research_topics": "Environmental law and policy; Criminal Justice and Penology; Digitalization, Law, and Regulation; Judicial and Constitutional Studies",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/03yeq9x20,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 13,
+      "snapshot_date": "2026-12-15T09:34:15Z",
+      "institution_id": "york-st-john",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 20,
+      "cited_by_count_3yr": 192,
+      "citations_per_work": 9.6,
+      "open_access_pct": 85.0,
+      "top_research_topics": "Intellectual Property Law; Legal Education and Practice Innovations; Digitalization, Law, and Regulation; Education, Law, and Society",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/00z5fkj61,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 12,
+      "snapshot_date": "2026-12-15T09:34:12Z",
+      "institution_id": "leeds-beckett",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 46,
+      "cited_by_count_3yr": 91,
+      "citations_per_work": 1.98,
+      "open_access_pct": 80.4,
+      "top_research_topics": "Criminal Justice and Penology; Digitalization, Law, and Regulation; Legal Education and Practice Innovations; Legal and Social Justice Studies",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/02xsh5r57,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 11,
+      "snapshot_date": "2026-12-15T09:34:11Z",
+      "institution_id": "hull",
+      "subject_area": "Law",
+      "window_years": 3,
+      "works_count_3yr": 63,
+      "cited_by_count_3yr": 224,
+      "citations_per_work": 3.56,
+      "open_access_pct": 81.0,
+      "top_research_topics": "Criminal Justice and Penology; International Arbitration and Investment Law; Environmental law and policy; Legal and Social Justice Studies",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/04nkhwh30,primary_topic.subfield.id:subfields/3308,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 10,
+      "snapshot_date": "2026-12-15T09:34:09Z",
+      "institution_id": "sheffield",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 656,
+      "cited_by_count_3yr": 5897,
+      "citations_per_work": 8.99,
+      "open_access_pct": 80.3,
+      "top_research_topics": "Sustainable Supply Chain Management; Corporate Social Responsibility Reporting; Entrepreneurship Studies and Influences; International Business and FDI",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/05krs5044,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 9,
+      "snapshot_date": "2026-12-15T09:34:08Z",
+      "institution_id": "leeds",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 971,
+      "cited_by_count_3yr": 6989,
+      "citations_per_work": 7.2,
+      "open_access_pct": 78.1,
+      "top_research_topics": "International Business and FDI; Corporate Social Responsibility Reporting; Job Satisfaction and Organizational Behavior; Sustainable Supply Chain Management",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/024mrxd33,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 8,
+      "snapshot_date": "2026-12-15T09:34:05Z",
+      "institution_id": "york",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 454,
+      "cited_by_count_3yr": 4098,
+      "citations_per_work": 9.03,
+      "open_access_pct": 71.6,
+      "top_research_topics": "Sustainable Supply Chain Management; Management and Organizational Studies; Corporate Social Responsibility Reporting; Entrepreneurship Studies and Influences",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/04m01e293,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 7,
+      "snapshot_date": "2026-12-15T09:34:03Z",
+      "institution_id": "northumbria",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 756,
+      "cited_by_count_3yr": 6254,
+      "citations_per_work": 8.27,
+      "open_access_pct": 60.8,
+      "top_research_topics": "Entrepreneurship Studies and Influences; Environmental Sustainability in Business; Corporate Social Responsibility Reporting; Sustainable Supply Chain Management",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/049e6bc10,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 6,
+      "snapshot_date": "2026-12-15T09:34:01Z",
+      "institution_id": "bradford",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 315,
+      "cited_by_count_3yr": 5527,
+      "citations_per_work": 17.55,
+      "open_access_pct": 73.0,
+      "top_research_topics": "Corporate Social Responsibility Reporting; International Business and FDI; Entrepreneurship Studies and Influences; Sustainable Supply Chain Management",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/00vs8d940,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 5,
+      "snapshot_date": "2026-12-15T09:34:00Z",
+      "institution_id": "sheffield-hallam",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 356,
+      "cited_by_count_3yr": 3333,
+      "citations_per_work": 9.36,
+      "open_access_pct": 82.0,
+      "top_research_topics": "Entrepreneurship Studies and Influences; Diverse Aspects of Tourism Research; Environmental Sustainability in Business; Innovation and Knowledge Management",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/019wt1929,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 4,
+      "snapshot_date": "2026-12-15T09:33:58Z",
+      "institution_id": "lincoln",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 298,
+      "cited_by_count_3yr": 4276,
+      "citations_per_work": 14.35,
+      "open_access_pct": 76.8,
+      "top_research_topics": "Entrepreneurship Studies and Influences; Corporate Social Responsibility Reporting; Job Satisfaction and Organizational Behavior; Environmental Sustainability in Business",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/03yeq9x20,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 3,
+      "snapshot_date": "2026-12-15T09:33:56Z",
+      "institution_id": "york-st-john",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 198,
+      "cited_by_count_3yr": 1498,
+      "citations_per_work": 7.57,
+      "open_access_pct": 75.8,
+      "top_research_topics": "Entrepreneurship Studies and Influences; Diverse Aspects of Tourism Research; AI in Service Interactions; Digital Marketing and Social Media",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/00z5fkj61,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 2,
+      "snapshot_date": "2026-12-15T09:33:54Z",
+      "institution_id": "leeds-beckett",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 241,
+      "cited_by_count_3yr": 2339,
+      "citations_per_work": 9.71,
+      "open_access_pct": 77.2,
+      "top_research_topics": "Diverse Aspects of Tourism Research; Sustainable Supply Chain Management; Environmental Sustainability in Business; Recreation, Leisure, Wilderness Management",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/02xsh5r57,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    },
+    {
+      "research_id": 1,
+      "snapshot_date": "2026-12-15T09:33:50Z",
+      "institution_id": "hull",
+      "subject_area": "Business Management",
+      "window_years": 3,
+      "works_count_3yr": 198,
+      "cited_by_count_3yr": 2410,
+      "citations_per_work": 12.17,
+      "open_access_pct": 81.3,
+      "top_research_topics": "Sustainable Supply Chain Management; Corporate Social Responsibility Reporting; Digital Marketing and Social Media; Workplace Violence and Bullying",
+      "openalex_url": "https://openalex.org/works?filter=authorships.institutions.ror:https://ror.org/04nkhwh30,primary_topic.field.id:fields/14,from_publication_date:2023-01-01"
+    }
+  ],
   "latest_discover_uni_assessment": [
     {
       "assessment_id": 109,
@@ -17527,7 +17866,163 @@
       "status": "ok"
     }
   ],
-  "fabric_export": {},
+  "fabric_export": {
+    "exported_at": "2026-12-15T09:34:32Z",
+    "export_dir": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric",
+    "format": "csv",
+    "tables": [
+      {
+        "table": "dim_institutions",
+        "rows": 16,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\dim_institutions.csv",
+        "size_bytes": 3683
+      },
+      {
+        "table": "bridge_institution_cohorts",
+        "rows": 19,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\bridge_institution_cohorts.csv",
+        "size_bytes": 413
+      },
+      {
+        "table": "bridge_course_cohorts",
+        "rows": 31,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\bridge_course_cohorts.csv",
+        "size_bytes": 1302
+      },
+      {
+        "table": "dim_courses",
+        "rows": 26,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\dim_courses.csv",
+        "size_bytes": 6269
+      },
+      {
+        "table": "fact_course_snapshots",
+        "rows": 101,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_snapshots.csv",
+        "size_bytes": 343332
+      },
+      {
+        "table": "fact_course_changes",
+        "rows": 577,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_course_changes.csv",
+        "size_bytes": 216979
+      },
+      {
+        "table": "fact_web_seo_metrics",
+        "rows": 210,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_web_seo_metrics.csv",
+        "size_bytes": 127593
+      },
+      {
+        "table": "fact_intl_country_reqs",
+        "rows": 51,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_intl_country_reqs.csv",
+        "size_bytes": 29302
+      },
+      {
+        "table": "fact_sentiment_mentions",
+        "rows": 89,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_sentiment_mentions.csv",
+        "size_bytes": 50502
+      },
+      {
+        "table": "fact_sentiment_aspects",
+        "rows": 102,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_sentiment_aspects.csv",
+        "size_bytes": 105866
+      },
+      {
+        "table": "fact_nss_metrics",
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_nss_metrics.csv",
+        "size_bytes": 339
+      },
+      {
+        "table": "fact_graduate_outcomes",
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_graduate_outcomes.csv",
+        "size_bytes": 205
+      },
+      {
+        "table": "fact_intl_enrolments",
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_intl_enrolments.csv",
+        "size_bytes": 128
+      },
+      {
+        "table": "fact_ukvi_visa_trends",
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_ukvi_visa_trends.csv",
+        "size_bytes": 88
+      },
+      {
+        "table": "fact_city_affordability",
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_city_affordability.csv",
+        "size_bytes": 178
+      },
+      {
+        "table": "fact_research_metrics",
+        "rows": 26,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_research_metrics.csv",
+        "size_bytes": 9971
+      },
+      {
+        "table": "fact_discover_uni_assessment",
+        "rows": 0,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_discover_uni_assessment.csv",
+        "size_bytes": 692
+      },
+      {
+        "table": "fact_ux_visual_audit",
+        "rows": 26,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_ux_visual_audit.csv",
+        "size_bytes": 28478
+      },
+      {
+        "table": "fact_institution_accommodation",
+        "rows": 64,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_accommodation.csv",
+        "size_bytes": 30575
+      },
+      {
+        "table": "fact_institution_profile",
+        "rows": 16,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_profile.csv",
+        "size_bytes": 12902
+      },
+      {
+        "table": "fact_institution_bursaries",
+        "rows": 27,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_bursaries.csv",
+        "size_bytes": 9786
+      },
+      {
+        "table": "fact_institution_open_days",
+        "rows": 25,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_open_days.csv",
+        "size_bytes": 8128
+      },
+      {
+        "table": "fact_institution_transport",
+        "rows": 16,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_institution_transport.csv",
+        "size_bytes": 8667
+      },
+      {
+        "table": "fact_whatuni_reviews",
+        "rows": 16,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_whatuni_reviews.csv",
+        "size_bytes": 3751
+      },
+      {
+        "table": "fact_api_usage",
+        "rows": 494,
+        "file": "C:\\Users\\LukeBerry\\.gemini\\antigravity\\scratch\\hull-he-radar\\exports\\fabric\\fact_api_usage.csv",
+        "size_bytes": 49598
+      }
+    ]
+  },
   "api_usage": {
     "gemini_total_calls": 284,
     "gemini_calls_today": 0,
