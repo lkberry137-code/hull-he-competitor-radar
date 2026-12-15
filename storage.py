@@ -2355,17 +2355,27 @@ def export_dashboard_json(
         for c in courses:
             c["course_cohorts"] = course_cohort_map.get(c["course_key"], [])
 
-        # Latest live snapshot per course
+        # Latest live snapshot per course (ignore placeholder --skip-llm snapshots when real ones exist)
         latest_snapshots: dict[str, dict[str, Any]] = {}
         for c in courses:
             row = conn.execute(
                 """
                 SELECT * FROM fact_course_snapshots
                 WHERE course_key = ? AND is_wayback_baseline = 0
+                  AND COALESCE(entry_requirements, '') NOT LIKE 'Skipped (%'
                 ORDER BY snapshot_id DESC LIMIT 1
                 """,
                 (c["course_key"],),
             ).fetchone()
+            if not row:
+                row = conn.execute(
+                    """
+                    SELECT * FROM fact_course_snapshots
+                    WHERE course_key = ? AND is_wayback_baseline = 0
+                    ORDER BY snapshot_id DESC LIMIT 1
+                    """,
+                    (c["course_key"],),
+                ).fetchone()
             if row:
                 snap = dict(row)
                 if snap.get("evidence_json"):

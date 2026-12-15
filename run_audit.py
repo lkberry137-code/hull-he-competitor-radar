@@ -1213,18 +1213,22 @@ def main() -> None:
             else:
                 extracted["module_source"] = extracted.get("module_source") or "course_page"
 
-            live_snap = build_snapshot_record(
-                ck, resolved_url, harvest_data, extracted,
-                is_wayback=False, scrape_status=scrape_status, scrape_notes=scrape_notes,
-            )
-            live_id = storage.save_snapshot(live_snap)
-
-            # 3. Live Diff vs Previous Run
-            if prev_live and prev_live.get("content_hash") != live_snap["content_hash"]:
-                diffs = storage.compute_and_save_diffs(
-                    ck, prev_live, live_snap, prev_live["snapshot_id"], live_id, comparison_type="live_diff"
+            # Never overwrite an existing real Gemini snapshot with a "Skipped (--skip-llm)" placeholder
+            if args.skip_llm and prev_live:
+                print("    [Snapshot] Preserving existing LLM course snapshot (--skip-llm SEO-only run).")
+            else:
+                live_snap = build_snapshot_record(
+                    ck, resolved_url, harvest_data, extracted,
+                    is_wayback=False, scrape_status=scrape_status, scrape_notes=scrape_notes,
                 )
-                print(f"    [Diff] {len(diffs)} field change(s) detected since previous run.")
+                live_id = storage.save_snapshot(live_snap)
+
+                # 3. Live Diff vs Previous Run
+                if prev_live and prev_live.get("content_hash") != live_snap["content_hash"]:
+                    diffs = storage.compute_and_save_diffs(
+                        ck, prev_live, live_snap, prev_live["snapshot_id"], live_id, comparison_type="live_diff"
+                    )
+                    print(f"    [Diff] {len(diffs)} field change(s) detected since previous run.")
 
             # 4. Optional Wayback Machine 12-Month Baseline (only if not already captured)
             if not args.skip_wayback:
