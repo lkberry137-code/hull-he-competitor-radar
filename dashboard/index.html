@@ -1559,6 +1559,14 @@
         presets = ["AI", "Placement", "Sustainability", "Consultancy", "AACSB", "Bloomberg"];
       } else if (subj.includes("law")) {
         presets = ["Clinic", "Mooting", "SQE", "Pro Bono", "Human Rights", "Placement", "AI"];
+      } else if (subj.includes("computer")) {
+        presets = ["BCS", "AI", "Cyber", "Placement", "Python", "Games", "VR", "MEng"];
+      } else if (subj.includes("psych")) {
+        presets = ["BPS", "Clinical", "Forensic", "Labs", "EEG", "Placement", "Research"];
+      } else if (subj.includes("nurs")) {
+        presets = ["NMC", "NHS", "Placement", "Simulation", "Ward", "Bursary", "Clinical"];
+      } else if (subj.includes("crim")) {
+        presets = ["Policing", "Forensic", "Cybercrime", "Prison", "Court", "Placement", "Justice"];
       }
       const chips = presets.map(p =>
         `<button class="chip-btn ${SEARCH_QUERY.toLowerCase() === p.toLowerCase() ? 'active' : ''}" onclick="setSearch('${p}')">${p}</button>`
@@ -3797,11 +3805,10 @@
       const hullCourse = courses.find(c => c.inst.is_hull);
       const hullSnap = hullCourse ? (DATA.latest_snapshots[hullCourse.course_key] || {}) : {};
       const peers = courses.filter(c => !c.inst.is_hull);
-      const isLaw = (ACTIVE_SUBJECT || "").toLowerCase().includes("law");
-
-      // Subject-tailored Curriculum & Pedagogy Theme Radar (incl. Faculty Liaison Monday-board USP tests)
-      const themes = isLaw
-        ? [
+      const subjLow = (ACTIVE_SUBJECT || "").toLowerCase();
+      const getSubjectThemes = (s) => {
+        if (s.includes("law")) {
+          return [
             { name: "Legal Advice Centre / Law Clinic", re: /\b(legal advice centre|law clinic|clinic|pro[\s-]?bono|helpdesk)\b/i },
             { name: "Mooting / Advocacy", re: /\b(moot|mooting|advocacy|courtroom)\b/i },
             { name: "SQE / Bar Prep", re: /\b(sqe|solicitors qualifying|bar training|qualifying law|barristers?)\b/i },
@@ -3810,8 +3817,10 @@
             { name: "Placement / Work Experience", re: /\b(placement|westminster|work experience|sandwich|internship)\b/i },
             { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|european legal|international partner|exchange)\b/i },
             { name: "Optionality / Flexible Pathways", re: /\b(optional|elective|tailor|pathway|specialis|choose your)\b/i }
-          ]
-        : [
+          ];
+        }
+        if (s.includes("business")) {
+          return [
             { name: "ABL / Live Consultancy Briefs", re: /\b(authentic business|abl|consultancy|live brief|live project|business lab|client brief)\b/i },
             { name: "Double-Crown (AACSB + AMBA)", re: /(?=.*\baacsb\b)(?=.*\bamba\b)/i },
             { name: "AI & Data Analytics", re: /\b(artificial intelligence|\bai\b|analytics|data visualisation|data decisions|coding|python|power bi)\b/i },
@@ -3821,6 +3830,65 @@
             { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|global mobility|exchange|denmark)\b/i },
             { name: "Optionality / Flexible Pathways", re: /\b(optional|elective|tailor|pathway|specialis|choose your)\b/i }
           ];
+        }
+        if (s.includes("computer")) {
+          return [
+            { name: "BCS Accreditation (CITP/CEng)", re: /\b(bcs|british computer society|chartered it|citp|ceng|iet)\b/i },
+            { name: "AI & Machine Learning", re: /\b(artificial intelligence|\bai\b|machine learning|deep learning|neural|data science)\b/i },
+            { name: "Cyber Security & Networks", re: /\b(cyber[\s-]?security|cybersecurity|ethical hacking|network|cryptography|infosec)\b/i },
+            { name: "Games / VR / Specialist Labs", re: /\b(vr|virtual reality|supercomputer|viper|games|graphics|robotics|hackathon|lab)\b/i },
+            { name: "Software Eng & Live Industry Projects", re: /\b(software engineering|agile|devops|live brief|industry project|client project|seed software)\b/i },
+            { name: "MEng / Integrated Masters Option", re: /\b(meng|integrated master|4[\s-]?year master)\b/i },
+            { name: "Placement / Year in Industry", re: /\b(placement|year in industry|sandwich|internship)\b/i },
+            { name: "Optionality / Flexible Pathways", re: /\b(optional|elective|tailor|pathway|specialis|choose your)\b/i }
+          ];
+        }
+        if (s.includes("psych")) {
+          return [
+            { name: "BPS Accreditation (GBC)", re: /\b(bps|british psychological society|graduate basis for chartered|\bgbc\b)\b/i },
+            { name: "Specialist Labs (EEG / Eye-Tracking / VR)", re: /\b(eeg|eye[\s-]?track|fmri|neuroscience lab|observation suite|psychophysiology|vr|virtual reality|lab)\b/i },
+            { name: "Clinical & Mental Health Focus", re: /\b(clinical psychology|mental health|counselling|psychopathology|wellbeing|therapy)\b/i },
+            { name: "Forensic / Criminal Psychology", re: /\b(forensic|criminal psychology|offender|investigative)\b/i },
+            { name: "Research Methods & Data / Stats", re: /\b(research methods|statistics|spss|\br\b|qualitative|quantitative|dissertation|empirical)\b/i },
+            { name: "Placement / Applied Work Experience", re: /\b(placement|work experience|sandwich|internship|volunteering|nhs)\b/i },
+            { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|exchange|international)\b/i },
+            { name: "Optionality / Flexible Pathways", re: /\b(optional|elective|tailor|pathway|specialis|choose your)\b/i }
+          ];
+        }
+        if (s.includes("nurs")) {
+          return [
+            { name: "NMC Registration Approved", re: /\b(nmc|nursing and midwifery council|registered nurse)\b/i },
+            { name: "50/50 NHS Clinical Placements", re: /\b(nhs|clinical placement|50%|50\/50|practice learning|hospital trust|community placement)\b/i },
+            { name: "Simulation Suites / Mock Wards / VR", re: /\b(simulation|mock ward|clinical skills|immersive|allam medical|manikin|anatomage|vr)\b/i },
+            { name: "NHS Learning Support Fund (£5,000+)", re: /\b(learning support fund|£5,000|£5000|nhs bursary|training grant|non[\s-]?repayable)\b/i },
+            { name: "Interprofessional / Multi-Disciplinary", re: /\b(interprofessional|multi[\s-]?disciplinary|allied health|midwifery|paramedic)\b/i },
+            { name: "Leadership / Prescribing / Acute Care", re: /\b(acute care|critical care|long[\s-]?term conditions|leadership|medicines management|dementia)\b/i },
+            { name: "International / Elective Placement", re: /\b(elective placement|international placement|overseas|study abroad)\b/i }
+          ];
+        }
+        if (s.includes("crim")) {
+          return [
+            { name: "Policing & Criminal Justice Links", re: /\b(police|policing|humberside police|probation|criminal justice|home office|prison service)\b/i },
+            { name: "Forensic / Cybercrime / Intelligence", re: /\b(forensic|cybercrime|cyber[\s-]?crime|intelligence|terrorism|organised crime|dark web)\b/i },
+            { name: "Live Visits (Courts / Prisons / Field Trips)", re: /\b(field trip|prison visit|crown court|magistrates|courtroom|crime scene|mock crime)\b/i },
+            { name: "Social Justice / Victimology / Rights", re: /\b(victimology|social justice|human rights|inequality|youth justice|restorative)\b/i },
+            { name: "Research & Policy Analysis", re: /\b(research methods|policy|criminological theory|data|evidence[\s-]?based)\b/i },
+            { name: "Placement / Volunteering / Work Exp", re: /\b(placement|volunteering|work experience|sandwich|internship|charity)\b/i },
+            { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|exchange|global)\b/i },
+            { name: "Optionality / Flexible Pathways", re: /\b(optional|elective|tailor|pathway|specialis|choose your)\b/i }
+          ];
+        }
+        return [
+          { name: "Professional Accreditation (PSRB)", re: /\b(accredit|chartered|psrb|approved by|recognised by)\b/i },
+          { name: "Placement / Year in Industry", re: /\b(placement|year in industry|sandwich|internship|work experience)\b/i },
+          { name: "Specialist Facilities / Labs", re: /\b(lab|studio|simulation|suite|specialist|equipment|facilities)\b/i },
+          { name: "Live Briefs / Applied Projects", re: /\b(live brief|live project|industry project|client|applied|practical)\b/i },
+          { name: "AI / Digital / Data Skills", re: /\b(artificial intelligence|\bai\b|digital|data|analytics)\b/i },
+          { name: "Study Abroad / Global", re: /\b(study abroad|year abroad|exchange|global)\b/i },
+          { name: "Optionality / Flexible Pathways", re: /\b(optional|elective|tailor|pathway|specialis|choose your)\b/i }
+        ];
+      };
+      const themes = getSubjectThemes(subjLow);
 
       const fullBlob = (snap) => [
         snap.modules_yr1, snap.modules_yr2, snap.modules_yr3,
@@ -4369,8 +4437,17 @@
       if (hasRealText(snap.equipment_facilities)) { cur += 15; curHits.push("Facilities/labs stated"); }
       else { curMiss.push("Facilities not highlighted"); }
 
-      const themeRegexes = isLaw
+      const sLow = (course.subject_area || "").toLowerCase();
+      const themeRegexes = sLow.includes("law")
         ? [/\b(clinic|pro[\s-]?bono|legal advice)\b/i, /\b(moot|advocacy|courtroom)\b/i, /\b(sqe|solicitors qualifying|bar training)\b/i, /\b(human rights|social justice)\b/i, /\b(commercial|artificial intelligence|\bai\b|tech|cyber)\b/i]
+        : sLow.includes("computer")
+        ? [/\b(bcs|british computer society|chartered)\b/i, /\b(artificial intelligence|\bai\b|machine learning)\b/i, /\b(cyber|security|network)\b/i, /\b(software engineering|live project|hackathon|vr|lab)\b/i, /\b(placement|year in industry|meng)\b/i]
+        : sLow.includes("psych")
+        ? [/\b(bps|british psychological|gbc)\b/i, /\b(eeg|eye[\s-]?track|neuroscience|lab|vr)\b/i, /\b(clinical|mental health|counselling)\b/i, /\b(forensic|criminal)\b/i, /\b(placement|research methods|spss)\b/i]
+        : sLow.includes("nurs")
+        ? [/\b(nmc|nursing and midwifery council)\b/i, /\b(nhs|clinical placement|50%)\b/i, /\b(simulation|mock ward|clinical skills)\b/i, /\b(learning support fund|£5,000|bursary)\b/i, /\b(interprofessional|acute care|leadership)\b/i]
+        : sLow.includes("crim")
+        ? [/\b(police|policing|probation|criminal justice)\b/i, /\b(forensic|cybercrime|intelligence|terrorism)\b/i, /\b(prison|court|field trip|crime scene)\b/i, /\b(victimology|social justice|human rights)\b/i, /\b(placement|volunteering|work experience)\b/i]
         : [/\b(artificial intelligence|\bai\b|analytics|data)\b/i, /\b(sustainab|esg|ethics|responsible)\b/i, /\b(consultancy|live brief|live project|client)\b/i, /\b(entrepreneur|enterprise|start[\s-]?up)\b/i, /\b(placement|year in industry|sandwich)\b/i];
       const themeMatches = themeRegexes.filter(re => re.test(blob)).length;
       cur += Math.round((themeMatches / themeRegexes.length) * 20);
@@ -4382,7 +4459,7 @@
       if (hasRealText(snap.accreditations)) {
         tr += 45;
         trHits.push("PSRB accreditation stated");
-        if (/(aacsb|amba|equis|cmi|cim|cima|cipd|sra|bsb|bar standards|solicitors regulation|qualifying law)/i.test(snap.accreditations)) {
+        if (/(aacsb|amba|equis|cmi|cim|cima|cipd|sra|bsb|bar standards|solicitors regulation|qualifying law|bcs|british computer|bps|british psychological|nmc|nursing and midwifery|college of policing|chartered)/i.test(snap.accreditations)) {
           tr += 10;
           trHits.push("Recognised sector body");
         }
