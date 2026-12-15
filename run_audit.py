@@ -1214,8 +1214,19 @@ def main() -> None:
                 extracted["module_source"] = extracted.get("module_source") or "course_page"
 
             # Never overwrite an existing real Gemini snapshot with a "Skipped (--skip-llm)" placeholder
+            # or a severely truncated partial JS load (>75% word drop with missing entry requirements)
+            prev_wc = int((prev_live or {}).get("word_count") or 0)
+            cur_wc = int(harvest_data.get("word_count") or 0)
+            is_partial_truncation = (
+                bool(prev_live)
+                and prev_wc >= 2500
+                and cur_wc < prev_wc * 0.25
+                and str(extracted.get("entry_requirements") or "").lower().startswith("not stated")
+            )
             if args.skip_llm and prev_live:
                 print("    [Snapshot] Preserving existing LLM course snapshot (--skip-llm SEO-only run).")
+            elif is_partial_truncation:
+                print(f"    [Snapshot] Partial JS load detected ({cur_wc}w vs previous {prev_wc}w) — preserving previous full snapshot.")
             else:
                 live_snap = build_snapshot_record(
                     ck, resolved_url, harvest_data, extracted,

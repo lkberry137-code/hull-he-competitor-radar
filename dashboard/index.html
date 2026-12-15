@@ -3639,9 +3639,17 @@
           `;
         }
 
+        const liveSnapAssess = String((DATA.latest_snapshots[course.course_key] || {}).assessments || "").trim();
+        const hasLiveAssessFallback = liveSnapAssess && !/^not stated|^skipped|^no results/i.test(liveSnapAssess);
+        const isDuMissing = !du.assessment_summary || /^no results/i.test(String(du.assessment_summary));
+        const effectiveAssessText = (isDuMissing && hasLiveAssessFallback) ? liveSnapAssess : (du.assessment_summary || "No Results Found");
+        const effectiveAssessSource = (isDuMissing && hasLiveAssessFallback) ? "Live Course Page (Playwright fallback)" : srcLabel(du.assessment_source_type);
+
         let pctHtml = `<span style="color:var(--muted);font-size:0.77rem;">Not published<br/>(Course-specific qualitative)</span>`;
         if (du.evidence_level === "No Results Found") {
-          pctHtml = `<span class="badge bad">No Results Found</span>`;
+          pctHtml = hasLiveAssessFallback
+            ? `<span class="badge good">Course Page</span><div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">Qualitative breakdown</div>`
+            : `<span class="badge bad">No Results Found</span>`;
         } else if (du.evidence_level === "Generic / Boilerplate Only") {
           pctHtml = `<span class="badge warn">⚠ Generic Template</span><div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">No course-specific split</div>`;
         } else if (du.coursework_pct != null) {
@@ -3710,9 +3718,9 @@
             </td>
             <td style="min-width:130px;">${pctHtml}</td>
             <td style="min-width:240px;max-width:340px;">
-              <div style="font-size:0.79rem;color:#e2e8f0;line-height:1.45;">${esc(du.assessment_summary || "No Results Found")}</div>
+              <div style="font-size:0.79rem;color:#e2e8f0;line-height:1.45;">${esc(effectiveAssessText)}</div>
               ${du.assessment_formats ? `<div style="font-size:0.72rem;color:#93c5fd;margin-top:4px;"><strong>Methods:</strong> ${esc(du.assessment_formats)}</div>` : ""}
-              <div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">Source: ${esc(srcLabel(du.assessment_source_type))}${du.accreditations_statutory ? ` · DU Accred: ${esc(du.accreditations_statutory)}` : ""}</div>
+              <div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">Source: ${esc(effectiveAssessSource)}${du.accreditations_statutory ? ` · DU Accred: ${esc(du.accreditations_statutory)}` : ""}</div>
             </td>
             <td style="text-align:center;white-space:nowrap;">${nssHtml}</td>
             <td style="min-width:125px;">${entryHtml}</td>
