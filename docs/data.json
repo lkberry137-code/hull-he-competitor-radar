@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:46:44Z",
+  "generated_at": "2026-12-15T11:51:55Z",
   "institutions": [
     {
       "institution_id": "hull",
@@ -17866,7 +17866,65 @@
       "status": "ok"
     }
   ],
-  "latest_competitor_emails": [],
+  "latest_competitor_emails": [
+    {
+      "email_id": 3,
+      "message_uid": "gmail-7",
+      "institution_id": "york",
+      "received_at": "2026-12-15T11:45:53Z",
+      "response_mins": null,
+      "sender_name": "noreply@york.ac.uk",
+      "sender_domain": "york.ac.uk",
+      "crm_platform_hint": "In-House / Unidentified",
+      "subject": "Thank you for signing up",
+      "snippet": "Hi, [Applicant] Thank you for signing up to hear about the University of York. In the coming weeks you'll receive insights and updates on everything York has to offer including: 🚌 Open days 👥 Community insights 🏫 College and campus life 💻 Free online courses 🧑‍🎓 Student insights 🏅 Alumni success stories Find your perfect course Find your inspiration, at a prestigious Russell Gr",
+      "funnel_stage": "Welcome",
+      "personalisation_score": 2,
+      "key_hook": "The email welcomes the prospect to the University of York mailing list and encourages them to explore student life and course offerings via multiple links.",
+      "urgency_tactic": "None",
+      "cta_count": 13,
+      "content_hash": "77db251e1e8a398390e1cabe",
+      "llm_model": "gemini-3.1-flash-lite"
+    },
+    {
+      "email_id": 2,
+      "message_uid": "gmail-6",
+      "institution_id": "bradford",
+      "received_at": "2026-12-15T11:44:51Z",
+      "response_mins": null,
+      "sender_name": "University of Bradford",
+      "sender_domain": "bradford.ac.uk",
+      "crm_platform_hint": "In-House / Unidentified",
+      "subject": "You've signed up, [Applicant]",
+      "snippet": "Let's get started ‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌‌",
+      "funnel_stage": "Open Day Push",
+      "personalisation_score": 3,
+      "key_hook": "The email uses student testimonials to build social proof and encourages the recipient to attend an Open Day or explore the virtual campus.",
+      "urgency_tactic": "Event invite",
+      "cta_count": 31,
+      "content_hash": "30d26f5bf572237d2ab57e8b",
+      "llm_model": "gemini-3.1-flash-lite"
+    },
+    {
+      "email_id": 1,
+      "message_uid": "gmail-5",
+      "institution_id": "lincoln",
+      "received_at": "2026-12-15T11:27:13Z",
+      "response_mins": null,
+      "sender_name": "University of Lincoln",
+      "sender_domain": "latest.lincoln.ac.uk",
+      "crm_platform_hint": "Dotdigital",
+      "subject": "Intellect + Experience = Useful",
+      "snippet": "Your journey starts here... View in browser https://latest.lincoln.ac.uk/cr/AQjgqxUQjL4iGNTjnWkwgL_bBNyAOMD0eCVf9_i9L8CBaZHRyN8TYZGdwzIdWQGB86nm Hi [Applicant], Thanks for signing up. Start here: see what Lincoln really feels like. Campus, city, everything close — all in 30 seconds. ➡️ Watch the video ( https://latest.lincoln.ac.uk/c/AQjgqxUQjL4iGNTjnWkgw_LSCCiAv9sEiRF6JVdCOvJD",
+      "funnel_stage": "Welcome",
+      "personalisation_score": 3,
+      "key_hook": "The email introduces the university experience through a short video and prompts the user to set preferences for future tailored content.",
+      "urgency_tactic": "None",
+      "cta_count": 6,
+      "content_hash": "59734794cdc1c3e081fdc2b2",
+      "llm_model": "gemini-3.1-flash-lite"
+    }
+  ],
   "fabric_export": {},
   "api_usage": {
     "gemini_total_calls": 284,

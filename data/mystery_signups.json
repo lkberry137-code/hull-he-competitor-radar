@@ -9,13 +9,13 @@
     "postcode_example": "YO1 7EP"
   },
   "signups": {
-    "hull": { "signed_up_at": "", "form_url": "https://www.hull.ac.uk/study/undergraduate/order-a-prospectus" },
-    "leeds-beckett": { "signed_up_at": "", "form_url": "https://www.leedsbeckett.ac.uk/study/undergraduate/order-a-prospectus/" },
-    "york-st-john": { "signed_up_at": "", "form_url": "https://www.yorksj.ac.uk/study/undergraduate/order-a-prospectus/" },
-    "lincoln": { "signed_up_at": "", "form_url": "https://www.lincoln.ac.uk/studywithus/undergraduate/orderaprospectus/" },
-    "sheffield-hallam": { "signed_up_at": "", "form_url": "https://www.shu.ac.uk/study-here/order-a-prospectus" },
-    "bradford": { "signed_up_at": "", "form_url": "https://www.bradford.ac.uk/undergraduate/order-a-prospectus/" },
-    "york": { "signed_up_at": "", "form_url": "https://www.york.ac.uk/study/undergraduate/prospectus/" },
-    "northumbria": { "signed_up_at": "", "form_url": "https://www.northumbria.ac.uk/study-at-northumbria/order-a-prospectus/" }
+    "hull": { "signed_up_at": "", "form_url": "https://www.hull.ac.uk/study/undergraduate/prospectus" },
+    "leeds-beckett": { "signed_up_at": "", "form_url": "https://www.leedsbeckett.ac.uk/subscribe/" },
+    "york-st-john": { "signed_up_at": "", "form_url": "https://www.yorksj.ac.uk/study/undergraduate/prospectus/" },
+    "lincoln": { "signed_up_at": "", "form_url": "https://www.lincoln.ac.uk/studywithus/opendaysandvisits/undergraduateopendays/" },
+    "sheffield-hallam": { "signed_up_at": "", "form_url": "https://www.shu.ac.uk/study-here/prospectus-and-guides/undergraduate-updates" },
+    "bradford": { "signed_up_at": "", "form_url": "https://your.bradford.ac.uk/form/register-your-interest" },
+    "york": { "signed_up_at": "", "form_url": "https://www.york.ac.uk/study/updates/" },
+    "northumbria": { "signed_up_at": "", "form_url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/ba-hons-business-management-uusbnb1/#register-interest" }
   }
 }
