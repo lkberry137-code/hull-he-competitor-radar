@@ -3722,7 +3722,7 @@
               ${Number(du.missing_flag) === 1 ? ' <span class="badge ' + (du.evidence_level === 'Generic / Boilerplate Only' ? 'warn' : 'bad') + '" title="' + esc(du.missing_reason) + '">⚠ Flagged</span>' : ""}
               <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc(du.course_title_official || course.course_title)}</div>
               <div style="font-size:0.72rem;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;">
-                ${du.discover_uni_url ? `<a href="${esc(du.discover_uni_url)}" target="_blank">Discover Uni ↗</a>` : `<span style="color:#fca5a5;">No DU Page</span>`}
+                ${du.discover_uni_url ? `<a href="${esc(du.discover_uni_url)}" target="_blank">Discover Uni ↗</a>` : `<span style="color:#fca5a5;">No Discover Uni Page</span>`}
                 ${du.assessment_source_url ? `<a href="${esc(du.assessment_source_url)}" target="_blank">Spec / Source ↗</a>` : ""}
               </div>
             </td>
@@ -3735,7 +3735,7 @@
             <td style="min-width:240px;max-width:340px;">
               <div style="font-size:0.79rem;color:#e2e8f0;line-height:1.45;">${esc(effectiveAssessText)}</div>
               ${du.assessment_formats ? `<div style="font-size:0.72rem;color:#93c5fd;margin-top:4px;"><strong>Methods:</strong> ${esc(du.assessment_formats)}</div>` : ""}
-              <div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">Source: ${esc(effectiveAssessSource)}${du.accreditations_statutory ? ` · DU Accred: ${esc(du.accreditations_statutory)}` : ""}</div>
+              <div style="font-size:0.7rem;color:var(--muted);margin-top:3px;">Source: ${esc(effectiveAssessSource)}${du.accreditations_statutory ? ` · Discover Uni Accred: ${esc(du.accreditations_statutory)}` : ""}</div>
             </td>
             <td style="text-align:center;white-space:nowrap;">${nssHtml}</td>
             <td style="min-width:125px;">${entryHtml}</td>
@@ -3786,14 +3786,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>University &amp; Official Links</th>
-                  <th>Assessment Style &amp; Evidence</th>
-                  <th>Published % Split</th>
-                  <th>Assessment Summary &amp; Methods</th>
-                  <th style="text-align:center;">DU NSS</th>
-                  <th>Entrants &amp; 1yr Cont.</th>
-                  <th>3→5yr LEO &amp; Grad Voice</th>
-                  <th>Accordion Tech</th>
+                  <th><span class="th-tip" title="University name with direct links to its official Discover Uni course profile and programme specification / assessment source.">University &amp; Official Links</span></th>
+                  <th><span class="th-tip" title="4-tier transparency rating showing whether the university publishes exact coursework/exam percentages, concrete qualitative promises, generic boilerplate, or nothing.">Assessment Style &amp; Evidence</span></th>
+                  <th><span class="th-tip" title="Published percentage split across coursework, written exams, and practical assessments where explicitly stated.">Published % Split</span></th>
+                  <th><span class="th-tip" title="Summary of how students are assessed, recovered from course pages, expandable accordions, or Programme Specification PDFs.">Assessment Summary &amp; Methods</span></th>
+                  <th style="text-align:center;"><span class="th-tip" title="Course-level National Student Survey (NSS) Teaching &amp; Assessment positivity scores from the official UK Discover Uni website (discoveruni.gov.uk).">Discover Uni NSS</span></th>
+                  <th><span class="th-tip" title="Share of students entering with A-levels/BTEC vs. other qualifications, plus the percentage continuing from Year 1 into Year 2 (Discover Uni / OfS).">Entrants &amp; 1-Yr Continuation</span></th>
+                  <th><span class="th-tip" title="Official UK government Longitudinal Education Outcomes (LEO) median salaries 3 and 5 years after graduation, plus Graduate Outcomes survey ratings (% finding their work meaningful / on track).">3→5yr Earnings &amp; Grad Voice</span></th>
+                  <th><span class="th-tip" title="Expandable page layouts or documents decoded to recover hidden assessment details (accordions, tabs, or Programme Spec PDFs).">Page Layout / Accordion</span></th>
                 </tr>
               </thead>
               <tbody>${tbodyHtml}</tbody>
