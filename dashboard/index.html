@@ -1315,11 +1315,11 @@
       },
       intl: {
         title: "Area 4: International PG Course Comparison",
-        subtitle: (subj) => `Area 4: International PG & Priority Markets · Country Equivalencies & Fees`,
-        showSubject: true,
+        subtitle: (subj) => `Area 4: International PG Courses & Priority Markets · Tuition, IELTS, Country Waivers & UKVI Visas`,
+        showSubject: false,
         tabs: [
-          { id: "intl", label: "Priority Markets (Layer 2)" },
-          { id: "intl-pg", label: "PG Course Benchmark", badge: "ROADMAP" }
+          { id: "intl-pg", label: "PG Course Benchmark", badge: "LIVE" },
+          { id: "intl", label: "Priority Markets & UKVI Visas" }
         ]
       },
       research: {
@@ -1335,7 +1335,7 @@
         subtitle: () => `Platform Operations · MS Fabric Star-Schema Exports & API Telemetry`,
         showSubject: false,
         tabs: [
-          { id: "fabric", label: "MS Fabric Export (9 Tables)" },
+          { id: "fabric", label: "MS Fabric Export (26 Tables)" },
           { id: "usage", label: "API Usage & Cost" }
         ]
       }
@@ -1345,7 +1345,7 @@
       ug: "exec",
       inst: "inst-overview",
       seo: "seo",
-      intl: "intl",
+      intl: "intl-pg",
       research: "research",
       ops: "fabric"
     };
@@ -1356,6 +1356,9 @@
     let ISSUES_CAT = "All"; // 'All' | 'Broken Assets & Console' | 'Mobile & CRO UX' | 'Speed & Accessibility' | 'Discover Uni / CMS'
     let ISSUES_REGISTRY = {};
     let ACTIVE_COUNTRY = "India";
+    let INTL_PG_SUBJ = "Business Management"; // 'Business Management' | 'Law' | 'All'
+    let INTL_PG_SORT_KEY = "fee_intl_gbp";
+    let INTL_PG_SORT_DIR = "asc";
     let H2H_PEER_ID = "sheffield-hallam";
     let INST_H2H_PEER_ID = "york";
     function setInstH2HPeer(id) {
@@ -1612,6 +1615,7 @@
     function filteredCourses() {
       const instMap = Object.fromEntries(DATA.institutions.map(i => [i.institution_id, i]));
       return DATA.courses
+        .filter(c => (c.study_level || "UG").toUpperCase() === "UG")
         .filter(c => !ACTIVE_SUBJECT || c.subject_area === ACTIVE_SUBJECT)
         .map(c => {
           const inst = instMap[c.institution_id];
@@ -2227,6 +2231,7 @@
     function buildActionableIssuesList() {
       const instMap = Object.fromEntries((DATA.institutions || []).map(i => [i.institution_id, i]));
       const targetCourses = (DATA.courses || [])
+        .filter(c => (c.study_level || "UG").toUpperCase() === "UG")
         .map(c => ({ ...c, inst: instMap[c.institution_id] }))
         .filter(c => c.inst && c.inst.is_hull);
 
@@ -6652,54 +6657,197 @@
       `;
     }
 
-    function renderIntlPG(courses) {
+    function setIntlPgSubject(subj) {
+      INTL_PG_SUBJ = subj;
+      renderIntlPG();
+    }
+
+    function setIntlPgSort(key) {
+      if (INTL_PG_SORT_KEY === key) {
+        INTL_PG_SORT_DIR = INTL_PG_SORT_DIR === "asc" ? "desc" : "asc";
+      } else {
+        INTL_PG_SORT_KEY = key;
+        INTL_PG_SORT_DIR = key === "fee_intl_gbp" ? "asc" : "desc";
+      }
+      renderIntlPG();
+    }
+
+    function renderIntlPG() {
       const el = document.getElementById("panel-intl-pg");
       if (!el) return;
-      const rows = courses.map(c => {
-        const s = DATA.latest_snapshots[c.course_key] || {};
+
+      const instMap = Object.fromEntries((DATA.institutions || []).map(i => [i.institution_id, i]));
+      const allPg = (DATA.courses || [])
+        .filter(c => (c.study_level || "UG").toUpperCase() === "PG")
+        .map(c => ({ ...c, inst: instMap[c.institution_id], snap: DATA.latest_snapshots[c.course_key] || {} }))
+        .filter(c => c.inst);
+
+      const pgSubjects = [...new Set(allPg.map(c => c.subject_area).filter(Boolean))];
+      if (INTL_PG_SUBJ !== "All" && pgSubjects.length && !pgSubjects.includes(INTL_PG_SUBJ)) {
+        INTL_PG_SUBJ = pgSubjects[0];
+      }
+
+      const visiblePg = INTL_PG_SUBJ === "All"
+        ? allPg
+        : allPg.filter(c => c.subject_area === INTL_PG_SUBJ);
+
+      const hullPg = visiblePg.find(c => c.inst.is_hull) || allPg.find(c => c.inst.is_hull);
+      const hullFee = hullPg && hullPg.snap.fee_intl_gbp ? Number(hullPg.snap.fee_intl_gbp) : null;
+      const hullIelts = hullPg && hullPg.snap.ielts_overall ? Number(hullPg.snap.ielts_overall) : null;
+
+      const peerFees = visiblePg
+        .filter(c => !c.inst.is_hull && c.snap.fee_intl_gbp)
+        .map(c => Number(c.snap.fee_intl_gbp))
+        .sort((a, b) => a - b);
+      const peerMedianFee = peerFees.length
+        ? (peerFees.length % 2 ? peerFees[(peerFees.length - 1) / 2] : Math.round((peerFees[peerFees.length / 2 - 1] + peerFees[peerFees.length / 2]) / 2))
+        : null;
+
+      // Latest UKVI quarterly total across our 6 priority markets
+      const latestByCountry = {};
+      (DATA.latest_ukvi_visa_trends || []).forEach(v => {
+        if (!latestByCountry[v.country] || String(v.quarter || "") > String(latestByCountry[v.country].quarter || "")) {
+          latestByCountry[v.country] = v;
+        }
+      });
+      const ukviVals = Object.values(latestByCountry);
+      const ukviTotal = ukviVals.reduce((acc, v) => acc + Number(v.student_visas_granted || 0), 0);
+      const ukviQuarter = ukviVals.length ? ukviVals[0].quarter : "";
+      const ukviYoyAvg = ukviVals.filter(v => v.yoy_change_pct != null).length
+        ? ukviVals.filter(v => v.yoy_change_pct != null).reduce((a, v) => a + Number(v.yoy_change_pct), 0) / ukviVals.filter(v => v.yoy_change_pct != null).length
+        : null;
+
+      // Sort rows (Hull always pinned first, or sorted by chosen column)
+      const sortedPg = [...visiblePg].sort((a, b) => {
+        if (a.inst.is_hull !== b.inst.is_hull) return a.inst.is_hull ? -1 : 1;
+        const dir = INTL_PG_SORT_DIR === "asc" ? 1 : -1;
+        if (INTL_PG_SORT_KEY === "fee_intl_gbp") {
+          const av = a.snap.fee_intl_gbp != null ? Number(a.snap.fee_intl_gbp) : 999999;
+          const bv = b.snap.fee_intl_gbp != null ? Number(b.snap.fee_intl_gbp) : 999999;
+          return (av - bv) * dir;
+        }
+        if (INTL_PG_SORT_KEY === "ielts_overall") {
+          const av = a.snap.ielts_overall != null ? Number(a.snap.ielts_overall) : 99;
+          const bv = b.snap.ielts_overall != null ? Number(b.snap.ielts_overall) : 99;
+          return (av - bv) * dir;
+        }
+        return String(a.inst.name || "").localeCompare(String(b.inst.name || "")) * dir;
+      });
+
+      const sortArrow = (k) => INTL_PG_SORT_KEY === k ? (INTL_PG_SORT_DIR === "asc" ? " ▲" : " ▼") : "";
+
+      const rows = sortedPg.map(c => {
+        const s = c.snap || {};
         const isHull = c.inst.is_hull;
+        const fee = s.fee_intl_gbp ? Number(s.fee_intl_gbp) : null;
+        let deltaBadge = "";
+        if (!isHull && fee && hullFee) {
+          const diff = fee - hullFee;
+          if (diff > 0) deltaBadge = `<div style="margin-top:3px;"><span class="badge good">+£${diff.toLocaleString()} vs Hull</span></div>`;
+          else if (diff < 0) deltaBadge = `<div style="margin-top:3px;"><span class="badge bad">-£${Math.abs(diff).toLocaleString()} vs Hull</span></div>`;
+          else deltaBadge = `<div style="margin-top:3px;"><span class="badge">Same as Hull</span></div>`;
+        }
+        const ieltsTxt = s.ielts_overall
+          ? `<strong>${Number(s.ielts_overall).toFixed(1)}</strong>${s.ielts_min_component ? `<div style="font-size:0.72rem;color:var(--muted);">min ${Number(s.ielts_min_component).toFixed(1)}</div>` : ""}`
+          : "—";
+        const entryTxt = cleanCell(s.entry_requirements) || cleanCell(s.intl_entry_summary) || "—";
+        const altEng = cleanCell(s.english_alt_tests) || "—";
+        const pathway = cleanCell(s.intl_foundation_pathway) || cleanCell(s.international_opportunities) || "—";
+        const usps = cleanCell(s.usps) || cleanCell(s.accreditations) || cleanCell(s.employability_outcomes) || "—";
         return `
           <tr class="${isHull ? 'hull-col' : ''}">
-            <td class="${isHull ? 'hull-col' : ''}"><strong>${esc(c.inst.name)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(c.course_title)}</div></td>
-            <td style="text-align:center;"><strong>${s.fee_intl_gbp ? '£' + Number(s.fee_intl_gbp).toLocaleString() : '—'}</strong></td>
-            <td style="text-align:center;">${s.ielts_overall ? Number(s.ielts_overall).toFixed(1) + (s.ielts_min_component ? ' (min ' + Number(s.ielts_min_component).toFixed(1) + ')' : '') : '—'}</td>
-            <td style="font-size:0.79rem;">${esc(s.english_alt_tests || 'Not stated on page')}</td>
-            <td style="font-size:0.79rem;">${esc(s.intl_foundation_pathway || 'Not stated on page')}</td>
+            <td class="${isHull ? 'hull-col' : ''}" style="min-width:190px;">
+              <strong>${esc(c.inst.name)}</strong>${isHull ? ' <span class="badge hull">Hull</span>' : ''}
+              <div style="font-size:0.77rem;color:#cbd5e1;margin-top:2px;">${esc(c.course_title)}</div>
+              <div style="font-size:0.72rem;margin-top:3px;display:flex;gap:8px;align-items:center;">
+                <span class="badge">${esc(c.subject_area)}</span>
+                <a href="${esc(s.source_url || c.url)}" target="_blank" rel="noopener noreferrer">Course Page ↗</a>
+              </div>
+            </td>
+            <td style="text-align:center;min-width:125px;">
+              <strong>${fee ? '£' + fee.toLocaleString() : '—'}</strong>
+              ${deltaBadge}
+            </td>
+            <td style="min-width:175px;font-size:0.78rem;line-height:1.4;">${esc(entryTxt).slice(0, 160)}</td>
+            <td style="text-align:center;min-width:85px;">${ieltsTxt}</td>
+            <td style="min-width:155px;font-size:0.77rem;line-height:1.4;">${esc(altEng).slice(0, 130)}</td>
+            <td style="min-width:155px;font-size:0.77rem;line-height:1.4;">${esc(pathway).slice(0, 130)}</td>
+            <td style="min-width:185px;font-size:0.77rem;line-height:1.4;color:#cbd5e1;">${esc(usps).slice(0, 160)}</td>
           </tr>
         `;
       }).join("");
 
+      const feeDeltaSummary = (hullFee && peerMedianFee)
+        ? (hullFee < peerMedianFee
+          ? `£${(peerMedianFee - hullFee).toLocaleString()} below peer median`
+          : (hullFee > peerMedianFee ? `£${(hullFee - peerMedianFee).toLocaleString()} above peer median` : "Matches peer median"))
+        : "Live PG fee benchmark";
+
       el.innerHTML = `
-        <div class="h2h-card" style="border-left:4px solid var(--accent);">
-          <div class="h2h-header" style="margin-bottom:4px;">
-            <div>
-              <strong style="font-size:1.05rem;">Area 4: International PG Course Comparison <span class="beta-pill">ROADMAP</span></strong>
-              <div style="font-size:0.82rem;color:var(--muted);margin-top:3px;">
-                Dedicated space for <strong>Postgraduate (PG) International</strong> benchmarking (MSc / LLM / MBA tuition fees, country-specific PG degree equivalencies, English waivers, HESA domicile share &amp; UKVI visa trends). Use <strong>Priority Markets (Layer 2)</strong> for current country equivalencies across India, Nigeria, China, Pakistan, Ghana &amp; Bangladesh.
-              </div>
-            </div>
+        <div class="exec-explainer">
+          <div class="ex-title">Area 4: International Postgraduate (PG) Course Comparison — Live Benchmark</div>
+          Direct like-for-like comparison of taught Masters programmes (<strong>MSc Business Management / International Business</strong> &amp; <strong>LLM International Law</strong>) across University of Hull and regional competitors — benchmarking <strong>international tuition fees, entry gates, IELTS thresholds, alternative English tests, and pre-sessional/placement routes</strong> alongside live Home Office UKVI student visa demand.
+        </div>
+
+        <div class="issue-kpi-grid">
+          <div class="issue-kpi">
+            <div class="ik-lbl">Hull PG Intl Fee</div>
+            <div class="ik-val" style="color:var(--hull);">${hullFee ? '£' + hullFee.toLocaleString() : '—'}</div>
+            <div class="ik-sub">${esc(feeDeltaSummary)}</div>
+          </div>
+          <div class="issue-kpi">
+            <div class="ik-lbl">Peer Median PG Fee</div>
+            <div class="ik-val">${peerMedianFee ? '£' + peerMedianFee.toLocaleString() : '—'}</div>
+            <div class="ik-sub">Across ${peerFees.length} benchmarked peer PG courses</div>
+          </div>
+          <div class="issue-kpi">
+            <div class="ik-lbl">Hull PG IELTS Gate</div>
+            <div class="ik-val">${hullIelts ? hullIelts.toFixed(1) : '—'}</div>
+            <div class="ik-sub">${hullPg && hullPg.snap.ielts_min_component ? `Min component ${Number(hullPg.snap.ielts_min_component).toFixed(1)}` : 'Check Priority Markets for waivers'}</div>
+          </div>
+          <div class="issue-kpi">
+            <div class="ik-lbl">UKVI 6-Market Visas (${esc(ukviQuarter || 'Latest')})</div>
+            <div class="ik-val" style="color:${ukviYoyAvg != null && ukviYoyAvg < 0 ? '#f87171' : '#4ade80'};">${ukviTotal ? ukviTotal.toLocaleString() : '—'}</div>
+            <div class="ik-sub">${ukviYoyAvg != null ? `Avg ${ukviYoyAvg >= 0 ? '▲ +' : '▼ '}${Math.abs(ukviYoyAvg).toFixed(1)}% YoY across 6 markets` : 'Home Office UKVI quarterly grants'}</div>
+          </div>
+        </div>
+
+        <div class="issue-toolbar">
+          <div class="issue-filter-group">
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">PG Subject:</span>
+            ${pgSubjects.map(s => {
+              const cnt = allPg.filter(c => c.subject_area === s).length;
+              return `<button class="cohort-btn ${INTL_PG_SUBJ === s ? 'active' : ''}" onclick="setIntlPgSubject('${esc(s)}')">${esc(s)} (${cnt})</button>`;
+            }).join("")}
+            <button class="cohort-btn ${INTL_PG_SUBJ === 'All' ? 'active' : ''}" onclick="setIntlPgSubject('All')">All PG (${allPg.length})</button>
+          </div>
+          <div class="issue-actions">
+            <button class="linear-btn secondary" onclick="setArea('intl', 'intl')">🌍 View UKVI Trends &amp; Country Waivers →</button>
           </div>
         </div>
 
         <div class="h2h-card">
           <div class="h2h-header">
             <div>
-              <strong style="font-size:0.98rem;">Current International Course-Page Baseline (${esc(ACTIVE_SUBJECT)} UG — Reference Until PG Courses Added)</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">International tuition fees, IELTS gates, alternative English tests &amp; pathway routes currently captured</div>
+              <strong style="font-size:0.98rem;">Live International Postgraduate Tuition, Entry &amp; English Comparison (${esc(INTL_PG_SUBJ)})</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">Click column headers to sort · University of Hull pinned first · Green fee deltas show competitors charging more than Hull</div>
             </div>
+            <span class="badge hull">${visiblePg.length} Live PG Courses</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Institution &amp; Course</th>
-                  <th style="text-align:center;">Intl Fee / Yr</th>
-                  <th style="text-align:center;">IELTS Gate</th>
+                  <th style="cursor:pointer;" onclick="setIntlPgSort('name')">Institution &amp; PG Programme${sortArrow('name')}</th>
+                  <th style="text-align:center;cursor:pointer;" onclick="setIntlPgSort('fee_intl_gbp')">Intl Fee / Yr${sortArrow('fee_intl_gbp')}</th>
+                  <th>PG Entry Requirement</th>
+                  <th style="text-align:center;cursor:pointer;" onclick="setIntlPgSort('ielts_overall')">IELTS Gate${sortArrow('ielts_overall')}</th>
                   <th>Alternative English Tests</th>
-                  <th>Pathway / Pre-Sessional</th>
+                  <th>Pathway / Placement</th>
+                  <th>Key PG USPs &amp; Accreditations</th>
                 </tr>
               </thead>
-              <tbody>${rows}</tbody>
+              <tbody>${rows || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">No PG courses loaded yet.</td></tr>'}</tbody>
             </table>
           </div>
         </div>
@@ -6759,13 +6907,16 @@
       const fxTables = (DATA.fabric_export?.tables || []).length;
       const usage = DATA.api_usage || {};
 
+      const pgCoursesAll = (DATA.courses || []).filter(c => (c.study_level || "UG").toUpperCase() === "PG");
+      const hullPgCourse = pgCoursesAll.find(c => c.institution_id === "hull");
+      const hullPgSnap = hullPgCourse ? (DATA.latest_snapshots[hullPgCourse.course_key] || {}) : {};
       const hullNssTxt = hullNss && hullNss.overall_positivity_pct != null ? `${Number(hullNss.overall_positivity_pct).toFixed(1)}%` : "—";
       const hullAffTxt = hullAff && hullAff.affordability_rank_in_cohort ? `#${hullAff.affordability_rank_in_cohort} of ${totalInsts}` : "—";
       const hullSentTxt = hullSent ? `${Math.round(Number(hullSent.overall_sentiment_score) * 100) > 0 ? '+' : ''}${Math.round(Number(hullSent.overall_sentiment_score) * 100)}/100` : "—";
       const hullA11yTxt = hullMob.accessibility_score != null ? `${hullMob.accessibility_score}/100` : "—";
       const hullPerfTxt = hullMob.perf_score != null ? `${hullMob.perf_score}/100` : "—";
-      const hullIntlFeeTxt = hullSnap.fee_intl_gbp ? `£${Number(hullSnap.fee_intl_gbp).toLocaleString()}` : "—";
-      const hullIeltsTxt = hullSnap.ielts_overall ? Number(hullSnap.ielts_overall).toFixed(1) : "—";
+      const hullIntlFeeTxt = hullPgSnap.fee_intl_gbp ? `£${Number(hullPgSnap.fee_intl_gbp).toLocaleString()}` : (hullSnap.fee_intl_gbp ? `£${Number(hullSnap.fee_intl_gbp).toLocaleString()}` : "—");
+      const hullIeltsTxt = hullPgSnap.ielts_overall ? Number(hullPgSnap.ielts_overall).toFixed(1) : (hullSnap.ielts_overall ? Number(hullSnap.ielts_overall).toFixed(1) : "—");
 
       el.innerHTML = `
         <div class="hub-hero">
@@ -6777,6 +6928,7 @@
             <div class="hub-stat-row">
               <span class="badge hull">${totalInsts} UK Universities</span>
               <span class="badge good">${subjects.length} Active Subjects</span>
+              <span class="badge">${pgCoursesAll.length} Live PG Intl Courses</span>
               <span class="badge">${intlMarkets} Priority Intl Markets</span>
               <span class="badge">${fxTables} MS Fabric Star-Schema Tables</span>
             </div>
@@ -6885,28 +7037,28 @@
           </div>
 
           <!-- Area 4: International PG -->
-          <div class="hub-tile t-intl" onclick="setArea('intl', 'intl')">
+          <div class="hub-tile t-intl" onclick="setArea('intl', 'intl-pg')">
             <div>
               <div class="hub-tile-top">
                 <div>
                   <div class="hub-tile-num">Area 4 · International Recruitment</div>
                   <h3>🌍 International PG Courses</h3>
                 </div>
-                <span class="badge">Layer 2 Live</span>
+                <span class="badge good">PG + UKVI Live</span>
               </div>
               <p class="hub-tile-desc">
-                Priority market country equivalencies &amp; English waivers (India, Nigeria, China, Pakistan, Ghana, Bangladesh) plus dedicated space for Postgraduate international fees &amp; visa benchmarks.
+                Live Postgraduate taught comparison (MSc Business Management &amp; LLM Law international fees, IELTS &amp; entry gates) paired with Home Office UKVI 2026 Q3 visa trends and 6 priority-market country equivalencies.
               </p>
             </div>
             <div class="hub-tile-kpis">
-              <div><div class="hub-kpi-k">Markets</div><div class="hub-kpi-v">${intlMarkets}</div></div>
-              <div><div class="hub-kpi-k">Hull Intl Fee</div><div class="hub-kpi-v" style="color:var(--hull);">${hullIntlFeeTxt}</div></div>
-              <div><div class="hub-kpi-k">Hull IELTS</div><div class="hub-kpi-v">${hullIeltsTxt}</div></div>
+              <div><div class="hub-kpi-k">PG Courses</div><div class="hub-kpi-v">${pgCoursesAll.length}</div></div>
+              <div><div class="hub-kpi-k">Hull PG Fee</div><div class="hub-kpi-v" style="color:var(--hull);">${hullIntlFeeTxt}</div></div>
+              <div><div class="hub-kpi-k">Hull PG IELTS</div><div class="hub-kpi-v">${hullIeltsTxt}</div></div>
             </div>
             <div class="hub-tile-foot">
               <div class="hub-quick-links">
-                <button class="chip-btn" onclick="event.stopPropagation(); setArea('intl','intl')">Priority Markets</button>
-                <button class="chip-btn" onclick="event.stopPropagation(); setArea('intl','intl-pg')">PG Roadmap</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('intl','intl-pg')">Live PG Courses</button>
+                <button class="chip-btn" onclick="event.stopPropagation(); setArea('intl','intl')">UKVI &amp; Priority Markets</button>
               </div>
               <span class="hub-open-cta">Open Area →</span>
             </div>

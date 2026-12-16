@@ -517,7 +517,7 @@ def capture_page_ux_and_screenshots(
                 {"assFrag": ass_fragment, "allFrags": all_du_fragments},
             )
 
-            desktop_raw = d_page.screenshot(type="png", full_page=False)
+            desktop_raw = d_page.screenshot(type="jpeg", quality=78, full_page=False)
             d_rel = f"screenshots/{course_key}_desktop.jpg"
             d_jpg = _save_compressed_jpeg(
                 desktop_raw,
@@ -613,7 +613,7 @@ def capture_page_ux_and_screenshots(
                 }"""
             )
 
-            mobile_raw = m_page.screenshot(type="png", full_page=False)
+            mobile_raw = m_page.screenshot(type="jpeg", quality=78, full_page=False)
             m_rel = f"screenshots/{course_key}_mobile.jpg"
             m_jpg = _save_compressed_jpeg(
                 mobile_raw,

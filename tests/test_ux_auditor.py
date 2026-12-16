@@ -172,7 +172,7 @@ class TestStorageUxVisualAudit(unittest.TestCase):
             fx = storage.export_fabric_star_schema(export_dir=fabric_dir, db_path=db_path)
             names = [t["table"] for t in fx["tables"]]
             self.assertIn("fact_ux_visual_audit", names)
-            self.assertEqual(len(names), 19)
+            self.assertEqual(len(names), 26)
 
             storage.export_dashboard_json(fabric_summary=fx, output_path=dash_json, db_path=db_path)
             payload = json.loads(dash_json.read_text(encoding="utf-8"))
@@ -213,6 +213,41 @@ class TestStorageUxVisualAudit(unittest.TestCase):
             self.assertIn("console_errors_json", cols)
             self.assertIn("broken_images_json", cols)
             self.assertIn("missing_du_anchors_json", cols)
+
+    def test_dim_courses_study_level_migration_and_sync(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            db_path = tmp / "pg_test.db"
+            dash_json = tmp / "data.json"
+            storage.init_db(db_path=db_path)
+            cfg = {
+                "institutions": [
+                    {"institution_id": "hull", "name": "University of Hull", "ukprn": "10007149", "is_hull": True}
+                ],
+                "courses": [
+                    {
+                        "course_key": "hull-bm-ug",
+                        "institution_id": "hull",
+                        "subject_area": "Business Management",
+                        "course_title": "BA (Hons) Business Management",
+                        "url": "https://www.hull.ac.uk/study/bm",
+                    },
+                    {
+                        "course_key": "hull-bm-pg",
+                        "institution_id": "hull",
+                        "subject_area": "Business Management",
+                        "study_level": "PG",
+                        "course_title": "MSc Business Management",
+                        "url": "https://www.hull.ac.uk/study/postgraduate-taught/courses/business-management-msc",
+                    },
+                ],
+            }
+            storage.sync_config_to_db(cfg, db_path=db_path)
+            storage.export_dashboard_json(output_path=dash_json, db_path=db_path)
+            payload = json.loads(dash_json.read_text(encoding="utf-8"))
+            by_key = {c["course_key"]: c for c in payload["courses"]}
+            self.assertEqual(by_key["hull-bm-ug"]["study_level"], "UG")
+            self.assertEqual(by_key["hull-bm-pg"]["study_level"], "PG")
 
 
 if __name__ == "__main__":

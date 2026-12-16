@@ -31,3 +31,67 @@ UKPRN,INSTITUTION_NAME,CAH_CODE,SUBJECT_AREA,SURVEY_YEAR,MEDIAN_SALARY_15M_GBP,H
 10001883,De Montfort University,CAH16-01,Law,OfS 2026 / LEO 2022-23,21200,66.9,93.1,89.4,90.4,ofs_b3_dfe_leo,https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/
 10007156,University of Salford,CAH17-01,Business Management,OfS 2026 / LEO 2022-23,23700,64.7,82.2,85.8,82.5,ofs_b3_dfe_leo,https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/
 10007156,University of Salford,CAH16-01,Law,OfS 2026 / LEO 2022-23,21500,69.0,89,90.1,87.5,ofs_b3_dfe_leo,https://www.officeforstudents.org.uk/data-and-analysis/student-outcomes-data/
+10001282,Northumbria University,CAH11-01,Computer Science,OfS 2026,,,,85.3,77.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001282,Northumbria University,CAH15-01,Criminology,OfS 2026,,,,89.3,86.7,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001282,Northumbria University,CAH02-04,Nursing (Adult),OfS 2026,,,,88.0,90.4,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001282,Northumbria University,CAH04-01,Psychology,OfS 2026,,,,92.4,91.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001726,Coventry University,CAH11-01,Computer Science,OfS 2026,,,,74.7,73.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001726,Coventry University,CAH15-01,Criminology,OfS 2026,,,,80.1,80.6,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001726,Coventry University,CAH02-04,Nursing (Adult),OfS 2026,,,,88.9,87.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001726,Coventry University,CAH04-01,Psychology,OfS 2026,,,,79.8,82.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001883,De Montfort University,CAH11-01,Computer Science,OfS 2026,,,,87.5,83.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001883,De Montfort University,CAH15-01,Criminology,OfS 2026,,,,82.7,87.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001883,De Montfort University,CAH02-04,Nursing (Adult),OfS 2026,,,,89.4,89.9,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10001883,De Montfort University,CAH04-01,Psychology,OfS 2026,,,,85.9,90.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10003861,Leeds Beckett University,CAH11-01,Computer Science,OfS 2026,,,,88.0,77.0,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10003861,Leeds Beckett University,CAH15-01,Criminology,OfS 2026,,,,88.8,81.7,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10003861,Leeds Beckett University,CAH02-04,Nursing (Adult),OfS 2026,,,,87.1,85.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10003861,Leeds Beckett University,CAH04-01,Psychology,OfS 2026,,,,91.6,89.3,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10004797,Nottingham Trent University,CAH11-01,Computer Science,OfS 2026,,,,89.0,88.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10004797,Nottingham Trent University,CAH15-01,Criminology,OfS 2026,,,,92.1,92.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10004797,Nottingham Trent University,CAH02-04,Nursing (Adult),OfS 2026,,,,89.2,88.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10004797,Nottingham Trent University,CAH04-01,Psychology,OfS 2026,,,,93.9,93.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10005790,Sheffield Hallam University,CAH11-01,Computer Science,OfS 2026,,,,90.4,81.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10005790,Sheffield Hallam University,CAH15-01,Criminology,OfS 2026,,,,89.1,88.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10005790,Sheffield Hallam University,CAH02-04,Nursing (Adult),OfS 2026,,,,92.7,91.0,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10005790,Sheffield Hallam University,CAH04-01,Psychology,OfS 2026,,,,91.4,89.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007149,University of Hull,CAH11-01,Computer Science,OfS 2026,,,,83.7,73.6,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007149,University of Hull,CAH15-01,Criminology,OfS 2026,,,,84.9,83.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007149,University of Hull,CAH02-04,Nursing (Adult),OfS 2026,,,,88.3,84.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007149,University of Hull,CAH04-01,Psychology,OfS 2026,,,,88.8,86.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007151,University of Lincoln,CAH11-01,Computer Science,OfS 2026,,,,89.7,85.9,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007151,University of Lincoln,CAH15-01,Criminology,OfS 2026,,,,92.7,91.4,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007151,University of Lincoln,CAH02-04,Nursing (Adult),OfS 2026,,,,87.1,85.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007151,University of Lincoln,CAH04-01,Psychology,OfS 2026,,,,94.0,94.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007155,University of Portsmouth,CAH11-01,Computer Science,OfS 2026,,,,88.9,83.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007155,University of Portsmouth,CAH15-01,Criminology,OfS 2026,,,,91.4,87.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007155,University of Portsmouth,CAH02-04,Nursing (Adult),OfS 2026,,,,92.8,90.6,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007155,University of Portsmouth,CAH04-01,Psychology,OfS 2026,,,,93.0,90.6,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007156,University of Salford,CAH11-01,Computer Science,OfS 2026,,,,87.1,73.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007156,University of Salford,CAH15-01,Criminology,OfS 2026,,,,86.8,81.4,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007156,University of Salford,CAH02-04,Nursing (Adult),OfS 2026,,,,93.3,84.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007156,University of Salford,CAH04-01,Psychology,OfS 2026,,,,87.2,76.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007157,University of Sheffield,CAH11-01,Computer Science,OfS 2026,,,,95.9,90.7,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007157,University of Sheffield,CAH15-01,Criminology,OfS 2026,,,,95.1,90.6,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007157,University of Sheffield,CAH02-04,Nursing (Adult),OfS 2026,,,,92.7,94.9,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007157,University of Sheffield,CAH04-01,Psychology,OfS 2026,,,,96.5,94.4,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007161,Teesside University,CAH11-01,Computer Science,OfS 2026,,,,85.5,80.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007161,Teesside University,CAH15-01,Criminology,OfS 2026,,,,81.3,82.7,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007161,Teesside University,CAH02-04,Nursing (Adult),OfS 2026,,,,84.6,86.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007161,Teesside University,CAH04-01,Psychology,OfS 2026,,,,81.8,83.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007167,University of York,CAH11-01,Computer Science,OfS 2026,,,,95.1,93.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007167,University of York,CAH15-01,Criminology,OfS 2026,,,,95.9,97.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007167,University of York,CAH02-04,Nursing (Adult),OfS 2026,,,,90.6,91.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007167,University of York,CAH04-01,Psychology,OfS 2026,,,,97.7,99.0,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007713,York St John University,CAH11-01,Computer Science,OfS 2026,,,,88.0,78.5,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007713,York St John University,CAH15-01,Criminology,OfS 2026,,,,90.6,90.2,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007713,York St John University,CAH02-04,Nursing (Adult),OfS 2026,,,,86.5,,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007713,York St John University,CAH04-01,Psychology,OfS 2026,,,,90.5,90.3,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007785,University of Bradford,CAH11-01,Computer Science,OfS 2026,,,,81.5,80.7,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007785,University of Bradford,CAH15-01,Criminology,OfS 2026,,,,79.3,73.8,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007785,University of Bradford,CAH02-04,Nursing (Adult),OfS 2026,,,,92.5,87.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007785,University of Bradford,CAH04-01,Psychology,OfS 2026,,,,86.1,82.0,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007795,University of Leeds,CAH11-01,Computer Science,OfS 2026,,,,84.2,85.3,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007795,University of Leeds,CAH15-01,Criminology,OfS 2026,,,,92.2,89.1,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007795,University of Leeds,CAH02-04,Nursing (Adult),OfS 2026,,,,92.7,91.9,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/
+10007795,University of Leeds,CAH04-01,Psychology,OfS 2026,,,,95.2,95.6,ofs_tef_2026,https://www.officeforstudents.org.uk/data-and-analysis/tef-data-dashboard/get-the-data/

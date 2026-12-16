@@ -643,10 +643,15 @@ def run_open_data_enrichment(config: dict[str, Any], args: argparse.Namespace) -
     for both Business Management and Law (filterable with --subject and --only).
     """
     only_set = {x.strip().lower() for x in (args.only or "").split(",") if x.strip()}
+    all_cfg_subjects: list[str] = []
+    for c in config.get("courses", []):
+        s = (c.get("subject_area") or "").strip()
+        if s and s not in all_cfg_subjects:
+            all_cfg_subjects.append(s)
     if (args.subject or "").strip():
         target_subjects = [args.subject.strip()]
     else:
-        target_subjects = ["Business Management", "Law"]
+        target_subjects = all_cfg_subjects or ["Business Management", "Law"]
 
     run_all = bool(getattr(args, "open_data", False))
 
@@ -789,6 +794,8 @@ def run_discover_uni_assessment_audit(config: dict[str, Any], args: argparse.Nam
     processed = 0
 
     for course in config.get("courses", []):
+        if (course.get("study_level") or "UG").strip().upper() == "PG":
+            continue
         iid = course["institution_id"]
         if only_set and iid.lower() not in only_set:
             continue
@@ -878,6 +885,8 @@ def run_ux_visual_audit(config: dict[str, Any], args: argparse.Namespace) -> Non
     processed = 0
 
     for course in config.get("courses", []):
+        if (course.get("study_level") or "UG").strip().upper() == "PG":
+            continue
         iid = course["institution_id"]
         if only_set and iid.lower() not in only_set:
             continue

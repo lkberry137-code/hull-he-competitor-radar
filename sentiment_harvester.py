@@ -103,6 +103,34 @@ SUBJECT_SEARCH_TERMS: dict[str, list[str]] = {
         "legal",
         "mooting",
     ],
+    "Computer Science": [
+        "computer science",
+        "comp sci",
+        "cs",
+        "software engineering",
+        "computing",
+        "coding",
+    ],
+    "Psychology": [
+        "psychology",
+        "psych",
+        "bps",
+        "neuroscience",
+        "clinical psychology",
+    ],
+    "Nursing (Adult)": [
+        "adult nursing",
+        "nursing",
+        "student nurse",
+        "nmc",
+        "clinical placement",
+    ],
+    "Criminology": [
+        "criminology",
+        "criminal justice",
+        "policing",
+        "forensic",
+    ],
 }
 
 # Mapping from official OfS NSS CAH subject labels / codes to our configured subjects
@@ -123,6 +151,37 @@ NSS_SUBJECT_MATCHERS: dict[str, list[str]] = {
         "cah16-01-01",
         "cah16-01",
         "cah16",
+    ],
+    "Computer Science": [
+        "computer science",
+        "computing",
+        "software engineering",
+        "cah11-01-01",
+        "cah11-01",
+        "cah11",
+    ],
+    "Psychology": [
+        "psychology",
+        "psychology (non-specific)",
+        "applied psychology",
+        "cah04-01-01",
+        "cah04-01",
+        "cah04",
+    ],
+    "Nursing (Adult)": [
+        "adult nursing",
+        "nursing (adult)",
+        "nursing",
+        "cah02-04-02",
+        "cah02-04",
+        "cah02",
+    ],
+    "Criminology": [
+        "criminology",
+        "criminal justice",
+        "cah15-01-02",
+        "cah15-01",
+        "cah15",
     ],
 }
 
@@ -1553,21 +1612,43 @@ def load_ofs_nss_csv(
             if lvl not in ("first degree", "all undergraduates"):
                 continue
             s_lvl_raw = (row.get("SUBJECT_LEVEL") or "").strip().upper()
-            if s_lvl_raw not in ("CAH1", "ALL", ""):
+            if s_lvl_raw not in ("CAH1", "CAH2", "CAH3", "ALL", ""):
                 continue
             cah_code = (row.get("CAH_CODE") or "").strip().upper()
             cah_name = (row.get("CAH_NAME") or "").strip()
-            if s_lvl_raw == "CAH1":
+            cah_rank = 1  # Higher rank overwrites lower specificity (CAH3 > CAH2 > CAH1)
+            if s_lvl_raw == "CAH3":
+                if cah_code == "CAH11-01-01":
+                    matched_subj, subj_level, cah_rank = "Computer Science", "subject", 3
+                elif cah_code == "CAH02-04-02":
+                    matched_subj, subj_level, cah_rank = "Nursing (Adult)", "subject", 3
+                elif cah_code == "CAH04-01-01":
+                    matched_subj, subj_level, cah_rank = "Psychology", "subject", 3
+                else:
+                    continue
+            elif s_lvl_raw == "CAH2":
+                if cah_code == "CAH15-01":
+                    matched_subj, subj_level, cah_rank = "Criminology", "subject", 2
+                elif cah_code == "CAH02-04":
+                    matched_subj, subj_level, cah_rank = "Nursing (Adult)", "subject", 2
+                else:
+                    continue
+            elif s_lvl_raw == "CAH1":
                 if cah_code == "CAH16":
-                    matched_subj, subj_level = "Law", "subject"
+                    matched_subj, subj_level, cah_rank = "Law", "subject", 1
                 elif cah_code == "CAH17":
-                    matched_subj, subj_level = "Business Management", "subject"
+                    matched_subj, subj_level, cah_rank = "Business Management", "subject", 1
+                elif cah_code == "CAH11":
+                    matched_subj, subj_level, cah_rank = "Computer Science", "subject", 1
+                elif cah_code == "CAH04":
+                    matched_subj, subj_level, cah_rank = "Psychology", "subject", 1
                 else:
                     continue
             else:
                 matched_subj, subj_level = _match_nss_subject(cah_name)
                 if matched_subj is None:
                     continue
+                cah_rank = 0
 
             col_name = _match_theme_column(q_num)
             val = _clean_float(row.get("POSITIVITY_MEASURE"))
@@ -1577,22 +1658,31 @@ def load_ofs_nss_csv(
             respondents = _clean_int(row.get("PUB_RESPONSE_HEADCOUNT") or row.get("NUMBER_RESPONSES"))
             bench_delta = _clean_float(row.get("DIFFERENCE"))
 
-            # Prefer 'First degree' rows cleanly; if All undergraduates also exists, store cleanly
+            # Prefer higher CAH specificity (CAH3 > CAH2 > CAH1) and 'First degree' over 'All undergraduates'
+            row_prio = (cah_rank, 1 if lvl == "first degree" else 0)
             subjs_to_fill = target_subjects if matched_subj == "ALL" else [matched_subj]
             for subj in subjs_to_fill:
                 if subj not in target_subjects:
                     continue
                 b = _ensure_bucket(inst, subj, subj_level, default_year)
                 b_key = (inst["institution_id"], subj, subj_level)
+                cur_prio = b.get("_cah_prio") or (-1, -1)
+                if row_prio > cur_prio:
+                    b["_cah_prio"] = row_prio
+                    theme_acc[b_key] = {}
+                    delta_acc[b_key] = []
+                    b["response_rate_pct"] = None
+                    b["respondents_count"] = None
+                    b["notes"] = f"Loaded from official OfS NSS {default_year} CSV ({cah_code}: {cah_name})"
+                elif row_prio < cur_prio:
+                    continue
                 if resp_rate is not None and b["response_rate_pct"] is None:
                     b["response_rate_pct"] = resp_rate
                 if respondents is not None and (b["respondents_count"] is None or respondents > b["respondents_count"]):
                     b["respondents_count"] = respondents
                 if bench_delta is not None:
                     delta_acc[b_key].append(bench_delta)
-                # Prefer First degree over All undergraduates if both appear for the same theme
-                if lvl == "first degree" or not theme_acc[b_key].get(col_name):
-                    theme_acc[b_key][col_name] = [val]
+                theme_acc[b_key][col_name] = [val]
             continue
 
         # General-purpose CSV path (custom OfS / Discover Uni long or wide CSV)

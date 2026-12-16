@@ -101,6 +101,7 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 course_key TEXT PRIMARY KEY,
                 institution_id TEXT NOT NULL,
                 subject_area TEXT NOT NULL,
+                study_level TEXT NOT NULL DEFAULT 'UG',
                 course_title TEXT NOT NULL,
                 degree_type TEXT,
                 ucas_code TEXT,
@@ -766,6 +767,10 @@ def init_db(db_path: Path = DB_PATH) -> None:
             if col_name not in ux_cols:
                 conn.execute(f"ALTER TABLE fact_ux_visual_audit ADD COLUMN {col_name} {col_def}")
 
+        course_cols = {c[1] for c in conn.execute("PRAGMA table_info(dim_courses)").fetchall()}
+        if "study_level" not in course_cols:
+            conn.execute("ALTER TABLE dim_courses ADD COLUMN study_level TEXT NOT NULL DEFAULT 'UG'")
+
         cols = {c[1] for c in conn.execute("PRAGMA table_info(fact_course_snapshots)").fetchall()}
         for col_name, col_def in (
             ("module_source", "TEXT DEFAULT 'course_page'"),
@@ -851,15 +856,17 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
                 )
 
         for course in config.get("courses", []):
+            study_level = (course.get("study_level") or "UG").strip().upper()
             conn.execute(
                 """
                 INSERT INTO dim_courses (
-                    course_key, institution_id, subject_area, course_title,
+                    course_key, institution_id, subject_area, study_level, course_title,
                     degree_type, ucas_code, url, is_active, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
                 ON CONFLICT(course_key) DO UPDATE SET
                     institution_id = excluded.institution_id,
                     subject_area = excluded.subject_area,
+                    study_level = excluded.study_level,
                     course_title = excluded.course_title,
                     degree_type = excluded.degree_type,
                     ucas_code = excluded.ucas_code,
@@ -870,6 +877,7 @@ def sync_config_to_db(config: dict[str, Any], db_path: Path = DB_PATH) -> None:
                     course["course_key"],
                     course["institution_id"],
                     course["subject_area"],
+                    study_level,
                     course["course_title"],
                     course.get("degree_type"),
                     course.get("ucas_code"),
@@ -2785,58 +2793,149 @@ def export_dashboard_json(
             ).fetchall()
         ]
 
-        # Preserve prior exported Layer 1/2/3/Phase 2 sections if running in a fresh DB
+        # Preserve & merge prior exported sections by key (freshest timestamp wins) when writing
+        # to the default production dashboard path so multi-machine runs never overwrite untouched subjects.
         docs_dir = BASE_DIR / "docs"
         existing_payload: dict[str, Any] = {}
         existing_json_path = docs_dir / "data.json"
-        if existing_json_path.exists():
+        is_default_export = output_path.resolve() == DASHBOARD_DATA_PATH.resolve()
+        if is_default_export and existing_json_path.exists():
             try:
                 existing_payload = json.loads(existing_json_path.read_text(encoding="utf-8"))
             except Exception:
                 existing_payload = {}
 
-        if not latest_snapshots and existing_payload.get("latest_snapshots"):
-            latest_snapshots = existing_payload["latest_snapshots"]
-        if not changes and existing_payload.get("changes"):
-            changes = existing_payload["changes"]
-        if not any(latest_seo.values()) and existing_payload.get("latest_seo"):
-            latest_seo = existing_payload["latest_seo"]
-        if not intl_rows and existing_payload.get("latest_intl_reqs"):
-            intl_rows = existing_payload["latest_intl_reqs"]
-        if not sentiment_aspect_rows and existing_payload.get("latest_sentiment_aspects"):
-            sentiment_aspect_rows = existing_payload["latest_sentiment_aspects"]
-        if not sentiment_mention_rows and existing_payload.get("latest_sentiment_mentions"):
-            sentiment_mention_rows = existing_payload["latest_sentiment_mentions"]
-        if not latest_nss_rows and existing_payload.get("latest_nss_metrics"):
-            latest_nss_rows = existing_payload["latest_nss_metrics"]
-        if not latest_grad_outcomes and existing_payload.get("latest_graduate_outcomes"):
-            latest_grad_outcomes = existing_payload["latest_graduate_outcomes"]
-        if not latest_intl_enrolments and existing_payload.get("latest_intl_enrolments"):
-            latest_intl_enrolments = existing_payload["latest_intl_enrolments"]
-        if not latest_ukvi_visas and existing_payload.get("latest_ukvi_visa_trends"):
-            latest_ukvi_visas = existing_payload["latest_ukvi_visa_trends"]
-        if not latest_city_affordability and existing_payload.get("latest_city_affordability"):
-            latest_city_affordability = existing_payload["latest_city_affordability"]
-        if not latest_research_metrics and existing_payload.get("latest_research_metrics"):
-            latest_research_metrics = existing_payload["latest_research_metrics"]
-        if not latest_discover_uni_assessment and existing_payload.get("latest_discover_uni_assessment"):
-            latest_discover_uni_assessment = existing_payload["latest_discover_uni_assessment"]
-        if not latest_ux_visual_audit and existing_payload.get("latest_ux_visual_audit"):
-            latest_ux_visual_audit = existing_payload["latest_ux_visual_audit"]
-        if not latest_accommodation and existing_payload.get("latest_accommodation"):
-            latest_accommodation = existing_payload["latest_accommodation"]
-        if not latest_institution_profiles and existing_payload.get("latest_institution_profiles"):
-            latest_institution_profiles = existing_payload["latest_institution_profiles"]
-        if not latest_bursaries and existing_payload.get("latest_bursaries"):
-            latest_bursaries = existing_payload["latest_bursaries"]
-        if not latest_open_days and existing_payload.get("latest_open_days"):
-            latest_open_days = existing_payload["latest_open_days"]
-        if not latest_transport and existing_payload.get("latest_transport"):
-            latest_transport = existing_payload["latest_transport"]
-        if not latest_whatuni and existing_payload.get("latest_whatuni"):
-            latest_whatuni = existing_payload["latest_whatuni"]
-        if not latest_competitor_emails and existing_payload.get("latest_competitor_emails"):
-            latest_competitor_emails = existing_payload["latest_competitor_emails"]
+        def _row_ts(row: dict[str, Any]) -> str:
+            return str(
+                row.get("snapshot_date")
+                or row.get("audit_date")
+                or row.get("received_at")
+                or row.get("updated_at")
+                or ""
+            )
+
+        def _merge_records_by_key(
+            db_rows: list[dict[str, Any]],
+            prev_rows: list[dict[str, Any]] | None,
+            key_fn: Any,
+        ) -> list[dict[str, Any]]:
+            merged: dict[Any, dict[str, Any]] = {}
+            for r in prev_rows or []:
+                k = key_fn(r)
+                if k is not None:
+                    merged[k] = r
+            for r in db_rows or []:
+                k = key_fn(r)
+                if k is None:
+                    continue
+                old = merged.get(k)
+                if old is None or _row_ts(r) >= _row_ts(old):
+                    merged[k] = r
+            return list(merged.values())
+
+        if is_default_export and existing_payload:
+            prev_snaps = existing_payload.get("latest_snapshots") or {}
+            if prev_snaps:
+                merged_snaps = dict(prev_snaps)
+                for ck_s, s_row in latest_snapshots.items():
+                    old_s = merged_snaps.get(ck_s)
+                    if old_s is None or _row_ts(s_row) >= _row_ts(old_s):
+                        merged_snaps[ck_s] = s_row
+                latest_snapshots = merged_snaps
+
+            if not changes and existing_payload.get("changes"):
+                changes = existing_payload["changes"]
+
+            prev_seo = existing_payload.get("latest_seo") or {}
+            if prev_seo:
+                merged_seo: dict[str, dict[str, Any]] = {}
+                all_seo_keys = set(prev_seo.keys()) | set(latest_seo.keys())
+                for ck_e in all_seo_keys:
+                    p_dev = prev_seo.get(ck_e) or {}
+                    n_dev = latest_seo.get(ck_e) or {}
+                    comb: dict[str, Any] = {}
+                    for dev in set(p_dev.keys()) | set(n_dev.keys()):
+                        pv = p_dev.get(dev)
+                        nv = n_dev.get(dev)
+                        if nv and (not pv or _row_ts(nv) >= _row_ts(pv)):
+                            comb[dev] = nv
+                        elif pv:
+                            comb[dev] = pv
+                    merged_seo[ck_e] = comb
+                latest_seo = merged_seo
+
+            intl_rows = _merge_records_by_key(
+                intl_rows, existing_payload.get("latest_intl_reqs"),
+                lambda r: (r.get("institution_id"), r.get("country")),
+            )
+            sentiment_aspect_rows = _merge_records_by_key(
+                sentiment_aspect_rows, existing_payload.get("latest_sentiment_aspects"),
+                lambda r: (r.get("institution_id"), r.get("subject_area"), r.get("aspect_key") or r.get("aspect_name") or r.get("aspect")),
+            )
+            sentiment_mention_rows = _merge_records_by_key(
+                sentiment_mention_rows, existing_payload.get("latest_sentiment_mentions"),
+                lambda r: (r.get("institution_id"), r.get("subject_area"), r.get("source_url") or r.get("mention_id")),
+            )
+            latest_nss_rows = _merge_records_by_key(
+                latest_nss_rows, existing_payload.get("latest_nss_metrics"),
+                lambda r: (r.get("institution_id"), r.get("subject_area")),
+            )
+            latest_grad_outcomes = _merge_records_by_key(
+                latest_grad_outcomes, existing_payload.get("latest_graduate_outcomes"),
+                lambda r: (r.get("institution_id"), r.get("subject_area")),
+            )
+            latest_intl_enrolments = _merge_records_by_key(
+                latest_intl_enrolments, existing_payload.get("latest_intl_enrolments"),
+                lambda r: (r.get("institution_id"), r.get("academic_year"), r.get("country")),
+            )
+            latest_ukvi_visas = _merge_records_by_key(
+                latest_ukvi_visas, existing_payload.get("latest_ukvi_visa_trends"),
+                lambda r: (r.get("quarter"), r.get("country")),
+            )
+            latest_city_affordability = _merge_records_by_key(
+                latest_city_affordability, existing_payload.get("latest_city_affordability"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_research_metrics = _merge_records_by_key(
+                latest_research_metrics, existing_payload.get("latest_research_metrics"),
+                lambda r: (r.get("institution_id"), r.get("subject_area")),
+            )
+            latest_discover_uni_assessment = _merge_records_by_key(
+                latest_discover_uni_assessment, existing_payload.get("latest_discover_uni_assessment"),
+                lambda r: r.get("course_key"),
+            )
+            latest_ux_visual_audit = _merge_records_by_key(
+                latest_ux_visual_audit, existing_payload.get("latest_ux_visual_audit"),
+                lambda r: r.get("course_key"),
+            )
+            latest_accommodation = _merge_records_by_key(
+                latest_accommodation, existing_payload.get("latest_accommodation"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_institution_profiles = _merge_records_by_key(
+                latest_institution_profiles, existing_payload.get("latest_institution_profiles"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_bursaries = _merge_records_by_key(
+                latest_bursaries, existing_payload.get("latest_bursaries"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_open_days = _merge_records_by_key(
+                latest_open_days, existing_payload.get("latest_open_days"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_transport = _merge_records_by_key(
+                latest_transport, existing_payload.get("latest_transport"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_whatuni = _merge_records_by_key(
+                latest_whatuni, existing_payload.get("latest_whatuni"),
+                lambda r: r.get("institution_id"),
+            )
+            latest_competitor_emails = _merge_records_by_key(
+                latest_competitor_emails, existing_payload.get("latest_competitor_emails"),
+                lambda r: r.get("message_id") or (r.get("institution_id"), r.get("subject_line"), r.get("received_at")),
+            )
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:

@@ -1100,6 +1100,188 @@
         "Local"
       ],
       "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/bsc-hons-criminology-with-criminal-justice-uuscmg3crj/"
+    },
+    {
+      "course_key": "hull-bm-pg",
+      "institution_id": "hull",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc Business Management",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Baseline"
+      ],
+      "url": "https://www.hull.ac.uk/study/postgraduate-taught/courses/business-management-msc"
+    },
+    {
+      "course_key": "leeds-beckett-bm-pg",
+      "institution_id": "leeds-beckett",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc Management and International Business",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.leedsbeckett.ac.uk/courses/management-international-business-msc"
+    },
+    {
+      "course_key": "sheffield-hallam-bm-pg",
+      "institution_id": "sheffield-hallam",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc International Business Management",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.shu.ac.uk/courses/business-and-management/msc-international-business-management/full-time/2027"
+    },
+    {
+      "course_key": "lincoln-bm-pg",
+      "institution_id": "lincoln",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc International Business",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.lincoln.ac.uk/course/busintms/"
+    },
+    {
+      "course_key": "bradford-bm-pg",
+      "institution_id": "bradford",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc International Business and Management",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.bradford.ac.uk/courses/pg/international-business-and-management"
+    },
+    {
+      "course_key": "york-st-john-bm-pg",
+      "institution_id": "york-st-john",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc International Business",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.yorksj.ac.uk/courses/postgraduate/business-management/international-business-msc/"
+    },
+    {
+      "course_key": "york-bm-pg",
+      "institution_id": "york",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc International Business",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Aspirational"
+      ],
+      "url": "https://www.york.ac.uk/study/postgraduate-taught/courses/msc-international-business/"
+    },
+    {
+      "course_key": "northumbria-bm-pg",
+      "institution_id": "northumbria",
+      "subject_area": "Business Management",
+      "study_level": "PG",
+      "course_title": "MSc International Business Management",
+      "degree_type": "MSc",
+      "ucas_code": "",
+      "cohorts": [
+        "Subject League Table Peers"
+      ],
+      "url": "https://www.northumbria.ac.uk/study-at-northumbria/courses/international-business-management-dtfinb6/"
+    },
+    {
+      "course_key": "hull-law-pg",
+      "institution_id": "hull",
+      "subject_area": "Law",
+      "study_level": "PG",
+      "course_title": "LLM International Law",
+      "degree_type": "LLM",
+      "ucas_code": "",
+      "cohorts": [
+        "Baseline"
+      ],
+      "url": "https://www.hull.ac.uk/study/postgraduate-taught/courses/international-law"
+    },
+    {
+      "course_key": "leeds-beckett-law-pg",
+      "institution_id": "leeds-beckett",
+      "subject_area": "Law",
+      "study_level": "PG",
+      "course_title": "LLM International Business Law",
+      "degree_type": "LLM",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.leedsbeckett.ac.uk/courses/international-business-law-master-of-laws-llm"
+    },
+    {
+      "course_key": "lincoln-law-pg",
+      "institution_id": "lincoln",
+      "subject_area": "Law",
+      "study_level": "PG",
+      "course_title": "LLM International Law",
+      "degree_type": "LLM",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.lincoln.ac.uk/course/intlawml/"
+    },
+    {
+      "course_key": "bradford-law-pg",
+      "institution_id": "bradford",
+      "subject_area": "Law",
+      "study_level": "PG",
+      "course_title": "LLM International Commercial Law",
+      "degree_type": "LLM",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.bradford.ac.uk/courses/pg/international-commercial-law"
+    },
+    {
+      "course_key": "sheffield-hallam-law-pg",
+      "institution_id": "sheffield-hallam",
+      "subject_area": "Law",
+      "study_level": "PG",
+      "course_title": "LLM Legal Practice Development (SQE Preparation)",
+      "degree_type": "LLM",
+      "ucas_code": "",
+      "cohorts": [
+        "Local"
+      ],
+      "url": "https://www.shu.ac.uk/courses/law/llm-legal-practice-development-sqe-preparation/full-time/2027"
+    },
+    {
+      "course_key": "york-law-pg",
+      "institution_id": "york",
+      "subject_area": "Law",
+      "study_level": "PG",
+      "course_title": "LLM Law",
+      "degree_type": "LLM",
+      "ucas_code": "",
+      "cohorts": [
+        "Aspirational"
+      ],
+      "url": "https://www.york.ac.uk/study/postgraduate-taught/courses/llm-law/"
     }
   ]
 }

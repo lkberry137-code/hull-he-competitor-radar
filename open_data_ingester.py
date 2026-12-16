@@ -63,12 +63,48 @@ OUTCOMES_SUBJECT_MATCHERS: dict[str, list[str]] = {
         "cah16-01",
         "cah16",
     ],
+    "Computer Science": [
+        "computer science",
+        "computing",
+        "software engineering",
+        "cah11-01-01",
+        "cah11-01",
+        "cah11",
+    ],
+    "Psychology": [
+        "psychology",
+        "psychology (non-specific)",
+        "applied psychology",
+        "cah04-01-01",
+        "cah04-01",
+        "cah04",
+    ],
+    "Nursing (Adult)": [
+        "adult nursing",
+        "nursing (adult)",
+        "nursing and midwifery",
+        "nursing",
+        "cah02-04-02",
+        "cah02-04",
+        "cah02",
+    ],
+    "Criminology": [
+        "criminology",
+        "criminal justice",
+        "cah15-01-02",
+        "cah15-01",
+        "cah15",
+    ],
 }
 
 # OpenAlex field / concept filter per configured subject area
 OPENALEX_SUBJECT_FILTERS: dict[str, str] = {
     "Business Management": "primary_topic.field.id:fields/14",
     "Law": "primary_topic.subfield.id:subfields/3308",
+    "Computer Science": "primary_topic.field.id:fields/17",
+    "Psychology": "primary_topic.field.id:fields/32",
+    "Nursing (Adult)": "primary_topic.field.id:fields/29",
+    "Criminology": "primary_topic.subfield.id:subfields/3312",
 }
 
 # Country alias normalisation for HESA / UKVI CSVs
@@ -1031,19 +1067,23 @@ def fetch_openalex_research_metrics(
     headers = _openalex_headers()
     mailto = os.getenv("OPENALEX_MAILTO", OPENALEX_MAILTO_DEFAULT).strip() or OPENALEX_MAILTO_DEFAULT
 
+    def _oa_get(params: dict[str, Any]) -> requests.Response:
+        resp = requests.get(OPENALEX_WORKS_URL, params=params, headers=headers, timeout=timeout)
+        if resp.status_code == 429:
+            time.sleep(2.5)
+            resp = requests.get(OPENALEX_WORKS_URL, params=params, headers=headers, timeout=timeout)
+        return resp
+
     # 1. Fetch top-cited works sample + total works_count
     try:
-        r_works = requests.get(
-            OPENALEX_WORKS_URL,
-            params={
+        r_works = _oa_get(
+            {
                 "filter": base_filter,
                 "per-page": 100,
                 "sort": "cited_by_count:desc",
                 "select": "id,cited_by_count,open_access,primary_topic",
                 "mailto": mailto,
-            },
-            headers=headers,
-            timeout=timeout,
+            }
         )
         if r_works.status_code == 429:
             return {"status": "rate_limited", "note": "OpenAlex rate limit (set OPENALEX_API_KEY for higher quota)", "record": None}
@@ -1061,12 +1101,8 @@ def fetch_openalex_research_metrics(
     oa_pct: float | None = None
     top_topics: list[str] = []
     try:
-        r_oa = requests.get(
-            OPENALEX_WORKS_URL,
-            params={"filter": base_filter, "group_by": "open_access.is_oa", "mailto": mailto},
-            headers=headers,
-            timeout=timeout,
-        )
+        time.sleep(0.25)
+        r_oa = _oa_get({"filter": base_filter, "group_by": "open_access.is_oa", "mailto": mailto})
         if r_oa.status_code == 200:
             gb = (r_oa.json() or {}).get("group_by") or []
             oa_true = sum(int(g.get("count") or 0) for g in gb if str(g.get("key", "")).lower() in ("true", "1"))
