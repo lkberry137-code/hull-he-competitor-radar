@@ -1,0 +1,90 @@
+name: CI Tests & Dashboard Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Unit Tests, JS Syntax & HTML Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Verify dashboard/index.html and docs/index.html are in sync
+        run: |
+          diff -u dashboard/index.html docs/index.html
+
+      - name: Check inline JavaScript syntax in dashboard/index.html
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys, tempfile
+          from pathlib import Path
+
+          html = Path("dashboard/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html, flags=re.I)
+          checked = 0
+          for idx, body in enumerate(scripts, 1):
+              if not body.strip():
+                  continue
+              with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+                  tf.write(body)
+                  tmp_path = tf.name
+              res = subprocess.run(["node", "--check", tmp_path], capture_output=True, text=True)
+              if res.returncode != 0:
+                  print(f"JS syntax error in <script> block #{idx}:\n{res.stderr}", file=sys.stderr)
+                  sys.exit(res.returncode)
+              checked += 1
+          print(f"Verified {checked} inline <script> block(s) with node --check.")
+          PY
+
+      - name: Validate config.json and docs/data.json integrity
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
+          assert len(cfg.get("institutions", [])) >= 16, "Expected >=16 institutions in config.json"
+          assert len(cfg.get("courses", [])) >= 50, "Expected >=50 courses in config.json"
+
+          data = json.loads(Path("docs/data.json").read_text(encoding="utf-8"))
+          assert len(data.get("institutions", [])) >= 16, "Expected >=16 institutions in docs/data.json"
+          assert len(data.get("courses", [])) >= 50, "Expected >=50 courses in docs/data.json"
+          assert len(data.get("latest_snapshots", {})) >= 50, "Expected >=50 snapshots in docs/data.json"
+          print(
+              f"JSON OK: {len(data['institutions'])} institutions, "
+              f"{len(data['courses'])} courses, "
+              f"{len(data['latest_snapshots'])} snapshots, "
+              f"{len(data.get('latest_nss_metrics', []))} NSS rows, "
+              f"{len(data.get('latest_graduate_outcomes', []))} outcomes rows."
+          )
+          PY

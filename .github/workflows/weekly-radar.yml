@@ -1,0 +1,174 @@
+name: Weekly Radar Refresh
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      run_crm_emails:
+        description: "Ingest competitor CRM & nurture emails from mystery shopper inbox"
+        type: boolean
+        default: true
+      run_open_days_bursaries:
+        description: "Refresh Area 2 Open Days, Bursaries, TEF & Green League"
+        type: boolean
+        default: true
+      run_course_pages:
+        description: "Refresh UG & PG course pages and detect fee/entry/module changes"
+        type: boolean
+        default: true
+      subject:
+        description: "Optional subject filter for course pages (e.g. Law, Business Management, Computer Science)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hull-radar-data-write
+  cancel-in-progress: false
+
+jobs:
+  weekly-refresh:
+    name: Weekly Competitor Radar Refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_L3_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+      MYSTERY_EMAIL_ADDRESS: ${{ secrets.MYSTERY_EMAIL_ADDRESS }}
+      MYSTERY_EMAIL_APP_PASSWORD: ${{ secrets.MYSTERY_EMAIL_APP_PASSWORD }}
+      MYSTERY_PERSONA_NAME: ${{ secrets.MYSTERY_PERSONA_NAME }}
+      MYSTERY_IMAP_HOST: ${{ secrets.MYSTERY_IMAP_HOST }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore SQLite database & local HTTP cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            hull_intel.db
+            cache
+          key: hull-radar-state-${{ github.run_id }}
+          restore-keys: |
+            hull-radar-state-
+
+      - name: Install Playwright Chromium (when course pages or extras run)
+        if: ${{ github.event_name == 'schedule' || inputs.run_course_pages || inputs.run_open_days_bursaries }}
+        run: playwright install --with-deps chromium
+
+      - name: 1. Ingest Competitor CRM & Nurture Emails
+        if: ${{ github.event_name == 'schedule' || inputs.run_crm_emails }}
+        run: |
+          if [ -z "${MYSTERY_EMAIL_ADDRESS:-}" ] || [ -z "${MYSTERY_EMAIL_APP_PASSWORD:-}" ]; then
+            echo "Skipping CRM Email Pulse — add MYSTERY_EMAIL_ADDRESS and MYSTERY_EMAIL_APP_PASSWORD in GitHub Repo Secrets to enable."
+          else
+            python3 email_ingester.py
+          fi
+
+      - name: 2. Refresh Area 2 Open Days & Bursaries
+        if: ${{ github.event_name == 'schedule' || inputs.run_open_days_bursaries }}
+        run: |
+          python3 run_audit.py --institution-extras
+
+      - name: 3. Refresh UG & PG Course Pages + Change Detection
+        if: ${{ github.event_name == 'schedule' || inputs.run_course_pages }}
+        env:
+          SUBJECT_FILTER: ${{ inputs.subject }}
+        run: |
+          ARGS=("--skip-wayback")
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "Notice: GEMINI_API_KEY secret is not set — running DOM/SEO checks only (--skip-llm)."
+            ARGS+=("--skip-llm")
+          fi
+          if [ -z "${PAGESPEED_API_KEY:-}" ]; then
+            echo "Notice: PAGESPEED_API_KEY secret is not set — skipping PageSpeed/CrUX API calls (--skip-seo)."
+            ARGS+=("--skip-seo")
+          fi
+          if [ -n "${SUBJECT_FILTER:-}" ]; then
+            ARGS+=("--subject" "${SUBJECT_FILTER}")
+          fi
+          echo "Running: python3 run_audit.py ${ARGS[*]}"
+          python3 run_audit.py "${ARGS[@]}"
+
+      - name: Validate docs/data.json & build run summary
+        id: check_changes
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          data_path = Path("docs/data.json")
+          cur = json.loads(data_path.read_text(encoding="utf-8"))
+          assert len(cur.get("institutions", [])) >= 16, "docs/data.json missing institutions"
+          assert len(cur.get("courses", [])) >= 50, "docs/data.json missing courses"
+
+          # Compare against HEAD ignoring generated_at & fabric_export metadata
+          head_raw = subprocess.check_output(["git", "show", "HEAD:docs/data.json"], text=True)
+          prev = json.loads(head_raw)
+          cur_cmp = {k: v for k, v in cur.items() if k not in ("generated_at", "fabric_export")}
+          prev_cmp = {k: v for k, v in prev.items() if k not in ("generated_at", "fabric_export")}
+          meaningful_change = cur_cmp != prev_cmp
+
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if gh_out:
+              with open(gh_out, "a", encoding="utf-8") as fh:
+                  fh.write(f"has_changes={'true' if meaningful_change else 'false'}\n")
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              lines = [
+                  "## Weekly Hull HE Competitor Radar Summary",
+                  "",
+                  f"- **Meaningful data update:** `{'Yes — publishing to GitHub Pages' if meaningful_change else 'No changes detected'}`",
+                  f"- **Institutions tracked:** {len(cur.get('institutions', []))}",
+                  f"- **Courses tracked (UG + PG):** {len(cur.get('courses', []))} ({len(cur.get('latest_snapshots', {}))} live snapshots)",
+                  f"- **Logged course changes:** {len(cur.get('changes', []))}",
+                  f"- **Competitor CRM emails logged:** {len(cur.get('latest_competitor_emails', []))}",
+                  f"- **Open Days tracked:** {len(cur.get('latest_open_days', []))} institutions",
+                  f"- **Bursaries tracked:** {len(cur.get('latest_bursaries', []))} institutions",
+                  "",
+                  "### Configured Secrets Status",
+                  f"- `GEMINI_API_KEY`: {'Configured' if os.environ.get('GEMINI_API_KEY') else 'Not set (LLM steps skipped)'}",
+                  f"- `MYSTERY_EMAIL_ADDRESS` / `APP_PASSWORD`: {'Configured' if (os.environ.get('MYSTERY_EMAIL_ADDRESS') and os.environ.get('MYSTERY_EMAIL_APP_PASSWORD')) else 'Not set (CRM email step skipped)'}",
+                  f"- `PAGESPEED_API_KEY`: {'Configured' if os.environ.get('PAGESPEED_API_KEY') else 'Not set (PageSpeed/CrUX skipped)'}",
+              ]
+              with open(summary, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+          print(f"Meaningful data change: {meaningful_change}")
+          PY
+
+      - name: Commit and publish updated docs/data.json
+        if: ${{ steps.check_changes.outputs.has_changes == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            exit 0
+          fi
+          STAMP=$(date -u +"%Y-%m-%d")
+          git commit -m "chore(radar): weekly automated refresh (${STAMP})"
+          git pull --rebase origin main
+          git push origin main

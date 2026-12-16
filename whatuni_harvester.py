@@ -130,6 +130,7 @@ def harvest_whatuni_for_institution(inst_id: str) -> dict[str, Any]:
 def run_all() -> None:
     storage.init_db()
     cfg = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
+    storage.sync_config_to_db(cfg)
     insts = cfg.get("institutions", [])
     print(f"=== Harvesting Whatuni Verified Student Reviews ({len(insts)} universities) ===")
     for inst in insts:

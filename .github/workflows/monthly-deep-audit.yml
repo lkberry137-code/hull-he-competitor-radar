@@ -1,0 +1,193 @@
+name: Monthly Deep Audit
+
+on:
+  schedule:
+    # 1st of every month at 05:00 UTC
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      run_whatuni:
+        description: "Refresh Whatuni verified student star ratings & WUSCA categories"
+        type: boolean
+        default: true
+      run_accommodation:
+        description: "Refresh official university halls weekly rent benchmark"
+        type: boolean
+        default: true
+      run_sentiment:
+        description: "Refresh Reddit applicant sentiment pulse"
+        type: boolean
+        default: true
+      run_research:
+        description: "Refresh OpenAlex 3-year Research Momentum benchmark"
+        type: boolean
+        default: true
+      run_ux_audit:
+        description: "Refresh Playwright Desktop/Mobile screenshots & Visual UX rubric (heavier run)"
+        type: boolean
+        default: false
+      subject:
+        description: "Optional subject filter for Sentiment or UX Audit (e.g. Law, Business Management)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hull-radar-data-write
+  cancel-in-progress: false
+
+jobs:
+  monthly-audit:
+    name: Monthly Deep Competitor Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_L3_KEY: ${{ secrets.GEMINI_API_KEY }}
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore SQLite database & local HTTP cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            hull_intel.db
+            cache
+          key: hull-radar-state-${{ github.run_id }}
+          restore-keys: |
+            hull-radar-state-
+
+      - name: Install Playwright Chromium (when Accommodation or UX Audit runs)
+        if: ${{ github.event_name == 'schedule' || inputs.run_accommodation || inputs.run_ux_audit }}
+        run: playwright install --with-deps chromium
+
+      - name: 1. Refresh Whatuni Verified Student Ratings
+        if: ${{ github.event_name == 'schedule' || inputs.run_whatuni }}
+        run: python3 whatuni_harvester.py
+
+      - name: 2. Refresh Official University Halls & Accommodation Benchmark
+        if: ${{ github.event_name == 'schedule' || inputs.run_accommodation }}
+        run: |
+          ARGS=("--accommodation")
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "Notice: GEMINI_API_KEY secret is not set — running deterministic accommodation extraction (--skip-llm)."
+            ARGS+=("--skip-llm")
+          fi
+          python3 run_audit.py "${ARGS[@]}"
+
+      - name: 3. Refresh Applicant Sentiment Pulse (Reddit)
+        if: ${{ github.event_name == 'schedule' || inputs.run_sentiment }}
+        env:
+          SUBJECT_FILTER: ${{ inputs.subject }}
+        run: |
+          ARGS=("--sentiment-pulse")
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "Notice: GEMINI_API_KEY secret is not set — skipping Gemini sentiment classification (--skip-llm)."
+            ARGS+=("--skip-llm")
+          fi
+          if [ -n "${SUBJECT_FILTER:-}" ]; then
+            ARGS+=("--subject" "${SUBJECT_FILTER}")
+          fi
+          python3 run_audit.py "${ARGS[@]}"
+
+      - name: 4. Refresh OpenAlex 3-Year Research Momentum
+        if: ${{ github.event_name == 'schedule' || inputs.run_research }}
+        run: python3 run_audit.py --research-pulse
+
+      - name: 5. Refresh Playwright Screenshots & Visual UX Audit
+        if: ${{ inputs.run_ux_audit }}
+        env:
+          SUBJECT_FILTER: ${{ inputs.subject }}
+        run: |
+          ARGS=("--ux-audit")
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "Notice: GEMINI_API_KEY secret is not set — running Layer A deterministic UX & screenshots only (--skip-llm)."
+            ARGS+=("--skip-llm")
+          fi
+          if [ -n "${SUBJECT_FILTER:-}" ]; then
+            ARGS+=("--subject" "${SUBJECT_FILTER}")
+          fi
+          python3 run_audit.py "${ARGS[@]}"
+
+      - name: Validate docs/data.json & build run summary
+        id: check_changes
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          data_path = Path("docs/data.json")
+          cur = json.loads(data_path.read_text(encoding="utf-8"))
+          assert len(cur.get("institutions", [])) >= 16, "docs/data.json missing institutions"
+          assert len(cur.get("courses", [])) >= 50, "docs/data.json missing courses"
+
+          head_raw = subprocess.check_output(["git", "show", "HEAD:docs/data.json"], text=True)
+          prev = json.loads(head_raw)
+          cur_cmp = {k: v for k, v in cur.items() if k not in ("generated_at", "fabric_export")}
+          prev_cmp = {k: v for k, v in prev.items() if k not in ("generated_at", "fabric_export")}
+          data_changed = cur_cmp != prev_cmp
+
+          shots_status = subprocess.check_output(
+              ["git", "status", "--porcelain", "docs/screenshots"], text=True
+          ).strip()
+          has_changes = data_changed or bool(shots_status)
+
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if gh_out:
+              with open(gh_out, "a", encoding="utf-8") as fh:
+                  fh.write(f"has_changes={'true' if has_changes else 'false'}\n")
+
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              lines = [
+                  "## Monthly Deep Competitor Audit Summary",
+                  "",
+                  f"- **Meaningful update:** `{'Yes — publishing to GitHub Pages' if has_changes else 'No changes detected'}`",
+                  f"- **Whatuni institution ratings:** {len(cur.get('latest_whatuni', []))}",
+                  f"- **Accommodation benchmarks:** {len(cur.get('latest_accommodation', []))}",
+                  f"- **Sentiment aspects scored:** {len(cur.get('latest_sentiment_aspects', []))}",
+                  f"- **OpenAlex research benchmarks:** {len(cur.get('latest_research_metrics', []))}",
+                  f"- **Visual UX audits:** {len(cur.get('latest_ux_visual_audit', []))}",
+                  f"- **Screenshots updated:** `{'Yes' if shots_status else 'No'}`",
+              ]
+              with open(summary, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines) + "\n")
+          print(f"Data changed: {data_changed} | Screenshots changed: {bool(shots_status)}")
+          PY
+
+      - name: Commit and publish updated dashboard data & screenshots
+        if: ${{ steps.check_changes.outputs.has_changes == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/screenshots/
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            exit 0
+          fi
+          STAMP=$(date -u +"%Y-%m-%d")
+          git commit -m "chore(radar): monthly deep audit refresh (${STAMP})"
+          git pull --rebase origin main
+          git push origin main

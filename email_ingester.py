@@ -246,6 +246,9 @@ def _load_signup_timestamps() -> dict[str, datetime]:
 def run_email_pulse(skip_llm: bool = False, max_emails: int = 150) -> None:
     load_dotenv(BASE_DIR / ".env")
     storage.init_db()
+    cfg_path = BASE_DIR / "config.json"
+    if cfg_path.exists():
+        storage.sync_config_to_db(json.loads(cfg_path.read_text(encoding="utf-8")))
 
     mailbox = os.getenv("MYSTERY_EMAIL_ADDRESS", "").strip()
     app_pw = os.getenv("MYSTERY_EMAIL_APP_PASSWORD", "").strip()

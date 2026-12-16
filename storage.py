@@ -2934,8 +2934,12 @@ def export_dashboard_json(
             )
             latest_competitor_emails = _merge_records_by_key(
                 latest_competitor_emails, existing_payload.get("latest_competitor_emails"),
-                lambda r: r.get("message_id") or (r.get("institution_id"), r.get("subject_line"), r.get("received_at")),
+                lambda r: r.get("message_uid") or (r.get("institution_id"), r.get("subject"), r.get("received_at")),
             )
+            if not institutions and existing_payload.get("institutions"):
+                institutions = existing_payload["institutions"]
+            if not courses and existing_payload.get("courses"):
+                courses = existing_payload["courses"]
 
         # Upgrade any snapshot still showing "Not stated on page" if our accordion/ASSURL decoder recovered real copy
         for du_row in latest_discover_uni_assessment:
